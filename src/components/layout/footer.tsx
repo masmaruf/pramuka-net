@@ -2,8 +2,8 @@ import Link from "next/link";
 
 const footerLinks = {
   platform: [
-    { href: "/artikel", label: "Artikel Kepanduan" },
-    { href: "/badge", label: "Badge & Tantangan" },
+    { href: "/artikel", label: "Karya Komunitas" },
+    { href: "/badge", label: "Badge & Reputasi" },
     { href: "/leaderboard", label: "Leaderboard" },
     { href: "/panduan", label: "Panduan Kontribusi" },
   ],
@@ -11,6 +11,10 @@ const footerLinks = {
     { href: "/tentang", label: "Tentang Kami" },
     { href: "/kebijakan", label: "Kebijakan Moderasi" },
     { href: "/hubungi", label: "Hubungi Kami" },
+  ],
+  ekosistem: [
+    { href: "https://www.pramukaupdate.id", label: "PramukaUpdate" },
+    { href: "https://materipramuka.com", label: "MateriPramuka" },
   ],
   legal: [
     { href: "/syarat", label: "Syarat & Ketentuan" },
@@ -26,8 +30,7 @@ export function Footer() {
           <div>
             <h3 className="text-lg font-bold text-primary">⚜️ Pramuka.net</h3>
             <p className="mt-2 text-sm text-muted-foreground">
-              Platform komunitas kepanduan Indonesia untuk berbagi ilmu,
-              pengalaman, dan semangat Pramuka.
+              Lapisan identitas komunitas Pramuka: profil publik, badge, karya, dan reputasi lintas PramukaUpdate serta MateriPramuka.
             </p>
           </div>
 
@@ -38,6 +41,8 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    target={link.href.startsWith("http") ? "_blank" : undefined}
+                    rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                     className="text-sm text-muted-foreground hover:text-foreground"
                   >
                     {link.label}
@@ -54,6 +59,8 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    target={link.href.startsWith("http") ? "_blank" : undefined}
+                    rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                     className="text-sm text-muted-foreground hover:text-foreground"
                   >
                     {link.label}
@@ -64,12 +71,14 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold">Legal</h4>
+            <h4 className="text-sm font-semibold">Ekosistem</h4>
             <ul className="mt-3 space-y-2">
-              {footerLinks.legal.map((link) => (
+              {footerLinks.ekosistem.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    target={link.href.startsWith("http") ? "_blank" : undefined}
+                    rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                     className="text-sm text-muted-foreground hover:text-foreground"
                   >
                     {link.label}

@@ -3,6 +3,7 @@ import {
   Users,
   BookOpen,
   UserCheck,
+  Globe2,
   ArrowRight,
   PenLine,
   Shield,
@@ -17,42 +18,42 @@ import { articles, siteStats, badges, getEditorPicks } from "@/lib/data";
 
 const stats = [
   {
-    label: "Total Anggota",
+    label: "Profil Komunitas",
     value: siteStats.totalMembers.toLocaleString("id-ID"),
     icon: Users,
   },
   {
-    label: "Artikel Diterbitkan",
+    label: "Karya Terhubung",
     value: siteStats.totalArticles.toLocaleString("id-ID"),
     icon: BookOpen,
   },
   {
-    label: "Kontributor Aktif",
-    value: siteStats.totalContributors.toLocaleString("id-ID"),
-    icon: UserCheck,
+    label: "Jembatan Ekosistem",
+    value: "3 situs",
+    icon: Globe2,
   },
 ];
 
 const steps = [
   {
     icon: UserCheck,
-    title: "Buat Akun",
-    desc: "Buat akun gratis dan lengkapi profil Pramuka-mu",
+    title: "Buat Profil",
+    desc: "Lengkapi identitas Pramuka dan tampilkan jejak kontribusimu",
   },
   {
     icon: PenLine,
-    title: "Tulis Artikel",
-    desc: "Tulis dan kirim artikel pengetahuan kepanduan",
+    title: "Kirim Kontribusi",
+    desc: "Ajukan artikel, ide, atau karya untuk diarahkan ke PramukaUpdate",
   },
   {
     icon: Shield,
-    title: "Moderasi",
-    desc: "Tim kami akan meninjau dan menerbitkan artikelmu",
+    title: "Terbit & Praktik",
+    desc: "Karya terbit di PramukaUpdate, materi dipraktikkan di MateriPramuka",
   },
   {
     icon: Award,
-    title: "Raih Badge",
-    desc: "Kumpulkan poin dan dapatkan emblem digital eksklusif",
+    title: "Bangun Reputasi",
+    desc: "Kumpulkan badge, karya, dan pencapaian sebagai portofolio publik",
   },
 ];
 
@@ -66,27 +67,26 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <Badge variant="secondary" className="mb-4 text-sm">
-              🇮🇩 Platform Kepanduan Indonesia
+              🇮🇩 Profil & Reputasi Pramuka Indonesia
             </Badge>
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              Berbagi Pengetahuan,
+              Satu Profil,
               <br />
-              <span className="text-primary">Semangat Kepanduan</span>
+              <span className="text-primary">Banyak Kontribusi</span>
             </h1>
             <p className="mt-6 text-lg text-muted-foreground">
-              Tulis artikel, raih badge, dan bangun komunitas bersama. Platform
-              untuk berbagi pengalaman dan semangat kepanduan Indonesia.
+              Pramuka.net menjadi lapisan identitas komunitas: profil publik, badge, karya terbit, dan jembatan menuju PramukaUpdate serta MateriPramuka.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link href="/artikel">
                 <Button size="lg" className="gap-2">
-                  Jelajahi Artikel
+                  Lihat Karya Komunitas
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
               <Link href="/register">
                 <Button size="lg" variant="outline">
-                  Daftar Sekarang
+                  Buat Profil
                 </Button>
               </Link>
             </div>
@@ -117,14 +117,38 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Ecosystem Bridge */}
+      <section className="py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-4 md:grid-cols-3">
+            {[
+              { label: "Baca", title: "PramukaUpdate", href: "https://www.pramukaupdate.id", desc: "Media SEO, artikel, panduan, dan isu aktual Pramuka." },
+              { label: "Praktik", title: "MateriPramuka", href: "https://materipramuka.com", desc: "Challenge, materi terstruktur, XP, sertifikat, dan reward." },
+              { label: "Diakui", title: "Pramuka.net", href: "/", desc: "Profil publik, badge, karya, dan reputasi komunitas." },
+            ].map((item) => (
+              <Card key={item.title} className="border-primary/15">
+                <CardContent className="space-y-3 p-6">
+                  <Badge variant="secondary">{item.label}</Badge>
+                  <h2 className="text-xl font-bold">{item.title}</h2>
+                  <p className="text-sm text-muted-foreground">{item.desc}</p>
+                  <Link href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}>
+                    <Button variant="ghost" className="gap-1 px-0">Kunjungi <ArrowRight className="h-4 w-4" /></Button>
+                  </Link>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Editor Picks */}
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex items-center justify-between">
             <div>
-              <h2 className="text-2xl font-bold">Artikel Pilihan</h2>
+              <h2 className="text-2xl font-bold">Karya Pilihan Komunitas</h2>
               <p className="mt-1 text-muted-foreground">
-                Konten terbaik dari kontributor kami
+                Artikel dan ide terbaik diarahkan menjadi karya terbit di PramukaUpdate
               </p>
             </div>
             <Link href="/artikel">
@@ -147,9 +171,9 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex items-center justify-between">
             <div>
-              <h2 className="text-2xl font-bold">Artikel Terbaru</h2>
+              <h2 className="text-2xl font-bold">Ruang Kontribusi</h2>
               <p className="mt-1 text-muted-foreground">
-                Kumpulan pengetahuan dari kontributor Pramuka seluruh Indonesia
+                Preview kontribusi komunitas sebelum diarahkan menjadi bacaan utama di PramukaUpdate
               </p>
             </div>
             <Link href="/artikel">
@@ -171,9 +195,9 @@ export default function HomePage() {
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 text-center">
-            <h2 className="text-2xl font-bold">Raih Badge Eksklusif</h2>
+            <h2 className="text-2xl font-bold">Reputasi Lintas Ekosistem</h2>
             <p className="mt-1 text-muted-foreground">
-              Raih emblem digital sebagai bukti kontribusimu di Pramuka.net
+              Badge, challenge, dan karya menjadi portofolio publik Pramuka-mu
             </p>
           </div>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
@@ -198,10 +222,9 @@ export default function HomePage() {
       <section className="bg-primary/5 py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 text-center">
-            <h2 className="text-2xl font-bold">Cara Berkontribusi</h2>
+            <h2 className="text-2xl font-bold">Alur Ekosistem Seamless</h2>
             <p className="mt-1 text-muted-foreground">
-              Setiap artikel yang kamu kirim akan dimoderasi oleh tim admin kami.
-              Kontributor terbaik mendapatkan badge eksklusif!
+              Baca di PramukaUpdate, praktik di MateriPramuka, lalu tampilkan pencapaianmu di Pramuka.net.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -228,16 +251,15 @@ export default function HomePage() {
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <CheckCircle className="mx-auto mb-4 h-12 w-12 text-primary" />
           <h2 className="text-3xl font-bold">
-            Siap Berbagi Pengetahuan Kepanduan?
+            Siap Bangun Profil Pramuka Digital?
           </h2>
           <p className="mt-3 text-lg text-muted-foreground">
-            Bergabunglah dengan ribuan kontributor Pramuka dan bagikan
-            pengalamanmu kepada komunitas.
+            Satukan karya, badge, dan progres belajar dalam satu identitas komunitas yang mudah dibagikan.
           </p>
           <div className="mt-8 flex justify-center gap-3">
             <Link href="/register">
               <Button size="lg" className="gap-2">
-                Daftar Sekarang
+                Buat Profil
                 <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>

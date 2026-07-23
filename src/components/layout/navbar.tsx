@@ -13,9 +13,11 @@ import { NotificationBell } from "./notification-bell";
 
 const navLinks = [
   { href: "/", label: "Beranda" },
-  { href: "/artikel", label: "Artikel" },
+  { href: "/artikel", label: "Karya" },
   { href: "/leaderboard", label: "Leaderboard" },
-  { href: "/badge", label: "Badge & Tantangan" },
+  { href: "/badge", label: "Badge" },
+  { href: "https://www.pramukaupdate.id", label: "PramukaUpdate" },
+  { href: "https://materipramuka.com", label: "MateriPramuka" },
 ];
 
 export function Navbar() {
@@ -47,6 +49,8 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
+              target={link.href.startsWith("http") ? "_blank" : undefined}
+              rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
               className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
             >
               {link.label}
@@ -68,7 +72,7 @@ export function Navbar() {
             <Link href="/kirim-artikel">
               <Button size="sm" variant="outline" className="gap-1">
                 <PenLine className="h-4 w-4" />
-                Kirim Artikel
+                Kirim Kontribusi
               </Button>
             </Link>
             <div className="relative">
@@ -155,6 +159,8 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
+                target={link.href.startsWith("http") ? "_blank" : undefined}
+                rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent"
                 onClick={() => setMobileOpen(false)}
               >
@@ -179,7 +185,7 @@ export function Navbar() {
                   className="rounded-md px-3 py-2 text-sm font-medium text-primary hover:bg-accent"
                   onClick={() => setMobileOpen(false)}
                 >
-                  + Kirim Artikel
+                  + Kirim Kontribusi
                 </Link>
                 <Link
                   href="/profil"
