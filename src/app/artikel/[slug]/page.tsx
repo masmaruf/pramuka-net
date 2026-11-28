@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, Eye, Calendar, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -124,6 +125,19 @@ export default async function ArticleDetailPage({
           </span>
         </div>
       </header>
+
+      {/* Cover */}
+      {article.thumbnailUrl && (
+        <div className="relative mb-8 h-64 w-full overflow-hidden rounded-xl sm:h-80">
+          <Image
+            src={article.thumbnailUrl}
+            alt={article.title}
+            fill
+            className="object-cover"
+            unoptimized
+          />
+        </div>
+      )}
 
       <Separator className="mb-8" />
 

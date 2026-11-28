@@ -64,6 +64,7 @@ export const articles: Article[] = [
     id: "a1",
     title: "Teknik Membuat Api Unggun yang Aman di Alam Bebas",
     slug: "teknik-membuat-api-unggun",
+    thumbnailUrl: "/images/covers/cover-api-unggun.jpg",
     excerpt:
       "Panduan lengkap menyalakan dan menjaga api unggun dengan teknik yang benar agar tetap aman selama berkemah.",
     content: `
@@ -207,6 +208,7 @@ Gerakan Pramuka telah menjadi bagian integral dari pembentukan karakter generasi
     id: "a3",
     title: "Morse Code untuk Pramuka Pemula: Belajar Sandi dengan Mudah",
     slug: "morse-code-pramuka-pemula",
+    thumbnailUrl: "/images/covers/cover-morse.jpg",
     excerpt:
       "Belajar sandi Morse dari dasar dengan metode yang menyenangkan dan mudah diingat, cocok untuk Penggalang.",
     content: `
@@ -329,6 +331,7 @@ Keterlibatan Pramuka Indonesia di kancah internasional menunjukkan bahwa semanga
     id: "a5",
     title: "Pertolongan Pertama: Skill Wajib Setiap Pramuka",
     slug: "pertolongan-pertama-skill-pramuka",
+    thumbnailUrl: "/images/covers/cover-pertolongan-pertama.jpg",
     excerpt:
       "Menguasai PPGD (Pertolongan Pertama Gawat Darurat) adalah bekal penting yang harus dimiliki setiap anggota Pramuka.",
     content: `
@@ -405,6 +408,7 @@ Keterampilan pertolongan pertama bisa menyelamatkan nyawa. Berlatihlah secara ru
     id: "a6",
     title: "Mendirikan Tenda Dome dalam 10 Menit: Tips & Trik",
     slug: "mendirikan-tenda-dome-10-menit",
+    thumbnailUrl: "/images/covers/cover-tenda-dome.jpg",
     excerpt:
       "Teknik efisien mendirikan tenda dome sendirian dengan langkah-langkah yang sudah teruji di lapangan.",
     content: `
