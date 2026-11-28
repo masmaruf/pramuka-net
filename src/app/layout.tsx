@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s | Pramuka.net",
   },
   description:
-    "Platform komunitas kepanduan Indonesia untuk berbagi ilmu, pengalaman, dan semangat Pramuka. Tulis artikel, raih badge, dan bangun komunitas bersama.",
+    "Web pembelajaran dan materi Pramuka Indonesia: SKU, SKK, teknik kepramukaan, dan jalur belajar Siaga sampai Pandega. Belajar mandiri, gratis.",
   metadataBase: new URL(siteUrl),
   keywords: [
     "pramuka",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     siteName: "Pramuka.net",
     title: "Pramuka.net — Platform Kepanduan Indonesia",
     description:
-      "Berbagi pengetahuan, pengalaman, dan semangat kepanduan. Tulis artikel, raih badge, dan bangun komunitas bersama.",
+      "Belajar Pramuka kapan saja di mana saja: materi SKU, SKK, dan teknik kepramukaan untuk Siaga sampai Pandega.",
   },
   twitter: {
     card: "summary_large_image",

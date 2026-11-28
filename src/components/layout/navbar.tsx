@@ -13,7 +13,7 @@ import { NotificationBell } from "./notification-bell";
 
 const navLinks = [
   { href: "/", label: "Beranda" },
-  { href: "/artikel", label: "Karya" },
+  { href: "/artikel", label: "Materi" },
   { href: "/leaderboard", label: "Leaderboard" },
   { href: "/badge", label: "Badge" },
   { href: "https://www.pramukaupdate.id", label: "PramukaUpdate" },
