@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Menu, X, Search, User, LogOut, Shield, PenLine } from "lucide-react";
+import { Menu, X, Search, User, LogOut, Shield, PenLine, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useAuth } from "@/lib/auth-context";
@@ -14,6 +14,7 @@ import { NotificationBell } from "./notification-bell";
 const navLinks = [
   { href: "/", label: "Beranda" },
   { href: "/artikel", label: "Materi" },
+  { href: "/berita", label: "Berita" },
   { href: "/leaderboard", label: "Leaderboard" },
   { href: "/badge", label: "Badge" },
 ];
@@ -76,11 +77,16 @@ export function Navbar() {
             <div className="relative">
               <button
                 onClick={() => setDropdownOpen(!dropdownOpen)}
-                className="flex items-center gap-2 rounded-full p-1 transition-colors hover:bg-muted"
+                className="flex items-center gap-2 rounded-full py-1 pl-1 pr-3 transition-colors hover:bg-muted"
+                aria-label={`Menu ${user.name}`}
+                aria-expanded={dropdownOpen}
               >
                 <Avatar className="h-8 w-8">
                   <AvatarFallback className="text-xs">{initials}</AvatarFallback>
                 </Avatar>
+                <span className="hidden max-w-32 truncate text-sm font-medium lg:block">
+                  {user.name.split(" ")[0]}
+                </span>
               </button>
 
               {dropdownOpen && (
@@ -103,6 +109,14 @@ export function Navbar() {
                     >
                       <User className="h-4 w-4" />
                       Profil Saya
+                    </Link>
+                    <Link
+                      href="/profil#materi-saya"
+                      onClick={() => setDropdownOpen(false)}
+                      className="flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-muted"
+                    >
+                      <BookOpen className="h-4 w-4" />
+                      Materi Saya
                     </Link>
                     {(user.role === "admin" || user.role === "moderator") && (
                       <Link
@@ -144,6 +158,8 @@ export function Navbar() {
           <ThemeToggle />
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label={mobileOpen ? "Tutup menu" : "Buka menu"}
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>

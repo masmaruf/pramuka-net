@@ -12,6 +12,8 @@ import type { Article, ArticleStatus } from "./types";
 import { categories } from "./data";
 import { STORAGE_KEYS } from "./constants";
 
+import type { ArticleKind } from "./types";
+
 interface SubmitArticleData {
   title: string;
   categoryId: string;
@@ -22,6 +24,7 @@ interface SubmitArticleData {
   authorId: string;
   authorName: string;
   authorUsername: string;
+  kind?: ArticleKind;
 }
 
 interface EditArticleData {
@@ -31,6 +34,7 @@ interface EditArticleData {
   content: string;
   thumbnailUrl?: string;
   tags: string[];
+  kind?: ArticleKind;
 }
 
 interface ArticleStoreValue {
@@ -93,6 +97,7 @@ export function ArticleStoreProvider({ children }: { children: ReactNode }) {
         status: "menunggu",
         isEditorPick: false,
         views: 0,
+        kind: data.kind ?? "materi",
         createdAt: new Date().toISOString().slice(0, 10),
       };
       persist([newArticle, ...submittedArticles]);
@@ -114,6 +119,7 @@ export function ArticleStoreProvider({ children }: { children: ReactNode }) {
               thumbnailUrl: data.thumbnailUrl,
               category: category || a.category,
               tags: data.tags.map((t, i) => ({ id: `t-${Date.now()}-${i}`, name: t })),
+              kind: data.kind ?? a.kind ?? "materi",
               status: "menunggu" as ArticleStatus,
             }
           : a

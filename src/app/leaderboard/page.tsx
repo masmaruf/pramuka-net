@@ -5,6 +5,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useAuth } from "@/lib/auth-context";
+import { useArticleStore } from "@/lib/article-store";
+import { useProgress } from "@/lib/progress-store";
+import { getLearningBadges } from "@/lib/gamification";
 import { badges as allBadges, leaderboardData } from "@/lib/data";
 import { getInitials } from "@/lib/utils";
 
@@ -17,6 +20,42 @@ function getRankIcon(rank: number) {
 
 export default function LeaderboardPage() {
   const { user } = useAuth();
+  const { getCompleted } = useProgress();
+  const { getAcceptedByAuthor } = useArticleStore();
+
+  // Skor lokal perangkat ini: poin akun (termasuk poin misi) + 10 poin per
+  // materi selesai + 50 poin per artikel kiriman yang diterima.
+  const merged = (() => {
+    const entries = leaderboardData.map((e) => ({ ...e, badges: [...e.badges] }));
+    if (user) {
+      const completed = getCompleted(user.id);
+      const acceptedLocal = getAcceptedByAuthor(user.username).length;
+      const myPoints = user.points + completed.length * 10 + acceptedLocal * 50;
+      const myBadges = [...new Set([...user.badges, ...getLearningBadges(completed)])];
+      const mine = {
+        rank: 0,
+        name: user.name,
+        username: user.username,
+        points: myPoints,
+        articles: user.articleCount + acceptedLocal,
+        badges: myBadges,
+      };
+      const idx = entries.findIndex((e) => e.username === user.username);
+      if (idx >= 0) {
+        entries[idx] = {
+          ...entries[idx],
+          points: Math.max(entries[idx].points, myPoints),
+          articles: Math.max(entries[idx].articles, mine.articles),
+          badges: [...new Set([...entries[idx].badges, ...myBadges])],
+        };
+      } else {
+        entries.push(mine);
+      }
+    }
+    return [...entries]
+      .sort((a, b) => b.points - a.points)
+      .map((e, i) => ({ ...e, rank: i + 1 }));
+  })();
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
@@ -26,11 +65,16 @@ export default function LeaderboardPage() {
         <p className="mt-2 text-lg text-muted-foreground">
           Kontributor terbaik Pramuka.net berdasarkan poin dan aktivitas
         </p>
+        <p className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground">
+          Skor akun yang sedang masuk dihitung dari perangkat ini (poin misi +
+          materi selesai + kontribusi). Papan peringkat antar-perangkat
+          membutuhkan backend — segera hadir.
+        </p>
       </div>
 
       {/* Top 3 Podium */}
       <div className="mb-10 grid grid-cols-3 gap-4">
-        {leaderboardData.slice(0, 3).map((entry) => {
+        {merged.slice(0, 3).map((entry) => {
           const isMe = user?.username === entry.username;
           return (
             <Card key={entry.rank} className={`text-center ${entry.rank === 1 ? "ring-2 ring-yellow-400" : ""} ${isMe ? "bg-primary/5" : ""}`}>
@@ -67,7 +111,7 @@ export default function LeaderboardPage() {
       <Card>
         <CardContent className="p-0">
           <div className="divide-y">
-            {leaderboardData.map((entry) => {
+            {merged.map((entry) => {
               const isMe = user?.username === entry.username;
               return (
                 <div

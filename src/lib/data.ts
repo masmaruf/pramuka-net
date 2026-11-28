@@ -1,4 +1,4 @@
-import type { Article, Badge, Category, SiteStats } from "./types";
+import type { Article, Badge, Category, Golongan, SiteStats } from "./types";
 
 export const categories: Category[] = [
   { id: "c1", name: "Sejarah & Budaya", slug: "sejarah-budaya" },
@@ -57,6 +57,34 @@ export const badges: Badge[] = [
     icon: "compass",
     requirement: "Pencapaian tertinggi kontributor",
   },
+  {
+    id: "b7",
+    name: "Pembaca Pertama",
+    description: "Menyelesaikan 1 materi pembelajaran",
+    icon: "book",
+    requirement: "Tandai 1 materi sebagai selesai dibaca",
+  },
+  {
+    id: "b8",
+    name: "Penjelajah Materi",
+    description: "Menyelesaikan 5 materi pembelajaran",
+    icon: "compass",
+    requirement: "Tandai 5 materi sebagai selesai dibaca",
+  },
+  {
+    id: "b9",
+    name: "Duta Wawasan",
+    description: "Menyelesaikan materi Sejarah dan WOSM",
+    icon: "globe",
+    requirement: "Selesaikan materi Sejarah Gerakan Pramuka dan WOSM",
+  },
+  {
+    id: "b10",
+    name: "Penolong Siaga",
+    description: "Menyelesaikan materi Pertolongan Pertama",
+    icon: "heart",
+    requirement: "Selesaikan materi Pertolongan Pertama (PPGD)",
+  },
 ];
 
 export const articles: Article[] = [
@@ -64,6 +92,7 @@ export const articles: Article[] = [
     id: "a1",
     title: "Teknik Membuat Api Unggun yang Aman di Alam Bebas",
     slug: "teknik-membuat-api-unggun",
+    kind: "materi",
     thumbnailUrl: "/images/covers/cover-api-unggun.jpg",
     excerpt:
       "Panduan lengkap menyalakan dan menjaga api unggun dengan teknik yang benar agar tetap aman selama berkemah.",
@@ -128,6 +157,7 @@ Menguasai teknik membuat api unggun bukan hanya tentang keterampilan survival, t
     status: "diterima",
     isEditorPick: true,
     views: 1240,
+    golongan: ["Penggalang", "Penegak"],
 
     createdAt: "2024-12-10",
     publishedAt: "2024-12-12",
@@ -136,6 +166,7 @@ Menguasai teknik membuat api unggun bukan hanya tentang keterampilan survival, t
     id: "a2",
     title: "Sejarah Gerakan Pramuka Indonesia: Dari Masa ke Masa",
     slug: "sejarah-gerakan-pramuka-indonesia",
+    kind: "materi",
     excerpt:
       "Telusuri perjalanan panjang Gerakan Pramuka Indonesia sejak pendiriannya hingga menjadi organisasi kepanduan terbesar di Asia.",
     content: `
@@ -200,6 +231,7 @@ Gerakan Pramuka telah menjadi bagian integral dari pembentukan karakter generasi
     status: "diterima",
     isEditorPick: true,
     views: 2150,
+    golongan: ["Siaga", "Penggalang", "Penegak", "Pandega"],
 
     createdAt: "2024-12-05",
     publishedAt: "2024-12-08",
@@ -208,6 +240,7 @@ Gerakan Pramuka telah menjadi bagian integral dari pembentukan karakter generasi
     id: "a3",
     title: "Morse Code untuk Pramuka Pemula: Belajar Sandi dengan Mudah",
     slug: "morse-code-pramuka-pemula",
+    kind: "materi",
     thumbnailUrl: "/images/covers/cover-morse.jpg",
     excerpt:
       "Belajar sandi Morse dari dasar dengan metode yang menyenangkan dan mudah diingat, cocok untuk Penggalang.",
@@ -272,6 +305,7 @@ Menguasai sandi Morse bukan hanya keterampilan kepanduan, tetapi juga melatih ko
     status: "diterima",
     isEditorPick: false,
     views: 890,
+    golongan: ["Penggalang"],
 
     createdAt: "2024-12-01",
     publishedAt: "2024-12-03",
@@ -280,6 +314,7 @@ Menguasai sandi Morse bukan hanya keterampilan kepanduan, tetapi juga melatih ko
     id: "a4",
     title: "WOSM dan Peran Pramuka di Kancah Internasional",
     slug: "wosm-peran-pramuka-internasional",
+    kind: "materi",
     excerpt:
       "Mengenal lebih dalam tentang World Organization of the Scout Movement dan kontribusi Pramuka Indonesia di tingkat global.",
     content: `
@@ -323,6 +358,7 @@ Keterlibatan Pramuka Indonesia di kancah internasional menunjukkan bahwa semanga
     status: "diterima",
     isEditorPick: false,
     views: 650,
+    golongan: ["Penegak", "Pandega"],
 
     createdAt: "2024-11-28",
     publishedAt: "2024-12-01",
@@ -331,6 +367,7 @@ Keterlibatan Pramuka Indonesia di kancah internasional menunjukkan bahwa semanga
     id: "a5",
     title: "Pertolongan Pertama: Skill Wajib Setiap Pramuka",
     slug: "pertolongan-pertama-skill-pramuka",
+    kind: "materi",
     thumbnailUrl: "/images/covers/cover-pertolongan-pertama.jpg",
     excerpt:
       "Menguasai PPGD (Pertolongan Pertama Gawat Darurat) adalah bekal penting yang harus dimiliki setiap anggota Pramuka.",
@@ -400,6 +437,7 @@ Keterampilan pertolongan pertama bisa menyelamatkan nyawa. Berlatihlah secara ru
     status: "diterima",
     isEditorPick: true,
     views: 1780,
+    golongan: ["Penggalang", "Penegak", "Pandega"],
 
     createdAt: "2024-12-08",
     publishedAt: "2024-12-10",
@@ -408,6 +446,7 @@ Keterampilan pertolongan pertama bisa menyelamatkan nyawa. Berlatihlah secara ru
     id: "a6",
     title: "Mendirikan Tenda Dome dalam 10 Menit: Tips & Trik",
     slug: "mendirikan-tenda-dome-10-menit",
+    kind: "materi",
     thumbnailUrl: "/images/covers/cover-tenda-dome.jpg",
     excerpt:
       "Teknik efisien mendirikan tenda dome sendirian dengan langkah-langkah yang sudah teruji di lapangan.",
@@ -471,6 +510,7 @@ Dengan latihan rutin, mendirikan tenda dome bisa dilakukan dalam waktu kurang da
     status: "diterima",
     isEditorPick: false,
     views: 920,
+    golongan: ["Penggalang", "Penegak"],
 
     createdAt: "2024-12-12",
     publishedAt: "2024-12-14",
@@ -524,3 +564,84 @@ export const leaderboardData: LeaderboardEntry[] = [
   { rank: 7, name: "Budi Santoso", username: "budi_scout", points: 100, articles: 2, badges: [] },
   { rank: 8, name: "Rina Wati", username: "rina_pramuka", points: 50, articles: 1, badges: [] },
 ];
+
+export interface Program {
+  slug: string;
+  title: string;
+  subtitle: string;
+  desc: string;
+  detail: string[];
+  categorySlugs: string[];
+  golongan: Golongan[];
+}
+
+export const programs: Program[] = [
+  {
+    slug: "sku",
+    title: "SKU",
+    subtitle: "Syarat Kecakapan Umum",
+    desc: "Jenjang kecakapan wajib untuk Siaga, Penggalang, Penegak, dan Pandega.",
+    detail: [
+      "Syarat Kecakapan Umum (SKU) adalah syarat kecakapan wajib yang harus dipenuhi setiap anggota Pramuka pada tiap golongan. SKU menjadi syarat pelantikan dan kenaikan tingkat, dari Siaga Mula sampai Pandega Garuda.",
+      "Setiap golongan punya butir SKU sendiri yang disesuaikan dengan usia dan perkembangan anggotanya: Siaga berlatih lewat permainan dan kebiasaan baik, Penggalang menguasai sandi, tali-temali, dan kemah, Penegak memimpin ambalan dan berkarya, sedangkan Pandega mengabdi dan menyiapkan diri menjadi pembina.",
+      "Pelajari materi SKU per golongan di bawah ini, lalu praktikkan bersama regu atau ambalanmu pada latihan mingguan.",
+    ],
+    categorySlugs: [],
+    golongan: ["Siaga", "Penggalang", "Penegak", "Pandega"],
+  },
+  {
+    slug: "skk",
+    title: "SKK",
+    subtitle: "Syarat Kecakapan Khusus",
+    desc: "Tanda Kecakapan Khusus sesuai minat, bakat, dan keahlianmu.",
+    detail: [
+      "Syarat Kecakapan Khusus (SKK) adalah syarat kecakapan pilihan yang diambil sesuai minat, bakat, dan keahlian anggota. Setiap SKK yang dipenuhi berhak atas Tanda Kecakapan Khusus (TKK) yang dikenakan pada seragam.",
+      "TKK punya tiga tingkat: Purwa, Madya, dan Utama. Anggota boleh menempuh SKK dari berbagai bidang — misalnya pertolongan pertama, teknologi, pertanian, seni, sampai olahraga — selama memenuhi syarat dan diuji oleh pembina.",
+      "Pilih bidang yang paling kamu minati, pelajari materinya, dan buktikan lewat praktik di lapangan.",
+    ],
+    categorySlugs: ["teknologi-pramuka", "pertolongan-pertama", "kemping-petualangan"],
+    golongan: ["Siaga", "Penggalang", "Penegak", "Pandega"],
+  },
+  {
+    slug: "kursus-pembina",
+    title: "Kursus Pembina",
+    subtitle: "KMD, KML, hingga KPD",
+    desc: "Jenjang kursus Pembina Pramuka Mahir Dasar sampai Pelatih.",
+    detail: [
+      "Pembina Pramuka menempuh jenjang kursus berurutan: Kursus Pembina Pramuka Mahir Dasar (KMD), Kursus Pembina Pramuka Mahir Lanjutan (KML), lalu Kursus Pelatih Pembina Pramuka (KPD) bagi yang akan melatih para pembina.",
+      "Setiap jenjang membekali pembina dengan pengetahuan pengelolaan gugus depan, metode kepramukaan, dan keterampilan membina sesuai golongan yang diampu — Siaga, Penggalang, Penegak, atau Pandega.",
+      "Materi di halaman ini membantu calon pembina mempersiapkan diri sebelum mengikuti kursus resmi yang diselenggarakan kwartir.",
+    ],
+    categorySlugs: [],
+    golongan: ["Penegak", "Pandega"],
+  },
+  {
+    slug: "jambore-kemah",
+    title: "Jambore & Kemah",
+    subtitle: "Kegiatan besar",
+    desc: "Perkemahan, jambore, dan pertemuan besar Pramuka di semua tingkat.",
+    detail: [
+      "Jambore adalah pertemuan besar Pramuka yang diselenggarakan secara berkala — dari tingkat ranting, cabang, daerah, nasional, sampai Jambore Dunia. Di sinilah anggota dari berbagai gugus depan bertemu, bertukar pengalaman, dan berlomba dalam keterampilan kepramukaan.",
+      "Perkemahan (kemah) adalah kegiatan inti Pramuka: mendirikan tenda, memasak, menjaga api unggun, dan hidup mandiri di alam. Persiapan yang baik — mulai dari perlengkapan sampai penguasaan teknik dasar — menentukan kenyamanan dan keamanan selama berkemah.",
+      "Pelajari teknik berkemah dan persiapan jambore lewat materi di bawah ini sebelum berangkat ke lapangan.",
+    ],
+    categorySlugs: ["kemping-petualangan"],
+    golongan: ["Siaga", "Penggalang", "Penegak", "Pandega"],
+  },
+];
+
+export function getProgramBySlug(slug: string): Program | undefined {
+  return programs.find((p) => p.slug === slug);
+}
+
+export function getArticlesByGolongan(golongan: Golongan): Article[] {
+  return articles.filter((a) => a.golongan?.includes(golongan));
+}
+
+export function getBerita(): Article[] {
+  return articles.filter((a) => a.kind === "berita");
+}
+
+export function getMateri(): Article[] {
+  return articles.filter((a) => a.kind !== "berita");
+}

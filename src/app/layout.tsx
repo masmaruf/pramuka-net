@@ -4,6 +4,8 @@ import { AuthProvider } from "@/lib/auth-context";
 import { ArticleStoreProvider } from "@/lib/article-store";
 import { InteractionStoreProvider } from "@/lib/interaction-store";
 import { NotificationStoreProvider } from "@/lib/notification-store";
+import { ProgressProvider } from "@/lib/progress-store";
+import { MissionAwarder } from "@/components/missions/mission-awarder";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ThemeProvider } from "@/components/layout/theme-provider";
@@ -22,7 +24,7 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const siteUrl = "https://pramuka.net";
+const siteUrl = "https://www.pramuka.net";
 
 export const metadata: Metadata = {
   title: {
@@ -32,6 +34,7 @@ export const metadata: Metadata = {
   description:
     "Web pembelajaran dan materi Pramuka Indonesia: SKU, SKK, teknik kepramukaan, dan jalur belajar Siaga sampai Pandega. Belajar mandiri, gratis.",
   metadataBase: new URL(siteUrl),
+  alternates: { canonical: siteUrl },
   keywords: [
     "pramuka",
     "kepanduan",
@@ -50,12 +53,21 @@ export const metadata: Metadata = {
     title: "Pramuka.net — Platform Kepanduan Indonesia",
     description:
       "Belajar Pramuka kapan saja di mana saja: materi SKU, SKK, dan teknik kepramukaan untuk Siaga sampai Pandega.",
+    images: [
+      {
+        url: "/images/covers/cover-api-unggun.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Anggota Pramuka di sekitar api unggun — Pramuka.net",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Pramuka.net — Platform Kepanduan Indonesia",
     description:
       "Platform komunitas kepanduan Indonesia untuk berbagi ilmu dan semangat Pramuka.",
+    images: ["/images/covers/cover-api-unggun.jpg"],
   },
   robots: {
     index: true,
@@ -76,7 +88,7 @@ export default function RootLayout({
     >
       <head>
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#0a5c2f" />
+        <meta name="theme-color" content="#007C74" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="Pramuka.net" />
@@ -88,11 +100,14 @@ export default function RootLayout({
           <AuthProvider>
             <ArticleStoreProvider>
               <InteractionStoreProvider>
+                <ProgressProvider>
                 <NotificationStoreProvider>
+                  <MissionAwarder />
                   <Navbar />
                   <main className="flex-1">{children}</main>
                   <Footer />
                 </NotificationStoreProvider>
+                </ProgressProvider>
               </InteractionStoreProvider>
             </ArticleStoreProvider>
           </AuthProvider>

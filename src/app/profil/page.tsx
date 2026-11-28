@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -13,8 +13,12 @@ import {
   Bookmark,
   Pencil,
   Trash2,
+  BookOpen,
+  CheckCircle2,
+  Printer,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -22,24 +26,29 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useAuth } from "@/lib/auth-context";
 import { useArticleStore } from "@/lib/article-store";
 import { badges as allBadges, articles as seedArticles, getArticleBySlug } from "@/lib/data";
-import { getBadgeProgress } from "@/lib/gamification";
+import { getBadgeProgress, getLearningBadges } from "@/lib/gamification";
 import { useInteractionStore } from "@/lib/interaction-store";
+import { useProgress } from "@/lib/progress-store";
+import { GOLONGAN_LIST } from "@/lib/constants";
+import type { Golongan } from "@/lib/types";
 import { badgeIconMap } from "@/lib/icon-map";
 import { ROLE_LABELS } from "@/lib/constants";
 import { getInitials } from "@/lib/utils";
 
 export default function ProfilPage() {
-  const { user, logout, isLoading } = useAuth();
+  const { user, logout, isLoading, updateUser } = useAuth();
   const router = useRouter();
   const { getByAuthor, getAcceptedByAuthor, getAcceptedCategories, deleteArticle } = useArticleStore();
   const { getBookmarks } = useInteractionStore();
+  const { getCompleted } = useProgress();
+  const [editOpen, setEditOpen] = useState(false);
+  const [editForm, setEditForm] = useState({ name: "", golongan: "", gudep: "", bio: "" });
 
   useEffect(() => {
     if (!isLoading && !user) router.replace("/login");
   }, [user, isLoading, router]);
 
-  const earnedBadges = allBadges.filter((b) => user?.badges.includes(b.id));
-  const lockedBadges = allBadges.filter((b) => !user?.badges.includes(b.id));
+  // Badge yang diraih = badge kontribusi (tersimpan di akun) + badge belajar (dihitung live dari progres)
   const seedUserArticles = seedArticles.filter(
     (a) => a.author.username === user?.username
   );
@@ -55,6 +64,36 @@ export default function ProfilPage() {
   }
 
   if (!user) return null;
+
+  const completedSlugs = getCompleted(user.id);
+  const learningBadges = getLearningBadges(completedSlugs);
+  const earnedBadges = allBadges.filter(
+    (b) => user.badges.includes(b.id) || learningBadges.includes(b.id)
+  );
+  const lockedBadges = allBadges.filter((b) => !earnedBadges.includes(b));
+  const progressBadges = lockedBadges.slice(0, 4);
+
+  function openEdit() {
+    if (!user) return;
+    setEditForm({
+      name: user.name,
+      golongan: user.golongan ?? "",
+      gudep: user.gudep ?? "",
+      bio: user.bio ?? "",
+    });
+    setEditOpen(true);
+  }
+
+  function handleSaveEdit() {
+    if (editForm.name.trim().length < 3) return;
+    updateUser({
+      name: editForm.name.trim(),
+      golongan: (editForm.golongan as Golongan) || undefined,
+      gudep: editForm.gudep.trim() || undefined,
+      bio: editForm.bio.trim() || undefined,
+    });
+    setEditOpen(false);
+  }
 
   function handleLogout() {
     logout();
@@ -79,9 +118,20 @@ export default function ProfilPage() {
                 <Badge variant="secondary">
                   {ROLE_LABELS[user.role] || user.role}
                 </Badge>
+                {user.golongan && (
+                  <Badge className="bg-primary text-primary-foreground">
+                    {user.golongan}
+                  </Badge>
+                )}
               </div>
               <p className="text-muted-foreground">@{user.username}</p>
               <p className="mt-1 text-sm text-muted-foreground">{user.email}</p>
+              {user.gudep && (
+                <p className="mt-1 text-sm text-muted-foreground">{user.gudep}</p>
+              )}
+              {user.bio && (
+                <p className="mt-2 text-sm">{user.bio}</p>
+              )}
               <div className="mt-3 flex flex-wrap gap-4 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1">
                   <Calendar className="h-4 w-4" />
@@ -102,13 +152,90 @@ export default function ProfilPage() {
               </div>
             </div>
 
-            <Button variant="outline" size="sm" className="gap-1" onClick={handleLogout}>
-              <LogOut className="h-4 w-4" />
-              Keluar
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              <Button variant="outline" size="sm" className="gap-1 rounded-full" onClick={openEdit}>
+                <Pencil className="h-4 w-4" />
+                Ubah Profil
+              </Button>
+              <Button variant="outline" size="sm" className="gap-1 rounded-full" onClick={handleLogout}>
+                <LogOut className="h-4 w-4" />
+                Keluar
+              </Button>
+            </div>
           </div>
         </CardContent>
       </Card>
+
+      {editOpen && (
+        <Card className="mb-8">
+          <CardContent className="p-6">
+            <h2 className="mb-4 font-semibold">Ubah Profil</h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="edit-name" className="mb-1.5 block text-sm font-medium">
+                  Nama Lengkap
+                </label>
+                <Input
+                  id="edit-name"
+                  value={editForm.name}
+                  onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
+                />
+              </div>
+              <div>
+                <label htmlFor="edit-golongan" className="mb-1.5 block text-sm font-medium">
+                  Golongan
+                </label>
+                <select
+                  id="edit-golongan"
+                  value={editForm.golongan}
+                  onChange={(e) => setEditForm({ ...editForm, golongan: e.target.value })}
+                  className="w-full rounded-md border bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <option value="">Pilih golongan</option>
+                  {GOLONGAN_LIST.map((g) => (
+                    <option key={g.name} value={g.name}>
+                      {g.name} · {g.age}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="edit-gudep" className="mb-1.5 block text-sm font-medium">
+                  Asal Gudep / Sekolah (opsional)
+                </label>
+                <Input
+                  id="edit-gudep"
+                  placeholder="cth. Gudep 05.123 Yogyakarta"
+                  value={editForm.gudep}
+                  onChange={(e) => setEditForm({ ...editForm, gudep: e.target.value })}
+                />
+              </div>
+              <div>
+                <label htmlFor="edit-bio" className="mb-1.5 block text-sm font-medium">
+                  Bio singkat (opsional)
+                </label>
+                <Input
+                  id="edit-bio"
+                  placeholder="cth. Pembina Penggalang, suka berkemah"
+                  value={editForm.bio}
+                  onChange={(e) => setEditForm({ ...editForm, bio: e.target.value })}
+                />
+              </div>
+            </div>
+            <div className="mt-5 flex gap-2">
+              <Button onClick={handleSaveEdit} className="rounded-full">
+                Simpan Perubahan
+              </Button>
+              <Button variant="outline" onClick={() => setEditOpen(false)} className="rounded-full">
+                Batal
+              </Button>
+            </div>
+            <p className="mt-3 text-xs text-muted-foreground">
+              Username dan email tidak bisa diubah agar identitas kontribusimu tetap konsisten.
+            </p>
+          </CardContent>
+        </Card>
+      )}
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         {/* Statistik */}
@@ -145,8 +272,8 @@ export default function ProfilPage() {
             <CardContent className="p-5">
               <h2 className="mb-4 font-semibold">Progress Menuju Badge</h2>
               <div className="space-y-4">
-                {allBadges.slice(0, 4).map((badge) => {
-                  const earned = user.badges.includes(badge.id);
+                {progressBadges.map((badge) => {
+                  const earned = user.badges.includes(badge.id) || learningBadges.includes(badge.id);
                   const accepted = getAcceptedByAuthor(user.username);
                   const cats = getAcceptedCategories(user.username);
                   const totalAccepted = accepted.length + user.articleCount;
@@ -156,7 +283,7 @@ export default function ProfilPage() {
                     const d = new Date(a.publishedAt);
                     return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
                   }).length;
-                  const bp = getBadgeProgress(badge.id, totalAccepted, monthly, cats.length);
+                  const bp = getBadgeProgress(badge.id, totalAccepted, monthly, cats.length, completedSlugs);
                   const pct = earned ? 100 : bp.total > 0 ? (bp.current / bp.total) * 100 : 0;
                   const Icon = badgeIconMap[badge.icon] || Award;
                   return (
@@ -319,6 +446,81 @@ export default function ProfilPage() {
             </CardContent>
           </Card>
 
+          {/* Materi Saya — progres jalur belajar */}
+          <Card id="materi-saya" className="scroll-mt-24">
+            <CardContent className="p-5">
+              <div className="mb-4 flex items-center gap-2">
+                <BookOpen className="h-5 w-5 text-primary" />
+                <h2 className="font-semibold">Materi Saya</h2>
+              </div>
+              <div className="mb-5 space-y-3">
+                {GOLONGAN_LIST.map((g) => {
+                  const total = seedArticles.filter((a) => a.golongan?.includes(g.name)).length;
+                  const done = completedSlugs.filter(
+                    (s) => getArticleBySlug(s)?.golongan?.includes(g.name)
+                  ).length;
+                  const pct = total > 0 ? (done / total) * 100 : 0;
+                  return (
+                    <div key={g.name}>
+                      <div className="mb-1 flex items-center justify-between text-sm">
+                        <span className="font-medium">
+                          {g.name}{" "}
+                          <span className="text-xs font-normal text-muted-foreground">
+                            · {g.age}
+                          </span>
+                        </span>
+                        <span className="text-xs text-muted-foreground">
+                          {done}/{total} materi
+                        </span>
+                      </div>
+                      <div className="h-2 overflow-hidden rounded-full bg-muted">
+                        <div
+                          className="h-full rounded-full bg-primary transition-all"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              {completedSlugs.length > 0 ? (
+                <div className="space-y-3">
+                  {completedSlugs.map((slug) => {
+                    const article = getArticleBySlug(slug);
+                    if (!article) return null;
+                    return (
+                      <Link
+                        key={slug}
+                        href={`/artikel/${slug}`}
+                        className="flex items-center gap-3 rounded-lg border p-3 transition-colors hover:bg-muted/50"
+                      >
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" />
+                        <div className="min-w-0">
+                          <h3 className="truncate text-sm font-medium">{article.title}</h3>
+                          <p className="text-xs text-muted-foreground">
+                            {article.category.name}
+                          </p>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="rounded-lg border border-dashed p-6 text-center">
+                  <p className="text-sm text-muted-foreground">
+                    Belum ada materi yang diselesaikan. Buka materi lalu tandai
+                    selesai dibaca.
+                  </p>
+                  <Link href="/artikel" className="mt-3 inline-block">
+                    <Button size="sm" variant="outline" className="rounded-full">
+                      Cari Materi
+                    </Button>
+                  </Link>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
           {/* Artikel Disimpan (Bookmark) */}
           <Card>
             <CardContent className="p-5">
@@ -357,6 +559,58 @@ export default function ProfilPage() {
                   </div>
                 );
               })()}
+            </CardContent>
+          </Card>
+
+          {/* Kartu Lencana — versi offline */}
+          <Card>
+            <CardContent className="p-5">
+              <div className="mb-4 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Printer className="h-5 w-5 text-primary" />
+                  <h2 className="font-semibold">Kartu Lencana (Offline)</h2>
+                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="gap-1 rounded-full"
+                  onClick={() => window.print()}
+                >
+                  <Printer className="h-4 w-4" />
+                  Cetak / Simpan PDF
+                </Button>
+              </div>
+              <p className="mb-4 text-sm text-muted-foreground">
+                Cetak kartu ini sebagai lencana offline — tunjukkan saat
+                kegiatan Pramuka.
+              </p>
+              <div className="print-area mx-auto max-w-sm rounded-3xl border-2 border-primary bg-card p-6 text-center">
+                <p className="text-xs font-bold uppercase tracking-widest text-primary">
+                  Pramuka.net · Kartu Lencana
+                </p>
+                <Avatar className="mx-auto mb-3 mt-4 h-16 w-16">
+                  <AvatarFallback className="text-xl">
+                    {getInitials(user.name)}
+                  </AvatarFallback>
+                </Avatar>
+                <p className="text-lg font-bold">{user.name}</p>
+                <p className="text-sm text-muted-foreground">@{user.username}</p>
+                <div className="mt-3 flex justify-center gap-2">
+                  {user.golongan && <Badge>{user.golongan}</Badge>}
+                  <Badge variant="secondary">{ROLE_LABELS[user.role]}</Badge>
+                </div>
+                <p className="mt-4 text-sm">
+                  <strong>{earnedBadges.length}</strong> badge diraih ·{" "}
+                  <strong>{user.points}</strong> poin
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Bergabung{" "}
+                  {new Date(user.joinDate).toLocaleDateString("id-ID", {
+                    month: "long",
+                    year: "numeric",
+                  })}
+                </p>
+              </div>
             </CardContent>
           </Card>
         </div>

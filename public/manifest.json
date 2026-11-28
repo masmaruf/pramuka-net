@@ -4,8 +4,8 @@
   "description": "Platform komunitas kepanduan Indonesia untuk berbagi ilmu dan semangat Pramuka.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a5c2f",
-  "theme_color": "#0a5c2f",
+  "background_color": "#007C74",
+  "theme_color": "#007C74",
   "orientation": "portrait-primary",
   "categories": [
     "education",

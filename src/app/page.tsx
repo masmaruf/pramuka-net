@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArticleCard } from "@/components/article/article-card";
-import { articles, siteStats, badges, categories } from "@/lib/data";
+import { articles, siteStats, badges, categories, getBerita } from "@/lib/data";
 import { getInitials } from "@/lib/utils";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
@@ -47,6 +47,7 @@ function SectionTitle({
 
 const programs = [
   {
+    slug: "sku",
     icon: Compass,
     title: "SKU",
     subtitle: "Syarat Kecakapan Umum",
@@ -56,6 +57,7 @@ const programs = [
     sub: "#DAF7F4",
   },
   {
+    slug: "skk",
     icon: Medal,
     title: "SKK",
     subtitle: "Syarat Kecakapan Khusus",
@@ -65,6 +67,7 @@ const programs = [
     sub: "#DAF7F4",
   },
   {
+    slug: "kursus-pembina",
     icon: GraduationCap,
     title: "Kursus Pembina",
     subtitle: "KMD, KML, hingga KPD",
@@ -74,6 +77,7 @@ const programs = [
     sub: "#181B1E",
   },
   {
+    slug: "jambore-kemah",
     icon: Tent,
     title: "Jambore & Kemah",
     subtitle: "Kegiatan besar",
@@ -139,9 +143,43 @@ export default function HomePage() {
   const latest = byDate[0];
   const latestList = byDate.slice(1, 5);
   const populer = byViews.slice(0, 3);
+  const berita = getBerita().slice(0, 3);
+
+  const websiteLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Pramuka.net",
+    url: "https://www.pramuka.net",
+    inLanguage: "id",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: "https://www.pramuka.net/artikel?q={search_term_string}",
+      },
+      "query-input": "required name=search_term_string",
+    },
+  };
+  const orgLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Pramuka.net",
+    url: "https://www.pramuka.net",
+    description:
+      "Platform pembelajaran dan berita Gerakan Pramuka Indonesia: materi SKU, SKK, jalur belajar Siaga sampai Pandega, serta kabar Pramuka.",
+    logo: "https://www.pramuka.net/icons/icon-512.png",
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }}
+      />
       {/* Hero — dua kolom ala NU Institute */}
       <section className="relative overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
@@ -252,7 +290,7 @@ export default function HomePage() {
           />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {programs.map((p) => (
-              <Link key={p.title} href="/artikel" className="group block">
+              <Link key={p.title} href={`/program/${p.slug}`} className="group block">
                 <div
                   className="relative flex h-64 flex-col justify-between overflow-hidden rounded-3xl p-6 transition-all hover:-translate-y-1 hover:shadow-lg"
                   style={{ backgroundColor: p.bg, color: p.fg }}
@@ -391,7 +429,7 @@ export default function HomePage() {
                 {jalur.map((j) => (
                   <Link
                     key={j.name}
-                    href="/artikel"
+                    href={`/artikel?golongan=${j.name}`}
                     className="group flex items-start justify-between gap-3 rounded-2xl bg-muted/50 p-4 transition-all hover:bg-muted"
                   >
                     <div>
@@ -485,6 +523,49 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Kabar Pramuka — kanal berita */}
+      <section className="bg-[#EDEEF0] py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 flex items-end justify-between">
+            <SectionTitle
+              first="Kabar"
+              second="Pramuka"
+              desc="Berita dan kabar terbaru dari Gerakan Pramuka Indonesia."
+            />
+            <Link
+              href="/berita"
+              className="mb-8 text-sm font-semibold text-primary underline underline-offset-4"
+            >
+              Lihat Semua Kabar
+            </Link>
+          </div>
+          {berita.length > 0 ? (
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {berita.map((article) => (
+                <ArticleCard key={article.id} article={article} />
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-3xl border border-dashed bg-card py-12 text-center">
+              <p className="text-lg font-medium">
+                Kabar terbaru segera hadir
+              </p>
+              <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
+                Kanal Kabar Pramuka menampung liputan kegiatan, prestasi, dan
+                pengumuman komunitas. Punya kabar? Kirim lewat halaman
+                kontribusi.
+              </p>
+              <Link href="/kirim-artikel" className="mt-6 inline-block">
+                <Button className="gap-2 rounded-full">
+                  Kirim Kabar
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
+          )}
         </div>
       </section>
 

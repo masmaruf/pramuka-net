@@ -184,3 +184,19 @@
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
+
+/* Cetak Kartu Lencana (versi offline): saat print, hanya kartu yang tercetak */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+}

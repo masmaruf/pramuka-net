@@ -1,13 +1,22 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
-import { Eye, Calendar, Star, BookOpen } from "lucide-react";
+import { Eye, Calendar, Star, BookOpen, Clock, CheckCircle2 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import type { Article } from "@/lib/types";
 import { getInitials } from "@/lib/utils";
+import { estimateReadTime } from "@/lib/reading";
+import { useAuth } from "@/lib/auth-context";
+import { useProgress } from "@/lib/progress-store";
 
 export function ArticleCard({ article }: { article: Article }) {
+  const { user } = useAuth();
+  const { isCompleted } = useProgress();
+  const done = user ? isCompleted(article.slug, user.id) : false;
+  const readTime = estimateReadTime(article.content);
   return (
     <Link href={`/artikel/${article.slug}`}>
       <Card className="group h-full overflow-hidden transition-all hover:shadow-md hover:-translate-y-0.5">
@@ -37,6 +46,12 @@ export function ArticleCard({ article }: { article: Article }) {
                 Editor Pick
               </Badge>
             )}
+            {done && (
+              <Badge className="gap-1 bg-primary text-primary-foreground text-xs">
+                <CheckCircle2 className="h-3 w-3" />
+                Selesai dibaca
+              </Badge>
+            )}
           </div>
 
           <h3 className="mb-2 text-lg font-semibold leading-tight group-hover:text-primary">
@@ -60,6 +75,10 @@ export function ArticleCard({ article }: { article: Article }) {
             </div>
 
             <div className="flex items-center gap-3 text-xs text-muted-foreground">
+              <span className="flex items-center gap-1">
+                <Clock className="h-3 w-3" />
+                {readTime} mnt
+              </span>
               <span className="flex items-center gap-1">
                 <Eye className="h-3 w-3" />
                 {article.views.toLocaleString("id-ID")}

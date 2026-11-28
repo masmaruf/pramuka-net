@@ -1,4 +1,4 @@
-import { Award, Pencil, Flame, Heart, Bird, Compass } from "lucide-react";
+import { Award, Pencil, Flame, Heart, Bird, Compass, BookOpen, Globe } from "lucide-react";
 import type { ElementType } from "react";
 
 export const badgeIconMap: Record<string, ElementType> = {
@@ -8,4 +8,6 @@ export const badgeIconMap: Record<string, ElementType> = {
   heart: Heart,
   eagle: Bird,
   compass: Compass,
+  book: BookOpen,
+  globe: Globe,
 };

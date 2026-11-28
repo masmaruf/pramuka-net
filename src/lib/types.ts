@@ -1,5 +1,9 @@
 export type ArticleStatus = "menunggu" | "diterima" | "ditolak";
 
+export type Golongan = "Siaga" | "Penggalang" | "Penegak" | "Pandega";
+
+export type ArticleKind = "materi" | "berita";
+
 export interface Category {
   id: string;
   name: string;
@@ -31,6 +35,8 @@ export interface Article {
   status: ArticleStatus;
   isEditorPick: boolean;
   views: number;
+  golongan?: Golongan[];
+  kind?: ArticleKind;
   createdAt: string;
   publishedAt?: string;
 }
@@ -66,6 +72,9 @@ export interface User {
   email: string;
   username: string;
   avatarUrl?: string;
+  golongan?: Golongan;
+  gudep?: string;
+  bio?: string;
   role: UserRole;
   points: number;
   articleCount: number;

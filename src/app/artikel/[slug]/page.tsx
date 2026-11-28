@@ -1,23 +1,18 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, Eye, Calendar, Clock } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Eye, Calendar, Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ArticleCard } from "@/components/article/article-card";
 import { ArticleInteractions } from "@/components/article/article-interactions";
 import { ArticleShare } from "@/components/article/article-share";
+import { MarkCompleteButton } from "@/components/article/mark-complete-button";
 import { articles, getArticleBySlug } from "@/lib/data";
 import { getInitials } from "@/lib/utils";
+import { estimateReadTime } from "@/lib/reading";
 import { ReadingProgress } from "@/components/article/reading-progress";
-
-function estimateReadTime(content: string): number {
-  const text = content.replace(/<[^>]*>/g, " ");
-  const words = text.trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / 180));
-}
 
 function getRelatedArticles(current: typeof articles[0], all: typeof articles, max = 3) {
   const currentTags = new Set(current.tags.map((t) => t.name.toLowerCase()));
@@ -46,9 +41,35 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = getArticleBySlug(slug);
   if (!article) return { title: "Artikel Tidak Ditemukan" };
+  const siteUrl = "https://www.pramuka.net";
+  const url = `${siteUrl}/artikel/${article.slug}`;
+  const ogImage = article.thumbnailUrl
+    ? `${siteUrl}${article.thumbnailUrl}`
+    : `${siteUrl}/icons/icon-512.png`;
   return {
     title: article.title,
     description: article.excerpt,
+    keywords: article.tags.map((t) => t.name),
+    authors: [{ name: article.author.name }],
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      title: article.title,
+      description: article.excerpt,
+      siteName: "Pramuka.net",
+      locale: "id_ID",
+      images: [{ url: ogImage, width: 1200, height: 630, alt: article.title }],
+      publishedTime: article.publishedAt ?? article.createdAt,
+      authors: [article.author.name],
+      tags: article.tags.map((t) => t.name),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.excerpt,
+      images: [ogImage],
+    },
   };
 }
 
@@ -66,23 +87,95 @@ export default async function ArticleDetailPage({
   const isHtmlContent = article.content.startsWith("<");
   const paragraphs = isHtmlContent ? [] : article.content.split("\n");
   const related = getRelatedArticles(article, articles);
+  const isBerita = article.kind === "berita";
+  const siteUrl = "https://www.pramuka.net";
+  const articleUrl = `${siteUrl}/artikel/${article.slug}`;
+  const ogImage = article.thumbnailUrl
+    ? `${siteUrl}${article.thumbnailUrl}`
+    : `${siteUrl}/icons/icon-512.png`;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": isBerita ? "NewsArticle" : "Article",
+    headline: article.title,
+    description: article.excerpt,
+    image: [ogImage],
+    author: { "@type": "Person", name: article.author.name },
+    datePublished: article.publishedAt ?? article.createdAt,
+    dateModified: article.publishedAt ?? article.createdAt,
+    mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
+    publisher: {
+      "@type": "Organization",
+      name: "Pramuka.net",
+      url: siteUrl,
+      logo: { "@type": "ImageObject", url: `${siteUrl}/icons/icon-512.png` },
+    },
+  };
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Beranda", item: siteUrl },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: isBerita ? "Berita" : "Materi",
+        item: `${siteUrl}${isBerita ? "/berita" : "/artikel"}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: article.category.name,
+        item: `${siteUrl}/artikel?kategori=${article.category.slug}`,
+      },
+      { "@type": "ListItem", position: 4, name: article.title, item: articleUrl },
+    ],
+  };
 
   return (
     <>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+    />
     <ReadingProgress />
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-      {/* Back */}
-      <Link href="/artikel">
-        <Button variant="ghost" size="sm" className="mb-6 gap-1">
-          <ArrowLeft className="h-4 w-4" />
-          Kembali ke Artikel
-        </Button>
-      </Link>
+      {/* Breadcrumb */}
+      <nav aria-label="Breadcrumb" className="mb-6">
+        <ol className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
+          <li>
+            <Link href="/" className="hover:text-primary">Beranda</Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <Link href={isBerita ? "/berita" : "/artikel"} className="hover:text-primary">
+              {isBerita ? "Berita" : "Materi"}
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <Link href={`/artikel?kategori=${article.category.slug}`} className="hover:text-primary">
+              {article.category.name}
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" className="max-w-64 truncate font-medium text-foreground sm:max-w-md">
+            {article.title}
+          </li>
+        </ol>
+      </nav>
 
       {/* Header */}
       <header className="mb-8">
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <Badge variant="secondary">{article.category.name}</Badge>
+          {isBerita && (
+            <Badge className="bg-primary text-primary-foreground">Berita</Badge>
+          )}
           {article.isEditorPick && (
             <Badge className="bg-accent text-accent-foreground">
               Editor Pick
@@ -123,6 +216,9 @@ export default async function ArticleDetailPage({
             <Eye className="h-4 w-4" />
             {article.views.toLocaleString("id-ID")} views
           </span>
+        </div>
+        <div className="mt-6">
+          <MarkCompleteButton slug={article.slug} />
         </div>
       </header>
 

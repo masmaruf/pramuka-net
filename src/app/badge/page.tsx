@@ -6,19 +6,39 @@ import {
   Target,
   CheckCircle,
   Lock,
+  BookOpen,
+  Compass,
+  Globe,
+  PenLine,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { badges } from "@/lib/data";
 import { useAuth } from "@/lib/auth-context";
 import { useArticleStore } from "@/lib/article-store";
-import { getBadgeProgress } from "@/lib/gamification";
+import { getBadgeProgress, getLearningBadges } from "@/lib/gamification";
+import { useProgress } from "@/lib/progress-store";
+import { missions, missionProgress } from "@/lib/missions";
 import { badgeIconMap } from "@/lib/icon-map";
 import { POINTS_PER_ARTICLE } from "@/lib/constants";
+
+const missionIconMap: Record<string, typeof BookOpen> = {
+  book: BookOpen,
+  compass: Compass,
+  globe: Globe,
+  pen: PenLine,
+  trophy: Trophy,
+};
 
 export default function BadgePage() {
   const { user } = useAuth();
   const { getAcceptedByAuthor, getAcceptedCategories } = useArticleStore();
+  const { getCompleted } = useProgress();
+  const completedSlugs = user ? getCompleted(user.id) : [];
+  const learningBadges = getLearningBadges(completedSlugs);
+  const earnedCount = user
+    ? new Set([...user.badges, ...learningBadges]).size
+    : 0;
 
   const acceptedArticles = user ? getAcceptedByAuthor(user.username) : [];
   const acceptedCategories = user ? getAcceptedCategories(user.username) : [];
@@ -71,7 +91,7 @@ export default function BadgePage() {
         </p>
         {user && (
           <p className="mt-2 text-sm text-primary font-medium">
-            {user.points} poin · {user.badges.length} badge diraih
+            {user.points} poin · {earnedCount} badge diraih
           </p>
         )}
       </div>
@@ -82,12 +102,16 @@ export default function BadgePage() {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {badges.map((badge) => {
             const Icon = badgeIconMap[badge.icon] || Award;
-            const earned = user?.badges.includes(badge.id);
+            const earned =
+              !!user &&
+              (user.badges.includes(badge.id) ||
+                learningBadges.includes(badge.id));
             const progress = getBadgeProgress(
               badge.id,
               totalAccepted,
               monthlyCount,
-              acceptedCategories.length
+              acceptedCategories.length,
+              completedSlugs
             );
             const pct = progress.total > 0 ? (progress.current / progress.total) * 100 : 0;
 
@@ -142,6 +166,69 @@ export default function BadgePage() {
                       </p>
                     </div>
                   </div>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Misi Belajar */}
+      <section className="mb-16">
+        <div className="mb-6 flex items-center gap-3">
+          <Target className="h-6 w-6 text-primary" />
+          <h2 className="text-2xl font-bold">Misi Belajar</h2>
+        </div>
+        <p className="-mt-3 mb-6 text-muted-foreground">
+          Selesaikan misi untuk mengumpulkan poin — poin misi masuk otomatis
+          ke profilmu setelah misi selesai.
+        </p>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {missions.map((m) => {
+            const progress = user
+              ? missionProgress(m, completedSlugs, acceptedArticles.length)
+              : { current: 0, total: 1 };
+            const done = user ? progress.current >= progress.total : false;
+            const pct =
+              progress.total > 0
+                ? (progress.current / progress.total) * 100
+                : 0;
+            const Icon = missionIconMap[m.icon] ?? Target;
+            return (
+              <Card key={m.id} className={done ? "ring-2 ring-primary" : ""}>
+                <CardContent className="p-6">
+                  <div className="mb-3 flex items-center justify-between">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10">
+                      <Icon className="h-6 w-6 text-primary" />
+                    </div>
+                    <Badge variant={done ? "default" : "secondary"} className="text-xs">
+                      {done ? "Selesai!" : `+${m.points} poin`}
+                    </Badge>
+                  </div>
+                  <h3 className="font-semibold">{m.title}</h3>
+                  <p className="mb-4 mt-1 text-sm text-muted-foreground">
+                    {m.desc}
+                  </p>
+                  {user ? (
+                    <>
+                      <div className="mb-2 h-2 overflow-hidden rounded-full bg-muted">
+                        <div
+                          className="h-full rounded-full bg-primary transition-all"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                      <p className="text-xs text-muted-foreground">
+                        {progress.current}/{progress.total}
+                        {done && (
+                          <CheckCircle className="ml-1 inline h-3 w-3 text-primary" />
+                        )}
+                      </p>
+                    </>
+                  ) : (
+                    <p className="text-xs text-muted-foreground">
+                      Masuk untuk melacak misi ini.
+                    </p>
+                  )}
                 </CardContent>
               </Card>
             );

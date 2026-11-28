@@ -8,7 +8,7 @@ import {
   useCallback,
   type ReactNode,
 } from "react";
-import type { User } from "./types";
+import type { Golongan, User } from "./types";
 import { STORAGE_KEYS } from "./constants";
 
 interface AuthState {
@@ -28,6 +28,8 @@ interface RegisterData {
   email: string;
   username: string;
   password: string;
+  golongan?: Golongan;
+  gudep?: string;
 }
 
 const demoUsers: (User & { password: string })[] = [
@@ -136,6 +138,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         name: data.name,
         email: data.email,
         username: data.username,
+        golongan: data.golongan,
+        gudep: data.gudep,
         role: "member",
         points: 0,
         articleCount: 0,
@@ -154,14 +158,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [persist]
   );
 
-  const updateUser = useCallback(
-    (updates: Partial<User>) => {
-      if (!state.user) return;
-      const updated = { ...state.user, ...updates };
-      persist(updated);
-    },
-    [state.user, persist]
-  );
+  // Fungsional (aman dari stale closure saat beberapa misi selesai sekaligus)
+  // dan ikut menyinkronkan data pengguna terdaftar di pramuka_users.
+  const updateUser = useCallback((updates: Partial<User>) => {
+    setState((prev) => {
+      if (!prev.user) return prev;
+      const updated = { ...prev.user, ...updates };
+      try {
+        localStorage.setItem(STORAGE_KEYS.AUTH, JSON.stringify(updated));
+        const stored = localStorage.getItem(STORAGE_KEYS.USERS);
+        if (stored) {
+          const users: (User & { password: string })[] = JSON.parse(stored);
+          const idx = users.findIndex((u) => u.id === updated.id);
+          if (idx >= 0) {
+            users[idx] = { ...users[idx], ...updates };
+            localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+          }
+        }
+      } catch {}
+      return { user: updated, isLoading: false };
+    });
+  }, []);
 
   const logout = useCallback(() => {
     persist(null);

@@ -8,11 +8,22 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { useAuth } from "@/lib/auth-context";
+import { GOLONGAN_LIST } from "@/lib/constants";
+import type { Golongan } from "@/lib/types";
 
 export default function RegisterPage() {
   const router = useRouter();
   const { register, user } = useAuth();
-  const [form, setForm] = useState({ name: "", email: "", username: "", password: "" });
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    username: "",
+    golongan: "" as "" | Golongan,
+    gudep: "",
+    password: "",
+    confirm: "",
+  });
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -24,23 +35,38 @@ export default function RegisterPage() {
 
   function update(field: string, value: string) {
     setForm((prev) => ({ ...prev, [field]: value }));
+    setErrors((prev) => ({ ...prev, [field]: "" }));
+  }
+
+  function validate(): boolean {
+    const e: Record<string, string> = {};
+    if (form.name.trim().length < 3) e.name = "Nama lengkap minimal 3 karakter";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()))
+      e.email = "Format email tidak valid";
+    if (!/^[a-z0-9_]{3,20}$/.test(form.username.trim()))
+      e.username = "Username 3–20 karakter: huruf kecil, angka, underscore";
+    if (!form.golongan) e.golongan = "Pilih golonganmu";
+    if (form.password.length < 8) e.password = "Kata sandi minimal 8 karakter";
+    if (form.confirm !== form.password)
+      e.confirm = "Konfirmasi kata sandi tidak sama";
+    setErrors(e);
+    return Object.keys(e).length === 0;
   }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
-
-    if (!form.name || !form.email || !form.username || !form.password) {
-      setError("Isi semua field");
-      return;
-    }
-    if (form.password.length < 8) {
-      setError("Kata sandi minimal 8 karakter");
-      return;
-    }
+    if (!validate()) return;
 
     setLoading(true);
-    const result = await register(form);
+    const result = await register({
+      name: form.name.trim(),
+      email: form.email.trim(),
+      username: form.username.trim(),
+      password: form.password,
+      golongan: form.golongan || undefined,
+      gudep: form.gudep.trim() || undefined,
+    });
     setLoading(false);
 
     if (result.ok) {
@@ -57,7 +83,8 @@ export default function RegisterPage() {
           <div className="mb-6 text-center">
             <h1 className="text-2xl font-bold">Daftar Akun</h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              Bergabung dengan komunitas Pramuka.net
+              Bergabung dengan komunitas Pramuka.net — gratis, dan progres
+              belajarmu tersimpan
             </p>
           </div>
 
@@ -78,7 +105,7 @@ export default function RegisterPage() {
             </span>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             <div>
               <label htmlFor="name" className="mb-1.5 block text-sm font-medium">
                 Nama Lengkap
@@ -88,7 +115,9 @@ export default function RegisterPage() {
                 placeholder="Nama sesuai KTA Pramuka"
                 value={form.name}
                 onChange={(e) => update("name", e.target.value)}
+                aria-invalid={!!errors.name}
               />
+              {errors.name && <p className="mt-1 text-xs text-destructive">{errors.name}</p>}
             </div>
 
             <div>
@@ -101,7 +130,9 @@ export default function RegisterPage() {
                 placeholder="nama@email.com"
                 value={form.email}
                 onChange={(e) => update("email", e.target.value)}
+                aria-invalid={!!errors.email}
               />
+              {errors.email && <p className="mt-1 text-xs text-destructive">{errors.email}</p>}
             </div>
 
             <div>
@@ -113,6 +144,44 @@ export default function RegisterPage() {
                 placeholder="username_pramuka"
                 value={form.username}
                 onChange={(e) => update("username", e.target.value)}
+                aria-invalid={!!errors.username}
+              />
+              {errors.username && <p className="mt-1 text-xs text-destructive">{errors.username}</p>}
+            </div>
+
+            <div>
+              <label htmlFor="golongan" className="mb-1.5 block text-sm font-medium">
+                Golongan
+              </label>
+              <select
+                id="golongan"
+                value={form.golongan}
+                onChange={(e) => update("golongan", e.target.value)}
+                aria-invalid={!!errors.golongan}
+                className="w-full rounded-md border bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <option value="">Pilih golonganmu</option>
+                {GOLONGAN_LIST.map((g) => (
+                  <option key={g.name} value={g.name}>
+                    {g.name} · {g.age}
+                  </option>
+                ))}
+              </select>
+              {errors.golongan && <p className="mt-1 text-xs text-destructive">{errors.golongan}</p>}
+              <p className="mt-1 text-xs text-muted-foreground">
+                Golongan menentukan jalur belajar dan misi yang kamu terima.
+              </p>
+            </div>
+
+            <div>
+              <label htmlFor="gudep" className="mb-1.5 block text-sm font-medium">
+                Asal Gudep / Sekolah <span className="font-normal text-muted-foreground">(opsional)</span>
+              </label>
+              <Input
+                id="gudep"
+                placeholder="cth. Gudep 05.123 Yogyakarta"
+                value={form.gudep}
+                onChange={(e) => update("gudep", e.target.value)}
               />
             </div>
 
@@ -126,12 +195,29 @@ export default function RegisterPage() {
                 placeholder="Min. 8 karakter"
                 value={form.password}
                 onChange={(e) => update("password", e.target.value)}
+                aria-invalid={!!errors.password}
               />
+              {errors.password && <p className="mt-1 text-xs text-destructive">{errors.password}</p>}
+            </div>
+
+            <div>
+              <label htmlFor="confirm" className="mb-1.5 block text-sm font-medium">
+                Konfirmasi Kata Sandi
+              </label>
+              <Input
+                id="confirm"
+                type="password"
+                placeholder="Ulangi kata sandi"
+                value={form.confirm}
+                onChange={(e) => update("confirm", e.target.value)}
+                aria-invalid={!!errors.confirm}
+              />
+              {errors.confirm && <p className="mt-1 text-xs text-destructive">{errors.confirm}</p>}
             </div>
 
             {error && <p className="text-sm text-destructive">{error}</p>}
 
-            <Button className="w-full" type="submit" disabled={loading}>
+            <Button className="w-full rounded-full" type="submit" disabled={loading}>
               {loading ? "Memproses..." : "Daftar Sekarang"}
             </Button>
           </form>
@@ -139,7 +225,7 @@ export default function RegisterPage() {
           <p className="mt-4 text-center text-xs text-muted-foreground">
             Dengan mendaftar, kamu menyetujui{" "}
             <Link href="/syarat" className="underline hover:text-foreground">
-              Syarat & Ketentuan
+              Syarat &amp; Ketentuan
             </Link>{" "}
             dan{" "}
             <Link href="/privasi" className="underline hover:text-foreground">

@@ -5,7 +5,7 @@ import { Share2, Link2, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { buttonVariants } from "@/components/ui/button";
 
-const SITE_URL = "https://pramuka.net";
+const SITE_URL = "https://www.pramuka.net";
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (

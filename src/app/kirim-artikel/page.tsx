@@ -51,6 +51,7 @@ function KirimArtikelContent() {
 
   const [title, setTitle] = useState("");
   const [categoryId, setCategoryId] = useState("");
+  const [kind, setKind] = useState<"materi" | "berita">("materi");
   const [excerpt, setExcerpt] = useState("");
   const [content, setContent] = useState("");
   const [thumbnailUrl, setThumbnailUrl] = useState<string | null>(null);
@@ -72,6 +73,7 @@ function KirimArtikelContent() {
       setContent(editingArticle.content);
       setThumbnailUrl(editingArticle.thumbnailUrl || null);
       setTags(editingArticle.tags.map((t) => t.name));
+      setKind(editingArticle.kind ?? "materi");
       setEditLoaded(true);
     }
   }, [editingArticle, editLoaded]);
@@ -141,6 +143,7 @@ function KirimArtikelContent() {
         content: content.trim(),
         thumbnailUrl: thumbnailUrl || undefined,
         tags,
+        kind,
       });
     } else {
       submitArticle({
@@ -150,6 +153,7 @@ function KirimArtikelContent() {
         content: content.trim(),
         thumbnailUrl: thumbnailUrl || undefined,
         tags,
+        kind,
         authorId: user!.id,
         authorName: user!.name,
         authorUsername: user!.username,
@@ -167,6 +171,7 @@ function KirimArtikelContent() {
     setContent("");
     setThumbnailUrl(null);
     setTags([]);
+    setKind("materi");
     if (fileInputRef.current) fileInputRef.current.value = "";
   }
 
@@ -238,6 +243,24 @@ function KirimArtikelContent() {
                   </option>
                 ))}
               </select>
+            </div>
+
+            <div>
+              <label htmlFor="kind" className="mb-1.5 block text-sm font-medium">
+                Jenis Konten
+              </label>
+              <select
+                id="kind"
+                value={kind}
+                onChange={(e) => setKind(e.target.value as "materi" | "berita")}
+                className="w-full rounded-md border bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <option value="materi">Materi Pembelajaran</option>
+                <option value="berita">Berita &amp; Kabar Pramuka</option>
+              </select>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Berita tampil di kanal Kabar Pramuka; materi tampil di jalur belajar.
+              </p>
             </div>
 
             {/* Thumbnail Upload */}
