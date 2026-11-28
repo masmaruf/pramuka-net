@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Eye, Calendar, Star } from "lucide-react";
+import { Eye, Calendar, Star, BookOpen } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -11,7 +11,7 @@ export function ArticleCard({ article }: { article: Article }) {
   return (
     <Link href={`/artikel/${article.slug}`}>
       <Card className="group h-full overflow-hidden transition-all hover:shadow-md hover:-translate-y-0.5">
-        {article.thumbnailUrl && (
+        {article.thumbnailUrl ? (
           <div className="relative h-44 w-full overflow-hidden">
             <Image
               src={article.thumbnailUrl}
@@ -20,6 +20,10 @@ export function ArticleCard({ article }: { article: Article }) {
               className="object-cover transition-transform group-hover:scale-105"
               unoptimized
             />
+          </div>
+        ) : (
+          <div className="flex h-44 w-full items-center justify-center bg-primary/10">
+            <BookOpen className="h-10 w-10 text-primary/60" />
           </div>
         )}
         <CardContent className="flex h-full flex-col p-5">

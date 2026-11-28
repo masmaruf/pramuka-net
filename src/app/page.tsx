@@ -543,62 +543,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Jembatan ekosistem */}
-      <section className="py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionTitle
-            first="Satu Ekosistem,"
-            second="Tiga Situs"
-            desc="Belajar di Pramuka.net, membaca di PramukaUpdate, berlatih di MateriPramuka."
-          />
-          <div className="grid gap-4 md:grid-cols-3">
-            {[
-              {
-                label: "Belajar",
-                title: "Pramuka.net",
-                href: "/",
-                desc: "Materi terstruktur, jalur belajar per golongan, dan profil publik.",
-              },
-              {
-                label: "Baca",
-                title: "PramukaUpdate",
-                href: "https://www.pramukaupdate.id",
-                desc: "Media SEO, artikel, panduan, dan isu aktual Pramuka.",
-              },
-              {
-                label: "Praktik",
-                title: "MateriPramuka",
-                href: "https://materipramuka.com",
-                desc: "Challenge, materi terstruktur, XP, sertifikat, dan reward.",
-              },
-            ].map((item) => (
-              <Card key={item.title} className="rounded-3xl border-primary/15">
-                <CardContent className="space-y-3 p-6">
-                  <Badge variant="secondary" className="rounded-full">
-                    {item.label}
-                  </Badge>
-                  <h2 className="text-xl font-bold">{item.title}</h2>
-                  <p className="text-sm text-muted-foreground">{item.desc}</p>
-                  <Link
-                    href={item.href}
-                    target={item.href.startsWith("http") ? "_blank" : undefined}
-                    rel={
-                      item.href.startsWith("http")
-                        ? "noopener noreferrer"
-                        : undefined
-                    }
-                  >
-                    <Button variant="ghost" className="gap-1 px-0">
-                      Kunjungi <ArrowRight className="h-4 w-4" />
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* CTA */}
       <section className="pb-16">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">

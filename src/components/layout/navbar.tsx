@@ -16,8 +16,6 @@ const navLinks = [
   { href: "/artikel", label: "Materi" },
   { href: "/leaderboard", label: "Leaderboard" },
   { href: "/badge", label: "Badge" },
-  { href: "https://www.pramukaupdate.id", label: "PramukaUpdate" },
-  { href: "https://materipramuka.com", label: "MateriPramuka" },
 ];
 
 export function Navbar() {
