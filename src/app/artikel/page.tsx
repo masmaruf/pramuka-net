@@ -1,7 +1,7 @@
 "use client";
 
-import { Suspense, useState, useMemo, useCallback, useEffect, useRef, type ReactNode } from "react";
-import { Search } from "lucide-react";
+import { Suspense, useState, useMemo, useCallback, useEffect, useRef } from "react";
+import { Search, SlidersHorizontal } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -25,6 +25,11 @@ const SORT_OPTIONS = [
   { value: "terpopuler", label: "Terpopuler" },
 ] as const;
 
+const KIND_OPTIONS = [
+  { value: "materi", label: "Materi" },
+  { value: "berita", label: "Berita" },
+] as const;
+
 type SortKey = (typeof SORT_OPTIONS)[number]["value"];
 type KindFilter = ArticleKind | "semua";
 
@@ -38,25 +43,35 @@ function CatalogUrlSync({ sync }: { sync: () => void }) {
   return null;
 }
 
-function FilterChip({
-  pressed,
-  onClick,
-  children,
+function FacetSelect<T extends string>({
+  label,
+  allLabel,
+  value,
+  options,
+  onChange,
 }: {
-  pressed: boolean;
-  onClick: () => void;
-  children: ReactNode;
+  label: string;
+  allLabel: string;
+  value: T | "";
+  options: { value: T; label: string; count: number }[];
+  onChange: (value: T | "") => void;
 }) {
   return (
-    <Button
-      type="button"
-      variant={pressed ? "default" : "outline"}
-      aria-pressed={pressed}
-      className="min-h-11 max-w-full rounded-full px-3 py-2 text-left whitespace-normal"
-      onClick={onClick}
-    >
-      {children}
-    </Button>
+    <label className="block min-w-0 space-y-1.5">
+      <span className="block text-sm font-medium">{label}</span>
+      <select
+        value={value}
+        onChange={(event) => onChange(event.target.value as T | "")}
+        className="h-11 w-full rounded-lg border bg-background px-2.5 text-base"
+      >
+        <option value="">{allLabel}</option>
+        {options.map((item) => (
+          <option key={item.value} value={item.value} disabled={item.count === 0 && item.value !== value}>
+            {item.label} ({item.count})
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
 
@@ -69,8 +84,10 @@ export default function ArtikelPage() {
   const [kind, setKind] = useState<KindFilter>("semua");
   const [sort, setSort] = useState<SortKey>("terbaru");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const searchInput = useRef<HTMLInputElement>(null);
+  const filterButton = useRef<HTMLButtonElement>(null);
   const lastSearch = useRef<string | null>(null);
 
   const syncFromUrl = useCallback(() => {
@@ -82,7 +99,7 @@ export default function ArtikelPage() {
     const golongan = GOLONGAN_LIST.find(({ name }) => name === params.get("golongan"));
     const jenis = params.get("jenis");
     setQuery(params.get("q") ?? "");
-    setActiveCategory(params.get("kategori") || null);
+    setActiveCategory(categories.find((cat) => cat.slug === params.get("kategori"))?.slug ?? null);
     setActiveGolongan(golongan?.name ?? null);
     setKind(jenis === "materi" || jenis === "berita" ? jenis : "semua");
     setSort(params.get("urut") === "terpopuler" ? "terpopuler" : "terbaru");
@@ -104,57 +121,48 @@ export default function ArtikelPage() {
     window.history.replaceState(null, "", `${pathname}${nextSearch}${hash}`);
   }, []);
 
-  const allArticles = useMemo(() => {
-    const accepted = submittedArticles.filter((a) => a.status === "diterima");
-    return [...accepted, ...seedArticles];
+  const searchIndex = useMemo(() => {
+    const accepted = submittedArticles.filter((article) => article.status === "diterima");
+    return accepted.concat(seedArticles).map((article) => ({
+      article,
+      publishedAt: Date.parse(article.publishedAt ?? article.createdAt),
+      text: `${article.title} ${article.excerpt} ${article.tags.map((tag) => tag.name).join(" ")} ${article.content.replace(/<[^>]*>/g, " ")}`.toLowerCase(),
+    }));
   }, [submittedArticles]);
 
-  const kindFiltered = useMemo(
-    () =>
-      kind === "semua"
-        ? allArticles
-        : allArticles.filter((a) => (a.kind ?? "materi") === kind),
-    [allArticles, kind]
-  );
+  const { filtered, categoryCounts, golonganCounts, kindCounts } = useMemo(() => {
+    const terms = query.toLowerCase().match(/\S+/g) ?? [];
+    const categoryCounts = new Map<string, number>();
+    const golonganCounts = new Map<Golongan, number>();
+    const kindCounts: Record<ArticleKind, number> = { materi: 0, berita: 0 };
+    const matches: typeof searchIndex = [];
 
-  const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = {};
-    for (const a of kindFiltered) {
-      counts[a.category.slug] = (counts[a.category.slug] ?? 0) + 1;
-    }
-    return counts;
-  }, [kindFiltered]);
+    for (const entry of searchIndex) {
+      if (!terms.every((term) => entry.text.includes(term))) continue;
+      const { article } = entry;
+      const category = article.category.slug;
+      const articleKind = article.kind ?? "materi";
+      const matchesCategory = !activeCategory || category === activeCategory;
+      const matchesGolongan = !activeGolongan || article.golongan?.includes(activeGolongan);
+      const matchesKind = kind === "semua" || articleKind === kind;
 
-  const filtered = useMemo(() => {
-    let result = kindFiltered;
-
-    if (activeCategory) {
-      result = result.filter((a) => a.category.slug === activeCategory);
-    }
-
-    if (activeGolongan) {
-      result = result.filter((a) => a.golongan?.includes(activeGolongan));
-    }
-
-    const q = query.trim().toLowerCase();
-    if (q) {
-      result = result.filter(
-        (a) =>
-          a.title.toLowerCase().includes(q) ||
-          a.excerpt.toLowerCase().includes(q) ||
-          a.tags.some((t) => t.name.toLowerCase().includes(q))
-      );
+      if (matchesKind && matchesGolongan) {
+        categoryCounts.set(category, (categoryCounts.get(category) ?? 0) + 1);
+      }
+      if (matchesKind && matchesCategory && article.golongan) {
+        for (const group of article.golongan) {
+          golonganCounts.set(group, (golonganCounts.get(group) ?? 0) + 1);
+        }
+      }
+      if (matchesCategory && matchesGolongan) kindCounts[articleKind]++;
+      if (matchesCategory && matchesGolongan && matchesKind) matches.push(entry);
     }
 
-    const sorted = [...result].sort((a, b) => {
-      if (sort === "terpopuler") return b.views - a.views;
-      return (
-        new Date(b.publishedAt ?? b.createdAt).getTime() -
-        new Date(a.publishedAt ?? a.createdAt).getTime()
-      );
-    });
-    return sorted;
-  }, [query, activeCategory, activeGolongan, kindFiltered, sort]);
+    matches.sort((a, b) =>
+      sort === "terpopuler" ? b.article.views - a.article.views : b.publishedAt - a.publishedAt
+    );
+    return { filtered: matches, categoryCounts, golonganCounts, kindCounts };
+  }, [query, activeCategory, activeGolongan, kind, searchIndex, sort]);
 
   const visible = filtered.slice(0, visibleCount);
   const hasMore = visibleCount < filtered.length;
@@ -200,6 +208,12 @@ export default function ArtikelPage() {
     updateParams({ q: value.trim() || null });
   }
 
+  const activeLabels = [
+    KIND_OPTIONS.find(({ value }) => value === kind)?.label,
+    activeGolongan,
+    categories.find(({ slug }) => slug === activeCategory)?.name,
+  ].filter(Boolean);
+
   const canReset =
     !!query || !!activeCategory || !!activeGolongan || kind !== "semua" || sort !== "terbaru";
 
@@ -219,27 +233,23 @@ export default function ArtikelPage() {
         </p>
       </div>
 
-      <section aria-label="Cari dan filter konten" className="space-y-4 rounded-2xl border bg-card p-4 sm:p-6">
-        <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_12rem]">
-          <div className="min-w-0 space-y-2">
-            <label htmlFor="cari" className="block text-sm font-medium">
-              Cari konten
-            </label>
-            <div className="relative">
-              <Search aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-3 my-auto size-4 text-muted-foreground" />
-              <Input
-                ref={searchInput}
-                id="cari"
-                type="search"
-                placeholder="Mis. api unggun, morse, P3K"
-                value={query}
-                onChange={(e) => handleSearch(e.target.value)}
-                className="h-11 bg-background pl-10"
-              />
-            </div>
+      <section aria-label="Cari dan filter konten" className="space-y-4 rounded-2xl border bg-card p-3 sm:p-4">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-[minmax(0,1fr)_11rem_auto] sm:gap-3">
+          <div className="relative col-span-2 min-w-0 sm:col-span-1">
+            <label htmlFor="cari" className="sr-only">Cari konten</label>
+            <Search aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-3 my-auto size-4 text-muted-foreground" />
+            <Input
+              ref={searchInput}
+              id="cari"
+              type="search"
+              placeholder="Cari materi, mis. morse atau P3K"
+              value={query}
+              onChange={(e) => handleSearch(e.target.value)}
+              className="h-11 bg-background pl-10"
+            />
           </div>
-          <div className="space-y-2">
-            <label id="catalog-sort-label" htmlFor="sort" className="block text-sm font-medium">
+          <div className="min-w-0">
+            <label id="catalog-sort-label" htmlFor="sort" className="sr-only">
               Urutkan
             </label>
             <Select<SortKey>
@@ -265,69 +275,71 @@ export default function ArtikelPage() {
               </SelectContent>
             </Select>
           </div>
+          <Button
+            ref={filterButton}
+            type="button"
+            variant="outline"
+            aria-expanded={filtersOpen}
+            aria-controls="filter-materi"
+            className="h-11 gap-2 px-3"
+            onClick={() => setFiltersOpen((open) => !open)}
+          >
+            <SlidersHorizontal aria-hidden="true" />
+            Filter
+            {activeLabels.length > 0 && (
+              <span className="rounded-full bg-primary/10 px-1.5 text-xs text-primary">{activeLabels.length}</span>
+            )}
+          </Button>
         </div>
 
-        <fieldset className="min-w-0">
-          <legend className="mb-2 text-sm font-medium">Jenis konten</legend>
-          <div className="flex flex-wrap gap-2">
-            {(["semua", "materi", "berita"] as const).map((k) => (
-              <FilterChip key={k} pressed={kind === k} onClick={() => pickKind(k)}>
-                {k === "semua" ? "Semua Konten" : k === "materi" ? "Materi" : "Berita"}
-              </FilterChip>
-            ))}
+        <div id="filter-materi" hidden={!filtersOpen} className="space-y-3 border-t pt-4">
+          <div className="grid gap-3 sm:grid-cols-3">
+            <FacetSelect
+              label="Jenis konten"
+              allLabel="Semua jenis"
+              value={kind === "semua" ? "" : kind}
+              options={KIND_OPTIONS.map((item) => ({ ...item, count: kindCounts[item.value] }))}
+              onChange={(value) => pickKind(value || "semua")}
+            />
+            <FacetSelect
+              label="Golongan"
+              allLabel="Semua golongan"
+              value={activeGolongan ?? ""}
+              options={GOLONGAN_LIST.map(({ name }) => ({ value: name, label: name, count: golonganCounts.get(name) ?? 0 }))}
+              onChange={(value) => pickGolongan(value || null)}
+            />
+            <FacetSelect
+              label="Kategori"
+              allLabel="Semua kategori"
+              value={activeCategory ?? ""}
+              options={categories.map(({ name, slug }) => ({ value: slug, label: name, count: categoryCounts.get(slug) ?? 0 }))}
+              onChange={(value) => pickCategory(value || null)}
+            />
           </div>
-        </fieldset>
-
-        <fieldset className="min-w-0">
-          <legend className="mb-2 text-sm font-medium">Golongan</legend>
-          <div className="flex flex-wrap gap-2">
-            <FilterChip pressed={activeGolongan === null} onClick={() => pickGolongan(null)}>
-              Semua Golongan
-            </FilterChip>
-            {GOLONGAN_LIST.map((g) => (
-              <FilterChip
-                key={g.name}
-                pressed={activeGolongan === g.name}
-                onClick={() => pickGolongan(activeGolongan === g.name ? null : g.name)}
-              >
-                {g.name} · {g.age}
-              </FilterChip>
-            ))}
+          <div className="flex justify-end">
+            <Button
+              type="button"
+              className="min-h-11 px-4"
+              onClick={() => {
+                setFiltersOpen(false);
+                filterButton.current?.focus();
+              }}
+            >
+              Selesai
+            </Button>
           </div>
-        </fieldset>
-
-        <fieldset className="min-w-0">
-          <legend className="mb-2 text-sm font-medium">Kategori</legend>
-          <div className="flex flex-wrap gap-2">
-            <FilterChip pressed={activeCategory === null} onClick={() => pickCategory(null)}>
-              Semua Kategori
-            </FilterChip>
-            {categories.map((cat) => (
-              <FilterChip
-                key={cat.id}
-                pressed={activeCategory === cat.slug}
-                onClick={() => pickCategory(activeCategory === cat.slug ? null : cat.slug)}
-              >
-                {cat.name} ({categoryCounts[cat.slug] ?? 0})
-              </FilterChip>
-            ))}
-          </div>
-        </fieldset>
+        </div>
       </section>
 
-      <div className="my-3 flex flex-wrap items-center justify-between gap-x-3">
-        <p role="status" className={filtered.length ? "py-3 text-sm text-muted-foreground" : "sr-only"}>
-          {filtered.length > 0
-            ? `Menampilkan ${visible.length} dari ${filtered.length} konten`
-            : "Tidak ada konten yang cocok"}
-        </p>
-        {canReset && filtered.length > 0 && (
-          <Button
-            type="button"
-            variant="ghost"
-            className="min-h-11 text-primary"
-            onClick={resetFilters}
-          >
+      <div className="my-3 flex min-h-11 flex-wrap items-center justify-between gap-x-3 text-sm">
+        <div className="py-1 text-muted-foreground">
+          <p role="status">
+            {filtered.length === 0 ? "0 hasil" : `Menampilkan ${visible.length} dari ${filtered.length} hasil`}
+          </p>
+          {activeLabels.length > 0 && <p className="mt-0.5 text-xs">Filter aktif: {activeLabels.join(" · ")}</p>}
+        </div>
+        {canReset && (
+          <Button type="button" variant="ghost" className="min-h-11 text-primary" onClick={resetFilters}>
             Atur ulang
           </Button>
         )}
@@ -336,7 +348,7 @@ export default function ArtikelPage() {
       {filtered.length > 0 ? (
         <>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {visible.map((article) => (
+            {visible.map(({ article }) => (
               <ArticleCard key={article.id} article={article} />
             ))}
           </div>
@@ -359,16 +371,6 @@ export default function ArtikelPage() {
           <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
             Coba kata kunci lain atau ubah filter untuk melihat lebih banyak konten.
           </p>
-          {canReset && (
-            <Button
-              type="button"
-              variant="outline"
-              className="mt-5 min-h-11 rounded-full px-4"
-              onClick={resetFilters}
-            >
-              Atur ulang
-            </Button>
-          )}
         </div>
       )}
     </div>

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import {
   Users,
   BookOpen,
@@ -18,6 +17,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArticleCard } from "@/components/article/article-card";
+import { ArticleThumbnail } from "@/components/article/article-thumbnail";
 import { badges, categories, getBerita, getMateri } from "@/lib/data";
 import { cn, getInitials } from "@/lib/utils";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -249,20 +249,11 @@ export default function HomePage() {
               className={cn("group block min-w-0 rounded-3xl", linkFocus)}
             >
               <Card className="gap-0 rounded-3xl py-0 transition-shadow group-hover:shadow-lg">
-                {featured.thumbnailUrl && (
-                  <div className="relative aspect-video w-full overflow-hidden">
-                    <Image
-                      src={featured.thumbnailUrl}
-                      alt=""
-                      fill
-                      className="object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105"
-                      unoptimized
-                    />
-                    <span className="absolute left-4 top-4 rounded-full bg-[#FFEB4E] px-3 py-1 text-xs font-bold text-[#181B1E]">
-                      Unggulan
-                    </span>
-                  </div>
-                )}
+                <ArticleThumbnail src={featured.thumbnailUrl} preload>
+                  <span className="absolute left-4 top-4 rounded-full bg-[#FFEB4E] px-3 py-1 text-xs font-bold text-[#181B1E]">
+                    Unggulan
+                  </span>
+                </ArticleThumbnail>
                 <CardContent className="p-4 sm:p-6">
                   <div className="mb-2 flex flex-wrap items-center gap-2">
                     <Badge variant="secondary" className="rounded-full">
@@ -355,20 +346,11 @@ export default function HomePage() {
                 className={cn("group block min-w-0 rounded-3xl", linkFocus)}
               >
                 <Card className="gap-0 rounded-3xl py-0 transition-shadow group-hover:shadow-lg">
-                  {latest.thumbnailUrl && (
-                    <div className="relative h-44 w-full overflow-hidden sm:h-64">
-                      <Image
-                        src={latest.thumbnailUrl}
-                        alt=""
-                        fill
-                        className="object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105"
-                        unoptimized
-                      />
-                      <span className="absolute left-4 top-4 rounded-full bg-[#FFEB4E] px-3 py-1 text-xs font-bold text-[#181B1E]">
-                        Terbaru
-                      </span>
-                    </div>
-                  )}
+                  <ArticleThumbnail src={latest.thumbnailUrl}>
+                    <span className="absolute left-4 top-4 rounded-full bg-[#FFEB4E] px-3 py-1 text-xs font-bold text-[#181B1E]">
+                      Terbaru
+                    </span>
+                  </ArticleThumbnail>
                   <CardContent className="p-4 sm:p-6">
                     <div className="mb-2 flex flex-wrap items-center gap-2">
                       <Badge variant="secondary" className="rounded-full">
@@ -407,21 +389,7 @@ export default function HomePage() {
                       linkFocus
                     )}
                   >
-                    {a.thumbnailUrl ? (
-                      <div className="relative size-16 shrink-0 overflow-hidden rounded-xl sm:h-20 sm:w-28">
-                        <Image
-                          src={a.thumbnailUrl}
-                          alt=""
-                          fill
-                          className="object-cover"
-                          unoptimized
-                        />
-                      </div>
-                    ) : (
-                      <div className="flex size-16 shrink-0 items-center justify-center rounded-xl bg-primary/10 sm:h-20 sm:w-28">
-                        <BookOpen aria-hidden="true" className="size-6 text-primary" />
-                      </div>
-                    )}
+                    <ArticleThumbnail src={a.thumbnailUrl} compact />
                     <div className="min-w-0 flex-1">
                       <div className="mb-1 flex flex-wrap items-center gap-2">
                         <Badge variant="secondary" className="h-auto max-w-full rounded-full whitespace-normal wrap-anywhere">
@@ -526,24 +494,14 @@ export default function HomePage() {
                 key={a.id}
                 href={`/artikel/${a.slug}`}
                 className={cn(
-                  "group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1 rounded-2xl border bg-card p-3 transition-shadow hover:shadow-md sm:flex sm:gap-5 sm:p-5",
+                  "group grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1 rounded-2xl border bg-card p-3 transition-shadow hover:shadow-md sm:flex sm:gap-5 sm:p-5",
                   linkFocus
                 )}
               >
                 <span aria-hidden="true" className="row-span-2 self-start text-2xl font-extrabold text-primary/60 sm:self-auto sm:text-4xl">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                {a.thumbnailUrl ? (
-                  <div className="relative hidden h-16 w-24 shrink-0 overflow-hidden rounded-xl sm:block">
-                    <Image
-                      src={a.thumbnailUrl}
-                      alt=""
-                      fill
-                      className="object-cover"
-                      unoptimized
-                    />
-                  </div>
-                ) : null}
+                <ArticleThumbnail src={a.thumbnailUrl} compact className="row-span-2 self-center" />
                 <div className="min-w-0 flex-1">
                   <h3 className="font-bold wrap-anywhere group-hover:text-primary">
                     {a.title}
@@ -552,7 +510,7 @@ export default function HomePage() {
                     {a.category.name} · {a.author.name}
                   </p>
                 </div>
-                <span className="col-start-2 flex shrink-0 items-center gap-1 text-xs text-muted-foreground sm:text-sm">
+                <span className="col-start-3 flex shrink-0 items-center gap-1 text-xs text-muted-foreground sm:text-sm">
                   <Eye aria-hidden="true" className="size-4 shrink-0" />
                   {a.views.toLocaleString("id-ID")} <span className="sr-only">kali dibaca</span>
                 </span>

@@ -421,7 +421,7 @@ Setiap regu wajib membawa kotak P3K berisi:
 
 Keterampilan pertolongan pertama bisa menyelamatkan nyawa. Berlatihlah secara rutin dan pastikan selalu membawa kotak P3K saat kegiatan kepanduan.
     `.trim(),
-    category: categories[1],
+    category: categories[5],
     tags: [
       { id: "t17", name: "PPGD" },
       { id: "t18", name: "pertolongan pertama" },
