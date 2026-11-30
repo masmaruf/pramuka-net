@@ -33,6 +33,10 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# Cloudflare Pages local runtime
+/.wrangler/
+.dev.vars*
+
 # vercel
 .vercel
 

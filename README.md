@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pramuka.net
 
-## Getting Started
+Sumber [www.pramuka.net](https://www.pramuka.net/), platform pembelajaran Pramuka yang diterbitkan ke proyek Cloudflare Pages `pramuka-net`.
 
-First, run the development server:
+## Menjalankan lokal
+
+Gunakan Node.js seri 22 atau lebih baru yang didukung Wrangler.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Untuk memeriksa hasil ekspor statis seperti yang dilayani Cloudflare Pages:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Buka URL lokal yang dicetak Wrangler. `npm start` menyajikan `out/` dengan tanggal kompatibilitas yang sama dengan Pages produksi; perintah ini tidak mengunggah data atau memicu deploy. Jalankan build lagi setelah mengubah kode.
 
-## Learn More
+## Sumber data
 
-To learn more about Next.js, take a look at the following resources:
+Materi publik berasal dari [`src/lib/data.ts`](src/lib/data.ts) dan disertakan saat build. Proyek Pages ini tidak memakai D1. Akun demo, progres, komentar, dan artikel yang dibuat lewat antarmuka tersimpan di `localStorage` browser; data tersebut tidak ikut diunggah dengan Wrangler atau dibagikan ke perangkat lain.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Untuk menyamakan checkout dengan situs aktif, cocokkan commit sumber di `wrangler pages deployment list --project-name pramuka-net --environment production` dengan commit di GitHub. Jangan mengimpor data D1 dari proyek lain ke checkout ini.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Persiapan rilis
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Uji beranda, tautan program, enam URL artikel dari [`public/sitemap.xml`](public/sitemap.xml), dan aset gambar di hasil `npm start`. Gunakan cabang nonproduksi untuk preview Pages; jangan jalankan `pages:deploy` sebagai perintah preview. Sebelum menyebut fitur akun atau progres sebagai layanan produksi, gunakan autentikasi dan penyimpanan di server, bukan data demo di browser.
