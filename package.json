@@ -8,15 +8,12 @@
     "start": "npx --yes wrangler@4.103.0 pages dev out --ip 127.0.0.1",
     "lint": "eslint",
     "pages:build": "next build",
-    "pages:deploy": "next build && wrangler pages deploy out --project-name pramuka-net"
+    "db:local": "npx --yes wrangler@4.103.0 d1 migrations apply DB --local",
+    "db:preview": "npx --yes wrangler@4.103.0 d1 migrations apply DB --remote --env preview",
+    "account:invite": "node scripts/account-invite.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
-    "@tiptap/extension-placeholder": "^3.27.1",
-    "@tiptap/extension-underline": "^3.27.1",
-    "@tiptap/pm": "^3.27.1",
-    "@tiptap/react": "^3.27.1",
-    "@tiptap/starter-kit": "^3.27.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.21.0",

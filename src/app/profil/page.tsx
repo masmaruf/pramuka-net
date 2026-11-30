@@ -20,15 +20,15 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useAuth } from "@/lib/auth-context";
-import { useArticleStore } from "@/lib/article-store";
+import { useArticleStore, usePublicArticles } from "@/lib/article-store";
 import { badges as allBadges, articles as seedArticles, getArticleBySlug } from "@/lib/data";
-import { getBadgeProgress, getLearningBadges } from "@/lib/gamification";
-import { useInteractionStore } from "@/lib/interaction-store";
-import { useProgress } from "@/lib/progress-store";
+import { getBadgeProgress } from "@/lib/gamification";
+import { useActivity } from "@/lib/activity-context";
+import { articleHref } from "@/lib/article-url";
 import { GOLONGAN_LIST } from "@/lib/constants";
 import type { Golongan } from "@/lib/types";
 import { badgeIconMap } from "@/lib/icon-map";
@@ -36,24 +36,21 @@ import { ROLE_LABELS } from "@/lib/constants";
 import { getInitials } from "@/lib/utils";
 
 export default function ProfilPage() {
-  const { user, logout, isLoading, updateUser } = useAuth();
+  const { user, logout, isLoading, error: sessionError, refreshUser, updateUser } = useAuth();
   const router = useRouter();
-  const { getByAuthor, getAcceptedByAuthor, getAcceptedCategories, deleteArticle } = useArticleStore();
-  const { getBookmarks } = useInteractionStore();
-  const { getCompleted } = useProgress();
+  const { getByAuthor, getAcceptedByAuthor, getAcceptedCategories, deleteArticle, ownLoading, ownError, reloadOwn } = useArticleStore();
+  const { articles: published } = usePublicArticles();
+  const { completed: completedSlugs, bookmarks, loading: activityLoading, error: activityError, refresh } = useActivity();
   const [editOpen, setEditOpen] = useState(false);
   const [editForm, setEditForm] = useState({ name: "", golongan: "", gudep: "", bio: "" });
+  const [busy, setBusy] = useState(false);
+  const [actionError, setActionError] = useState("");
 
   useEffect(() => {
-    if (!isLoading && !user) router.replace("/login");
-  }, [user, isLoading, router]);
+    if (!isLoading && !user && !sessionError) router.replace("/login");
+  }, [user, isLoading, router, sessionError]);
 
-  // Badge yang diraih = badge kontribusi (tersimpan di akun) + badge belajar (dihitung live dari progres)
-  const seedUserArticles = seedArticles.filter(
-    (a) => a.author.username === user?.username
-  );
-  const submittedUserArticles = user ? getByAuthor(user.username) : [];
-  const userArticles = [...submittedUserArticles, ...seedUserArticles];
+  const userArticles = user ? getByAuthor(user.username) : [];
 
   if (isLoading) {
     return (
@@ -63,13 +60,17 @@ export default function ProfilPage() {
     );
   }
 
-  if (!user) return null;
+  if (!user) {
+    return sessionError ? (
+      <div className="mx-auto max-w-xl space-y-3 px-4 py-12">
+        <p role="alert" className="text-destructive">{sessionError}</p>
+        <Button onClick={() => void refreshUser().catch(() => undefined)}>Coba lagi</Button>
+      </div>
+    ) : null;
+  }
 
-  const completedSlugs = getCompleted(user.id);
-  const learningBadges = getLearningBadges(completedSlugs);
-  const earnedBadges = allBadges.filter(
-    (b) => user.badges.includes(b.id) || learningBadges.includes(b.id)
-  );
+  const earnedBadges = allBadges.filter((badge) => user.badges.includes(badge.id));
+  const resolveArticle = (slug: string) => getArticleBySlug(slug) ?? published.find((article) => article.slug === slug);
   const lockedBadges = allBadges.filter((b) => !earnedBadges.includes(b));
   const progressBadges = lockedBadges.slice(0, 4);
 
@@ -84,24 +85,46 @@ export default function ProfilPage() {
     setEditOpen(true);
   }
 
+  async function perform(action: () => Promise<unknown>) {
+    setBusy(true);
+    setActionError("");
+    try {
+      await action();
+    } catch (error) {
+      setActionError(error instanceof Error ? error.message : "Perubahan tidak bisa disimpan.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   function handleSaveEdit() {
-    if (editForm.name.trim().length < 3) return;
-    updateUser({
-      name: editForm.name.trim(),
-      golongan: (editForm.golongan as Golongan) || undefined,
-      gudep: editForm.gudep.trim() || undefined,
-      bio: editForm.bio.trim() || undefined,
+    void perform(async () => {
+      await updateUser({
+        name: editForm.name.trim(),
+        golongan: editForm.golongan as Golongan | "",
+        gudep: editForm.gudep.trim(),
+        bio: editForm.bio.trim(),
+      });
+      setEditOpen(false);
     });
-    setEditOpen(false);
   }
 
   function handleLogout() {
-    logout();
-    router.push("/");
+    void perform(async () => {
+      await logout();
+      router.push("/");
+    });
   }
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+      {actionError && <p role="alert" className="mb-4 text-sm text-destructive">{actionError}</p>}
+      {activityError && (
+        <div className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border p-3">
+          <p role="alert" className="text-sm text-destructive">Aktivitas akun: {activityError}</p>
+          <Button onClick={refresh} variant="outline">Muat ulang aktivitas</Button>
+        </div>
+      )}
       {/* Profile Header */}
       <Card className="mb-8">
         <CardContent className="p-6 sm:p-8">
@@ -125,7 +148,6 @@ export default function ProfilPage() {
                 )}
               </div>
               <p className="text-muted-foreground">@{user.username}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{user.email}</p>
               {user.gudep && (
                 <p className="mt-1 text-sm text-muted-foreground">{user.gudep}</p>
               )}
@@ -157,7 +179,7 @@ export default function ProfilPage() {
                 <Pencil className="h-4 w-4" />
                 Ubah Profil
               </Button>
-              <Button variant="outline" size="sm" className="gap-1 rounded-full" onClick={handleLogout}>
+              <Button variant="outline" size="sm" disabled={busy} className="gap-1 rounded-full" onClick={handleLogout}>
                 <LogOut className="h-4 w-4" />
                 Keluar
               </Button>
@@ -223,7 +245,7 @@ export default function ProfilPage() {
               </div>
             </div>
             <div className="mt-5 flex gap-2">
-              <Button onClick={handleSaveEdit} className="rounded-full">
+              <Button onClick={handleSaveEdit} disabled={busy} className="rounded-full">
                 Simpan Perubahan
               </Button>
               <Button variant="outline" onClick={() => setEditOpen(false)} className="rounded-full">
@@ -231,7 +253,7 @@ export default function ProfilPage() {
               </Button>
             </div>
             <p className="mt-3 text-xs text-muted-foreground">
-              Username dan email tidak bisa diubah agar identitas kontribusimu tetap konsisten.
+              Nama pengguna tetap agar identitas kontribusimu konsisten.
             </p>
           </CardContent>
         </Card>
@@ -273,10 +295,10 @@ export default function ProfilPage() {
               <h2 className="mb-4 font-semibold">Progress Menuju Badge</h2>
               <div className="space-y-4">
                 {progressBadges.map((badge) => {
-                  const earned = user.badges.includes(badge.id) || learningBadges.includes(badge.id);
+                  const earned = user.badges.includes(badge.id);
                   const accepted = getAcceptedByAuthor(user.username);
                   const cats = getAcceptedCategories(user.username);
-                  const totalAccepted = accepted.length + user.articleCount;
+                  const totalAccepted = user.articleCount;
                   const now = new Date();
                   const monthly = accepted.filter((a) => {
                     if (!a.publishedAt) return false;
@@ -382,20 +404,30 @@ export default function ProfilPage() {
                   </Button>
                 </Link>
               </div>
-              {userArticles.length > 0 ? (
+              {ownError ? (
+                <div className="space-y-2">
+                  <p role="alert" className="text-sm text-destructive">{ownError}</p>
+                  <Button onClick={reloadOwn} variant="outline">Muat ulang kiriman</Button>
+                </div>
+              ) : ownLoading ? (
+                <p role="status" className="text-sm text-muted-foreground">Memuat kiriman…</p>
+              ) : userArticles.length > 0 ? (
                 <div className="space-y-3">
                   {userArticles.map((article) => {
-                    const isSubmitted = article.id.startsWith("sub-");
-                    const canEdit = isSubmitted && article.status !== "diterima";
+                    const canEdit = article.status !== "diterima";
                     return (
                       <div
                         key={article.id}
                         className="rounded-lg border p-3 transition-colors hover:bg-muted/50"
                       >
                         <div className="flex items-center justify-between">
-                          <Link href={`/artikel/${article.slug}`} className="flex-1 min-w-0">
-                            <h3 className="text-sm font-medium truncate">{article.title}</h3>
-                          </Link>
+                          <div className="min-w-0 flex-1">
+                            {article.status === "diterima" ? (
+                              <Link href={articleHref(article)} className="text-sm font-medium hover:underline">{article.title}</Link>
+                            ) : (
+                              <h3 className="text-sm font-medium">{article.title}</h3>
+                            )}
+                          </div>
                           <div className="flex items-center gap-2 shrink-0 ml-2">
                             <Badge
                               variant={
@@ -411,16 +443,20 @@ export default function ProfilPage() {
                             </Badge>
                             {canEdit && (
                               <>
-                                <Link href={`/kirim-artikel?edit=${article.id}`}>
-                                  <Button variant="ghost" size="icon" className="h-7 w-7">
-                                    <Pencil className="h-3.5 w-3.5" />
-                                  </Button>
+                                <Link
+                                  href={`/kirim-artikel?edit=${article.id}`}
+                                  aria-label={`Ubah ${article.title}`}
+                                  className={buttonVariants({ variant: "ghost", size: "icon" })}
+                                >
+                                  <Pencil aria-hidden="true" className="size-4" />
                                 </Link>
                                 <Button
                                   variant="ghost"
                                   size="icon"
                                   className="h-7 w-7 text-destructive"
-                                  onClick={() => deleteArticle(article.id)}
+                                  disabled={busy}
+                                  aria-label={`Hapus ${article.title}`}
+                                  onClick={() => void perform(() => deleteArticle(article.id))}
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
                                 </Button>
@@ -483,15 +519,17 @@ export default function ProfilPage() {
                   );
                 })}
               </div>
-              {completedSlugs.length > 0 ? (
+              {activityLoading ? (
+                <p role="status" className="text-sm text-muted-foreground">Memuat progres…</p>
+              ) : completedSlugs.length > 0 ? (
                 <div className="space-y-3">
                   {completedSlugs.map((slug) => {
-                    const article = getArticleBySlug(slug);
+                    const article = resolveArticle(slug);
                     if (!article) return null;
                     return (
                       <Link
                         key={slug}
-                        href={`/artikel/${slug}`}
+                        href={articleHref(article)}
                         className="flex items-center gap-3 rounded-lg border p-3 transition-colors hover:bg-muted/50"
                       >
                         <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" />
@@ -529,10 +567,8 @@ export default function ProfilPage() {
                 <h2 className="font-semibold">Artikel Disimpan</h2>
               </div>
               {(() => {
-                const slugs = getBookmarks(user.id);
-                const saved = slugs
-                  .map((s) => getArticleBySlug(s))
-                  .filter(Boolean) as NonNullable<ReturnType<typeof getArticleBySlug>>[];
+                if (activityLoading) return <p role="status" className="text-sm text-muted-foreground">Memuat simpanan…</p>;
+                const saved = bookmarks.map(resolveArticle).filter((article) => article !== undefined);
                 if (saved.length === 0) {
                   return (
                     <div className="rounded-lg border border-dashed p-6 text-center">
@@ -547,7 +583,7 @@ export default function ProfilPage() {
                     {saved.map((article) => (
                       <Link
                         key={article.id}
-                        href={`/artikel/${article.slug}`}
+                        href={articleHref(article)}
                         className="block rounded-lg border p-3 transition-colors hover:bg-muted/50"
                       >
                         <h3 className="text-sm font-medium">{article.title}</h3>

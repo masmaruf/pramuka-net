@@ -1,0 +1,260 @@
+import { body, endpoint, fail, json, requiredString } from "../../_shared/http.js";
+import { requireSession } from "../../_shared/session.js";
+
+// Fixed category IDs shared with the static catalog (src/lib/data.ts).
+const categories = new Map([
+  ["c1", ["Sejarah & Budaya", "sejarah-budaya"]],
+  ["c2", ["Pengetahuan Dasar", "pengetahuan-dasar"]],
+  ["c3", ["Kemping & Petualangan", "kemping-petualangan"]],
+  ["c4", ["Lingkungan Hidup", "lingkungan-hidup"]],
+  ["c5", ["Teknologi Pramuka", "teknologi-pramuka"]],
+  ["c6", ["Pertolongan Pertama", "pertolongan-pertama"]],
+  ["c7", ["Umum", "umum"]],
+  ["c8", ["Internasional", "internasional"]],
+]);
+const prefix = "kontribusi-";
+const uuidPattern = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
+const idPattern = new RegExp(`^${prefix}${uuidPattern}$`);
+const slugPattern = new RegExp(`^${prefix}(?:[a-z0-9-]{1,48}-)?${uuidPattern}$`);
+const cursorPattern = new RegExp(`^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z)~(${prefix}${uuidPattern})$`);
+const coverPattern = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$/;
+const MAX_COVER_BYTES = 512 * 1024;
+const MAX_ARTICLE_BODY = 850 * 1024;
+const PAGE_SIZE = 40;
+const WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+const fields = `c.id, c.slug, c.author_id, c.title, c.category_id, c.excerpt, c.tags,
+  c.kind, c.status, c.editor_pick, c.version, c.word_count, c.created_at, c.published_at,
+  c.cover_data IS NOT NULL AS has_cover, u.name AS author_name, u.username AS author_username`;
+const from = "FROM contributions c JOIN users u ON u.id = c.author_id";
+const publicWhere = "c.status = 'diterima'";
+
+function serialize(row, { detail = false, publicRead = false } = {}) {
+  const [name, slug] = categories.get(row.category_id);
+  return {
+    id: row.id,
+    slug: row.slug,
+    title: row.title,
+    excerpt: row.excerpt,
+    content: detail ? row.content : "",
+    thumbnailUrl: row.has_cover ? (
+      !publicRead && detail ? row.cover_data :
+      row.status === "diterima" ? `/api/articles/${row.slug}/cover` : undefined
+    ) : undefined,
+    category: { id: row.category_id, name, slug },
+    tags: JSON.parse(row.tags).map((name) => ({ id: name, name })),
+    author: { id: publicRead ? row.author_username : row.author_id, name: row.author_name, username: row.author_username },
+    status: row.status,
+    isEditorPick: Boolean(row.editor_pick),
+    views: 0,
+    kind: row.kind,
+    createdAt: row.created_at,
+    publishedAt: row.published_at ?? undefined,
+    wordCount: row.word_count,
+    version: publicRead ? undefined : row.version,
+  };
+}
+
+async function list(db, request, where, values, viewerId = null) {
+  const search = new URL(request.url).searchParams;
+  const cursor = search.get("cursor");
+  let after = "";
+  if (cursor !== null) {
+    const match = cursor.length <= 72 && cursorPattern.exec(cursor);
+    if (!match || !Number.isFinite(Date.parse(match[1]))) fail(400, "Halaman artikel tidak valid.");
+    after = "AND (c.created_at, c.id) < (?, ?)";
+    values.push(match[1], match[2]);
+  }
+  const { results } = await db.prepare(`SELECT ${fields} ${from}
+    WHERE c.deleted_at IS NULL AND (${where}) ${after}
+    ORDER BY c.created_at DESC, c.id DESC LIMIT ?`).bind(...values, PAGE_SIZE + 1).all();
+  const page = results.slice(0, PAGE_SIZE);
+  const last = page.at(-1);
+  return json({
+    articles: page.map((row) => serialize(row, { publicRead: viewerId === null })),
+    viewerId: viewerId ?? undefined,
+    nextCursor: results.length > PAGE_SIZE ? `${last.created_at}~${last.id}` : null,
+  });
+}
+
+async function detail(db, where, values, publicRead = false) {
+  const includeCover = publicRead ? "" : ", c.cover_data";
+  const row = await db.prepare(`SELECT ${fields}, c.content ${includeCover} ${from}
+    WHERE c.deleted_at IS NULL AND (${where})`).bind(...values).first();
+  if (!row) fail(404, "Artikel tidak ditemukan.");
+  return json({ article: serialize(row, { detail: true, publicRead }) });
+}
+
+function validCover(value) {
+  if (value === null || value === undefined) return null;
+  if (typeof value !== "string" || value.length > 32 + 4 * Math.ceil(MAX_COVER_BYTES / 3)) {
+    fail(400, "Ukuran gambar maksimal 512 KB.");
+  }
+  const match = coverPattern.exec(value);
+  if (!match || match[2].length % 4 !== 0) fail(400, "Gunakan gambar JPG, PNG, atau WebP.");
+  const [, type, encoded] = match;
+  let raw;
+  try {
+    raw = atob(encoded);
+  } catch {
+    fail(400, "Data gambar tidak valid.");
+  }
+  if (raw.length > MAX_COVER_BYTES) fail(400, "Ukuran gambar maksimal 512 KB.");
+  const png = type === "image/png" && raw.startsWith("\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR");
+  const jpeg = type === "image/jpeg" && raw.startsWith("\xff\xd8\xff");
+  const webp = type === "image/webp" && raw.startsWith("RIFF") && raw.slice(8, 15) === "WEBPVP8" &&
+    [" ", "L", "X"].includes(raw[15]);
+  if (!png && !jpeg && !webp) fail(400, "Jenis gambar tidak cocok dengan isi file.");
+  return value;
+}
+
+async function getCover(db, slug) {
+  const row = await db.prepare(`SELECT cover_data FROM contributions c
+    WHERE c.slug = ? AND c.deleted_at IS NULL AND ${publicWhere} AND c.cover_data IS NOT NULL`).bind(slug).first();
+  if (!row) fail(404, "Gambar tidak ditemukan.");
+  const [, type, encoded] = coverPattern.exec(row.cover_data);
+  return new Response(Uint8Array.from(atob(encoded), (char) => char.charCodeAt(0)), {
+    headers: {
+      "Content-Type": type,
+      "Cache-Control": "no-store",
+      "Content-Security-Policy": "default-src 'none'; sandbox",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
+function plainText(value, min, max, label, multiline = false) {
+  const text = requiredString(value, min, max, label);
+  if ((multiline ? /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/ : /[\x00-\x1f\x7f]/).test(text)) {
+    fail(400, `${label} berisi karakter yang tidak valid.`);
+  }
+  return multiline ? text.replace(/\r\n?/g, "\n") : text;
+}
+
+function articleInput(input) {
+  const title = plainText(input.title, 1, 120, "Judul");
+  if (!categories.has(input.categoryId)) fail(400, "Pilih kategori artikel yang valid.");
+  const excerpt = plainText(input.excerpt, 1, 320, "Ringkasan", true);
+  const content = plainText(input.content, 1, 20_000, "Isi artikel", true);
+  const wordCount = content.split(/\s+/).length;
+  if (wordCount < 50) fail(400, "Artikel minimal 50 kata.");
+  if (input.kind !== "materi" && input.kind !== "berita") fail(400, "Jenis artikel tidak valid.");
+  if (!Array.isArray(input.tags) || input.tags.length > 5) fail(400, "Gunakan maksimal 5 tag.");
+  const tags = [...new Set(input.tags.map((tag) => plainText(tag, 1, 35, "Tag").toLowerCase()))];
+  return [title, input.categoryId, excerpt, content, wordCount, validCover(input.thumbnailUrl), JSON.stringify(tags), input.kind];
+}
+
+function versionOf(input) {
+  if (!Number.isSafeInteger(input.version) || input.version < 1) fail(400, "Versi artikel tidak valid.");
+  return input.version;
+}
+
+async function submit(db, request, user) {
+  const input = await body(request, MAX_ARTICLE_BODY);
+  const values = articleInput(input);
+  const uuid = crypto.randomUUID();
+  const titleSlug = values[0].normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+/, "").slice(0, 48).replace(/-+$/, "");
+  const id = `${prefix}${uuid}`;
+  const slug = `${prefix}${titleSlug ? `${titleSlug}-` : ""}${uuid}`;
+  const now = Date.now();
+  // Single statement: concurrent writes cannot both claim the last slot.
+  const result = await db.prepare(`INSERT INTO contributions
+      (id, slug, author_id, title, category_id, excerpt, content, word_count, cover_data, tags, kind, created_at)
+    SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+    WHERE (SELECT COUNT(*) FROM contributions WHERE author_id = ? AND created_at >= ?) < 3`)
+    .bind(id, slug, user.id, ...values, new Date(now).toISOString(), user.id, new Date(now - WINDOW_MS).toISOString()).run();
+  if (!result.meta.changes) fail(429, "Maksimal 3 artikel baru dalam 7 hari.");
+  return json({ id, slug }, 201);
+}
+
+function requireChange(result) {
+  if (!result.meta.changes) fail(409, "Artikel sudah berubah. Muat ulang sebelum mencoba lagi.");
+}
+
+async function requireOwnChange(db, result, id, userId) {
+  if (result.meta.changes) return;
+  const own = await db.prepare("SELECT 1 FROM contributions WHERE id = ? AND author_id = ? AND deleted_at IS NULL")
+    .bind(id, userId).first();
+  if (!own) fail(404, "Artikel tidak ditemukan.");
+  requireChange(result);
+}
+
+async function edit(db, request, user, id) {
+  const input = await body(request, MAX_ARTICLE_BODY);
+  const version = versionOf(input);
+  const result = await db.prepare(`UPDATE contributions SET title = ?, category_id = ?, excerpt = ?, content = ?,
+    word_count = ?, cover_data = ?, tags = ?, kind = ?, status = 'menunggu', version = version + 1
+    WHERE id = ? AND author_id = ? AND version = ? AND deleted_at IS NULL AND status != 'diterima'`)
+    .bind(...articleInput(input), id, user.id, version).run();
+  await requireOwnChange(db, result, id, user.id);
+  return json({ id });
+}
+
+async function remove(db, request, id, user) {
+  const version = versionOf(await body(request));
+  const guard = user ? "author_id = ? AND status != 'diterima'" : "status = 'ditolak'";
+  const result = await db.prepare(`UPDATE contributions SET status = 'ditolak', version = version + 1,
+    deleted_at = ?, title = '', excerpt = '', content = '', tags = '[]', cover_data = NULL
+    WHERE id = ? AND version = ? AND deleted_at IS NULL AND ${guard}`)
+    .bind(new Date().toISOString(), id, version, ...(user ? [user.id] : [])).run();
+  if (user) await requireOwnChange(db, result, id, user.id);
+  else requireChange(result);
+  return json({ id });
+}
+
+async function moderate(db, request, id) {
+  const input = await body(request);
+  const version = versionOf(input);
+  if (typeof input.isEditorPick === "boolean" && input.status === undefined) {
+    requireChange(await db.prepare(`UPDATE contributions SET editor_pick = ?, version = version + 1
+      WHERE id = ? AND version = ? AND deleted_at IS NULL AND status = 'diterima'`)
+      .bind(Number(input.isEditorPick), id, version).run());
+  } else if (input.isEditorPick === undefined && (input.status === "diterima" || input.status === "ditolak")) {
+    const accepted = input.status === "diterima";
+    const fromStates = accepted ? "status IN ('menunggu', 'ditolak')" : "status IN ('menunggu', 'diterima')";
+    requireChange(await db.prepare(`UPDATE contributions SET status = ?, version = version + 1, editor_pick = 0, published_at = ?
+      WHERE id = ? AND version = ? AND deleted_at IS NULL AND ${fromStates}`)
+      .bind(input.status, accepted ? new Date().toISOString() : null, id, version).run());
+  } else {
+    fail(400, "Keputusan moderasi tidak valid.");
+  }
+  return json({ id });
+}
+
+export const onRequest = endpoint(async ({ env, request, params }) => {
+  const parts = typeof params.route === "string" ? [params.route] : (params.route ?? []);
+  const [path, segment] = parts;
+  const isGet = request.method === "GET";
+  const db = env.DB;
+
+  if (parts.length === 0) {
+    if (isGet) return list(db, request, publicWhere, []);
+    if (request.method === "POST") return submit(db, request, await requireSession(request, env));
+    fail(405, "Metode tidak diizinkan.");
+  }
+
+  if ((path === "mine" || path === "moderation") && parts.length <= 2) {
+    const user = await requireSession(request, env);
+    const mine = path === "mine";
+    if (!mine && user.role !== "admin" && user.role !== "moderator") fail(403, "Akses moderator diperlukan.");
+    if (parts.length === 1) {
+      if (!isGet) fail(405, "Metode tidak diizinkan.");
+      return mine ? list(db, request, "c.author_id = ?", [user.id], user.id) : list(db, request, "1", [], user.id);
+    }
+    if (!idPattern.test(segment)) fail(404, "Artikel tidak ditemukan.");
+    if (isGet) return mine
+      ? detail(db, "c.id = ? AND c.author_id = ?", [segment, user.id])
+      : detail(db, "c.id = ?", [segment]);
+    if (request.method === "DELETE") return remove(db, request, segment, mine ? user : null);
+    if (mine && request.method === "PUT") return edit(db, request, user, segment);
+    if (!mine && request.method === "PATCH") return moderate(db, request, segment);
+    fail(405, "Metode tidak diizinkan.");
+  }
+
+  if (slugPattern.test(path) && (parts.length === 1 || (parts.length === 2 && segment === "cover"))) {
+    if (!isGet) fail(405, "Metode tidak diizinkan.");
+    return parts.length === 1 ? detail(db, `c.slug = ? AND ${publicWhere}`, [path], true) : getCover(db, path);
+  }
+
+  fail(404, "Artikel tidak ditemukan.");
+});

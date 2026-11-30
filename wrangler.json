@@ -2,5 +2,24 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "pramuka-net",
   "compatibility_date": "2026-06-21",
-  "pages_build_output_dir": "out"
+  "compatibility_flags": ["nodejs_compat"],
+  "pages_build_output_dir": "out",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "pramuka-net-pages-accounts",
+      "database_id": "678fcf1f-3536-487e-9bb0-f7341d164fba"
+    }
+  ],
+  "env": {
+    "preview": {
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "pramuka-net-pages-accounts-preview",
+          "database_id": "c12b16b1-9377-4b28-9bbf-0320edc155de"
+        }
+      ]
+    }
+  }
 }

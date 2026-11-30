@@ -1,0 +1,135 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { ArrowLeft, Copy, Star } from "lucide-react";
+import { ArticleInteractions } from "@/components/article/article-interactions";
+import { ArticleThumbnail } from "@/components/article/article-thumbnail";
+import { MarkCompleteButton } from "@/components/article/mark-complete-button";
+import { ReadingProgress } from "@/components/article/reading-progress";
+import { Badge } from "@/components/ui/badge";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { api, ApiError } from "@/lib/api-client";
+import type { Contribution } from "@/lib/article-store";
+import { articleHref, isContributionSlug } from "@/lib/article-url";
+
+type Result = { article: Contribution } | { notFound: boolean };
+
+export function ReadingStatus() {
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-10">
+      <p role="status" className="text-muted-foreground">Memuat artikel…</p>
+    </div>
+  );
+}
+
+export function ContributionReader() {
+  const slug = useSearchParams().get("artikel");
+  return slug && isContributionSlug(slug)
+    ? <LoadContribution key={slug} slug={slug} />
+    : <MissingArticle notFound />;
+}
+
+function LoadContribution({ slug }: { slug: string }) {
+  const [result, setResult] = useState<Result | null>(null);
+  const [revision, setRevision] = useState(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const signal = controller.signal;
+    api<{ article: Contribution }>(`/api/articles/${encodeURIComponent(slug)}`, { signal }).then(
+      ({ article }) => {
+        if (!signal.aborted) setResult(article?.status === "diterima" ? { article } : { notFound: true });
+      },
+      (error: Error) => {
+        if (!signal.aborted) setResult({ notFound: error instanceof ApiError && error.status === 404 });
+      },
+    );
+    return () => controller.abort();
+  }, [slug, revision]);
+
+  if (!result) return <ReadingStatus />;
+  if ("article" in result) return <ReadArticle article={result.article} />;
+  return <MissingArticle notFound={result.notFound} onRetry={() => {
+    setResult(null);
+    setRevision((revision) => revision + 1);
+  }} />;
+}
+
+function MissingArticle({ notFound, onRetry }: { notFound: boolean; onRetry?: () => void }) {
+  return (
+    <div className="mx-auto max-w-2xl space-y-4 px-4 py-20 text-center">
+      {notFound && <p className="text-sm font-semibold text-primary">404</p>}
+      <h1 className="text-3xl font-bold">{notFound ? "Artikel Tidak Ditemukan" : "Artikel Belum Bisa Dimuat"}</h1>
+      <p className="text-muted-foreground">
+        {notFound ? "Artikel ini tidak tersedia untuk publik." : "Coba lagi untuk memuat artikel."}
+      </p>
+      <div className="flex flex-wrap justify-center gap-2">
+        {!notFound && <Button onClick={onRetry}>Coba Lagi</Button>}
+        <Link href="/artikel" className={buttonVariants({ variant: "outline" })}>Kembali ke Katalog</Link>
+      </div>
+    </div>
+  );
+}
+
+function ReadArticle({ article }: { article: Contribution }) {
+  const [copyMessage, setCopyMessage] = useState("");
+  const isNews = article.kind === "berita";
+  const readTime = Math.max(1, Math.round(article.wordCount / 180));
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(new URL(articleHref(article), window.location.origin).href);
+      setCopyMessage("Tautan artikel disalin.");
+    } catch {
+      setCopyMessage("Tautan tidak dapat disalin otomatis. Salin alamat dari bilah browser.");
+    }
+  }
+
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+      <ReadingProgress />
+      <nav aria-label="Kembali ke katalog" className="mb-6">
+        <Link href={isNews ? "/berita" : "/artikel"} className="inline-flex items-center gap-2 text-sm text-primary hover:underline">
+          <ArrowLeft aria-hidden="true" className="size-4" /> {isNews ? "Kabar Pramuka" : "Materi Pramuka"}
+        </Link>
+      </nav>
+      <article>
+        <header className="mb-8 space-y-4">
+          <div className="flex flex-wrap gap-2">
+            <Badge variant="secondary">{article.category.name}</Badge>
+            {isNews && <Badge>Berita</Badge>}
+            {article.isEditorPick && <Badge><Star aria-hidden="true" /> Editor Pick</Badge>}
+          </div>
+          <h1 className="break-words text-3xl font-bold leading-tight sm:text-4xl">{article.title}</h1>
+          <p className="whitespace-pre-line break-words text-lg text-muted-foreground">{article.excerpt}</p>
+          <p className="break-words text-sm text-muted-foreground">
+            {article.author.name} · {new Date(article.publishedAt ?? article.createdAt).toLocaleDateString("id-ID", {
+              day: "numeric", month: "long", year: "numeric",
+            })} · {readTime} menit baca
+          </p>
+        </header>
+        {article.thumbnailUrl && (
+          <ArticleThumbnail src={article.thumbnailUrl} className="mb-8 rounded-xl" />
+        )}
+        <div className="space-y-5 break-words text-base leading-relaxed sm:text-lg">
+          {article.content.split(/\n[^\S\n]*\n(?:[^\S\n]*\n)*/).map((paragraph, index) => (
+            <p key={index} className="whitespace-pre-wrap">{paragraph}</p>
+          ))}
+        </div>
+        {article.tags.length > 0 && (
+          <ul aria-label="Tag artikel" className="my-8 flex flex-wrap gap-2">
+            {article.tags.map((tag) => <li key={tag.id}><Badge variant="secondary">{tag.name}</Badge></li>)}
+          </ul>
+        )}
+        <div className="mt-8 flex flex-wrap items-center gap-3 border-t pt-6">
+          <MarkCompleteButton slug={article.slug} />
+          <Button variant="outline" onClick={copyLink}><Copy aria-hidden="true" /> Salin Tautan</Button>
+          <p role="status" className={copyMessage ? "basis-full text-sm text-muted-foreground" : "sr-only"}>{copyMessage}</p>
+        </div>
+      </article>
+      <ArticleInteractions slug={article.slug} />
+    </div>
+  );
+}

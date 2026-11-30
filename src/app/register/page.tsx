@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
@@ -12,66 +12,41 @@ import type { Golongan } from "@/lib/types";
 
 export default function RegisterPage() {
   const router = useRouter();
-  const { register, user } = useAuth();
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    username: "",
-    golongan: "" as "" | Golongan,
-    gudep: "",
-    password: "",
-    confirm: "",
-  });
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const { register, refreshUser, user, isLoading, error: sessionError } = useAuth();
+  const [recoveryCode, setRecoveryCode] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (user) router.replace("/profil");
-  }, [user, router]);
+    if (user && !sessionError && !recoveryCode && !loading) router.replace("/profil");
+  }, [user, sessionError, recoveryCode, loading, router]);
 
-  if (user) return null;
+  if (user && !sessionError && !recoveryCode && !loading) return null;
 
-  function update(field: string, value: string) {
-    setForm((prev) => ({ ...prev, [field]: value }));
-    setErrors((prev) => ({ ...prev, [field]: "" }));
-  }
-
-  function validate(): boolean {
-    const e: Record<string, string> = {};
-    if (form.name.trim().length < 3) e.name = "Nama lengkap minimal 3 karakter";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()))
-      e.email = "Format email tidak valid";
-    if (!/^[a-z0-9_]{3,20}$/.test(form.username.trim()))
-      e.username = "Username 3–20 karakter: huruf kecil, angka, underscore";
-    if (!form.golongan) e.golongan = "Pilih golonganmu";
-    if (form.password.length < 8) e.password = "Kata sandi minimal 8 karakter";
-    if (form.confirm !== form.password)
-      e.confirm = "Konfirmasi kata sandi tidak sama";
-    setErrors(e);
-    return Object.keys(e).length === 0;
-  }
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (loading) return;
+    const form = new FormData(event.currentTarget);
+    const password = String(form.get("password") ?? "");
     setError("");
-    if (!validate()) return;
-
+    if (password !== form.get("confirm")) {
+      setError("Konfirmasi kata sandi tidak sama");
+      return;
+    }
     setLoading(true);
-    const result = await register({
-      name: form.name.trim(),
-      email: form.email.trim(),
-      username: form.username.trim(),
-      password: form.password,
-      golongan: form.golongan || undefined,
-      gudep: form.gudep.trim() || undefined,
-    });
-    setLoading(false);
-
-    if (result.ok) {
-      router.push("/profil");
-    } else {
-      setError(result.error || "Registrasi gagal");
+    try {
+      setRecoveryCode(await register({
+        name: String(form.get("name") ?? ""),
+        username: String(form.get("username") ?? ""),
+        password,
+        inviteCode: String(form.get("inviteCode") ?? ""),
+        golongan: form.get("golongan") as Golongan,
+        gudep: String(form.get("gudep") ?? ""),
+      }));
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Pendaftaran gagal");
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -79,160 +54,145 @@ export default function RegisterPage() {
     <div className="flex min-h-[calc(100vh-10rem)] items-center justify-center px-4 py-12">
       <Card className="w-full max-w-md">
         <CardContent className="px-5 sm:px-8">
-          <div className="mb-6 text-center">
-            <h1 className="text-2xl font-bold">Daftar akun demo</h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Coba profil dan progres belajar Pramuka.net.
-            </p>
-          </div>
-
-          <p className="mb-5 rounded-lg border bg-muted p-3 text-sm text-muted-foreground">
-            Akun hanya tersimpan di browser ini. Jangan masukkan data atau kata sandi pribadi.
-          </p>
-
-          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-            <div>
-              <label htmlFor="name" className="mb-1.5 block text-sm font-medium">
-                Nama Lengkap
-              </label>
-              <Input
-                id="name"
-                className="h-11"
-                placeholder="Nama sesuai KTA Pramuka"
-                value={form.name}
-                onChange={(e) => update("name", e.target.value)}
-                aria-invalid={!!errors.name}
-              />
-              {errors.name && <p className="mt-1 text-xs text-destructive">{errors.name}</p>}
-            </div>
-
-            <div>
-              <label htmlFor="email" className="mb-1.5 block text-sm font-medium">
-                Email
-              </label>
-              <Input
-                id="email"
-                type="email"
-                className="h-11"
-                placeholder="nama@email.com"
-                value={form.email}
-                onChange={(e) => update("email", e.target.value)}
-                aria-invalid={!!errors.email}
-              />
-              {errors.email && <p className="mt-1 text-xs text-destructive">{errors.email}</p>}
-            </div>
-
-            <div>
-              <label htmlFor="username" className="mb-1.5 block text-sm font-medium">
-                Username
-              </label>
-              <Input
-                id="username"
-                className="h-11"
-                placeholder="username_pramuka"
-                value={form.username}
-                onChange={(e) => update("username", e.target.value)}
-                aria-invalid={!!errors.username}
-              />
-              {errors.username && <p className="mt-1 text-xs text-destructive">{errors.username}</p>}
-            </div>
-
-            <div>
-              <label htmlFor="golongan" className="mb-1.5 block text-sm font-medium">
-                Golongan
-              </label>
-              <select
-                id="golongan"
-                value={form.golongan}
-                onChange={(e) => update("golongan", e.target.value)}
-                aria-invalid={!!errors.golongan}
-                className="min-h-11 w-full rounded-lg border bg-background px-3 py-2 text-base ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <option value="">Pilih golonganmu</option>
-                {GOLONGAN_LIST.map((g) => (
-                  <option key={g.name} value={g.name}>
-                    {g.name} · {g.age}
-                  </option>
-                ))}
-              </select>
-              {errors.golongan && <p className="mt-1 text-xs text-destructive">{errors.golongan}</p>}
-              <p className="mt-1 text-xs text-muted-foreground">
-                Golongan menentukan jalur belajar dan misi yang kamu terima.
+          {recoveryCode ? (
+            <div className="space-y-4">
+              <h1 className="text-2xl font-bold">Simpan kode pemulihanmu</h1>
+              <p role="status" className="text-sm text-muted-foreground">
+                Kode ini hanya ditampilkan sekali. Simpan di tempat yang aman; kamu akan membutuhkannya jika lupa kata sandi.
               </p>
+              <code className="block select-all break-all rounded-md bg-muted p-3 text-center text-sm">
+                {recoveryCode}
+              </code>
+              <Button className="h-11 w-full" onClick={() => router.replace("/profil")}>Saya sudah menyimpan kode</Button>
             </div>
-
-            <div>
-              <label htmlFor="gudep" className="mb-1.5 block text-sm font-medium">
-                Asal Gudep / Sekolah <span className="font-normal text-muted-foreground">(opsional)</span>
-              </label>
-              <Input
-                id="gudep"
-                className="h-11"
-                placeholder="cth. Gudep 05.123 Yogyakarta"
-                value={form.gudep}
-                onChange={(e) => update("gudep", e.target.value)}
-              />
+          ) : isLoading ? (
+            <p role="status" className="text-center text-sm text-muted-foreground">Memuat sesi akun…</p>
+          ) : sessionError ? (
+            <div className="space-y-4 text-center">
+              <p role="alert" className="text-sm text-destructive">{sessionError}</p>
+              <Button onClick={() => { void refreshUser().catch(() => {}); }}>Coba lagi</Button>
             </div>
-
-            <div>
-              <label htmlFor="password" className="mb-1.5 block text-sm font-medium">
-                Kata Sandi
-              </label>
-              <Input
-                id="password"
-                type="password"
-                className="h-11"
-                autoComplete="new-password"
-                placeholder="Min. 8 karakter"
-                value={form.password}
-                onChange={(e) => update("password", e.target.value)}
-                aria-invalid={!!errors.password}
-              />
-              {errors.password && <p className="mt-1 text-xs text-destructive">{errors.password}</p>}
-            </div>
-
-            <div>
-              <label htmlFor="confirm" className="mb-1.5 block text-sm font-medium">
-                Konfirmasi Kata Sandi
-              </label>
-              <Input
-                id="confirm"
-                type="password"
-                className="h-11"
-                autoComplete="new-password"
-                placeholder="Ulangi kata sandi"
-                value={form.confirm}
-                onChange={(e) => update("confirm", e.target.value)}
-                aria-invalid={!!errors.confirm}
-              />
-              {errors.confirm && <p className="mt-1 text-xs text-destructive">{errors.confirm}</p>}
-            </div>
-
-            {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-
-            <Button className="h-11 w-full" type="submit" disabled={loading}>
-              {loading ? "Memproses..." : "Daftar Sekarang"}
-            </Button>
-          </form>
-
-          <p className="mt-4 text-center text-xs text-muted-foreground">
-            Dengan mendaftar, kamu menyetujui{" "}
-            <Link href="/syarat" className="underline hover:text-foreground">
-              Syarat &amp; Ketentuan
-            </Link>{" "}
-            dan{" "}
-            <Link href="/privasi" className="underline hover:text-foreground">
-              Kebijakan Privasi
-            </Link>{" "}
-            kami.
-          </p>
-
-          <p className="mt-4 text-center text-sm text-muted-foreground">
-            Sudah punya akun?{" "}
-            <Link href="/login" className="font-medium text-primary hover:underline">
-              Masuk
-            </Link>
-          </p>
+          ) : (
+            <>
+              <div className="mb-6 text-center">
+                <h1 className="text-2xl font-bold">Daftar akun Pramuka.net</h1>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Pendaftaran memakai undangan. Gunakan nama tampilan yang boleh muncul pada artikel terbit.
+                </p>
+              </div>
+              <form method="post" onSubmit={handleSubmit}>
+                <fieldset className="space-y-4" disabled={loading}>
+                  <div>
+                    <label htmlFor="name" className="mb-1.5 block text-sm font-medium">Nama tampilan</label>
+                    <Input
+                      id="name"
+                      name="name"
+                      autoComplete="name"
+                      className="h-11"
+                      minLength={3}
+                      maxLength={80}
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="username" className="mb-1.5 block text-sm font-medium">Username</label>
+                    <Input
+                      id="username"
+                      name="username"
+                      autoComplete="username"
+                      autoCapitalize="none"
+                      spellCheck={false}
+                      className="h-11"
+                      placeholder="username_pramuka"
+                      pattern="[A-Za-z0-9_]{3,20}"
+                      minLength={3}
+                      maxLength={20}
+                      required
+                      aria-describedby="username-hint"
+                    />
+                    <p id="username-hint" className="mt-1 text-xs text-muted-foreground">Gunakan 3–20 huruf, angka, atau garis bawah.</p>
+                  </div>
+                  <div>
+                    <label htmlFor="inviteCode" className="mb-1.5 block text-sm font-medium">Kode undangan</label>
+                    <Input id="inviteCode" name="inviteCode" required minLength={32} maxLength={32} autoComplete="off"
+                      autoCapitalize="none" spellCheck={false} className="h-11" aria-describedby="invite-hint" />
+                    <p id="invite-hint" className="mt-1 text-xs text-muted-foreground">Gunakan kode dan nama pengguna yang diberikan pengelola. Kode hanya berlaku sekali.</p>
+                  </div>
+                  <div>
+                    <label htmlFor="golongan" className="mb-1.5 block text-sm font-medium">Golongan</label>
+                    <select
+                      id="golongan"
+                      name="golongan"
+                      required
+                      defaultValue=""
+                      className="min-h-11 w-full rounded-lg border bg-background px-3 py-2 text-base ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <option value="" disabled>Pilih golonganmu</option>
+                      {GOLONGAN_LIST.map((g) => (
+                        <option key={g.name} value={g.name}>{g.name} · {g.age}</option>
+                      ))}
+                    </select>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Golongan menentukan jalur belajar dan misi yang kamu terima.
+                    </p>
+                  </div>
+                  <div>
+                    <label htmlFor="gudep" className="mb-1.5 block text-sm font-medium">
+                      Asal Gudep / Sekolah <span className="font-normal text-muted-foreground">(opsional)</span>
+                    </label>
+                    <Input
+                      id="gudep"
+                      name="gudep"
+                      className="h-11"
+                      maxLength={100}
+                      placeholder="cth. Gudep 05.123 Yogyakarta"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="password" className="mb-1.5 block text-sm font-medium">Kata sandi</label>
+                    <Input
+                      id="password"
+                      name="password"
+                      type="password"
+                      autoComplete="new-password"
+                      className="h-11"
+                      minLength={12}
+                      maxLength={128}
+                      required
+                      aria-describedby="password-hint"
+                    />
+                    <p id="password-hint" className="mt-1 text-xs text-muted-foreground">Minimal 12 karakter.</p>
+                  </div>
+                  <div>
+                    <label htmlFor="confirm" className="mb-1.5 block text-sm font-medium">Konfirmasi kata sandi</label>
+                    <Input
+                      id="confirm"
+                      name="confirm"
+                      type="password"
+                      autoComplete="new-password"
+                      className="h-11"
+                      maxLength={128}
+                      required
+                    />
+                  </div>
+                  {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+                  <Button className="h-11 w-full" type="submit">
+                    {loading ? "Memproses…" : "Daftar sekarang"}
+                  </Button>
+                </fieldset>
+              </form>
+              <p className="mt-4 text-center text-xs text-muted-foreground">
+                Dengan mendaftar, kamu menyetujui{" "}
+                <Link href="/syarat" className="underline hover:text-foreground">Syarat &amp; Ketentuan</Link>
+                {" "}dan{" "}
+                <Link href="/privasi" className="underline hover:text-foreground">Kebijakan Privasi</Link> kami.
+              </p>
+              <p className="mt-4 text-center text-sm text-muted-foreground">
+                Sudah punya akun?{" "}
+                <Link href="/login" className="font-medium text-primary hover:underline">Masuk</Link>
+              </p>
+            </>
+          )}
         </CardContent>
       </Card>
     </div>

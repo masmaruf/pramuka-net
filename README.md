@@ -8,28 +8,38 @@ Gunakan Node.js seri 22 atau lebih baru yang didukung Wrangler.
 
 ```bash
 npm ci
-npm run dev
+npm run db:local
 ```
 
-Untuk memeriksa hasil ekspor statis seperti yang dilayani Cloudflare Pages:
+`npm run dev` hanya menjalankan antarmuka Next.js. Untuk menguji login dan semua fitur akun pada runtime Cloudflare yang sama:
 
 ```bash
 npm run build
-npm start
+npm start -- --port 8797
+npm run account:invite -- --local pembina_uji
 ```
-
 Buka URL lokal yang dicetak Wrangler. `npm start` menyajikan `out/` dengan tanggal kompatibilitas yang sama dengan Pages produksi; perintah ini tidak mengunggah data atau memicu deploy. Jalankan build lagi setelah mengubah kode.
 
 ## Sumber data
 
-Materi publik berasal dari [`src/lib/data.ts`](src/lib/data.ts) dan disertakan saat build. Proyek Pages ini tidak memakai D1. Akun demo, progres, komentar, dan artikel yang dibuat lewat antarmuka tersimpan di `localStorage` browser; data tersebut tidak ikut diunggah dengan Wrangler atau dibagikan ke perangkat lain.
+Materi bawaan tetap berasal dari [`src/lib/data.ts`](src/lib/data.ts). [`functions/`](functions/) menangani API dengan binding D1 `DB`: akun, sesi, progres, simpanan, suka, komentar, kontribusi, notifikasi, dan peringkat. Database lokal, preview, dan produksi terpisah. Jangan mengimpor database dari repo Worker yang lama atau mengunggah data demo `localStorage`. Pengguna lama perlu akun baru; browser akan menghapus kunci kredensial demo yang lama.
 
-Untuk menyamakan checkout dengan situs aktif, cocokkan commit sumber di `wrangler pages deployment list --project-name pramuka-net --environment production` dengan commit di GitHub. Jangan mengimpor data D1 dari proyek lain ke checkout ini.
+Pendaftaran memakai kode sekali pakai yang terikat ke username dan berlaku 24 jam. Jalankan `npm run account:invite -- --preview <username>` untuk preview, atau `npm run account:invite -- --production <username>` hanya untuk akun yang telah disetujui. Bagikan kode secara privat. Setelah daftar, pengguna harus menyimpan kode pemulihan; reset kata sandi membatalkan seluruh sesi lama. Tidak ada email pemulihan, akun admin bawaan, atau kata sandi di Git. Sesi memakai cookie `HttpOnly`, `Secure` pada HTTPS, dan kedaluwarsa setelah tujuh hari.
+
+Setelah operator mendaftar, promosikan username yang sudah diverifikasi melalui akses DBA ke lingkungan **yang dimaksud**. Jangan menyalin akun dari preview ke produksi. Contoh untuk preview:
+
+```bash
+npx --yes wrangler@4.103.0 d1 execute DB --remote --env preview --command "UPDATE users SET role='moderator' WHERE username='pembina_uji'"
+```
+
+Artikel kontributor dipublikasikan setelah persetujuan moderator. Tautannya `/baca?artikel=<slug>`; slug materi bawaan `/artikel/<slug>` tidak berubah. Isi kontribusi berupa teks biasa. Sampul mendukung JPG, PNG, dan WebP hingga 512 KB. Kiriman belum terbit dan notifikasi hanya dapat dibaca oleh pihak yang berwenang.
 
 ## Persiapan rilis
 
-Saat menguji tampilan, cek beranda dan katalog pada layar sempit. Pastikan menu seluler menahan fokus serta bisa ditutup dengan Escape, tombol tutup, atau ketukan di luar panel. Uji pilihan tema terang/gelap/sistem dan filter materi melalui keyboard; setelah masuk dengan akun demo lokal, cek juga menu akun dan panel notifikasi.
+Untuk preview, jalankan `npm run db:preview`, `npm run build`, lalu `npx --yes wrangler@4.103.0 pages deploy out --project-name pramuka-net --branch feat/production-accounts`. Verifikasi binding preview, akun di browser kedua, penolakan lintas akun, pemulihan, moderasi, dan URL lama.
 
 Di katalog, buka **Filter** dan gabungkan golongan, kategori, dan jenis konten. Periksa jumlah hasil, tautan dengan parameter filter, dan tombol Atur ulang. Thumbnail kartu materi memakai rasio 16:9, sedangkan thumbnail daftar ringkas di beranda memakai 4:3, termasuk saat gambar belum tersedia.
 
-Uji beranda, tautan program, enam URL artikel dari [`public/sitemap.xml`](public/sitemap.xml), dan aset gambar di hasil `npm start`. Gunakan cabang nonproduksi untuk preview Pages; jangan jalankan `pages:deploy` sebagai perintah preview. Sebelum menyebut fitur akun atau progres sebagai layanan produksi, gunakan autentikasi dan penyimpanan di server, bukan data demo di browser.
+Sebelum rilis produksi, tetapkan operator moderasi, prosedur permintaan penghapusan data, dan verifikasi persetujuan wali sebelum mengeluarkan undangan untuk pengguna anak. Publik dapat membaca materi tanpa akun.
+
+Setelah ada persetujuan rilis, jalankan migrasi **produksi** dari commit yang sudah diuji (`npx --yes wrangler@4.103.0 d1 migrations apply DB --remote`), lalu deploy artefaknya dengan `npx --yes wrangler@4.103.0 pages deploy out --project-name pramuka-net --branch master --commit-hash <sha>`. Verifikasi API, cookie dan URL publik di `www.pramuka.net`. Jika rilis harus dibatalkan, kembalikan deployment Cloudflare sebelumnya; jangan hapus database atau memundurkan migrasi sambil pengguna masih dapat menulis.

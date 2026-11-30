@@ -9,7 +9,7 @@ export default function PrivasiPage() {
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
       <h1 className="mb-2 text-3xl font-bold">Kebijakan Privasi</h1>
       <p className="mb-10 text-sm text-muted-foreground">
-        Terakhir diperbarui: Juni 2025
+        Berlaku untuk akun yang disimpan di server Pramuka.net.
       </p>
 
       <div className="space-y-8 text-muted-foreground">
@@ -21,9 +21,9 @@ export default function PrivasiPage() {
             Kami mengumpulkan informasi yang Anda berikan secara langsung saat:
           </p>
           <ul className="ml-6 list-disc space-y-2">
-            <li>Mendaftar akun (nama, email, username)</li>
-            <li>Mengirimkan artikel (konten, kategori, tag)</li>
-            <li>Menggunakan fitur platform (like, komentar)</li>
+            <li>Mendaftar akun (nama tampilan, nama pengguna, golongan, kata sandi, dan gudep jika diisi).</li>
+            <li>Mengirim artikel (konten, kategori, dan tag).</li>
+            <li>Menggunakan fitur belajar dan interaksi (progres, artikel tersimpan, suka, komentar, dan notifikasi).</li>
           </ul>
         </section>
 
@@ -46,10 +46,7 @@ export default function PrivasiPage() {
             3. Penyimpanan Data
           </h2>
           <p>
-            Data Anda disimpan pada server yang aman dan dilindungi dengan
-            enkripsi. Kami menyimpan data selama akun Anda aktif atau selama
-            diperlukan untuk menyediakan layanan. Anda dapat meminta penghapusan
-            data kapan saja.
+            Data akun dan aktivitas disimpan di Cloudflare D1. Kata sandi dan kode pemulihan disimpan dalam bentuk hash, bukan teks asli. Progres, artikel tersimpan, dan notifikasi hanya tersedia untuk akun yang bersangkutan. Data demo yang dahulu tersimpan di browser tidak diimpor.
           </p>
         </section>
 
@@ -59,9 +56,9 @@ export default function PrivasiPage() {
           </h2>
           <p>Kami tidak menjual data pribadi Anda. Informasi hanya dibagikan:</p>
           <ul className="ml-6 mt-2 list-disc space-y-2">
-            <li>Profil publik (nama, username, avatar) ditampilkan di artikel</li>
+            <li>Nama tampilan penulis dicantumkan pada artikel terbit; nama pengguna ditampilkan pada komentar dan papan peringkat bersama poin dan jumlah kontribusi.</li>
             <li>Jika diwajibkan oleh hukum yang berlaku</li>
-            <li>Dengan penyedia layanan pihak ketiga yang membantu operasional platform (hosting, email)</li>
+            <li>Dengan Cloudflare sebagai penyedia hosting dan penyimpanan.</li>
           </ul>
         </section>
 
@@ -70,9 +67,7 @@ export default function PrivasiPage() {
             5. Cookie
           </h2>
           <p>
-            Kami menggunakan cookie untuk menjaga sesi login dan meningkatkan
-            pengalaman pengguna. Anda dapat mengatur preferensi cookie melalui
-            pengaturan browser Anda.
+            Cookie sesi menjaga akun tetap masuk sampai maksimal tujuh hari dan tidak dapat dibaca oleh skrip halaman. Pilihan tema tetap disimpan di perangkat.
           </p>
         </section>
 

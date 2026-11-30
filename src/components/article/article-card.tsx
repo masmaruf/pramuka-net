@@ -6,19 +6,22 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import type { Article } from "@/lib/types";
+import { articleHref } from "@/lib/article-url";
 import { getInitials } from "@/lib/utils";
 import { estimateReadTime } from "@/lib/reading";
 import { useAuth } from "@/lib/auth-context";
-import { useProgress } from "@/lib/progress-store";
+import { useActivity } from "@/lib/activity-context";
 import { ArticleThumbnail } from "./article-thumbnail";
 
-export function ArticleCard({ article }: { article: Article }) {
+export function ArticleCard({ article }: { article: Article & { wordCount?: number } }) {
   const { user } = useAuth();
-  const { isCompleted } = useProgress();
-  const done = user ? isCompleted(article.slug, user.id) : false;
-  const readTime = estimateReadTime(article.content);
+  const { completed } = useActivity();
+  const done = !!user && completed.includes(article.slug);
+  const readTime = article.wordCount === undefined
+    ? estimateReadTime(article.content)
+    : Math.max(1, Math.round(article.wordCount / 180));
   return (
-    <Link href={`/artikel/${article.slug}`} className="group block min-w-0 rounded-xl">
+    <Link href={articleHref(article)} className="group block min-w-0 rounded-xl">
       <Card className="h-full gap-0 py-0 transition-shadow group-hover:shadow-md">
         <ArticleThumbnail src={article.thumbnailUrl} />
         <CardContent className="flex flex-1 flex-col p-4 sm:p-5">

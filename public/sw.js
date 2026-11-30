@@ -1,5 +1,6 @@
-const CACHE_NAME = "pramuka-v1";
+const CACHE_NAME = "pramuka-v2";
 const OFFLINE_URL = "/";
+const authPaths = new Set(["/login", "/register", "/profil", "/admin", "/kirim-artikel", "/baca"]);
 
 const PRECACHE_URLS = [
   "/",
@@ -19,22 +20,34 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k.startsWith("pramuka-") && k !== CACHE_NAME).map((k) => caches.delete(k)))
     )
   );
   self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
+  const request = event.request;
+  const url = new URL(request.url);
+  const path = url.pathname.replace(/\/+$/, "") || "/";
+  if (request.method !== "GET" || url.origin !== self.location.origin ||
+      path === "/api" || path.startsWith("/api/") || authPaths.has(path)) return;
 
   event.respondWith(
-    fetch(event.request)
+    fetch(request)
       .then((response) => {
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        if (response.ok && !response.redirected && !/private|no-store/i.test(response.headers.get("Cache-Control") ?? "")) {
+          const clone = response.clone();
+          event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => undefined));
+        }
         return response;
       })
-      .catch(() => caches.match(event.request).then((r) => r || caches.match(OFFLINE_URL)))
+      .catch(async () => {
+        const cached = await caches.match(request, { cacheName: CACHE_NAME });
+        if (cached) return cached;
+        return request.mode === "navigate"
+          ? await caches.match(OFFLINE_URL, { cacheName: CACHE_NAME }) ?? Response.error()
+          : Response.error();
+      })
   );
 });

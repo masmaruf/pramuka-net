@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
@@ -10,105 +10,170 @@ import { useAuth } from "@/lib/auth-context";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { login, user } = useAuth();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const { login, resetPassword, refreshUser, user, isLoading, error: sessionError } = useAuth();
+  const [username, setUsername] = useState("");
+  const [resetting, setResetting] = useState(false);
+  const [recoveryCode, setRecoveryCode] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (user) router.replace("/profil");
-  }, [user, router]);
+    if (user && !sessionError && !recoveryCode && !loading) router.replace("/profil");
+  }, [user, sessionError, recoveryCode, loading, router]);
 
-  if (user) return null;
+  if (user && !sessionError && !recoveryCode && !loading) return null;
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (loading) return;
+    const form = new FormData(event.currentTarget);
+    const submittedUsername = String(form.get("username") ?? "");
+    const password = String(form.get("password") ?? "");
     setError("");
-    if (!email || !password) {
-      setError("Isi semua field");
+    if (resetting && password !== form.get("confirm")) {
+      setError("Konfirmasi kata sandi tidak sama");
       return;
     }
+    setUsername(submittedUsername);
     setLoading(true);
-    const result = await login(email, password);
-    setLoading(false);
-    if (result.ok) {
-      router.push("/profil");
-    } else {
-      setError(result.error || "Login gagal");
+    try {
+      if (resetting) {
+        setRecoveryCode(await resetPassword(submittedUsername, String(form.get("recoveryCode") ?? ""), password));
+      } else {
+        await login(submittedUsername, password);
+      }
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Permintaan akun gagal");
+    } finally {
+      setLoading(false);
     }
+  }
+
+  function showReset(value: boolean) {
+    setResetting(value);
+    setRecoveryCode("");
+    setError("");
   }
 
   return (
     <div className="flex min-h-[calc(100vh-10rem)] items-center justify-center px-4 py-12">
       <Card className="w-full max-w-md">
         <CardContent className="px-5 sm:px-8">
-          <div className="mb-6 text-center">
-            <h1 className="text-2xl font-bold">Masuk ke Pramuka.net</h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Gunakan akun demo untuk mencoba fitur belajar dan kontribusi.
-            </p>
-          </div>
-
-          <p className="mb-5 rounded-lg border bg-muted p-3 text-sm text-muted-foreground">
-            Akun dan progres demo tersimpan di browser ini. Jangan gunakan kata sandi pribadi.
-          </p>
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label htmlFor="email" className="mb-1.5 block text-sm font-medium">
-                Email
-              </label>
-              <Input
-                id="email"
-                type="email"
-                autoComplete="username"
-                className="h-11"
-                placeholder="nama@email.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
+          {recoveryCode ? (
+            <div className="space-y-4">
+              <h1 className="text-2xl font-bold">Kata sandi berhasil diubah</h1>
+              <p role="status" className="text-sm text-muted-foreground">
+                Simpan kode pemulihan yang baru sekarang. Kode ini hanya ditampilkan sekali dan menggantikan kode lama.
+              </p>
+              <code className="block select-all break-all rounded-md bg-muted p-3 text-center text-sm">
+                {recoveryCode}
+              </code>
+              <Button className="h-11 w-full" onClick={() => showReset(false)}>Kembali ke halaman masuk</Button>
             </div>
-
-            <div>
-              <label htmlFor="password" className="mb-1.5 block text-sm font-medium">
-                Kata sandi
-              </label>
-              <Input
-                id="password"
-                type="password"
-                autoComplete="current-password"
-                className="h-11"
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
+          ) : isLoading ? (
+            <p role="status" className="text-center text-sm text-muted-foreground">Memuat sesi akun…</p>
+          ) : sessionError ? (
+            <div className="space-y-4 text-center">
+              <p role="alert" className="text-sm text-destructive">{sessionError}</p>
+              <Button onClick={() => { void refreshUser().catch(() => {}); }}>Coba lagi</Button>
             </div>
-
-            {error && (
-              <p role="alert" className="text-sm text-destructive">{error}</p>
-            )}
-
-            <Button className="h-11 w-full" type="submit" disabled={loading}>
-              {loading ? "Memproses..." : "Masuk"}
-            </Button>
-          </form>
-
-          <div className="mt-4 rounded-md bg-muted p-3 text-xs text-muted-foreground">
-            <p className="font-medium text-foreground">Demo akun:</p>
-            <p>raka@pramuka.net / password123 (kontributor)</p>
-            <p>admin@pramuka.net / admin123 (admin)</p>
-          </div>
-
-          <p className="mt-6 text-center text-sm text-muted-foreground">
-            Belum punya akun?{" "}
-            <Link
-              href="/register"
-              className="font-medium text-primary hover:underline"
-            >
-              Daftar sekarang
-            </Link>
-          </p>
+          ) : (
+            <>
+              <div className="mb-6 text-center">
+                <h1 className="text-2xl font-bold">{resetting ? "Atur ulang kata sandi" : "Masuk ke Pramuka.net"}</h1>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {resetting
+                    ? "Gunakan username dan kode pemulihan akunmu."
+                    : "Gunakan username dan kata sandi akunmu."}
+                </p>
+              </div>
+              <form key={resetting ? "reset" : "login"} method="post" onSubmit={handleSubmit}>
+                <fieldset className="space-y-4" disabled={loading}>
+                  <div>
+                    <label htmlFor="username" className="mb-1.5 block text-sm font-medium">Username</label>
+                    <Input
+                      id="username"
+                      name="username"
+                      autoComplete="username"
+                      autoCapitalize="none"
+                      spellCheck={false}
+                      className="h-11"
+                      maxLength={20}
+                      required
+                      value={username}
+                      onChange={(event) => setUsername(event.target.value)}
+                    />
+                  </div>
+                  {resetting && (
+                    <div>
+                      <label htmlFor="recovery-code" className="mb-1.5 block text-sm font-medium">Kode pemulihan</label>
+                      <Input
+                        id="recovery-code"
+                        name="recoveryCode"
+                        autoComplete="off"
+                        autoCapitalize="none"
+                        spellCheck={false}
+                        className="h-11"
+                        maxLength={40}
+                        required
+                      />
+                    </div>
+                  )}
+                  <div>
+                    <label htmlFor="password" className="mb-1.5 block text-sm font-medium">
+                      {resetting ? "Kata sandi baru" : "Kata sandi"}
+                    </label>
+                    <Input
+                      id="password"
+                      name="password"
+                      type="password"
+                      autoComplete={resetting ? "new-password" : "current-password"}
+                      className="h-11"
+                      required
+                      minLength={resetting ? 12 : undefined}
+                      maxLength={128}
+                      aria-describedby={resetting ? "password-hint" : undefined}
+                    />
+                    {resetting && <p id="password-hint" className="mt-1 text-xs text-muted-foreground">Minimal 12 karakter.</p>}
+                  </div>
+                  {resetting && (
+                    <div>
+                      <label htmlFor="confirm" className="mb-1.5 block text-sm font-medium">Ulangi kata sandi baru</label>
+                      <Input
+                        id="confirm"
+                        name="confirm"
+                        type="password"
+                        autoComplete="new-password"
+                        className="h-11"
+                        maxLength={128}
+                        required
+                      />
+                    </div>
+                  )}
+                  {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+                  <Button className="h-11 w-full" type="submit">
+                    {loading ? "Memproses…" : resetting ? "Atur ulang kata sandi" : "Masuk"}
+                  </Button>
+                </fieldset>
+              </form>
+              <div className="mt-4 text-center">
+                <button
+                  type="button"
+                  className="text-sm font-medium text-primary hover:underline disabled:opacity-50"
+                  onClick={() => showReset(!resetting)}
+                  disabled={loading}
+                >
+                  {resetting ? "Kembali ke halaman masuk" : "Lupa kata sandi?"}
+                </button>
+              </div>
+              {!resetting && (
+                <p className="mt-6 text-center text-sm text-muted-foreground">
+                  Belum punya akun?{" "}
+                  <Link href="/register" className="font-medium text-primary hover:underline">Daftar sekarang</Link>
+                </p>
+              )}
+            </>
+          )}
         </CardContent>
       </Card>
     </div>

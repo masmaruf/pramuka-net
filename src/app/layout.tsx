@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { AuthProvider } from "@/lib/auth-context";
 import { ArticleStoreProvider } from "@/lib/article-store";
-import { InteractionStoreProvider } from "@/lib/interaction-store";
-import { NotificationStoreProvider } from "@/lib/notification-store";
-import { ProgressProvider } from "@/lib/progress-store";
-import { MissionAwarder } from "@/components/missions/mission-awarder";
+import { ActivityProvider } from "@/lib/activity-context";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ThemeProvider } from "@/components/layout/theme-provider";
@@ -105,16 +102,11 @@ export default function RootLayout({
         <ThemeProvider>
           <AuthProvider>
             <ArticleStoreProvider>
-              <InteractionStoreProvider>
-                <ProgressProvider>
-                  <NotificationStoreProvider>
-                    <MissionAwarder />
-                    <Navbar />
-                    <main id="main-content" tabIndex={-1} className="min-w-0 flex-1">{children}</main>
-                    <Footer />
-                  </NotificationStoreProvider>
-                </ProgressProvider>
-              </InteractionStoreProvider>
+              <ActivityProvider>
+                <Navbar />
+                <main id="main-content" tabIndex={-1} className="min-w-0 flex-1">{children}</main>
+                <Footer />
+              </ActivityProvider>
             </ArticleStoreProvider>
           </AuthProvider>
         </ThemeProvider>

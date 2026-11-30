@@ -16,8 +16,8 @@ import { Badge } from "@/components/ui/badge";
 import { badges } from "@/lib/data";
 import { useAuth } from "@/lib/auth-context";
 import { useArticleStore } from "@/lib/article-store";
-import { getBadgeProgress, getLearningBadges } from "@/lib/gamification";
-import { useProgress } from "@/lib/progress-store";
+import { getBadgeProgress } from "@/lib/gamification";
+import { useActivity } from "@/lib/activity-context";
 import { missions, missionProgress } from "@/lib/missions";
 import { badgeIconMap } from "@/lib/icon-map";
 import { POINTS_PER_ARTICLE } from "@/lib/constants";
@@ -33,16 +33,12 @@ const missionIconMap: Record<string, typeof BookOpen> = {
 export default function BadgePage() {
   const { user } = useAuth();
   const { getAcceptedByAuthor, getAcceptedCategories } = useArticleStore();
-  const { getCompleted } = useProgress();
-  const completedSlugs = user ? getCompleted(user.id) : [];
-  const learningBadges = getLearningBadges(completedSlugs);
-  const earnedCount = user
-    ? new Set([...user.badges, ...learningBadges]).size
-    : 0;
+  const { completed: completedSlugs } = useActivity();
+  const earnedCount = user?.badges.length ?? 0;
 
   const acceptedArticles = user ? getAcceptedByAuthor(user.username) : [];
   const acceptedCategories = user ? getAcceptedCategories(user.username) : [];
-  const totalAccepted = acceptedArticles.length + (user?.articleCount || 0);
+  const totalAccepted = user?.articleCount ?? 0;
 
   const now = new Date();
   const monthlyCount = acceptedArticles.filter((a) => {
@@ -102,10 +98,7 @@ export default function BadgePage() {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {badges.map((badge) => {
             const Icon = badgeIconMap[badge.icon] || Award;
-            const earned =
-              !!user &&
-              (user.badges.includes(badge.id) ||
-                learningBadges.includes(badge.id));
+            const earned = user?.badges.includes(badge.id) ?? false;
             const progress = getBadgeProgress(
               badge.id,
               totalAccepted,

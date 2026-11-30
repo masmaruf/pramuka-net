@@ -1,14 +1,5 @@
 import type { Golongan } from "./types";
 
-export const STORAGE_KEYS = {
-  AUTH: "pramuka_auth",
-  USERS: "pramuka_users",
-  ARTICLES: "pramuka_articles",
-  INTERACTIONS: "pramuka_interactions",
-  NOTIFICATIONS: "pramuka_notifications",
-  PROGRESS: "pramuka_progress",
-} as const;
-
 export const POINTS_PER_ARTICLE = 50;
 
 export const GOLONGAN_LIST: { name: Golongan; age: string; desc: string }[] = [

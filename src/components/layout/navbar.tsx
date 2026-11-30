@@ -73,6 +73,8 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const { user, logout } = useAuth();
+  const [logoutError, setLogoutError] = useState("");
+  const [loggingOut, setLoggingOut] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
   const canModerate = user?.role === "admin" || user?.role === "moderator";
@@ -102,11 +104,19 @@ export function Navbar() {
     };
   }, [mobileOpen, accountOpen]);
 
-  function handleLogout() {
-    logout();
-    setAccountOpen(false);
-    setMobileOpen(false);
-    router.push("/");
+  async function handleLogout() {
+    setLogoutError("");
+    setLoggingOut(true);
+    try {
+      await logout();
+      setAccountOpen(false);
+      setMobileOpen(false);
+      router.push("/");
+    } catch (error) {
+      setLogoutError(error instanceof Error ? error.message : "Tidak bisa keluar dari akun.");
+    } finally {
+      setLoggingOut(false);
+    }
   }
 
   return (
@@ -152,7 +162,7 @@ export function Navbar() {
                       </AccountMenu.LinkItem>
                     ))}
                     <AccountMenu.Separator className="my-1 block border-t" />
-                    <AccountMenu.Item className={cn(accountItem, "text-destructive")} onClick={handleLogout}>
+                    <AccountMenu.Item disabled={loggingOut} className={cn(accountItem, "text-destructive")} onClick={handleLogout}>
                       <LogOut aria-hidden="true" className="size-4" />
                       Keluar
                     </AccountMenu.Item>
@@ -192,10 +202,11 @@ export function Navbar() {
                         {label}
                       </Link>
                     ))}
-                    <button type="button" className={cn(accountItem, "min-h-11 w-full text-destructive")} onClick={handleLogout}>
+                    <button type="button" disabled={loggingOut} className={cn(accountItem, "min-h-11 w-full text-destructive")} onClick={handleLogout}>
                       <LogOut aria-hidden="true" className="size-4" />
                       Keluar
                     </button>
+                    {logoutError && <p role="alert" className="px-3 text-sm text-destructive">{logoutError}</p>}
                   </div>
                 ) : (
                   <div className="mt-3 grid grid-cols-2 gap-2 border-t pt-4">
@@ -208,6 +219,7 @@ export function Navbar() {
           </Sheet>
         </div>
       </div>
+      {logoutError && !mobileOpen && <p role="alert" className="mx-auto max-w-7xl px-4 py-2 text-sm text-destructive">{logoutError}</p>}
     </header>
   );
 }

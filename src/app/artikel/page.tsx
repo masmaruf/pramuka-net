@@ -16,7 +16,7 @@ import { ArticleCard } from "@/components/article/article-card";
 import { articles as seedArticles, categories } from "@/lib/data";
 import { GOLONGAN_LIST } from "@/lib/constants";
 import type { ArticleKind, Golongan } from "@/lib/types";
-import { useArticleStore } from "@/lib/article-store";
+import { usePublicArticles } from "@/lib/article-store";
 
 const PAGE_SIZE = 6;
 
@@ -76,7 +76,7 @@ function FacetSelect<T extends string>({
 }
 
 export default function ArtikelPage() {
-  const { submittedArticles } = useArticleStore();
+  const { articles: communityArticles, isLoading: communityLoading, error: communityError, reload } = usePublicArticles();
 
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
@@ -122,13 +122,12 @@ export default function ArtikelPage() {
   }, []);
 
   const searchIndex = useMemo(() => {
-    const accepted = submittedArticles.filter((article) => article.status === "diterima");
-    return accepted.concat(seedArticles).map((article) => ({
+    return [...communityArticles, ...seedArticles].map((article) => ({
       article,
       publishedAt: Date.parse(article.publishedAt ?? article.createdAt),
       text: `${article.title} ${article.excerpt} ${article.tags.map((tag) => tag.name).join(" ")} ${article.content.replace(/<[^>]*>/g, " ")}`.toLowerCase(),
     }));
-  }, [submittedArticles]);
+  }, [communityArticles]);
 
   const { filtered, categoryCounts, golonganCounts, kindCounts } = useMemo(() => {
     const terms = query.toLowerCase().match(/\S+/g) ?? [];
@@ -232,6 +231,16 @@ export default function ArtikelPage() {
           Kumpulan pengetahuan dari kontributor Pramuka seluruh Indonesia
         </p>
       </div>
+
+      {communityLoading && (
+        <p role="status" className="mb-4 text-sm text-muted-foreground">Memuat artikel komunitas…</p>
+      )}
+      {communityError && (
+        <div role="alert" className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border p-3 text-sm">
+          <p>Artikel komunitas belum dapat dimuat. Katalog arsip tetap tersedia.</p>
+          <Button type="button" size="sm" variant="outline" onClick={reload}>Coba Lagi</Button>
+        </div>
+      )}
 
       <section aria-label="Cari dan filter konten" className="space-y-4 rounded-2xl border bg-card p-3 sm:p-4">
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-[minmax(0,1fr)_11rem_auto] sm:gap-3">
@@ -365,14 +374,14 @@ export default function ArtikelPage() {
             </div>
           )}
         </>
-      ) : (
+      ) : !communityLoading && !communityError ? (
         <div className="rounded-2xl border border-dashed bg-card px-4 py-12 text-center sm:py-16">
           <h2 className="text-lg font-semibold">Konten tidak ditemukan</h2>
           <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
             Coba kata kunci lain atau ubah filter untuk melihat lebih banyak konten.
           </p>
         </div>
-      )}
+      ) : null}
     </div>
   );
 }

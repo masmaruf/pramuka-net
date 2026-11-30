@@ -1,4 +1,4 @@
-import type { Article, Badge, Category, Golongan, SiteStats } from "./types";
+import type { Article, Badge, Category, Golongan } from "./types";
 
 export const categories: Category[] = [
   { id: "c1", name: "Sejarah & Budaya", slug: "sejarah-budaya" },
@@ -517,12 +517,6 @@ Dengan latihan rutin, mendirikan tenda dome bisa dilakukan dalam waktu kurang da
   },
 ];
 
-export const siteStats: SiteStats = {
-  totalMembers: 2847,
-  totalArticles: 156,
-  totalContributors: 43,
-};
-
 export function getArticleBySlug(slug: string): Article | undefined {
   return articles.find((a) => a.slug === slug);
 }
@@ -553,17 +547,6 @@ export interface LeaderboardEntry {
   articles: number;
   badges: string[];
 }
-
-export const leaderboardData: LeaderboardEntry[] = [
-  { rank: 1, name: "Siti Rahayu", username: "siti_pandu", points: 580, articles: 12, badges: ["b1", "b2", "b3"] },
-  { rank: 2, name: "Raka Nugraha", username: "raka_pramuka", points: 420, articles: 7, badges: ["b1", "b2"] },
-  { rank: 3, name: "Dimas Pratama", username: "dimas_scout", points: 310, articles: 5, badges: ["b1", "b3"] },
-  { rank: 4, name: "Putri Andini", username: "putri_pramuka", points: 250, articles: 4, badges: ["b1"] },
-  { rank: 5, name: "Ahmad Fajar", username: "fajar_pramuka", points: 200, articles: 3, badges: ["b1"] },
-  { rank: 6, name: "Dewi Lestari", username: "dewi_pandu", points: 150, articles: 2, badges: ["b1"] },
-  { rank: 7, name: "Budi Santoso", username: "budi_scout", points: 100, articles: 2, badges: [] },
-  { rank: 8, name: "Rina Wati", username: "rina_pramuka", points: 50, articles: 1, badges: [] },
-];
 
 export interface Program {
   slug: string;

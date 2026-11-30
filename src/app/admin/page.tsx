@@ -1,310 +1,282 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  Shield,
-  CheckCircle,
-  XCircle,
-  Clock,
-  Star,
-  FileText,
-  Users,
-  BarChart3,
-  Trash2,
-} from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { useAuth } from "@/lib/auth-context";
-import { useArticleStore } from "@/lib/article-store";
-import { siteStats } from "@/lib/data";
-import { calculateNewBadges, getPointsReward } from "@/lib/gamification";
-import { getInitials } from "@/lib/utils";
-import { useNotificationStore } from "@/lib/notification-store";
-import { POINTS_PER_ARTICLE } from "@/lib/constants";
-import { badges as allBadges, articles as seedArticles } from "@/lib/data";
+import { BarChart3, CheckCircle, Clock, Shield, Star, Trash2, XCircle } from "lucide-react";
 import { AnalyticsCharts } from "@/components/admin/analytics-charts";
+import { ArticleThumbnail } from "@/components/article/article-thumbnail";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { api, ApiError } from "@/lib/api-client";
+import { useArticleStore, useModerationArticles, type Submission } from "@/lib/article-store";
+import { articleHref } from "@/lib/article-url";
+import { useAuth } from "@/lib/auth-context";
+import type { ArticleStatus } from "@/lib/types";
+
+const statusGroups = [
+  { value: "menunggu", label: "Menunggu Review", icon: Clock, color: "text-yellow-600" },
+  { value: "diterima", label: "Diterima", icon: CheckCircle, color: "text-green-600" },
+  { value: "ditolak", label: "Ditolak", icon: XCircle, color: "text-red-500" },
+] as const;
+const pageSize = 20;
+
+type Decision = { status: "diterima" | "ditolak" } | { isEditorPick: boolean } | "delete";
 
 export default function AdminPage() {
-  const { user, isLoading, updateUser } = useAuth();
+  const { user, isLoading } = useAuth();
   const router = useRouter();
-  const { submittedArticles, updateStatus, toggleEditorPick, deleteArticle, getAcceptedByAuthor, getAcceptedCategories } = useArticleStore();
-  const { addNotification } = useNotificationStore();
+  const allowed = user?.role === "admin" || user?.role === "moderator";
 
   useEffect(() => {
-    if (!isLoading && (!user || (user.role !== "admin" && user.role !== "moderator"))) {
-      router.replace("/");
-    }
-  }, [user, isLoading, router]);
+    if (!isLoading && !allowed) router.replace("/");
+  }, [allowed, isLoading, router]);
 
-  if (isLoading || !user || (user.role !== "admin" && user.role !== "moderator")) {
-    return null;
+  if (isLoading || !user || !allowed) return null;
+  return <ModerationQueue key={user.id} moderatorId={user.id} />;
+}
+
+function ModerationQueue({ moderatorId }: { moderatorId: string }) {
+  const { refreshUser } = useAuth();
+  const { reloadOwn } = useArticleStore();
+  const { articles, isLoading, error, reload } = useModerationArticles(moderatorId);
+  const [status, setStatus] = useState<ArticleStatus>("menunggu");
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [visibleCount, setVisibleCount] = useState(pageSize);
+  const [notice, setNotice] = useState("");
+  const mounted = useRef(false);
+  const visible = articles.filter((article) => article.status === status);
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
+
+  function chooseStatus(value: ArticleStatus) {
+    setStatus(value);
+    setExpandedId(null);
+    setVisibleCount(pageSize);
   }
 
-  const pending = submittedArticles.filter((a) => a.status === "menunggu");
-  const accepted = submittedArticles.filter((a) => a.status === "diterima");
-  const rejected = submittedArticles.filter((a) => a.status === "ditolak");
+  function refreshQueue() {
+    setExpandedId(null);
+    setNotice("");
+    reload();
+  }
 
-  const stats = [
-    { label: "Menunggu Review", value: pending.length, icon: Clock, color: "text-yellow-600" },
-    { label: "Diterima", value: accepted.length, icon: CheckCircle, color: "text-green-600" },
-    { label: "Ditolak", value: rejected.length, icon: XCircle, color: "text-red-500" },
-    { label: "Total Anggota", value: siteStats.totalMembers.toLocaleString("id-ID"), icon: Users, color: "text-primary" },
-  ];
-
-  function handleAccept(articleId: string) {
-    updateStatus(articleId, "diterima", (article) => {
-      if (!user) return;
-      const authorAccepted = [...getAcceptedByAuthor(article.author.username), article];
-      const authorCats = [...new Set([...getAcceptedCategories(article.author.username), article.category.id])];
-      const fakeAuthorUser = {
-        ...user,
-        id: article.author.id,
-        username: article.author.username,
-        points: 0,
-        articleCount: authorAccepted.length,
-        badges: [] as string[],
-      };
-      const newBadges = calculateNewBadges(fakeAuthorUser, authorAccepted, authorCats);
-      if (user.username === article.author.username) {
-        updateUser({
-          points: user.points + getPointsReward(),
-          articleCount: user.articleCount + 1,
-          badges: [...new Set([...user.badges, ...newBadges])],
+  function decisionDone(article: Submission, decision: Decision) {
+    if (!mounted.current) return;
+    setExpandedId(null);
+    setNotice(
+      decision === "delete" ? "Artikel dihapus." :
+      !("status" in decision) ? "Pilihan editor diperbarui." :
+      decision.status === "ditolak" && article.status === "diterima" ? "Artikel ditarik dari publikasi." :
+      `Artikel ${decision.status}.`,
+    );
+    reload();
+    if (article.author.id === moderatorId) {
+      reloadOwn();
+      if (decision !== "delete" && "status" in decision && (decision.status === "diterima" || article.status === "diterima")) {
+        refreshUser().catch(() => {
+          setNotice("Keputusan tersimpan. Muat ulang halaman untuk memperbarui statistik akunmu.");
         });
       }
-      addNotification({
-        type: "article_accepted",
-        title: "Artikel Diterima!",
-        message: `"${article.title}" telah diterima dan diterbitkan.`,
-      });
-      addNotification({
-        type: "points_earned",
-        title: `+${POINTS_PER_ARTICLE} Poin`,
-        message: `Kamu mendapat ${POINTS_PER_ARTICLE} poin dari artikel "${article.title}".`,
-      });
-      for (const badgeId of newBadges) {
-        const badge = allBadges.find((b) => b.id === badgeId);
-        if (badge) {
-          addNotification({
-            type: "badge_earned",
-            title: `Badge Baru: ${badge.name}!`,
-            message: badge.description,
-          });
-        }
-      }
-    });
-  }
-
-  function handleReject(articleId: string) {
-    const article = submittedArticles.find((a) => a.id === articleId);
-    updateStatus(articleId, "ditolak");
-    if (article) {
-      addNotification({
-        type: "article_rejected",
-        title: "Artikel Ditolak",
-        message: `"${article.title}" tidak memenuhi kriteria. Silakan revisi dan kirim ulang.`,
-      });
     }
   }
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-8 flex items-center gap-3">
-        <Shield className="h-8 w-8 text-primary" />
+        <Shield aria-hidden="true" className="h-8 w-8 text-primary" />
         <div>
-          <h1 className="text-3xl font-bold">Panel Admin</h1>
-          <p className="text-muted-foreground">Dashboard Moderasi Artikel</p>
+          <h1 className="text-3xl font-bold">Panel Moderasi</h1>
+          <p className="text-muted-foreground">Tinjau dan kelola kiriman komunitas sebelum dipublikasikan.</p>
         </div>
       </div>
-
-      {/* Stats */}
-      <div className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {stats.map((s) => (
-          <Card key={s.label}>
-            <CardContent className="flex items-center gap-3 p-4">
-              <s.icon className={`h-8 w-8 ${s.color}`} />
-              <div>
-                <p className="text-2xl font-bold">{s.value}</p>
-                <p className="text-xs text-muted-foreground">{s.label}</p>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-
-      {/* Pending Articles */}
-      <section className="mb-10">
-        <div className="mb-4 flex items-center gap-2">
-          <Clock className="h-5 w-5 text-yellow-600" />
-          <h2 className="text-xl font-bold">Menunggu Review ({pending.length})</h2>
+      {notice && <p role="status" className="mb-4 rounded-md bg-muted p-3 text-sm">{notice}</p>}
+      {isLoading && <p role="status">Memuat artikel moderasi…</p>}
+      {error && (
+        <div role="alert" className="space-y-2 text-destructive">
+          <p>{error}</p>
+          <Button variant="outline" onClick={refreshQueue}>Coba Lagi</Button>
         </div>
-
-        {pending.length === 0 ? (
-          <Card>
-            <CardContent className="p-8 text-center">
-              <CheckCircle className="mx-auto mb-3 h-10 w-10 text-muted-foreground" />
-              <p className="text-muted-foreground">
-                Semua artikel sudah dimoderasi
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Tidak ada artikel yang menunggu review
-              </p>
-            </CardContent>
-          </Card>
-        ) : (
-          <div className="space-y-4">
-            {pending.map((article) => (
+      )}
+      {!isLoading && !error && (
+        <>
+          <div className="mb-8 flex flex-wrap items-center gap-3" aria-label="Filter status moderasi">
+            {statusGroups.map(({ value, label, icon: Icon, color }) => (
+              <Button
+                key={value}
+                type="button"
+                variant={status === value ? "default" : "outline"}
+                aria-pressed={status === value}
+                onClick={() => chooseStatus(value)}
+              >
+                <Icon aria-hidden="true" className={status === value ? undefined : color} />
+                {label} ({articles.filter((article) => article.status === value).length})
+              </Button>
+            ))}
+            <Button type="button" variant="ghost" onClick={refreshQueue}>Muat Ulang</Button>
+          </div>
+          <section aria-label="Daftar artikel moderasi" className="space-y-4">
+            {visible.length === 0 && (
+              <p className="rounded-lg border p-6 text-center text-muted-foreground">Tidak ada artikel dengan status ini.</p>
+            )}
+            {visible.slice(0, visibleCount).map((article) => (
               <Card key={article.id}>
                 <CardContent className="p-5">
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                    <div className="flex-1">
-                      <div className="mb-2 flex flex-wrap items-center gap-2">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div className="min-w-0 flex-1 space-y-2">
+                      <div className="flex flex-wrap gap-2">
                         <Badge variant="secondary">{article.category.name}</Badge>
-                        <Badge variant="outline" className="text-yellow-600 border-yellow-300">
-                          Menunggu
-                        </Badge>
+                        <Badge variant="outline">{article.kind === "berita" ? "Berita" : "Materi"}</Badge>
+                        {article.isEditorPick && <Badge>Editor Pick</Badge>}
                       </div>
-                      <h3 className="text-lg font-semibold">{article.title}</h3>
-                      <p className="mt-1 text-sm text-muted-foreground line-clamp-2">
-                        {article.excerpt}
+                      <h2 className="break-words text-lg font-semibold">{article.title}</h2>
+                      <p className="break-words text-sm text-muted-foreground">{article.excerpt}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {article.author.name} (@{article.author.username}) · {new Date(article.createdAt).toLocaleDateString("id-ID")} · {article.wordCount} kata
                       </p>
-                      <div className="mt-3 flex items-center gap-3 text-xs text-muted-foreground">
-                        <div className="flex items-center gap-1.5">
-                          <Avatar className="h-5 w-5">
-                            <AvatarFallback className="text-[8px]">
-                              {getInitials(article.author.name)}
-                            </AvatarFallback>
-                          </Avatar>
-                          {article.author.name}
-                        </div>
-                        <span>{article.createdAt}</span>
-                        <span>{article.content.split(/\s+/).length} kata</span>
-                      </div>
                     </div>
-                    <div className="flex gap-2 sm:flex-col">
-                      <Button
-                        size="sm"
-                        className="gap-1"
-                        onClick={() => handleAccept(article.id)}
-                      >
-                        <CheckCircle className="h-4 w-4" />
-                        Terima
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="destructive"
-                        className="gap-1"
-                        onClick={() => handleReject(article.id)}
-                      >
-                        <XCircle className="h-4 w-4" />
-                        Tolak
-                      </Button>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        )}
-      </section>
-
-      {/* Accepted Articles */}
-      {accepted.length > 0 && (
-        <section className="mb-10">
-          <div className="mb-4 flex items-center gap-2">
-            <CheckCircle className="h-5 w-5 text-green-600" />
-            <h2 className="text-xl font-bold">Diterima ({accepted.length})</h2>
-          </div>
-          <div className="space-y-3">
-            {accepted.map((article) => (
-              <Card key={article.id}>
-                <CardContent className="flex items-center justify-between p-4">
-                  <div className="flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-medium">{article.title}</h3>
-                      <Badge variant="secondary" className="text-xs">{article.category.name}</Badge>
-                      {article.isEditorPick && (
-                        <Badge className="gap-1 bg-accent text-accent-foreground text-xs">
-                          <Star className="h-3 w-3" />
-                          Editor Pick
-                        </Badge>
-                      )}
-                    </div>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {article.author.name} · {article.createdAt}
-                    </p>
-                  </div>
-                  <Button
-                    size="sm"
-                    variant={article.isEditorPick ? "default" : "outline"}
-                    className="gap-1"
-                    onClick={() => toggleEditorPick(article.id)}
-                  >
-                    <Star className="h-4 w-4" />
-                    {article.isEditorPick ? "Editor Pick" : "Jadikan Pick"}
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Rejected Articles */}
-      {rejected.length > 0 && (
-        <section>
-          <div className="mb-4 flex items-center gap-2">
-            <XCircle className="h-5 w-5 text-red-500" />
-            <h2 className="text-xl font-bold">Ditolak ({rejected.length})</h2>
-          </div>
-          <div className="space-y-3">
-            {rejected.map((article) => (
-              <Card key={article.id} className="opacity-60">
-                <CardContent className="flex items-center justify-between p-4">
-                  <div>
-                    <h3 className="font-medium">{article.title}</h3>
-                    <p className="text-xs text-muted-foreground">
-                      {article.author.name} · {article.createdAt}
-                    </p>
-                  </div>
-                  <div className="flex gap-2">
                     <Button
-                      size="sm"
+                      type="button"
                       variant="outline"
-                      className="gap-1"
-                      onClick={() => handleAccept(article.id)}
+                      aria-expanded={expandedId === article.id}
+                      aria-controls={`review-${article.id}`}
+                      onClick={() => setExpandedId((selected) => selected === article.id ? null : article.id)}
                     >
-                      <CheckCircle className="h-4 w-4" />
-                      Terima Ulang
+                      {expandedId === article.id ? "Tutup Tinjauan" : "Lihat Artikel"}
                     </Button>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="gap-1 text-destructive"
-                      onClick={() => deleteArticle(article.id)}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
+                  </div>
+                  <div id={`review-${article.id}`} hidden={expandedId !== article.id}>
+                    {expandedId === article.id && (
+                      <ReviewArticle
+                        key={`${article.id}:${article.version}`}
+                        id={article.id}
+                        onChanged={decisionDone}
+                        onReload={refreshQueue}
+                      />
+                    )}
                   </div>
                 </CardContent>
               </Card>
             ))}
-          </div>
-        </section>
+            {visibleCount < visible.length && (
+              <Button variant="outline" onClick={() => setVisibleCount((count) => count + pageSize)}>
+                Tampilkan Artikel Lainnya
+              </Button>
+            )}
+          </section>
+          {articles.length > 0 && (
+            <section className="mt-10 border-t pt-8">
+              <h2 className="mb-6 flex items-center gap-2 text-xl font-bold">
+                <BarChart3 aria-hidden="true" className="text-primary" /> Analitik Kiriman Komunitas
+              </h2>
+              <AnalyticsCharts articles={articles} />
+            </section>
+          )}
+        </>
       )}
-      {/* Analytics */}
-      <Separator className="my-10" />
-      <section>
-        <div className="mb-6 flex items-center gap-2">
-          <BarChart3 className="h-5 w-5 text-primary" />
-          <h2 className="text-xl font-bold">Analitik</h2>
+    </div>
+  );
+}
+
+function ReviewArticle({
+  id, onChanged, onReload,
+}: {
+  id: string;
+  onChanged: (article: Submission, decision: Decision) => void;
+  onReload: () => void;
+}) {
+  const [article, setArticle] = useState<Submission | null>(null);
+  const [error, setError] = useState("");
+  const [stale, setStale] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const inFlight = useRef(false);
+  const path = `/api/articles/moderation/${encodeURIComponent(id)}`;
+
+  useEffect(() => {
+    const controller = new AbortController();
+    api<{ article: Submission }>(path, { signal: controller.signal }).then(({ article }) => {
+      if (!controller.signal.aborted) setArticle(article);
+    }, (error: Error) => {
+      if (!controller.signal.aborted) setError(error.message);
+    });
+    return () => controller.abort();
+  }, [path]);
+
+  async function apply(decision: Decision) {
+    if (!article || stale || inFlight.current) return;
+    if (decision === "delete" && !window.confirm("Hapus kiriman ini secara permanen dari situs?")) return;
+    if (decision !== "delete" && "status" in decision && decision.status === "ditolak" &&
+      article.status === "diterima" && !window.confirm("Tarik artikel ini dari publikasi?")) return;
+    inFlight.current = true;
+    setBusy(true);
+    setError("");
+    try {
+      await api(path, {
+        method: decision === "delete" ? "DELETE" : "PATCH",
+        data: { version: article.version, ...(decision === "delete" ? {} : decision) },
+      });
+      onChanged(article, decision);
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Keputusan belum tersimpan.");
+      setStale(error instanceof ApiError && (error.status === 404 || error.status === 409));
+    } finally {
+      inFlight.current = false;
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="mt-4 space-y-4 border-t pt-4">
+      {error && (
+        <div role="alert" className="space-y-2 text-sm text-destructive">
+          <p>{error}</p>
+          {(!article || stale) && <Button variant="outline" onClick={onReload}>Muat Ulang Daftar</Button>}
         </div>
-        <AnalyticsCharts articles={[...submittedArticles, ...seedArticles]} />
-      </section>
+      )}
+      {!article && !error && <p role="status">Memuat isi artikel…</p>}
+      {article && (
+        <>
+          <h3 className="break-words font-semibold">{article.title}</h3>
+          <p className="break-words text-sm text-muted-foreground">{article.excerpt}</p>
+          {article.thumbnailUrl && <ArticleThumbnail src={article.thumbnailUrl} className="max-w-lg rounded-lg" />}
+          <div className="max-h-[60vh] overflow-auto whitespace-pre-wrap break-words rounded-lg bg-muted/50 p-4 text-sm">
+            {article.content}
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {article.status !== "diterima" && (
+              <Button disabled={busy || stale} onClick={() => apply({ status: "diterima" })}>
+                <CheckCircle aria-hidden="true" /> {article.status === "ditolak" ? "Terima Ulang" : "Terima & Terbitkan"}
+              </Button>
+            )}
+            {article.status === "menunggu" && (
+              <Button variant="destructive" disabled={busy || stale} onClick={() => apply({ status: "ditolak" })}>
+                <XCircle aria-hidden="true" /> Tolak
+              </Button>
+            )}
+            {article.status === "ditolak" && (
+              <Button variant="destructive" disabled={busy || stale} onClick={() => apply("delete")}>
+                <Trash2 aria-hidden="true" /> Hapus Kiriman
+              </Button>
+            )}
+            {article.status === "diterima" && (
+              <>
+                <Link href={articleHref(article)} className="mr-2 text-sm text-primary underline">Buka Artikel Publik</Link>
+                <Button variant="outline" disabled={busy || stale} onClick={() => apply({ isEditorPick: !article.isEditorPick })}>
+                  <Star aria-hidden="true" /> {article.isEditorPick ? "Hapus Editor Pick" : "Jadikan Editor Pick"}
+                </Button>
+                <Button variant="destructive" disabled={busy || stale} onClick={() => apply({ status: "ditolak" })}>
+                  <XCircle aria-hidden="true" /> Tarik dari Publikasi
+                </Button>
+              </>
+            )}
+            {busy && <p role="status" className="text-sm text-muted-foreground">Menyimpan keputusan…</p>}
+          </div>
+        </>
+      )}
     </div>
   );
 }

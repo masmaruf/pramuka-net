@@ -6,186 +6,127 @@ import {
   useState,
   useEffect,
   useCallback,
+  useRef,
   type ReactNode,
 } from "react";
+import { api } from "./api-client";
 import type { Golongan, User } from "./types";
-import { STORAGE_KEYS } from "./constants";
 
 interface AuthState {
   user: User | null;
   isLoading: boolean;
-}
-
-interface AuthContextValue extends AuthState {
-  login: (email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
-  register: (data: RegisterData) => Promise<{ ok: boolean; error?: string }>;
-  logout: () => void;
-  updateUser: (updates: Partial<User>) => void;
+  error: string | null;
 }
 
 interface RegisterData {
   name: string;
-  email: string;
   username: string;
   password: string;
-  golongan?: Golongan;
+  inviteCode: string;
+  golongan: Golongan;
   gudep?: string;
 }
 
-const demoUsers: (User & { password: string })[] = [
-  {
-    id: "u1",
-    name: "Raka Nugraha",
-    email: "raka@pramuka.net",
-    username: "raka_pramuka",
-    role: "contributor",
-    points: 420,
-    articleCount: 7,
-    badges: ["b1", "b2"],
-    joinDate: "2024-01-15",
-    password: "password123",
-  },
-  {
-    id: "u-admin",
-    name: "Admin Pramuka",
-    email: "admin@pramuka.net",
-    username: "admin",
-    role: "admin",
-    points: 0,
-    articleCount: 0,
-    badges: [],
-    joinDate: "2024-01-01",
-    password: "admin123",
-  },
-];
+type ProfileUpdates = Partial<Pick<User, "name" | "gudep" | "bio">> & { golongan?: Golongan | "" };
+
+interface AuthContextValue extends AuthState {
+  login: (username: string, password: string) => Promise<void>;
+  register: (data: RegisterData) => Promise<string>;
+  resetPassword: (username: string, recoveryCode: string, password: string) => Promise<string>;
+  logout: () => Promise<void>;
+  updateUser: (updates: ProfileUpdates) => Promise<User>;
+  refreshUser: () => Promise<User | null>;
+}
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<AuthState>({ user: null, isLoading: true });
+  const [state, setState] = useState<AuthState>({ user: null, isLoading: true, error: null });
+  const userVersion = useRef(0);
+  const refreshId = useRef(0);
+
+  const setUser = useCallback((user: User | null) => {
+    userVersion.current++;
+    setState({ user, isLoading: false, error: null });
+  }, []);
+
+  const loadSession = useCallback(async (signal?: AbortSignal) => {
+    const version = userVersion.current;
+    const id = ++refreshId.current;
+    const isCurrent = () => !signal?.aborted && version === userVersion.current && id === refreshId.current;
+
+    try {
+      const { user } = await api<{ user: User | null }>("/api/auth/session", { signal });
+      if (isCurrent()) setState({ user, isLoading: false, error: null });
+      return user;
+    } catch (error) {
+      if (isCurrent()) {
+        const message = error instanceof Error ? error.message : "Sesi akun tidak dapat dimuat";
+        setState((prev) => ({ ...prev, isLoading: false, error: message }));
+      }
+      throw error;
+    }
+  }, []);
 
   useEffect(() => {
     try {
-      const stored = localStorage.getItem(STORAGE_KEYS.AUTH);
-      if (stored) {
-        setState({ user: JSON.parse(stored), isLoading: false });
-      } else {
-        setState({ user: null, isLoading: false });
-      }
+      // Remove credentials left by the old browser-only demo. They are never sent to the API.
+      localStorage.removeItem("pramuka_auth");
+      localStorage.removeItem("pramuka_users");
     } catch {
-      setState({ user: null, isLoading: false });
+      // Storage can be unavailable; the server session still works.
     }
-  }, []);
-
-  const persist = useCallback((user: User | null) => {
-    if (user) {
-      localStorage.setItem(STORAGE_KEYS.AUTH, JSON.stringify(user));
-    } else {
-      localStorage.removeItem(STORAGE_KEYS.AUTH);
-    }
-    setState({ user, isLoading: false });
-  }, []);
-
-  const login = useCallback(
-    async (email: string, password: string) => {
-      const found = demoUsers.find(
-        (u) => u.email === email && u.password === password
-      );
-      if (found) {
-        const { password: _, ...user } = found;
-        persist(user);
-        return { ok: true };
-      }
-
-      const stored = localStorage.getItem(STORAGE_KEYS.USERS);
-      if (stored) {
-        const users: (User & { password: string })[] = JSON.parse(stored);
-        const match = users.find(
-          (u) => u.email === email && u.password === password
-        );
-        if (match) {
-          const { password: _, ...user } = match;
-          persist(user);
-          return { ok: true };
-        }
-      }
-
-      return { ok: false, error: "Email atau kata sandi salah" };
-    },
-    [persist]
-  );
-
-  const register = useCallback(
-    async (data: RegisterData) => {
-      const allDemo = demoUsers.map((u) => u.email);
-      const stored = localStorage.getItem(STORAGE_KEYS.USERS);
-      const existing: (User & { password: string })[] = stored
-        ? JSON.parse(stored)
-        : [];
-
-      if (
-        allDemo.includes(data.email) ||
-        existing.some((u) => u.email === data.email)
-      ) {
-        return { ok: false, error: "Email sudah terdaftar" };
-      }
-      if (existing.some((u) => u.username === data.username)) {
-        return { ok: false, error: "Username sudah digunakan" };
-      }
-
-      const newUser: User & { password: string } = {
-        id: `u-${Date.now()}`,
-        name: data.name,
-        email: data.email,
-        username: data.username,
-        golongan: data.golongan,
-        gudep: data.gudep,
-        role: "member",
-        points: 0,
-        articleCount: 0,
-        badges: [],
-        joinDate: new Date().toISOString().slice(0, 10),
-        password: data.password,
-      };
-
-      existing.push(newUser);
-      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(existing));
-
-      const { password: _, ...user } = newUser;
-      persist(user);
-      return { ok: true };
-    },
-    [persist]
-  );
-
-  // Fungsional (aman dari stale closure saat beberapa misi selesai sekaligus)
-  // dan ikut menyinkronkan data pengguna terdaftar di pramuka_users.
-  const updateUser = useCallback((updates: Partial<User>) => {
-    setState((prev) => {
-      if (!prev.user) return prev;
-      const updated = { ...prev.user, ...updates };
-      try {
-        localStorage.setItem(STORAGE_KEYS.AUTH, JSON.stringify(updated));
-        const stored = localStorage.getItem(STORAGE_KEYS.USERS);
-        if (stored) {
-          const users: (User & { password: string })[] = JSON.parse(stored);
-          const idx = users.findIndex((u) => u.id === updated.id);
-          if (idx >= 0) {
-            users[idx] = { ...users[idx], ...updates };
-            localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
-          }
-        }
-      } catch {}
-      return { user: updated, isLoading: false };
+    const controller = new AbortController();
+    // Schedule the fetch after effect setup so a discarded Strict Mode mount does not start it.
+    void Promise.resolve().then(() => {
+      if (!controller.signal.aborted) return loadSession(controller.signal);
+    }).catch(() => {
+      // The context exposes session errors to guards.
     });
+    return () => controller.abort();
+  }, [loadSession]);
+
+  const refreshUser = useCallback(() => loadSession(), [loadSession]);
+
+  const login = useCallback(async (username: string, password: string) => {
+    const { user } = await api<{ user: User }>("/api/auth/login", {
+      method: "POST",
+      data: { username, password },
+    });
+    setUser(user);
+  }, [setUser]);
+
+  const register = useCallback(async (data: RegisterData) => {
+    const { user, recoveryCode } = await api<{ user: User; recoveryCode: string }>("/api/auth/register", {
+      method: "POST",
+      data,
+    });
+    setUser(user);
+    return recoveryCode;
+  }, [setUser]);
+
+  const resetPassword = useCallback(async (username: string, recoveryCode: string, password: string) => {
+    const result = await api<{ recoveryCode: string }>("/api/auth/reset-password", {
+      method: "POST",
+      data: { username, recoveryCode, password },
+    });
+    return result.recoveryCode;
   }, []);
 
-  const logout = useCallback(() => {
-    persist(null);
-  }, [persist]);
+  const updateUser = useCallback(async (data: ProfileUpdates) => {
+    const version = userVersion.current;
+    const { user } = await api<{ user: User }>("/api/auth/profile", { method: "PATCH", data });
+    if (userVersion.current === version) setUser(user);
+    return user;
+  }, [setUser]);
+
+  const logout = useCallback(async () => {
+    await api<{ ok: true }>("/api/auth/logout", { method: "POST" });
+    setUser(null);
+  }, [setUser]);
 
   return (
-    <AuthContext.Provider value={{ ...state, login, register, logout, updateUser }}>
+    <AuthContext.Provider value={{ ...state, login, register, resetPassword, logout, updateUser, refreshUser }}>
       {children}
     </AuthContext.Provider>
   );

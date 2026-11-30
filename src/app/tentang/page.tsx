@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Users, BookOpen, UserCheck, Award } from "lucide-react";
+import { Users, BookOpen, Award } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { siteStats } from "@/lib/data";
+import { categories, getMateri } from "@/lib/data";
+import { GOLONGAN_LIST } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Tentang Kami",
@@ -78,25 +79,25 @@ export default function TentangPage() {
             <Card>
               <CardContent className="p-5 text-center">
                 <p className="text-3xl font-bold text-primary">
-                  {siteStats.totalMembers.toLocaleString("id-ID")}
+                  {getMateri().length}
                 </p>
-                <p className="mt-1 text-sm">Anggota Terdaftar</p>
+                <p className="mt-1 text-sm">Materi Dasar</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-5 text-center">
                 <p className="text-3xl font-bold text-primary">
-                  {siteStats.totalArticles}
+                  {categories.length}
                 </p>
-                <p className="mt-1 text-sm">Artikel Tayang</p>
+                <p className="mt-1 text-sm">Kategori Materi</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-5 text-center">
                 <p className="text-3xl font-bold text-primary">
-                  {siteStats.totalContributors}
+                  {GOLONGAN_LIST.length}
                 </p>
-                <p className="mt-1 text-sm">Kontributor Aktif</p>
+                <p className="mt-1 text-sm">Golongan Pramuka</p>
               </CardContent>
             </Card>
           </div>

@@ -31,9 +31,9 @@ export default function SyaratPage() {
           </h2>
           <ul className="ml-6 list-disc space-y-2">
             <li>Anda bertanggung jawab atas keamanan akun Anda</li>
-            <li>Informasi yang diberikan saat pendaftaran harus akurat</li>
-            <li>Satu orang hanya boleh memiliki satu akun</li>
-            <li>Usia minimum untuk mendaftar adalah 10 tahun</li>
+            <li>Gunakan nama tampilan yang aman untuk dipublikasikan. Jangan cantumkan data pribadi dalam komentar, nama pengguna, atau artikel.</li>
+            <li>Pendaftaran dilakukan dengan undangan setelah verifikasi kelayakan oleh pengelola. Untuk pengguna anak, pengelola harus memperoleh persetujuan orang tua atau wali sebelum mengeluarkan undangan.</li>
+            <li>Materi publik tetap dapat dibaca tanpa akun.</li>
           </ul>
         </section>
 
