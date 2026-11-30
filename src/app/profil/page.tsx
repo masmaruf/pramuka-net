@@ -29,10 +29,10 @@ import { badges as allBadges, articles as seedArticles, getArticleBySlug } from 
 import { getBadgeProgress } from "@/lib/gamification";
 import { useActivity } from "@/lib/activity-context";
 import { articleHref } from "@/lib/article-url";
-import { GOLONGAN_LIST } from "@/lib/constants";
-import type { Golongan } from "@/lib/types";
+import { KategoriAnggotaOptions } from "@/components/account/kategori-anggota-options";
+import { GOLONGAN_LIST, ROLE_LABELS } from "@/lib/constants";
+import type { KategoriAnggota } from "@/lib/types";
 import { badgeIconMap } from "@/lib/icon-map";
-import { ROLE_LABELS } from "@/lib/constants";
 import { getInitials } from "@/lib/utils";
 
 export default function ProfilPage() {
@@ -101,7 +101,7 @@ export default function ProfilPage() {
     void perform(async () => {
       await updateUser({
         name: editForm.name.trim(),
-        golongan: editForm.golongan as Golongan | "",
+        golongan: editForm.golongan as KategoriAnggota | "",
         gudep: editForm.gudep.trim(),
         bio: editForm.bio.trim(),
       });
@@ -205,7 +205,7 @@ export default function ProfilPage() {
               </div>
               <div>
                 <label htmlFor="edit-golongan" className="mb-1.5 block text-sm font-medium">
-                  Golongan
+                  Golongan atau kategori
                 </label>
                 <select
                   id="edit-golongan"
@@ -213,12 +213,8 @@ export default function ProfilPage() {
                   onChange={(e) => setEditForm({ ...editForm, golongan: e.target.value })}
                   className="w-full rounded-md border bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <option value="">Pilih golongan</option>
-                  {GOLONGAN_LIST.map((g) => (
-                    <option key={g.name} value={g.name}>
-                      {g.name} · {g.age}
-                    </option>
-                  ))}
+                  <option value="">Belum dipilih</option>
+                  <KategoriAnggotaOptions />
                 </select>
               </div>
               <div>

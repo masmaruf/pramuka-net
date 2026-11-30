@@ -7,8 +7,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/lib/auth-context";
-import { GOLONGAN_LIST } from "@/lib/constants";
-import type { Golongan } from "@/lib/types";
+import { KategoriAnggotaOptions } from "@/components/account/kategori-anggota-options";
+import type { KategoriAnggota } from "@/lib/types";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -40,7 +40,7 @@ export default function RegisterPage() {
         username: String(form.get("username") ?? ""),
         password,
         inviteCode: String(form.get("inviteCode") ?? ""),
-        golongan: form.get("golongan") as Golongan,
+        golongan: form.get("golongan") as KategoriAnggota,
         gudep: String(form.get("gudep") ?? ""),
       }));
     } catch (error) {
@@ -119,7 +119,7 @@ export default function RegisterPage() {
                     <p id="invite-hint" className="mt-1 text-xs text-muted-foreground">Gunakan kode dan nama pengguna yang diberikan pengelola. Kode hanya berlaku sekali.</p>
                   </div>
                   <div>
-                    <label htmlFor="golongan" className="mb-1.5 block text-sm font-medium">Golongan</label>
+                    <label htmlFor="golongan" className="mb-1.5 block text-sm font-medium">Golongan atau kategori</label>
                     <select
                       id="golongan"
                       name="golongan"
@@ -127,13 +127,11 @@ export default function RegisterPage() {
                       defaultValue=""
                       className="min-h-11 w-full rounded-lg border bg-background px-3 py-2 text-base ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
-                      <option value="" disabled>Pilih golonganmu</option>
-                      {GOLONGAN_LIST.map((g) => (
-                        <option key={g.name} value={g.name}>{g.name} · {g.age}</option>
-                      ))}
+                      <option value="" disabled>Pilih golongan atau kategori</option>
+                      <KategoriAnggotaOptions />
                     </select>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      Golongan menentukan jalur belajar dan misi yang kamu terima.
+                      Jika kamu bukan peserta didik, pilih Pembina, Pelatih, Anggota Dewasa, atau Umum.
                     </p>
                   </div>
                   <div>

@@ -1,13 +1,15 @@
 import { scrypt, timingSafeEqual } from 'node:crypto';
 import { articles } from '../../../src/lib/data';
+import { GOLONGAN_LIST, KATEGORI_TAMBAHAN } from '../../../src/lib/constants';
 import { body, endpoint, fail, json, requiredString } from '../../_shared/http.js';
 import { getSession, issueSession, requireSession, revokeSession } from '../../_shared/session.js';
 import { accountStats } from '../../_shared/stats.js';
 
 const encoder = new TextEncoder();
-const golonganValues = new Set(['Siaga', 'Penggalang', 'Penegak', 'Pandega']);
+const golonganValues = new Set(GOLONGAN_LIST.map(({ name }) => name));
+const kategoriValues = new Set(KATEGORI_TAMBAHAN);
 const credentialsError = 'Informasi akun tidak cocok';
-const userColumns = 'id, username, name, role, golongan, gudep, bio, created_at';
+const userColumns = 'id, username, name, role, COALESCE(golongan, kategori_lain) AS golongan, gudep, bio, created_at';
 const reservedUsernames = new Set(['admin', 'administrator', 'moderator', 'pramuka', 'pramukanet', ...articles.map(({ author }) => author.username.toLowerCase())]);
 const emptyHash = '0'.repeat(64);
 const emptySalt = '0'.repeat(32);
@@ -110,10 +112,11 @@ function optionalText(value, max, label) {
   return requiredString(value, 0, max, label) || null;
 }
 
-function optionalGolongan(value) {
-  if (value == null || value === '') return null;
-  if (!golonganValues.has(value)) fail(400, 'Golongan tidak valid');
-  return value;
+function splitKategori(value) {
+  if (value == null || value === '') return [null, null];
+  if (golonganValues.has(value)) return [value, null];
+  if (kategoriValues.has(value)) return [null, value];
+  fail(400, 'Golongan atau kategori tidak valid');
 }
 
 async function serializeUser(db, user) {
@@ -157,8 +160,8 @@ async function register(db, request) {
   if (reservedUsernames.has(username)) fail(409, 'Username sudah digunakan');
   const name = requiredString(data.name, 3, 80, 'Nama');
   const password = newPassword(data.password);
-  const golongan = optionalGolongan(data.golongan);
-  if (!golongan) fail(400, 'Pilih golonganmu');
+  const [golongan, kategori] = splitKategori(data.golongan);
+  if (!golongan && !kategori) fail(400, 'Pilih golongan atau kategori');
   const gudep = optionalText(data.gudep, 100, 'Gudep');
   const inviteCode = typeof data.inviteCode === 'string' ? data.inviteCode.trim().toLowerCase() : '';
   const inviteError = 'Kode undangan tidak valid atau sudah digunakan';
@@ -171,10 +174,10 @@ async function register(db, request) {
   const id = crypto.randomUUID();
   const [inserted] = await db.batch([
     db.prepare(`
-      INSERT INTO users (id, username, name, golongan, gudep, password_salt, password_hash, recovery_code_hash, created_at)
-      SELECT ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE EXISTS (${validInvite})
+      INSERT INTO users (id, username, name, golongan, kategori_lain, gudep, password_salt, password_hash, recovery_code_hash, created_at)
+      SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE EXISTS (${validInvite})
       ON CONFLICT(username) DO NOTHING RETURNING ${userColumns}
-    `).bind(id, username, name, golongan, gudep, salt, passwordHash, recoveryHash, new Date().toISOString(), inviteHash, username),
+    `).bind(id, username, name, golongan, kategori, gudep, salt, passwordHash, recoveryHash, new Date().toISOString(), inviteHash, username),
     db.prepare(`UPDATE registration_invites SET used_by = ?, used_at = unixepoch()
       WHERE code_hash = ? AND EXISTS (SELECT 1 FROM users WHERE id = ?)`).bind(id, inviteHash, id),
   ]);
@@ -222,7 +225,10 @@ async function updateProfile(db, request, env) {
   for (const [key, value] of Object.entries(data)) {
     switch (key) {
       case 'name': values.push(requiredString(value, 3, 80, 'Nama')); break;
-      case 'golongan': values.push(optionalGolongan(value)); break;
+      case 'golongan':
+        fields.push('golongan = ?', 'kategori_lain = ?');
+        values.push(...splitKategori(value));
+        continue;
       case 'gudep': values.push(optionalText(value, 100, 'Gudep')); break;
       case 'bio': values.push(optionalText(value, 500, 'Bio')); break;
       default: fail(400, 'Kolom profil tidak dapat diubah');

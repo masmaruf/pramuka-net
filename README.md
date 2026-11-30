@@ -26,6 +26,8 @@ Materi bawaan tetap berasal dari [`src/lib/data.ts`](src/lib/data.ts). [`functio
 
 Pendaftaran memakai kode sekali pakai yang terikat ke username dan berlaku 24 jam. Jalankan `npm run account:invite -- --preview <username>` untuk preview, atau `npm run account:invite -- --production <username>` hanya untuk akun yang telah disetujui. Bagikan kode secara privat. Setelah daftar, pengguna harus menyimpan kode pemulihan; reset kata sandi membatalkan seluruh sesi lama. Tidak ada email pemulihan, akun admin bawaan, atau kata sandi di Git. Sesi memakai cookie `HttpOnly`, `Secure` pada HTTPS, dan kedaluwarsa setelah tujuh hari.
 
+Pendaftaran dan profil menyediakan empat golongan peserta didik, serta Pembina, Pelatih, Anggota Dewasa, dan Umum. Pilihan kategori tidak mengubah hak akses. Filter materi dan misi khusus golongan tetap berdasarkan golongan peserta didik yang tercantum pada materi.
+
 Setelah operator mendaftar, promosikan username yang sudah diverifikasi melalui akses DBA ke lingkungan **yang dimaksud**. Jangan menyalin akun dari preview ke produksi. Contoh untuk preview:
 
 ```bash

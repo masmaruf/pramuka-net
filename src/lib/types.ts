@@ -1,6 +1,9 @@
+import type { GOLONGAN_LIST, KATEGORI_TAMBAHAN } from "./constants";
+
 export type ArticleStatus = "menunggu" | "diterima" | "ditolak";
 
-export type Golongan = "Siaga" | "Penggalang" | "Penegak" | "Pandega";
+export type Golongan = (typeof GOLONGAN_LIST)[number]["name"];
+export type KategoriAnggota = Golongan | (typeof KATEGORI_TAMBAHAN)[number];
 
 export type ArticleKind = "materi" | "berita";
 
@@ -65,7 +68,7 @@ export interface User {
   name: string;
   username: string;
   avatarUrl?: string;
-  golongan?: Golongan;
+  golongan?: KategoriAnggota;
   gudep?: string;
   bio?: string;
   role: UserRole;

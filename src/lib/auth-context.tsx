@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { api } from "./api-client";
-import type { Golongan, User } from "./types";
+import type { KategoriAnggota, User } from "./types";
 
 interface AuthState {
   user: User | null;
@@ -23,11 +23,11 @@ interface RegisterData {
   username: string;
   password: string;
   inviteCode: string;
-  golongan: Golongan;
+  golongan: KategoriAnggota;
   gudep?: string;
 }
 
-type ProfileUpdates = Partial<Pick<User, "name" | "gudep" | "bio">> & { golongan?: Golongan | "" };
+type ProfileUpdates = Partial<Pick<User, "name" | "gudep" | "bio">> & { golongan?: KategoriAnggota | "" };
 
 interface AuthContextValue extends AuthState {
   login: (username: string, password: string) => Promise<void>;
