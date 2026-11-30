@@ -28,4 +28,6 @@ Untuk menyamakan checkout dengan situs aktif, cocokkan commit sumber di `wrangle
 
 ## Persiapan rilis
 
+Saat menguji tampilan, cek beranda dan katalog pada layar sempit. Pastikan menu seluler menahan fokus serta bisa ditutup dengan Escape, tombol tutup, atau ketukan di luar panel. Uji pilihan tema terang/gelap/sistem dan filter materi melalui keyboard; setelah masuk dengan akun demo lokal, cek juga menu akun dan panel notifikasi.
+
 Uji beranda, tautan program, enam URL artikel dari [`public/sitemap.xml`](public/sitemap.xml), dan aset gambar di hasil `npm start`. Gunakan cabang nonproduksi untuk preview Pages; jangan jalankan `pages:deploy` sebagai perintah preview. Sebelum menyebut fitur akun atau progres sebagai layanan produksi, gunakan autentikasi dan penyimpanan di server, bukan data demo di browser.

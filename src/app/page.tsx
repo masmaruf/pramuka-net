@@ -13,34 +13,64 @@ import {
   Tent,
   Eye,
   Calendar,
-  Play,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArticleCard } from "@/components/article/article-card";
-import { articles, siteStats, badges, categories, getBerita } from "@/lib/data";
-import { getInitials } from "@/lib/utils";
+import { badges, categories, getBerita, getMateri } from "@/lib/data";
+import { cn, getInitials } from "@/lib/utils";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
-/* Gaya NU Online Institute: judul ekstra-tebal, kata kedua berstabilo kuning */
+const linkFocus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
+const actionClasses = "h-auto min-h-11 max-w-full gap-2 rounded-full px-5 py-2.5 text-center font-semibold whitespace-normal";
+const primaryAction = cn(buttonVariants({ size: "lg" }), actionClasses);
+const secondaryAction = cn(
+  buttonVariants({ size: "lg", variant: "outline" }),
+  actionClasses
+);
+
 function SectionTitle({
   first,
   second,
   desc,
   center,
+  id,
+  more,
 }: {
   first: string;
   second: string;
   desc?: string;
   center?: boolean;
+  id?: string;
+  more?: { href: string; label: string };
 }) {
   return (
-    <div className={`mb-8 ${center ? "text-center" : ""}`}>
-      <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-        {first} <span className="hl">{second}</span>
-      </h2>
-      {desc && <p className="mt-2 text-muted-foreground">{desc}</p>}
+    <div
+      className={cn(
+        "mb-5 sm:mb-8",
+        center && "text-center",
+        more && "flex flex-col items-start gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-6"
+      )}
+    >
+      <div className={cn("min-w-0", center && "mx-auto max-w-2xl")}>
+        <h2 id={id} className="text-2xl font-extrabold tracking-tight sm:text-4xl">
+          {first} <span className="hl">{second}</span>
+        </h2>
+        {desc && <p className="mt-2 text-muted-foreground">{desc}</p>}
+      </div>
+      {more && (
+        <Link
+          href={more.href}
+          className={cn(
+            "inline-flex min-h-9 items-center gap-2 rounded-sm text-sm font-semibold text-primary underline underline-offset-4 sm:shrink-0",
+            linkFocus
+          )}
+        >
+          {more.label}
+          <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+        </Link>
+      )}
     </div>
   );
 }
@@ -135,8 +165,9 @@ const steps = [
 ];
 
 export default function HomePage() {
-  const byViews = [...articles].sort((a, b) => b.views - a.views);
-  const byDate = [...articles].sort(
+  const materi = getMateri();
+  const byViews = [...materi].sort((a, b) => b.views - a.views);
+  const byDate = [...materi].sort(
     (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
   );
   const featured = byViews.find((a) => a.thumbnailUrl) ?? byViews[0];
@@ -181,65 +212,50 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }}
       />
       {/* Hero — dua kolom ala NU Institute */}
-      <section className="relative overflow-hidden">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-2">
-            <div>
-              <Badge variant="secondary" className="mb-4 rounded-full text-sm">
+      <section className="bg-linear-to-b from-primary/5 to-transparent">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
+            <div className="min-w-0">
+              <Badge variant="secondary" className="mb-4 h-auto max-w-full rounded-full whitespace-normal">
                 Platform Pembelajaran Pramuka
               </Badge>
-              <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+              <h1 className="text-4xl leading-tight font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
                 Belajar Pramuka, <span className="hl">Kapan Saja</span> di Mana
                 Saja
               </h1>
-              <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-                Bergabunglah dengan ribuan anggota lainnya dalam perjalanan
-                menuntut ilmu kepanduan. Akses materi SKU, SKK, dan teknik
-                kepramukaan — gratis, mandiri, dan terstruktur per golongan.
+              <p className="mt-4 max-w-xl text-base text-muted-foreground sm:mt-5 sm:text-lg">
+                Pelajari SKU, SKK, dan teknik kepramukaan secara mandiri. Pilih
+                materi gratis sesuai golonganmu, dari Siaga sampai Pandega.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/artikel">
-                  <Button size="lg" className="rounded-full gap-2">
-                    <Play className="h-4 w-4" />
-                    Mulai Belajar Gratis
-                  </Button>
+              <div className="mt-6 grid grid-cols-1 gap-3 sm:mt-8 sm:flex sm:flex-wrap">
+                <Link href="/artikel" className={primaryAction}>
+                  Mulai Belajar Gratis
+                  <ArrowRight aria-hidden="true" className="size-4" />
                 </Link>
-                <Link href="/register">
-                  <Button size="lg" variant="outline" className="rounded-full">
-                    Buat Profil
-                  </Button>
-                </Link>
+                <a href="#program" className={secondaryAction}>
+                  Jelajahi Program
+                </a>
               </div>
-              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                <span>
-                  <strong className="text-lg">
-                    {siteStats.totalMembers.toLocaleString("id-ID")}
-                  </strong>{" "}
-                  <span className="text-muted-foreground">Anggota</span>
-                </span>
-                <span>
-                  <strong className="text-lg">
-                    {siteStats.totalArticles}
-                  </strong>{" "}
-                  <span className="text-muted-foreground">Materi</span>
-                </span>
-                <span>
-                  <strong className="text-lg">{categories.length}</strong>{" "}
-                  <span className="text-muted-foreground">Kategori</span>
-                </span>
-              </div>
+              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t pt-4 text-sm text-muted-foreground sm:mt-8 sm:gap-x-6">
+                <li><strong className="text-foreground">{materi.length}</strong> Materi</li>
+                <li><strong className="text-foreground">{categories.length}</strong> Kategori</li>
+                <li><strong className="text-foreground">{programs.length}</strong> Program</li>
+              </ul>
             </div>
 
             {/* Kartu materi unggulan */}
-            <Link href={`/artikel/${featured.slug}`} className="group block">
-              <Card className="overflow-hidden rounded-3xl transition-all hover:shadow-lg">
+            <Link
+              href={`/artikel/${featured.slug}`}
+              className={cn("group block min-w-0 rounded-3xl", linkFocus)}
+            >
+              <Card className="gap-0 rounded-3xl py-0 transition-shadow group-hover:shadow-lg">
                 {featured.thumbnailUrl && (
-                  <div className="relative h-64 w-full overflow-hidden sm:h-72">
+                  <div className="relative aspect-video w-full overflow-hidden">
                     <Image
                       src={featured.thumbnailUrl}
-                      alt={featured.title}
+                      alt=""
                       fill
-                      className="object-cover transition-transform group-hover:scale-105"
+                      className="object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105"
                       unoptimized
                     />
                     <span className="absolute left-4 top-4 rounded-full bg-[#FFEB4E] px-3 py-1 text-xs font-bold text-[#181B1E]">
@@ -247,7 +263,7 @@ export default function HomePage() {
                     </span>
                   </div>
                 )}
-                <CardContent className="p-6">
+                <CardContent className="p-4 sm:p-6">
                   <div className="mb-2 flex flex-wrap items-center gap-2">
                     <Badge variant="secondary" className="rounded-full">
                       {featured.category.name}
@@ -262,14 +278,14 @@ export default function HomePage() {
                   <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">
                     {featured.excerpt}
                   </p>
-                  <div className="mt-4 flex items-center justify-between border-t pt-4 text-sm">
-                    <span className="flex items-center gap-2 text-muted-foreground">
-                      <Avatar className="h-7 w-7">
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t pt-4 text-sm">
+                    <span className="flex min-w-0 items-center gap-2 text-muted-foreground">
+                      <Avatar aria-hidden="true" className="size-7 shrink-0">
                         <AvatarFallback className="text-[10px]">
                           {getInitials(featured.author.name)}
                         </AvatarFallback>
                       </Avatar>
-                      {featured.author.name}
+                      <span className="wrap-anywhere">{featured.author.name}</span>
                     </span>
                     <span className="font-bold text-primary">Gratis</span>
                   </div>
@@ -281,33 +297,42 @@ export default function HomePage() {
       </section>
 
       {/* Program Unggulan — empat kartu blok warna */}
-      <section className="bg-[#EDEEF0] py-16">
+      <section
+        id="program"
+        tabIndex={-1}
+        aria-labelledby="judul-program"
+        className="border-y bg-muted/60 py-12 sm:py-16"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
+            id="judul-program"
             first="Program"
             second="Unggulan"
-            desc="Empat jalur utama belajar dan berkarya di Gerakan Pramuka."
+            desc="Pelajari syarat kecakapan, kursus pembina, dan kegiatan perkemahan."
           />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {programs.map((p) => (
-              <Link key={p.title} href={`/program/${p.slug}`} className="group block">
-                <div
-                  className="relative flex h-64 flex-col justify-between overflow-hidden rounded-3xl p-6 transition-all hover:-translate-y-1 hover:shadow-lg"
-                  style={{ backgroundColor: p.bg, color: p.fg }}
-                >
-                  <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
-                  <div className="absolute -bottom-14 -left-8 h-32 w-32 rounded-full bg-white/10" />
-                  <p.icon className="relative h-9 w-9" />
-                  <div className="relative">
-                    <h3 className="text-2xl font-extrabold">{p.title}</h3>
-                    <p className="text-sm font-semibold" style={{ color: p.sub }}>
-                      {p.subtitle}
-                    </p>
-                    <p className="mt-2 text-sm opacity-90">{p.desc}</p>
-                    <span className="mt-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-current opacity-80 transition-all group-hover:opacity-100">
-                      <ArrowUpRight className="h-5 w-5" />
-                    </span>
-                  </div>
+              <Link
+                key={p.slug}
+                href={`/program/${p.slug}`}
+                className={cn(
+                  "group relative flex min-h-52 min-w-0 flex-col justify-between gap-4 overflow-hidden rounded-3xl p-5 transition-shadow hover:shadow-lg sm:min-h-56",
+                  linkFocus
+                )}
+                style={{ backgroundColor: p.bg, color: p.fg }}
+              >
+                <div className="absolute -right-10 -top-10 size-40 rounded-full bg-white/10" />
+                <div className="absolute -bottom-14 -left-8 size-32 rounded-full bg-white/10" />
+                <div className="relative flex items-center justify-between gap-3">
+                  <p.icon aria-hidden="true" className="size-9 shrink-0" />
+                  <ArrowUpRight aria-hidden="true" className="size-5 shrink-0" />
+                </div>
+                <div className="relative">
+                  <h3 className="text-2xl font-extrabold">{p.title}</h3>
+                  <p className="text-sm font-semibold" style={{ color: p.sub }}>
+                    {p.subtitle}
+                  </p>
+                  <p className="mt-2 text-sm">{p.desc}</p>
                 </div>
               </Link>
             ))}
@@ -316,28 +341,27 @@ export default function HomePage() {
       </section>
 
       {/* Materi Terbaru + Jalur Belajar */}
-      <section className="py-16">
+      <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-3">
-            <div className="lg:col-span-2">
-              <div className="mb-8 flex items-end justify-between">
-                <SectionTitle first="Materi" second="Terbaru" />
-                <Link
-                  href="/artikel"
-                  className="mb-8 text-sm font-semibold text-primary underline underline-offset-4"
-                >
-                  Lihat Semua
-                </Link>
-              </div>
-              <Link href={`/artikel/${latest.slug}`} className="group block">
-                <Card className="overflow-hidden rounded-3xl transition-all hover:shadow-lg">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-10">
+            <div className="min-w-0 lg:col-span-2">
+              <SectionTitle
+                first="Materi"
+                second="Terbaru"
+                more={{ href: "/artikel", label: "Semua Materi" }}
+              />
+              <Link
+                href={`/artikel/${latest.slug}`}
+                className={cn("group block min-w-0 rounded-3xl", linkFocus)}
+              >
+                <Card className="gap-0 rounded-3xl py-0 transition-shadow group-hover:shadow-lg">
                   {latest.thumbnailUrl && (
-                    <div className="relative h-56 w-full overflow-hidden sm:h-64">
+                    <div className="relative h-44 w-full overflow-hidden sm:h-64">
                       <Image
                         src={latest.thumbnailUrl}
-                        alt={latest.title}
+                        alt=""
                         fill
-                        className="object-cover transition-transform group-hover:scale-105"
+                        className="object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105"
                         unoptimized
                       />
                       <span className="absolute left-4 top-4 rounded-full bg-[#FFEB4E] px-3 py-1 text-xs font-bold text-[#181B1E]">
@@ -345,7 +369,7 @@ export default function HomePage() {
                       </span>
                     </div>
                   )}
-                  <CardContent className="p-6">
+                  <CardContent className="p-4 sm:p-6">
                     <div className="mb-2 flex flex-wrap items-center gap-2">
                       <Badge variant="secondary" className="rounded-full">
                         {latest.category.name}
@@ -360,14 +384,14 @@ export default function HomePage() {
                     <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">
                       {latest.excerpt}
                     </p>
-                    <div className="mt-4 flex items-center justify-between text-sm">
-                      <span className="flex items-center gap-2 text-muted-foreground">
-                        <Calendar className="h-4 w-4" />
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">
+                      <time dateTime={latest.createdAt} className="flex items-center gap-2 text-muted-foreground">
+                        <Calendar aria-hidden="true" className="size-4 shrink-0" />
                         {new Date(latest.createdAt).toLocaleDateString(
                           "id-ID",
                           { day: "numeric", month: "long", year: "numeric" }
                         )}
-                      </span>
+                      </time>
                       <span className="font-bold text-primary">Gratis</span>
                     </div>
                   </CardContent>
@@ -378,36 +402,39 @@ export default function HomePage() {
                   <Link
                     key={a.id}
                     href={`/artikel/${a.slug}`}
-                    className="group flex gap-4 rounded-2xl border bg-card p-3 transition-all hover:shadow-md"
+                    className={cn(
+                      "group flex min-w-0 gap-3 rounded-2xl border bg-card p-3 transition-shadow hover:shadow-md sm:gap-4",
+                      linkFocus
+                    )}
                   >
                     {a.thumbnailUrl ? (
-                      <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-xl">
+                      <div className="relative size-16 shrink-0 overflow-hidden rounded-xl sm:h-20 sm:w-28">
                         <Image
                           src={a.thumbnailUrl}
-                          alt={a.title}
+                          alt=""
                           fill
                           className="object-cover"
                           unoptimized
                         />
                       </div>
                     ) : (
-                      <div className="flex h-20 w-28 shrink-0 items-center justify-center rounded-xl bg-primary/10">
-                        <BookOpen className="h-6 w-6 text-primary" />
+                      <div className="flex size-16 shrink-0 items-center justify-center rounded-xl bg-primary/10 sm:h-20 sm:w-28">
+                        <BookOpen aria-hidden="true" className="size-6 text-primary" />
                       </div>
                     )}
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <div className="mb-1 flex flex-wrap items-center gap-2">
-                        <Badge variant="secondary" className="rounded-full text-xs">
+                        <Badge variant="secondary" className="h-auto max-w-full rounded-full whitespace-normal wrap-anywhere">
                           {a.category.name}
                         </Badge>
                         <span className="rounded-full bg-[#FFEB4E] px-2 py-0.5 text-[11px] font-bold text-[#181B1E]">
                           Mandiri
                         </span>
                       </div>
-                      <h4 className="truncate font-bold group-hover:text-primary">
+                      <h3 className="font-bold wrap-anywhere group-hover:text-primary">
                         {a.title}
-                      </h4>
-                      <p className="mt-0.5 text-xs text-muted-foreground">
+                      </h3>
+                      <p className="mt-0.5 text-xs text-muted-foreground wrap-anywhere">
                         {a.author.name} ·{" "}
                         {a.views.toLocaleString("id-ID")} dibaca · Gratis
                       </p>
@@ -418,10 +445,13 @@ export default function HomePage() {
             </div>
 
             {/* Panel Jalur Belajar */}
-            <aside className="h-fit rounded-3xl border-2 border-primary/30 bg-card p-6 lg:sticky lg:top-24">
-              <h3 className="text-2xl font-extrabold">
+            <aside
+              aria-labelledby="judul-jalur"
+              className="h-fit min-w-0 rounded-3xl border-2 border-primary/30 bg-card p-4 sm:p-6 lg:sticky lg:top-24"
+            >
+              <h2 id="judul-jalur" className="text-2xl font-extrabold">
                 Jalur <span className="hl">Belajar</span>
-              </h3>
+              </h2>
               <p className="mt-1 text-sm text-muted-foreground">
                 Pilih jalur sesuai golonganmu, dari Siaga sampai Pandega.
               </p>
@@ -430,9 +460,12 @@ export default function HomePage() {
                   <Link
                     key={j.name}
                     href={`/artikel?golongan=${j.name}`}
-                    className="group flex items-start justify-between gap-3 rounded-2xl bg-muted/50 p-4 transition-all hover:bg-muted"
+                    className={cn(
+                      "group flex items-start justify-between gap-3 rounded-2xl bg-muted/50 p-4 transition-colors hover:bg-muted",
+                      linkFocus
+                    )}
                   >
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-bold group-hover:text-primary">
                         {j.name}{" "}
                         <span className="text-xs font-semibold text-muted-foreground">
@@ -443,12 +476,19 @@ export default function HomePage() {
                         {j.desc}
                       </p>
                     </div>
-                    <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground transition-all group-hover:translate-x-1 group-hover:text-primary" />
+                    <ArrowRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-muted-foreground group-hover:text-primary" />
                   </Link>
                 ))}
               </div>
-              <Link href="/artikel" className="mt-5 block text-center text-sm font-semibold text-primary underline underline-offset-4">
-                Lihat Semua Materi →
+              <Link
+                href="/artikel"
+                className={cn(
+                  "mt-3 inline-flex min-h-9 items-center gap-2 rounded-sm text-sm font-semibold text-primary underline underline-offset-4",
+                  linkFocus
+                )}
+              >
+                Lihat Semua Materi
+                <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
               </Link>
             </aside>
           </div>
@@ -456,23 +496,16 @@ export default function HomePage() {
       </section>
 
       {/* Materi Mandiri */}
-      <section className="bg-[#EDEEF0] py-16">
+      <section className="border-y bg-muted/60 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex items-end justify-between">
-            <SectionTitle
-              first="Materi"
-              second="Mandiri"
-              desc="Belajar sendiri sesuai waktumu — semua materi gratis."
-            />
-            <Link
-              href="/artikel"
-              className="mb-8 text-sm font-semibold text-primary underline underline-offset-4"
-            >
-              Lihat Semua
-            </Link>
-          </div>
+          <SectionTitle
+            first="Materi"
+            second="Mandiri"
+            desc="Belajar sendiri sesuai waktumu — semua materi gratis."
+            more={{ href: "/artikel", label: "Semua Materi" }}
+          />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {articles.map((article) => (
+            {materi.map((article) => (
               <ArticleCard key={article.id} article={article} />
             ))}
           </div>
@@ -480,28 +513,31 @@ export default function HomePage() {
       </section>
 
       {/* Populer */}
-      <section className="py-16">
+      <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
             first="Materi"
             second="Populer"
-            desc="Materi yang paling banyak dibaca komunitas minggu ini."
+            desc="Materi dengan jumlah tayangan terbanyak."
           />
           <div className="space-y-4">
             {populer.map((a, i) => (
               <Link
                 key={a.id}
                 href={`/artikel/${a.slug}`}
-                className="group flex items-center gap-5 rounded-2xl border bg-card p-4 transition-all hover:shadow-md sm:p-5"
+                className={cn(
+                  "group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1 rounded-2xl border bg-card p-3 transition-shadow hover:shadow-md sm:flex sm:gap-5 sm:p-5",
+                  linkFocus
+                )}
               >
-                <span className="text-4xl font-extrabold text-primary/25 transition-all group-hover:text-primary/60">
+                <span aria-hidden="true" className="row-span-2 self-start text-2xl font-extrabold text-primary/60 sm:self-auto sm:text-4xl">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 {a.thumbnailUrl ? (
                   <div className="relative hidden h-16 w-24 shrink-0 overflow-hidden rounded-xl sm:block">
                     <Image
                       src={a.thumbnailUrl}
-                      alt={a.title}
+                      alt=""
                       fill
                       className="object-cover"
                       unoptimized
@@ -509,16 +545,16 @@ export default function HomePage() {
                   </div>
                 ) : null}
                 <div className="min-w-0 flex-1">
-                  <h3 className="truncate font-bold group-hover:text-primary">
+                  <h3 className="font-bold wrap-anywhere group-hover:text-primary">
                     {a.title}
                   </h3>
-                  <p className="mt-0.5 text-sm text-muted-foreground">
+                  <p className="mt-0.5 text-sm text-muted-foreground wrap-anywhere">
                     {a.category.name} · {a.author.name}
                   </p>
                 </div>
-                <span className="flex shrink-0 items-center gap-1 text-sm text-muted-foreground">
-                  <Eye className="h-4 w-4" />
-                  {a.views.toLocaleString("id-ID")}
+                <span className="col-start-2 flex shrink-0 items-center gap-1 text-xs text-muted-foreground sm:text-sm">
+                  <Eye aria-hidden="true" className="size-4 shrink-0" />
+                  {a.views.toLocaleString("id-ID")} <span className="sr-only">kali dibaca</span>
                 </span>
               </Link>
             ))}
@@ -527,21 +563,14 @@ export default function HomePage() {
       </section>
 
       {/* Kabar Pramuka — kanal berita */}
-      <section className="bg-[#EDEEF0] py-16">
+      <section className="border-y bg-muted/60 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex items-end justify-between">
-            <SectionTitle
-              first="Kabar"
-              second="Pramuka"
-              desc="Berita dan kabar terbaru dari Gerakan Pramuka Indonesia."
-            />
-            <Link
-              href="/berita"
-              className="mb-8 text-sm font-semibold text-primary underline underline-offset-4"
-            >
-              Lihat Semua Kabar
-            </Link>
-          </div>
+          <SectionTitle
+            first="Kabar"
+            second="Pramuka"
+            desc="Berita dan kabar terbaru dari Gerakan Pramuka Indonesia."
+            more={{ href: "/berita", label: "Semua Kabar" }}
+          />
           {berita.length > 0 ? (
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {berita.map((article) => (
@@ -549,7 +578,7 @@ export default function HomePage() {
               ))}
             </div>
           ) : (
-            <div className="rounded-3xl border border-dashed bg-card py-12 text-center">
+            <div className="rounded-3xl border border-dashed bg-card px-4 py-8 text-center sm:px-6 sm:py-12">
               <p className="text-lg font-medium">
                 Kabar terbaru segera hadir
               </p>
@@ -558,11 +587,9 @@ export default function HomePage() {
                 pengumuman komunitas. Punya kabar? Kirim lewat halaman
                 kontribusi.
               </p>
-              <Link href="/kirim-artikel" className="mt-6 inline-block">
-                <Button className="gap-2 rounded-full">
-                  Kirim Kabar
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
+              <Link href="/kirim-artikel" className={cn(primaryAction, "mt-6")}>
+                Kirim Kabar
+                <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
             </div>
           )}
@@ -570,7 +597,7 @@ export default function HomePage() {
       </section>
 
       {/* Reputasi / Badge */}
-      <section className="py-16">
+      <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
             first="Reputasi Lintas"
@@ -578,15 +605,15 @@ export default function HomePage() {
             desc="Badge, challenge, dan karya menjadi portofolio publik Pramuka-mu"
             center
           />
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
             {badges.map((badge) => (
-              <Card key={badge.id} className="rounded-3xl text-center">
-                <CardContent className="p-4">
-                  <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
-                    <Award className="h-7 w-7 text-primary" />
+              <Card key={badge.id} className="min-w-0 rounded-3xl py-0 text-center">
+                <CardContent className="p-3 sm:p-4">
+                  <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-primary/10 sm:size-14">
+                    <Award aria-hidden="true" className="size-7 text-primary" />
                   </div>
-                  <h3 className="text-sm font-semibold">{badge.name}</h3>
-                  <p className="mt-1 text-xs text-muted-foreground line-clamp-2">
+                  <h3 className="text-sm font-semibold wrap-anywhere">{badge.name}</h3>
+                  <p className="mt-1 text-xs text-muted-foreground">
                     {badge.description}
                   </p>
                 </CardContent>
@@ -597,11 +624,11 @@ export default function HomePage() {
       </section>
 
       {/* Alur belajar */}
-      <section className="bg-primary/5 py-16">
+      <section className="bg-primary/5 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
             first="Alur Belajar"
-            second="Seamless"
+            second="di Pramuka.net"
             desc="Baca materinya, praktikkan di latihan, lalu tampilkan pencapaianmu di Pramuka.net."
             center
           />
@@ -625,22 +652,23 @@ export default function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="pb-16">
+      <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-          <CheckCircle className="mx-auto mb-4 h-12 w-12 text-primary" />
-          <h2 className="text-3xl font-extrabold">
+          <CheckCircle aria-hidden="true" className="mx-auto mb-4 size-12 text-primary" />
+          <h2 className="text-2xl font-extrabold text-balance sm:text-3xl">
             Siap Mulai <span className="hl">Belajar Pramuka?</span>
           </h2>
-          <p className="mt-3 text-lg text-muted-foreground">
+          <p className="mt-3 text-base text-muted-foreground sm:text-lg">
             Satukan materi, badge, dan progres belajar dalam satu identitas
             komunitas yang mudah dibagikan.
           </p>
-          <div className="mt-8 flex justify-center gap-3">
-            <Link href="/artikel">
-              <Button size="lg" className="rounded-full gap-2">
-                Mulai Belajar Gratis
-                <ArrowRight className="h-4 w-4" />
-              </Button>
+          <div className="mx-auto mt-6 grid max-w-xs grid-cols-1 justify-center gap-3 sm:mt-8 sm:flex sm:max-w-none sm:flex-wrap">
+            <Link href="/artikel" className={primaryAction}>
+              Mulai Belajar Gratis
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+            <Link href="/register" className={secondaryAction}>
+              Buat Profil
             </Link>
           </div>
         </div>

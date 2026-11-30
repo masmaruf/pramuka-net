@@ -7,9 +7,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-jakarta);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,6 +48,7 @@
 }
 
 :root {
+  --site-header-height: 4rem;
   --background: oklch(0.965 0.003 90);
   --foreground: oklch(0.17 0.02 50);
   --card: oklch(1 0 0);
@@ -126,10 +126,15 @@
   }
   html {
     @apply font-sans;
+    scroll-padding-top: calc(var(--site-header-height) + 0.75rem);
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    @apply font-heading;
     letter-spacing: -0.025em;
+  }
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
   }
 }
 
@@ -177,12 +182,16 @@
   border-color: var(--border);
   margin: 1.5rem 0;
 }
-/* Stabilo kuning ala NU Online Institute untuk kata kunci judul */
+/* Keep the yellow marker behind headings legible in both themes. */
 .hl {
-  background-image: linear-gradient(to top, #ffeb4e 45%, transparent 45%);
+  background-image: linear-gradient(to top, color-mix(in oklab, var(--accent) 85%, transparent) 38%, transparent 38%);
   padding: 0 0.1em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+}
+
+.dark .hl {
+  background-image: linear-gradient(to top, color-mix(in oklab, var(--accent) 28%, transparent) 38%, transparent 38%);
 }
 
 /* Cetak Kartu Lencana (versi offline): saat print, hanya kartu yang tercetak */

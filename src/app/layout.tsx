@@ -13,13 +13,13 @@ import { PwaRegister } from "@/components/layout/pwa-register";
 import "./globals.css";
 
 const inter = Inter({
-  variable: "--font-sans",
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
 
 const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-heading",
+  variable: "--font-jakarta",
   subsets: ["latin"],
   display: "swap",
 });
@@ -95,18 +95,24 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/icons/icon.svg" />
       </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
+        <a
+          href="#main-content"
+          className="sr-only z-80 rounded-lg bg-primary px-4 py-2 font-semibold text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-2"
+        >
+          Lewati ke konten utama
+        </a>
         <PwaRegister />
         <ThemeProvider>
           <AuthProvider>
             <ArticleStoreProvider>
               <InteractionStoreProvider>
                 <ProgressProvider>
-                <NotificationStoreProvider>
-                  <MissionAwarder />
-                  <Navbar />
-                  <main className="flex-1">{children}</main>
-                  <Footer />
-                </NotificationStoreProvider>
+                  <NotificationStoreProvider>
+                    <MissionAwarder />
+                    <Navbar />
+                    <main id="main-content" tabIndex={-1} className="min-w-0 flex-1">{children}</main>
+                    <Footer />
+                  </NotificationStoreProvider>
                 </ProgressProvider>
               </InteractionStoreProvider>
             </ArticleStoreProvider>

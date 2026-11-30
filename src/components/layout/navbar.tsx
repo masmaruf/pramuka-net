@@ -1,237 +1,213 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { Menu, X, Search, User, LogOut, Shield, PenLine, BookOpen } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Menu as AccountMenu } from "@base-ui/react/menu";
+import { Menu, Search, User, LogOut, Shield, PenLine, BookOpen } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useAuth } from "@/lib/auth-context";
-import { getInitials } from "@/lib/utils";
+import { cn, getInitials } from "@/lib/utils";
 import { ThemeToggle } from "./theme-toggle";
 import { NotificationBell } from "./notification-bell";
+import type { ReactNode } from "react";
 
 const navLinks = [
   { href: "/", label: "Beranda" },
   { href: "/artikel", label: "Materi" },
+  { href: "/#program", label: "Program" },
   { href: "/berita", label: "Berita" },
-  { href: "/leaderboard", label: "Leaderboard" },
-  { href: "/badge", label: "Badge" },
+  { href: "/leaderboard", label: "Peringkat" },
+  { href: "/badge", label: "Lencana" },
 ];
+
+const accountLinks = [
+  { href: "/kirim-artikel", label: "Kirim kontribusi", icon: PenLine },
+  { href: "/profil", label: "Profil saya", icon: User },
+  { href: "/profil#materi-saya", label: "Materi saya", icon: BookOpen },
+];
+const adminLink = { href: "/admin", label: "Panel admin", icon: Shield };
+const accountItem = "flex min-h-10 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm outline-none hover:bg-muted focus-visible:bg-muted data-highlighted:bg-muted";
+
+function NavLinks({ pathname, onNavigate }: { pathname: string; onNavigate?: () => void }) {
+  return navLinks.map(({ href, label }) => {
+    const current = pathname === href;
+    const inSection = href === "/#program"
+      ? pathname.startsWith("/program/")
+      : href !== "/" && pathname.startsWith(`${href}/`);
+    const className = cn(
+      "flex min-h-11 items-center rounded-lg px-3 text-sm font-medium whitespace-nowrap transition-colors",
+      current || inSection ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground",
+    );
+
+    if (href === "/#program" && pathname === "/") {
+      return <a key={href} href="#program" onClick={onNavigate} className={className}>{label}</a>;
+    }
+
+    return (
+      <Link
+        key={href}
+        href={href}
+        onNavigate={onNavigate}
+        aria-current={current ? "page" : inSection ? "location" : undefined}
+        className={className}
+      >
+        {label}
+      </Link>
+    );
+  });
+}
+
+function AccountHeading({ children, username }: { children: ReactNode; username: string }) {
+  return (
+    <div className="min-w-0 px-3 py-2">
+      <p className="truncate text-sm font-semibold">{children}</p>
+      <p className="truncate text-xs text-muted-foreground">@{username}</p>
+    </div>
+  );
+}
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
   const { user, logout } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
+  const canModerate = user?.role === "admin" || user?.role === "moderator";
+  const links = canModerate ? [...accountLinks, adminLink] : accountLinks;
+  const searchClass = buttonVariants({ variant: "ghost", size: "icon", className: "size-11" });
+  const searchIcon = <Search aria-hidden="true" className="size-[1.125rem]" />;
+
+  useEffect(() => {
+    if (!mobileOpen && !accountOpen) return;
+    const desktop = window.matchMedia("(min-width: 64rem)");
+
+    function handleBreakpoint(event: MediaQueryListEvent) {
+      if (event.matches) setMobileOpen(false);
+      else setAccountOpen(false);
+    }
+
+    function handleHistory() {
+      setMobileOpen(false);
+      setAccountOpen(false);
+    }
+
+    desktop.addEventListener("change", handleBreakpoint);
+    window.addEventListener("popstate", handleHistory);
+    return () => {
+      desktop.removeEventListener("change", handleBreakpoint);
+      window.removeEventListener("popstate", handleHistory);
+    };
+  }, [mobileOpen, accountOpen]);
 
   function handleLogout() {
     logout();
-    setDropdownOpen(false);
+    setAccountOpen(false);
     setMobileOpen(false);
     router.push("/");
   }
 
-  const initials = user ? getInitials(user.name) : "";
-
   return (
-    <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2">
-          <span className="text-xl font-bold tracking-tight text-primary">
-            ⚜️ Pramuka.net
-          </span>
+    <header className="sticky top-0 z-30 border-b bg-background/95 shadow-sm backdrop-blur supports-backdrop-filter:bg-background/85">
+      <div className="mx-auto flex h-(--site-header-height) max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="flex shrink-0 items-center gap-2 rounded-lg font-heading text-lg font-extrabold tracking-tight text-foreground sm:gap-2.5 sm:text-xl">
+          <span aria-hidden="true" className="grid size-8 place-items-center rounded-lg bg-primary text-xl leading-none text-primary-foreground sm:size-9">⚜</span>
+          Pramuka.net
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              target={link.href.startsWith("http") ? "_blank" : undefined}
-              rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-            >
-              {link.label}
-            </Link>
-          ))}
+        <nav aria-label="Navigasi utama" className="hidden items-center lg:flex">
+          <NavLinks pathname={pathname} />
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
-          <Link href="/artikel">
-            <Button variant="ghost" size="icon">
-              <Search className="h-4 w-4" />
-            </Button>
-          </Link>
+        <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
+          {pathname === "/artikel" ? (
+            <a href="#cari" aria-label="Cari materi" className={searchClass}>{searchIcon}</a>
+          ) : (
+            <Link href="/artikel#cari" aria-label="Cari materi" className={searchClass}>{searchIcon}</Link>
+          )}
           <ThemeToggle />
+          {user && <NotificationBell />}
 
           {user ? (
-            <>
-            <NotificationBell />
-            <Link href="/kirim-artikel">
-              <Button size="sm" variant="outline" className="gap-1">
-                <PenLine className="h-4 w-4" />
-                Kirim Kontribusi
-              </Button>
-            </Link>
-            <div className="relative">
-              <button
-                onClick={() => setDropdownOpen(!dropdownOpen)}
-                className="flex items-center gap-2 rounded-full py-1 pl-1 pr-3 transition-colors hover:bg-muted"
-                aria-label={`Menu ${user.name}`}
-                aria-expanded={dropdownOpen}
+            <AccountMenu.Root modal={false} open={accountOpen} onOpenChange={setAccountOpen}>
+              <AccountMenu.Trigger
+                aria-label="Menu akun"
+                className={buttonVariants({ variant: "ghost", size: "icon", className: "ml-1 hidden size-11 rounded-full p-1 lg:inline-flex" })}
               >
-                <Avatar className="h-8 w-8">
-                  <AvatarFallback className="text-xs">{initials}</AvatarFallback>
+                <Avatar className="size-8">
+                  <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">{getInitials(user.name)}</AvatarFallback>
                 </Avatar>
-                <span className="hidden max-w-32 truncate text-sm font-medium lg:block">
-                  {user.name.split(" ")[0]}
-                </span>
-              </button>
+              </AccountMenu.Trigger>
+              <AccountMenu.Portal>
+                <AccountMenu.Positioner align="end" sideOffset={8} className="z-60">
+                  <AccountMenu.Popup aria-label="Akun" className="w-60 overflow-hidden rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-lg">
+                    <AccountHeading username={user.username}>{user.name}</AccountHeading>
+                    <AccountMenu.Separator className="my-1 block border-t" />
+                    {links.map(({ href, label, icon: Icon }) => (
+                      <AccountMenu.LinkItem key={href} closeOnClick render={<Link href={href} />} className={accountItem}>
+                        <Icon aria-hidden="true" className="size-4" />
+                        {label}
+                      </AccountMenu.LinkItem>
+                    ))}
+                    <AccountMenu.Separator className="my-1 block border-t" />
+                    <AccountMenu.Item className={cn(accountItem, "text-destructive")} onClick={handleLogout}>
+                      <LogOut aria-hidden="true" className="size-4" />
+                      Keluar
+                    </AccountMenu.Item>
+                  </AccountMenu.Popup>
+                </AccountMenu.Positioner>
+              </AccountMenu.Portal>
+            </AccountMenu.Root>
+          ) : (
+            <div className="ml-2 hidden items-center gap-2 lg:flex">
+              <Link href="/login" className={buttonVariants({ variant: "outline", className: "h-10 px-4" })}>Masuk</Link>
+              <Link href="/register" className={buttonVariants({ className: "h-10 px-4" })}>Daftar</Link>
+            </div>
+          )}
 
-              {dropdownOpen && (
-                <>
-                  <div
-                    className="fixed inset-0 z-40"
-                    onClick={() => setDropdownOpen(false)}
-                  />
-                  <div className="absolute right-0 z-50 mt-2 w-56 rounded-lg border bg-card p-1 shadow-lg">
-                    <div className="border-b px-3 py-2">
-                      <p className="text-sm font-medium">{user.name}</p>
-                      <p className="text-xs text-muted-foreground">
-                        @{user.username}
-                      </p>
-                    </div>
-                    <Link
-                      href="/profil"
-                      onClick={() => setDropdownOpen(false)}
-                      className="flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-muted"
-                    >
-                      <User className="h-4 w-4" />
-                      Profil Saya
-                    </Link>
-                    <Link
-                      href="/profil#materi-saya"
-                      onClick={() => setDropdownOpen(false)}
-                      className="flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-muted"
-                    >
-                      <BookOpen className="h-4 w-4" />
-                      Materi Saya
-                    </Link>
-                    {(user.role === "admin" || user.role === "moderator") && (
-                      <Link
-                        href="/admin"
-                        onClick={() => setDropdownOpen(false)}
-                        className="flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-muted"
-                      >
-                        <Shield className="h-4 w-4" />
-                        Panel Admin
+          <Sheet modal open={mobileOpen} onOpenChange={setMobileOpen}>
+            <SheetTrigger
+              aria-label="Buka menu navigasi"
+              render={<Button variant="ghost" size="icon" className="size-11 lg:hidden" />}
+            >
+              <Menu aria-hidden="true" className="size-5" />
+            </SheetTrigger>
+            <SheetContent aria-modal="true" className="gap-0 data-[side=right]:w-[min(24rem,calc(100%_-_2rem))]">
+              <SheetHeader className="border-b pr-16">
+                <SheetTitle className="text-lg font-bold">Jelajahi Pramuka.net</SheetTitle>
+                <SheetDescription>Pilih materi, program, atau fitur akun.</SheetDescription>
+              </SheetHeader>
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3">
+                <nav aria-label="Navigasi seluler" className="space-y-1">
+                  <NavLinks pathname={pathname} onNavigate={() => setMobileOpen(false)} />
+                </nav>
+                {user ? (
+                  <div className="mt-3 space-y-1 border-t pt-3">
+                    <AccountHeading username={user.username}>{user.name}</AccountHeading>
+                    {links.map(({ href, label, icon: Icon }) => (
+                      <Link key={href} href={href} onNavigate={() => setMobileOpen(false)} className={cn(accountItem, "min-h-11")}>
+                        <Icon aria-hidden="true" className="size-4" />
+                        {label}
                       </Link>
-                    )}
-                    <button
-                      onClick={handleLogout}
-                      className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-destructive hover:bg-muted"
-                    >
-                      <LogOut className="h-4 w-4" />
+                    ))}
+                    <button type="button" className={cn(accountItem, "min-h-11 w-full text-destructive")} onClick={handleLogout}>
+                      <LogOut aria-hidden="true" className="size-4" />
                       Keluar
                     </button>
                   </div>
-                </>
-              )}
-            </div>
-            </>
-          ) : (
-            <>
-              <Link href="/login">
-                <Button variant="outline" size="sm">
-                  Masuk
-                </Button>
-              </Link>
-              <Link href="/register">
-                <Button size="sm">Daftar</Button>
-              </Link>
-            </>
-          )}
-        </div>
-
-        <div className="flex items-center gap-1 md:hidden">
-          <ThemeToggle />
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label={mobileOpen ? "Tutup menu" : "Buka menu"}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+                ) : (
+                  <div className="mt-3 grid grid-cols-2 gap-2 border-t pt-4">
+                    <Link href="/login" onNavigate={() => setMobileOpen(false)} className={buttonVariants({ variant: "outline", className: "h-11" })}>Masuk</Link>
+                    <Link href="/register" onNavigate={() => setMobileOpen(false)} className={buttonVariants({ className: "h-11" })}>Daftar</Link>
+                  </div>
+                )}
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
-
-      {mobileOpen && (
-        <div className="border-t md:hidden">
-          <nav className="flex flex-col gap-1 p-4">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                target={link.href.startsWith("http") ? "_blank" : undefined}
-                rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent"
-                onClick={() => setMobileOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
-
-            {user ? (
-              <>
-                <div className="my-2 border-t" />
-                <div className="flex items-center gap-3 px-3 py-2">
-                  <Avatar className="h-8 w-8">
-                    <AvatarFallback className="text-xs">{initials}</AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <p className="text-sm font-medium">{user.name}</p>
-                    <p className="text-xs text-muted-foreground">@{user.username}</p>
-                  </div>
-                </div>
-                <Link
-                  href="/kirim-artikel"
-                  className="rounded-md px-3 py-2 text-sm font-medium text-primary hover:bg-accent"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  + Kirim Kontribusi
-                </Link>
-                <Link
-                  href="/profil"
-                  className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  Profil Saya
-                </Link>
-                <button
-                  onClick={handleLogout}
-                  className="rounded-md px-3 py-2 text-left text-sm font-medium text-destructive hover:bg-accent"
-                >
-                  Keluar
-                </button>
-              </>
-            ) : (
-              <div className="mt-3 flex gap-2 border-t pt-3">
-                <Link href="/login" className="flex-1" onClick={() => setMobileOpen(false)}>
-                  <Button variant="outline" className="w-full" size="sm">
-                    Masuk
-                  </Button>
-                </Link>
-                <Link href="/register" className="flex-1" onClick={() => setMobileOpen(false)}>
-                  <Button className="w-full" size="sm">
-                    Daftar
-                  </Button>
-                </Link>
-              </div>
-            )}
-          </nav>
-        </div>
-      )}
     </header>
   );
 }

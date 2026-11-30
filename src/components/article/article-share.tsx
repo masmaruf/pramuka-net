@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import { Share2, Link2, Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 const SITE_URL = "https://www.pramuka.net";
 
@@ -24,27 +23,31 @@ function XIcon({ className }: { className?: string }) {
 }
 
 export function ArticleShare({ slug, title }: { slug: string; title: string }) {
-  const [copied, setCopied] = useState(false);
+  const [feedback, setFeedback] = useState<"copied" | "failed" | null>(null);
   const url = `${SITE_URL}/artikel/${slug}`;
   const text = `${title} — Pramuka.net`;
 
-  function handleCopy() {
-    navigator.clipboard.writeText(url);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(url);
+      setFeedback("copied");
+    } catch {
+      setFeedback("failed");
+    }
   }
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2">
       <span className="flex items-center gap-1 text-sm text-muted-foreground">
-        <Share2 className="h-4 w-4" />
+        <Share2 aria-hidden="true" className="size-4" />
         Bagikan:
       </span>
       <a
         href={`https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className={buttonVariants({ variant: "outline", size: "icon", className: "h-8 w-8" })}
+        aria-label="Bagikan ke WhatsApp"
+        className={buttonVariants({ variant: "outline", size: "icon", className: "size-11" })}
       >
         <WhatsAppIcon className="h-4 w-4" />
       </a>
@@ -52,22 +55,27 @@ export function ArticleShare({ slug, title }: { slug: string; title: string }) {
         href={`https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className={buttonVariants({ variant: "outline", size: "icon", className: "h-8 w-8" })}
+        aria-label="Bagikan ke X"
+        className={buttonVariants({ variant: "outline", size: "icon", className: "size-11" })}
       >
         <XIcon className="h-4 w-4" />
       </a>
       <Button
         variant="outline"
         size="icon"
-        className="h-8 w-8"
+        className="size-11"
+        aria-label="Salin tautan artikel"
         onClick={handleCopy}
       >
-        {copied ? (
-          <Check className="h-4 w-4 text-green-500" />
+        {feedback === "copied" ? (
+          <Check aria-hidden="true" className="size-4 text-primary" />
         ) : (
-          <Link2 className="h-4 w-4" />
+          <Link2 aria-hidden="true" className="size-4" />
         )}
       </Button>
+      <p role="status" className={feedback ? "basis-full text-sm text-muted-foreground" : "sr-only"}>
+        {feedback === "copied" ? "Tautan disalin." : feedback === "failed" ? "Tautan tidak bisa disalin. Salin alamat halaman secara manual." : null}
+      </p>
     </div>
   );
 }

@@ -19,9 +19,9 @@ export function ReadingProgress() {
   if (progress === 0) return null;
 
   return (
-    <div className="fixed top-16 left-0 right-0 z-40 h-1 bg-muted">
+    <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-(--site-header-height) z-20 h-1 bg-muted">
       <div
-        className="h-full bg-primary transition-[width] duration-100"
+        className="h-full bg-primary transition-[width] duration-100 motion-reduce:transition-none"
         style={{ width: `${progress}%` }}
       />
     </div>

@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { CheckCircle2, Circle } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth-context";
 import { useProgress } from "@/lib/progress-store";
+
+const completionClass = "h-auto min-h-11 max-w-full gap-2 rounded-full px-4 py-2 text-left whitespace-normal";
 
 export function MarkCompleteButton({ slug }: { slug: string }) {
   const { user } = useAuth();
@@ -12,11 +14,9 @@ export function MarkCompleteButton({ slug }: { slug: string }) {
 
   if (!user) {
     return (
-      <Link href="/login">
-        <Button variant="outline" className="gap-2 rounded-full">
-          <Circle className="h-4 w-4" />
-          Masuk untuk menandai selesai dibaca
-        </Button>
+      <Link href="/login" className={buttonVariants({ variant: "outline", className: completionClass })}>
+        <Circle aria-hidden="true" className="size-4" />
+        Masuk untuk menandai selesai dibaca
       </Link>
     );
   }
@@ -26,18 +26,18 @@ export function MarkCompleteButton({ slug }: { slug: string }) {
   return (
     <Button
       variant={done ? "default" : "outline"}
-      className="gap-2 rounded-full"
+      className={completionClass}
       onClick={() => toggleComplete(slug, user.id)}
       aria-pressed={done}
     >
       {done ? (
         <>
-          <CheckCircle2 className="h-4 w-4" />
+          <CheckCircle2 aria-hidden="true" className="size-4" />
           Selesai dibaca — ketuk untuk batalkan
         </>
       ) : (
         <>
-          <Circle className="h-4 w-4" />
+          <Circle aria-hidden="true" className="size-4" />
           Tandai selesai dibaca
         </>
       )}
