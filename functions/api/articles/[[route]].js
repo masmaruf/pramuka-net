@@ -21,6 +21,7 @@ const coverPattern = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0
 const MAX_COVER_BYTES = 512 * 1024;
 const MAX_ARTICLE_BODY = 850 * 1024;
 const PAGE_SIZE = 40;
+const articleKinds = { materi: true, berita: true, artikel: true, "bacaan-ringan": true };
 const WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 const fields = `c.id, c.slug, c.author_id, c.title, c.category_id, c.excerpt, c.tags,
   c.kind, c.status, c.editor_pick, c.version, c.word_count, c.created_at, c.published_at,
@@ -56,23 +57,30 @@ function serialize(row, { detail = false, publicRead = false } = {}) {
 
 async function list(db, request, where, values, viewerId = null) {
   const search = new URL(request.url).searchParams;
+  const channel = viewerId === null ? search.get("kanal") : null;
+  const bacaan = channel === "bacaan";
+  const column = bacaan ? "published_at" : "created_at";
+  const brief = bacaan && search.get("ringkas") === "1";
+  const limit = brief ? 3 : PAGE_SIZE;
+  if (bacaan) where += " AND c.kind != 'materi'";
+  if (channel === "materi") where += " AND c.kind = 'materi'";
   const cursor = search.get("cursor");
   let after = "";
   if (cursor !== null) {
     const match = cursor.length <= 72 && cursorPattern.exec(cursor);
     if (!match || !Number.isFinite(Date.parse(match[1]))) fail(400, "Halaman artikel tidak valid.");
-    after = "AND (c.created_at, c.id) < (?, ?)";
+    after = `AND (c.${column}, c.id) < (?, ?)`;
     values.push(match[1], match[2]);
   }
   const { results } = await db.prepare(`SELECT ${fields} ${from}
     WHERE c.deleted_at IS NULL AND (${where}) ${after}
-    ORDER BY c.created_at DESC, c.id DESC LIMIT ?`).bind(...values, PAGE_SIZE + 1).all();
-  const page = results.slice(0, PAGE_SIZE);
+    ORDER BY c.${column} DESC, c.id DESC LIMIT ?`).bind(...values, brief ? limit : limit + 1).all();
+  const page = results.slice(0, limit);
   const last = page.at(-1);
   return json({
     articles: page.map((row) => serialize(row, { publicRead: viewerId === null })),
     viewerId: viewerId ?? undefined,
-    nextCursor: results.length > PAGE_SIZE ? `${last.created_at}~${last.id}` : null,
+    nextCursor: results.length > limit ? `${last[column]}~${last.id}` : null,
   });
 }
 
@@ -137,7 +145,7 @@ function articleInput(input) {
   const content = plainText(input.content, 1, 20_000, "Isi artikel", true);
   const wordCount = content.split(/\s+/).length;
   if (wordCount < 50) fail(400, "Artikel minimal 50 kata.");
-  if (input.kind !== "materi" && input.kind !== "berita") fail(400, "Jenis artikel tidak valid.");
+  if (typeof input.kind !== "string" || !Object.hasOwn(articleKinds, input.kind)) fail(400, "Jenis artikel tidak valid.");
   if (!Array.isArray(input.tags) || input.tags.length > 5) fail(400, "Gunakan maksimal 5 tag.");
   const tags = [...new Set(input.tags.map((tag) => plainText(tag, 1, 35, "Tag").toLowerCase()))];
   return [title, input.categoryId, excerpt, content, wordCount, validCover(input.thumbnailUrl), JSON.stringify(tags), input.kind];

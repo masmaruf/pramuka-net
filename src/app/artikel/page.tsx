@@ -13,9 +13,10 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { ArticleCard } from "@/components/article/article-card";
-import { articles as seedArticles, categories } from "@/lib/data";
+import { bacaanHref, isBacaanKind } from "@/lib/article-kind";
+import { getMateri, categories } from "@/lib/data";
 import { GOLONGAN_LIST } from "@/lib/constants";
-import type { ArticleKind, Golongan } from "@/lib/types";
+import type { Golongan } from "@/lib/types";
 import { usePublicArticles } from "@/lib/article-store";
 
 const PAGE_SIZE = 6;
@@ -25,20 +26,19 @@ const SORT_OPTIONS = [
   { value: "terpopuler", label: "Terpopuler" },
 ] as const;
 
-const KIND_OPTIONS = [
-  { value: "materi", label: "Materi" },
-  { value: "berita", label: "Berita" },
-] as const;
+const seedMateri = getMateri();
 
 type SortKey = (typeof SORT_OPTIONS)[number]["value"];
-type KindFilter = ArticleKind | "semua";
 
 function CatalogUrlSync({ sync }: { sync: () => void }) {
   const searchParams = useSearchParams();
+  const kind = searchParams.get("jenis");
+  const topic = searchParams.get("kategori") ?? undefined;
 
   useEffect(() => {
-    if (searchParams) sync();
-  }, [searchParams, sync]);
+    if (isBacaanKind(kind)) window.location.replace(bacaanHref(kind, topic));
+    else sync();
+  }, [kind, topic, searchParams, sync]);
 
   return null;
 }
@@ -76,12 +76,11 @@ function FacetSelect<T extends string>({
 }
 
 export default function ArtikelPage() {
-  const { articles: communityArticles, isLoading: communityLoading, error: communityError, reload } = usePublicArticles();
+  const { articles: communityArticles, isLoading: communityLoading, error: communityError, reload } = usePublicArticles("materi");
 
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [activeGolongan, setActiveGolongan] = useState<Golongan | null>(null);
-  const [kind, setKind] = useState<KindFilter>("semua");
   const [sort, setSort] = useState<SortKey>("terbaru");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -97,11 +96,9 @@ export default function ArtikelPage() {
 
     const params = new URLSearchParams(search);
     const golongan = GOLONGAN_LIST.find(({ name }) => name === params.get("golongan"));
-    const jenis = params.get("jenis");
     setQuery(params.get("q") ?? "");
     setActiveCategory(categories.find((cat) => cat.slug === params.get("kategori"))?.slug ?? null);
     setActiveGolongan(golongan?.name ?? null);
-    setKind(jenis === "materi" || jenis === "berita" ? jenis : "semua");
     setSort(params.get("urut") === "terpopuler" ? "terpopuler" : "terbaru");
     setVisibleCount(PAGE_SIZE);
   }, []);
@@ -122,46 +119,42 @@ export default function ArtikelPage() {
   }, []);
 
   const searchIndex = useMemo(() => {
-    return [...communityArticles, ...seedArticles].map((article) => ({
+    return [...communityArticles, ...seedMateri].map((article) => ({
       article,
       publishedAt: Date.parse(article.publishedAt ?? article.createdAt),
       text: `${article.title} ${article.excerpt} ${article.tags.map((tag) => tag.name).join(" ")} ${article.content.replace(/<[^>]*>/g, " ")}`.toLowerCase(),
     }));
   }, [communityArticles]);
 
-  const { filtered, categoryCounts, golonganCounts, kindCounts } = useMemo(() => {
+  const { filtered, categoryCounts, golonganCounts } = useMemo(() => {
     const terms = query.toLowerCase().match(/\S+/g) ?? [];
     const categoryCounts = new Map<string, number>();
     const golonganCounts = new Map<Golongan, number>();
-    const kindCounts: Record<ArticleKind, number> = { materi: 0, berita: 0 };
     const matches: typeof searchIndex = [];
 
     for (const entry of searchIndex) {
       if (!terms.every((term) => entry.text.includes(term))) continue;
       const { article } = entry;
       const category = article.category.slug;
-      const articleKind = article.kind ?? "materi";
       const matchesCategory = !activeCategory || category === activeCategory;
       const matchesGolongan = !activeGolongan || article.golongan?.includes(activeGolongan);
-      const matchesKind = kind === "semua" || articleKind === kind;
 
-      if (matchesKind && matchesGolongan) {
+      if (matchesGolongan) {
         categoryCounts.set(category, (categoryCounts.get(category) ?? 0) + 1);
       }
-      if (matchesKind && matchesCategory && article.golongan) {
+      if (matchesCategory && article.golongan) {
         for (const group of article.golongan) {
           golonganCounts.set(group, (golonganCounts.get(group) ?? 0) + 1);
         }
       }
-      if (matchesCategory && matchesGolongan) kindCounts[articleKind]++;
-      if (matchesCategory && matchesGolongan && matchesKind) matches.push(entry);
+      if (matchesCategory && matchesGolongan) matches.push(entry);
     }
 
     matches.sort((a, b) =>
       sort === "terpopuler" ? b.article.views - a.article.views : b.publishedAt - a.publishedAt
     );
-    return { filtered: matches, categoryCounts, golonganCounts, kindCounts };
-  }, [query, activeCategory, activeGolongan, kind, searchIndex, sort]);
+    return { filtered: matches, categoryCounts, golonganCounts };
+  }, [query, activeCategory, activeGolongan, searchIndex, sort]);
 
   const visible = filtered.slice(0, visibleCount);
   const hasMore = visibleCount < filtered.length;
@@ -170,7 +163,6 @@ export default function ArtikelPage() {
     setQuery("");
     setActiveCategory(null);
     setActiveGolongan(null);
-    setKind("semua");
     setSort("terbaru");
     setVisibleCount(PAGE_SIZE);
     updateParams({ q: null, kategori: null, golongan: null, jenis: null, urut: null });
@@ -189,12 +181,6 @@ export default function ArtikelPage() {
     updateParams({ golongan: g });
   }
 
-  function pickKind(k: KindFilter) {
-    setKind(k);
-    setVisibleCount(PAGE_SIZE);
-    updateParams({ jenis: k === "semua" ? null : k });
-  }
-
   function pickSort(s: SortKey) {
     setSort(s);
     setVisibleCount(PAGE_SIZE);
@@ -208,13 +194,12 @@ export default function ArtikelPage() {
   }
 
   const activeLabels = [
-    KIND_OPTIONS.find(({ value }) => value === kind)?.label,
     activeGolongan,
     categories.find(({ slug }) => slug === activeCategory)?.name,
   ].filter(Boolean);
 
   const canReset =
-    !!query || !!activeCategory || !!activeGolongan || kind !== "semua" || sort !== "terbaru";
+    !!query || !!activeCategory || !!activeGolongan || sort !== "terbaru";
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
@@ -302,14 +287,7 @@ export default function ArtikelPage() {
         </div>
 
         <div id="filter-materi" hidden={!filtersOpen} className="space-y-3 border-t pt-4">
-          <div className="grid gap-3 sm:grid-cols-3">
-            <FacetSelect
-              label="Jenis konten"
-              allLabel="Semua jenis"
-              value={kind === "semua" ? "" : kind}
-              options={KIND_OPTIONS.map((item) => ({ ...item, count: kindCounts[item.value] }))}
-              onChange={(value) => pickKind(value || "semua")}
-            />
+          <div className="grid gap-3 sm:grid-cols-2">
             <FacetSelect
               label="Golongan"
               allLabel="Semua golongan"

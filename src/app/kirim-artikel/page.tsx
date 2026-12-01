@@ -11,6 +11,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { api, ApiError } from "@/lib/api-client";
+import { ARTICLE_KIND_LABELS, isBacaanKind } from "@/lib/article-kind";
 import { useArticleStore, type ArticleDraft, type Submission } from "@/lib/article-store";
 import { articleHref, isContributionId } from "@/lib/article-url";
 import { useAuth } from "@/lib/auth-context";
@@ -259,19 +260,23 @@ function SubmissionForm({ article }: { article?: Submission }) {
               />
             </div>
             <div>
-              <label htmlFor="category" className="mb-1.5 block text-sm font-medium">Kategori</label>
+              <label htmlFor="category" className="mb-1.5 block text-sm font-medium">Topik</label>
               <select id="category" required value={categoryId} onChange={(event) => setCategoryId(event.target.value)} className={inputClass}>
-                <option value="">Pilih kategori artikel</option>
+                <option value="">Pilih topik tulisan</option>
                 {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
               </select>
             </div>
             <div>
               <label htmlFor="kind" className="mb-1.5 block text-sm font-medium">Jenis Konten</label>
-              <select id="kind" value={kind} onChange={(event) => setKind(event.target.value === "berita" ? "berita" : "materi")} className={inputClass}>
-                <option value="materi">Materi Pembelajaran</option>
-                <option value="berita">Berita &amp; Kabar Pramuka</option>
+              <select id="kind" value={kind} onChange={(event) => {
+                const value = event.target.value;
+                if (value === "materi" || isBacaanKind(value)) setKind(value);
+              }} className={inputClass}>
+                {Object.entries(ARTICLE_KIND_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
               </select>
-              <p className="mt-1 text-xs text-muted-foreground">Berita juga tampil di kanal Kabar Pramuka.</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Pilih Materi untuk panduan belajar, Berita untuk liputan atau pengumuman, Artikel untuk ulasan, dan Bacaan Ringan untuk cerita singkat atau tip.
+              </p>
             </div>
             <div>
               <p className="mb-1.5 text-sm font-medium">Gambar Sampul (opsional)</p>

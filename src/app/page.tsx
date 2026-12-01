@@ -18,7 +18,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArticleCard } from "@/components/article/article-card";
 import { ArticleThumbnail } from "@/components/article/article-thumbnail";
-import { badges, categories, getBerita, getMateri } from "@/lib/data";
+import { LatestBacaan } from "@/components/article/latest-bacaan";
+import { badges, categories, getMateri } from "@/lib/data";
 import { cn, getInitials } from "@/lib/utils";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
@@ -174,7 +175,6 @@ export default function HomePage() {
   const latest = byDate[0];
   const latestList = byDate.slice(1, 5);
   const populer = byViews.slice(0, 3);
-  const berita = getBerita().slice(0, 3);
 
   const websiteLd = {
     "@context": "https://schema.org",
@@ -520,37 +520,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Kabar Pramuka — kanal berita */}
+      {/* Bacaan Pramuka */}
       <section className="border-y bg-muted/60 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
-            first="Kabar"
+            first="Bacaan"
             second="Pramuka"
-            desc="Berita dan kabar terbaru dari Gerakan Pramuka Indonesia."
-            more={{ href: "/berita", label: "Semua Kabar" }}
+            desc="Berita kegiatan, artikel, dan bacaan ringan seputar Pramuka."
+            more={{ href: "/bacaan", label: "Semua Bacaan" }}
           />
-          {berita.length > 0 ? (
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {berita.map((article) => (
-                <ArticleCard key={article.id} article={article} />
-              ))}
-            </div>
-          ) : (
-            <div className="rounded-3xl border border-dashed bg-card px-4 py-8 text-center sm:px-6 sm:py-12">
-              <p className="text-lg font-medium">
-                Kabar terbaru segera hadir
-              </p>
-              <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
-                Kanal Kabar Pramuka menampung liputan kegiatan, prestasi, dan
-                pengumuman komunitas. Punya kabar? Kirim lewat halaman
-                kontribusi.
-              </p>
-              <Link href="/kirim-artikel" className={cn(primaryAction, "mt-6")}>
-                Kirim Kabar
-                <ArrowRight aria-hidden="true" className="size-4" />
-              </Link>
-            </div>
-          )}
+          <LatestBacaan />
         </div>
       </section>
 

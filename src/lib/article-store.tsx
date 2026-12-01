@@ -35,7 +35,7 @@ function useListing<T extends Contribution>(path: string, scope: string | null) 
       const articles: T[] = [];
       let cursor: string | null = null;
       do {
-        const url: string = cursor ? `${path}?cursor=${encodeURIComponent(cursor)}` : path;
+        const url: string = cursor ? `${path}${path.includes("?") ? "&" : "?"}cursor=${encodeURIComponent(cursor)}` : path;
         const page = await api<{ articles: T[]; nextCursor: string | null; viewerId?: string }>(url, { signal });
         if (scope !== "public" && scope !== page.viewerId) {
           throw new Error("Sesi akun berubah. Muat ulang halaman sebelum mencoba lagi.");
@@ -63,8 +63,9 @@ function useListing<T extends Contribution>(path: string, scope: string | null) 
   };
 }
 
-export function usePublicArticles() {
-  return useListing<Contribution>("/api/articles", "public");
+export function usePublicArticles(channel?: "materi" | "bacaan" | "bacaan-terbaru") {
+  const query = channel === "bacaan-terbaru" ? "?kanal=bacaan&ringkas=1" : channel ? `?kanal=${channel}` : "";
+  return useListing<Contribution>(`/api/articles${query}`, "public");
 }
 
 export function useModerationArticles(moderatorId: string) {

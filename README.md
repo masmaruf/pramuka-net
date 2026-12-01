@@ -36,11 +36,13 @@ npx --yes wrangler@4.103.0 d1 execute DB --remote --env preview --command "UPDAT
 
 Artikel kontributor dipublikasikan setelah persetujuan moderator. Tautannya `/baca?artikel=<slug>`; slug materi bawaan `/artikel/<slug>` tidak berubah. Isi kontribusi berupa teks biasa. Sampul mendukung JPG, PNG, dan WebP hingga 512 KB. Kiriman belum terbit dan notifikasi hanya dapat dibaca oleh pihak yang berwenang.
 
+Kanal publik `/bacaan` memisahkan Berita, Artikel, dan Bacaan Ringan dari katalog pembelajaran `/artikel`. Filter jenis dan topik bisa dibagikan melalui URL, misalnya `/bacaan?jenis=berita&kategori=umum`. Cloudflare Pages mengarahkan `/berita` lama ke tab Berita; tautan tiap tulisan tetap. Kiriman nonmateri yang disetujui muncul di kanal dan dapat tampil di bagian Bacaan beranda menurut tanggal terbit.
+
 ## Persiapan rilis
 
 Untuk preview, jalankan `npm run db:preview`, `npm run build`, lalu `npx --yes wrangler@4.103.0 pages deploy out --project-name pramuka-net --branch feat/production-accounts`. Verifikasi binding preview, akun di browser kedua, penolakan lintas akun, pemulihan, moderasi, dan URL lama.
 
-Di katalog, buka **Filter** dan gabungkan golongan, kategori, dan jenis konten. Periksa jumlah hasil, tautan dengan parameter filter, dan tombol Atur ulang. Thumbnail kartu materi memakai rasio 16:9, sedangkan thumbnail daftar ringkas di beranda memakai 4:3, termasuk saat gambar belum tersedia.
+Untuk perubahan kanal Bacaan, pastikan migrasi `0006_bacaan.sql` sudah diterapkan sebelum deploy. Uji tab jenis, filter topik, pengalihan `/berita`, serta kiriman baru dari formulir hingga tampil setelah moderasi. Di katalog Materi, uji gabungan filter golongan dan kategori serta tombol Atur ulang. Thumbnail kartu memakai rasio 16:9, sedangkan thumbnail daftar ringkas di beranda memakai 4:3, termasuk saat gambar belum tersedia.
 
 Sebelum rilis produksi, tetapkan operator moderasi, prosedur permintaan penghapusan data, dan verifikasi persetujuan wali sebelum mengeluarkan undangan untuk pengguna anak. Publik dapat membaca materi tanpa akun.
 

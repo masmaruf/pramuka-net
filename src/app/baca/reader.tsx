@@ -11,6 +11,7 @@ import { ReadingProgress } from "@/components/article/reading-progress";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { api, ApiError } from "@/lib/api-client";
+import { ARTICLE_KIND_LABELS, bacaanHref, isBacaanKind } from "@/lib/article-kind";
 import type { Contribution } from "@/lib/article-store";
 import { articleHref, isContributionSlug } from "@/lib/article-url";
 
@@ -75,7 +76,7 @@ function MissingArticle({ notFound, onRetry }: { notFound: boolean; onRetry?: ()
 
 function ReadArticle({ article }: { article: Contribution }) {
   const [copyMessage, setCopyMessage] = useState("");
-  const isNews = article.kind === "berita";
+  const kind = isBacaanKind(article.kind) ? article.kind : undefined;
   const readTime = Math.max(1, Math.round(article.wordCount / 180));
 
   async function copyLink() {
@@ -91,15 +92,15 @@ function ReadArticle({ article }: { article: Contribution }) {
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
       <ReadingProgress />
       <nav aria-label="Kembali ke katalog" className="mb-6">
-        <Link href={isNews ? "/berita" : "/artikel"} className="inline-flex items-center gap-2 text-sm text-primary hover:underline">
-          <ArrowLeft aria-hidden="true" className="size-4" /> {isNews ? "Kabar Pramuka" : "Materi Pramuka"}
+        <Link href={kind ? bacaanHref(kind) : "/artikel"} className="inline-flex items-center gap-2 text-sm text-primary hover:underline">
+          <ArrowLeft aria-hidden="true" className="size-4" /> {kind ? "Bacaan Pramuka" : "Materi Pramuka"}
         </Link>
       </nav>
       <article>
         <header className="mb-8 space-y-4">
           <div className="flex flex-wrap gap-2">
             <Badge variant="secondary">{article.category.name}</Badge>
-            {isNews && <Badge>Berita</Badge>}
+            {kind && <Badge>{ARTICLE_KIND_LABELS[kind]}</Badge>}
             {article.isEditorPick && <Badge><Star aria-hidden="true" /> Editor Pick</Badge>}
           </div>
           <h1 className="break-words text-3xl font-bold leading-tight sm:text-4xl">{article.title}</h1>

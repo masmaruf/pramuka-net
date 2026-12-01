@@ -5,7 +5,7 @@ export type ArticleStatus = "menunggu" | "diterima" | "ditolak";
 export type Golongan = (typeof GOLONGAN_LIST)[number]["name"];
 export type KategoriAnggota = Golongan | (typeof KATEGORI_TAMBAHAN)[number];
 
-export type ArticleKind = "materi" | "berita";
+export type ArticleKind = "materi" | "berita" | "artikel" | "bacaan-ringan";
 
 export interface Category {
   id: string;

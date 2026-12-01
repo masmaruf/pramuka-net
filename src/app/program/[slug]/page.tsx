@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArticleCard } from "@/components/article/article-card";
-import { programs, getProgramBySlug, articles } from "@/lib/data";
+import { programs, getProgramBySlug, getMateri } from "@/lib/data";
 
 const programIcons: Record<string, typeof Compass> = {
   sku: Compass,
@@ -75,7 +75,7 @@ export default async function ProgramPage({
   const Icon = programIcons[program.slug] ?? Compass;
   const colors = programColors[program.slug] ?? { bg: "#007C74", fg: "#ffffff" };
 
-  const related = articles.filter((a) => {
+  const related = getMateri().filter((a) => {
     if (program.categorySlugs.length > 0) {
       return program.categorySlugs.includes(a.category.slug);
     }

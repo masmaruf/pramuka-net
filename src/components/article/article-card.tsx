@@ -6,14 +6,15 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import type { Article } from "@/lib/types";
+import { ARTICLE_KIND_LABELS, isBacaanKind } from "@/lib/article-kind";
 import { articleHref } from "@/lib/article-url";
-import { getInitials } from "@/lib/utils";
+import { cn, getInitials } from "@/lib/utils";
 import { estimateReadTime } from "@/lib/reading";
 import { useAuth } from "@/lib/auth-context";
 import { useActivity } from "@/lib/activity-context";
 import { ArticleThumbnail } from "./article-thumbnail";
 
-export function ArticleCard({ article }: { article: Article & { wordCount?: number } }) {
+export function ArticleCard({ article, featured = false }: { article: Article & { wordCount?: number }; featured?: boolean }) {
   const { user } = useAuth();
   const { completed } = useActivity();
   const done = !!user && completed.includes(article.slug);
@@ -22,10 +23,11 @@ export function ArticleCard({ article }: { article: Article & { wordCount?: numb
     : Math.max(1, Math.round(article.wordCount / 180));
   return (
     <Link href={articleHref(article)} className="group block min-w-0 rounded-xl">
-      <Card className="h-full gap-0 py-0 transition-shadow group-hover:shadow-md">
-        <ArticleThumbnail src={article.thumbnailUrl} />
+      <Card className={cn("h-full gap-0 py-0 transition-shadow group-hover:shadow-md", featured && "md:grid md:grid-cols-[2fr_3fr]")}>
+        <ArticleThumbnail src={article.thumbnailUrl} className={featured ? "md:aspect-auto md:h-full md:min-h-48" : undefined} />
         <CardContent className="flex flex-1 flex-col p-4 sm:p-5">
           <div className="mb-3 flex flex-wrap items-center gap-2">
+            {isBacaanKind(article.kind) && <Badge variant="outline">{ARTICLE_KIND_LABELS[article.kind]}</Badge>}
             <Badge variant="secondary" className="text-xs">
               {article.category.name}
             </Badge>
@@ -43,7 +45,7 @@ export function ArticleCard({ article }: { article: Article & { wordCount?: numb
             )}
           </div>
 
-          <h3 className="mb-2 text-lg font-semibold leading-tight group-hover:text-primary">
+          <h3 className={cn("mb-2 font-semibold leading-tight break-words group-hover:text-primary", featured ? "text-xl sm:text-2xl" : "text-lg")}>
             {article.title}
           </h3>
 
@@ -73,11 +75,14 @@ export function ArticleCard({ article }: { article: Article & { wordCount?: numb
                 {article.views.toLocaleString("id-ID")}
               </span>
               <span className="flex items-center gap-1">
-                <Calendar className="h-3 w-3" />
-                {new Date(article.createdAt).toLocaleDateString("id-ID", {
-                  day: "numeric",
-                  month: "short",
-                })}
+                <Calendar aria-hidden="true" className="h-3 w-3" />
+                <time dateTime={article.publishedAt ?? article.createdAt}>
+                  {new Date(article.publishedAt ?? article.createdAt).toLocaleDateString("id-ID", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                  })}
+                </time>
               </span>
             </div>
           </div>

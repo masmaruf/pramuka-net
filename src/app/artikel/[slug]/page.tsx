@@ -9,6 +9,7 @@ import { ArticleCard } from "@/components/article/article-card";
 import { ArticleInteractions } from "@/components/article/article-interactions";
 import { ArticleShare } from "@/components/article/article-share";
 import { MarkCompleteButton } from "@/components/article/mark-complete-button";
+import { ARTICLE_KIND_LABELS, bacaanHref, isBacaanKind } from "@/lib/article-kind";
 import { articles, getArticleBySlug } from "@/lib/data";
 import { getInitials } from "@/lib/utils";
 import { estimateReadTime } from "@/lib/reading";
@@ -17,7 +18,7 @@ import { ReadingProgress } from "@/components/article/reading-progress";
 function getRelatedArticles(current: typeof articles[0], all: typeof articles, max = 3) {
   const currentTags = new Set(current.tags.map((t) => t.name.toLowerCase()));
   const scored = all
-    .filter((a) => a.id !== current.id)
+    .filter((a) => a.id !== current.id && isBacaanKind(a.kind) === isBacaanKind(current.kind))
     .map((a) => {
       let score = 0;
       if (a.category.id === current.category.id) score += 2;
@@ -87,7 +88,9 @@ export default async function ArticleDetailPage({
   const isHtmlContent = article.content.startsWith("<");
   const paragraphs = isHtmlContent ? [] : article.content.split("\n");
   const related = getRelatedArticles(article, articles);
-  const isBerita = article.kind === "berita";
+  const kind = isBacaanKind(article.kind) ? article.kind : undefined;
+  const channel = kind ? { label: "Bacaan", href: bacaanHref(kind) } : { label: "Materi", href: "/artikel" };
+  const topicHref = kind ? bacaanHref(kind, article.category.slug) : `/artikel?kategori=${article.category.slug}`;
   const siteUrl = "https://www.pramuka.net";
   const articleUrl = `${siteUrl}/artikel/${article.slug}`;
   const ogImage = article.thumbnailUrl
@@ -96,7 +99,7 @@ export default async function ArticleDetailPage({
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": isBerita ? "NewsArticle" : "Article",
+    "@type": kind === "berita" ? "NewsArticle" : "Article",
     headline: article.title,
     description: article.excerpt,
     image: [ogImage],
@@ -119,14 +122,14 @@ export default async function ArticleDetailPage({
       {
         "@type": "ListItem",
         position: 2,
-        name: isBerita ? "Berita" : "Materi",
-        item: `${siteUrl}${isBerita ? "/berita" : "/artikel"}`,
+        name: channel.label,
+        item: `${siteUrl}${channel.href}`,
       },
       {
         "@type": "ListItem",
         position: 3,
         name: article.category.name,
-        item: `${siteUrl}/artikel?kategori=${article.category.slug}`,
+        item: `${siteUrl}${topicHref}`,
       },
       { "@type": "ListItem", position: 4, name: article.title, item: articleUrl },
     ],
@@ -152,13 +155,13 @@ export default async function ArticleDetailPage({
           </li>
           <li aria-hidden="true">/</li>
           <li>
-            <Link href={isBerita ? "/berita" : "/artikel"} className="hover:text-primary">
-              {isBerita ? "Berita" : "Materi"}
+            <Link href={channel.href} className="hover:text-primary">
+              {channel.label}
             </Link>
           </li>
           <li aria-hidden="true">/</li>
           <li>
-            <Link href={`/artikel?kategori=${article.category.slug}`} className="hover:text-primary">
+            <Link href={topicHref} className="hover:text-primary">
               {article.category.name}
             </Link>
           </li>
@@ -173,9 +176,7 @@ export default async function ArticleDetailPage({
       <header className="mb-8">
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <Badge variant="secondary">{article.category.name}</Badge>
-          {isBerita && (
-            <Badge className="bg-primary text-primary-foreground">Berita</Badge>
-          )}
+          {kind && <Badge>{ARTICLE_KIND_LABELS[kind]}</Badge>}
           {article.isEditorPick && (
             <Badge className="bg-accent text-accent-foreground">
               Editor Pick

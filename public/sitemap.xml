@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.pramuka.net</loc><lastmod>2026-11-28</lastmod><priority>1.0</priority><changefreq>daily</changefreq></url>
   <url><loc>https://www.pramuka.net/artikel</loc><lastmod>2026-11-28</lastmod><priority>0.9</priority><changefreq>daily</changefreq></url>
-  <url><loc>https://www.pramuka.net/berita</loc><lastmod>2026-11-28</lastmod><priority>0.9</priority><changefreq>daily</changefreq></url>
+  <url><loc>https://www.pramuka.net/bacaan</loc><lastmod>2026-12-01</lastmod><priority>0.9</priority><changefreq>daily</changefreq></url>
   <url><loc>https://www.pramuka.net/program/sku</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://www.pramuka.net/program/skk</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://www.pramuka.net/program/kursus-pembina</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
@@ -21,4 +21,7 @@
   <url><loc>https://www.pramuka.net/artikel/wosm-peran-pramuka-internasional</loc><lastmod>2024-12-01</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://www.pramuka.net/artikel/pertolongan-pertama-skill-pramuka</loc><lastmod>2024-12-10</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://www.pramuka.net/artikel/mendirikan-tenda-dome-10-menit</loc><lastmod>2024-12-14</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.pramuka.net/artikel/kenalkan-kanal-bacaan-pramuka</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.pramuka.net/artikel/menceritakan-latihan-pramuka-tanpa-sekadar-absen</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.pramuka.net/artikel/tiga-kebiasaan-merawat-tenda-sepulang-kemah</loc><lastmod>2026-12-01</lastmod></url>
 </urlset>

@@ -1,3 +1,5 @@
+import { getBacaanAwal } from "./bacaan-awal";
+import { isBacaanKind } from "./article-kind";
 import type { Article, Badge, Category, Golongan } from "./types";
 
 export const categories: Category[] = [
@@ -10,6 +12,8 @@ export const categories: Category[] = [
   { id: "c7", name: "Umum", slug: "umum" },
   { id: "c8", name: "Internasional", slug: "internasional" },
 ];
+
+export const bacaanAwal = getBacaanAwal(categories);
 
 export const badges: Badge[] = [
   {
@@ -515,6 +519,7 @@ Dengan latihan rutin, mendirikan tenda dome bisa dilakukan dalam waktu kurang da
     createdAt: "2024-12-12",
     publishedAt: "2024-12-14",
   },
+  ...bacaanAwal,
 ];
 
 export function getArticleBySlug(slug: string): Article | undefined {
@@ -621,10 +626,6 @@ export function getArticlesByGolongan(golongan: Golongan): Article[] {
   return articles.filter((a) => a.golongan?.includes(golongan));
 }
 
-export function getBerita(): Article[] {
-  return articles.filter((a) => a.kind === "berita");
-}
-
 export function getMateri(): Article[] {
-  return articles.filter((a) => a.kind !== "berita");
+  return articles.filter((a) => !isBacaanKind(a.kind));
 }

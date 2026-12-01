@@ -18,7 +18,7 @@ const navLinks = [
   { href: "/", label: "Beranda" },
   { href: "/artikel", label: "Materi" },
   { href: "/#program", label: "Program" },
-  { href: "/berita", label: "Berita" },
+  { href: "/bacaan", label: "Bacaan" },
   { href: "/leaderboard", label: "Peringkat" },
   { href: "/badge", label: "Lencana" },
 ];
@@ -124,7 +124,7 @@ export function Navbar() {
       <div className="mx-auto flex h-(--site-header-height) max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-2 rounded-lg font-heading text-lg font-extrabold tracking-tight text-foreground sm:gap-2.5 sm:text-xl">
           <span aria-hidden="true" className="grid size-8 place-items-center rounded-lg bg-primary text-xl leading-none text-primary-foreground sm:size-9">⚜</span>
-          Pramuka.net
+          <span className="sr-only min-[375px]:not-sr-only">Pramuka.net</span>
         </Link>
 
         <nav aria-label="Navigasi utama" className="hidden items-center lg:flex">
@@ -144,7 +144,7 @@ export function Navbar() {
             <AccountMenu.Root modal={false} open={accountOpen} onOpenChange={setAccountOpen}>
               <AccountMenu.Trigger
                 aria-label="Menu akun"
-                className={buttonVariants({ variant: "ghost", size: "icon", className: "ml-1 hidden size-11 rounded-full p-1 lg:inline-flex" })}
+                className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "ml-1 hidden size-11 rounded-full p-1 lg:inline-flex")}
               >
                 <Avatar className="size-8">
                   <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">{getInitials(user.name)}</AvatarFallback>
@@ -187,7 +187,7 @@ export function Navbar() {
             <SheetContent aria-modal="true" className="gap-0 data-[side=right]:w-[min(24rem,calc(100%_-_2rem))]">
               <SheetHeader className="border-b pr-16">
                 <SheetTitle className="text-lg font-bold">Jelajahi Pramuka.net</SheetTitle>
-                <SheetDescription>Pilih materi, program, atau fitur akun.</SheetDescription>
+                <SheetDescription>Pilih materi, bacaan, program, atau fitur akun.</SheetDescription>
               </SheetHeader>
               <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3">
                 <nav aria-label="Navigasi seluler" className="space-y-1">

@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { api, ApiError } from "@/lib/api-client";
+import { ARTICLE_KIND_LABELS } from "@/lib/article-kind";
 import { useArticleStore, useModerationArticles, type Submission } from "@/lib/article-store";
 import { articleHref } from "@/lib/article-url";
 import { useAuth } from "@/lib/auth-context";
@@ -130,7 +131,7 @@ function ModerationQueue({ moderatorId }: { moderatorId: string }) {
                     <div className="min-w-0 flex-1 space-y-2">
                       <div className="flex flex-wrap gap-2">
                         <Badge variant="secondary">{article.category.name}</Badge>
-                        <Badge variant="outline">{article.kind === "berita" ? "Berita" : "Materi"}</Badge>
+                        <Badge variant="outline">{ARTICLE_KIND_LABELS[article.kind ?? "materi"]}</Badge>
                         {article.isEditorPick && <Badge>Editor Pick</Badge>}
                       </div>
                       <h2 className="break-words text-lg font-semibold">{article.title}</h2>

@@ -7,7 +7,7 @@ const footerGroups = [
     title: "Platform",
     links: [
       { href: "/artikel", label: "Materi Pramuka" },
-      { href: "/berita", label: "Berita Pramuka" },
+      { href: "/bacaan", label: "Bacaan Pramuka" },
       { href: "/program/sku", label: "Program SKU" },
       { href: "/program/skk", label: "Program SKK" },
       { href: "/program/kursus-pembina", label: "Kursus Pembina" },
