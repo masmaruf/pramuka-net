@@ -18,14 +18,13 @@ interface AuthState {
   error: string | null;
 }
 
-interface RegisterData {
+type RegisterData = {
   name: string;
   username: string;
-  password: string;
   inviteCode: string;
   golongan: KategoriAnggota;
   gudep?: string;
-}
+} & ({ password: string; google?: never } | { google: true; password?: never });
 
 type ProfileUpdates = Partial<Pick<User, "name" | "gudep" | "bio">> & { golongan?: KategoriAnggota | "" };
 

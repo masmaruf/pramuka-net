@@ -36,6 +36,21 @@ npx --yes wrangler@4.103.0 d1 execute DB --remote --env preview --command "UPDAT
 
 Artikel kontributor dipublikasikan setelah persetujuan moderator. Tautannya `/baca?artikel=<slug>`; slug materi bawaan `/artikel/<slug>` tidak berubah. Isi kontribusi berupa teks biasa. Sampul mendukung JPG, PNG, dan WebP hingga 512 KB. Kiriman belum terbit dan notifikasi hanya dapat dibaca oleh pihak yang berwenang.
 
+## Masuk dan daftar dengan Google
+
+Tombol Google hanya muncul pada origin yang sudah dikonfigurasi. Di [Google Auth Platform](https://console.cloud.google.com/auth/clients), buat klien OAuth tipe **Web application** yang terpisah untuk preview dan produksi. Daftarkan URL callback berikut pada klien masing-masing:
+
+| Lingkungan | Redirect URI |
+| --- | --- |
+| Preview | `https://feat-google-oauth.pramuka-net.pages.dev/api/google/callback` |
+| Produksi | `https://www.pramuka.net/api/google/callback` |
+
+Di **Cloudflare Pages → Settings → Variables and Secrets**, set `GOOGLE_OAUTH_ORIGIN` ke origin tanpa garis miring akhir, `GOOGLE_CLIENT_ID` ke ID klien, dan `GOOGLE_CLIENT_SECRET` sebagai **Secret**. Gunakan kredensial yang sesuai untuk lingkungan tersebut. Jangan simpan secret di Git atau salin ke chat. Tambahkan akun penguji di Google saat aplikasi masih berstatus Testing.
+
+Jalankan migrasi D1 `0005_google_oauth.sql` sebelum deploy. Untuk preview, deploy cabang `feat/google-oauth` dengan Wrangler. Setelah konfigurasi tersedia, uji persetujuan Google, pendaftaran dengan undangan, masuk ulang, penautan dari profil, pelepasan tautan, dan pembatalan dari halaman Google. URL tanpa `www` tetap mendukung login biasa; OAuth hanya menerima origin yang terdaftar.
+
+Pendaftaran Google tetap memerlukan undangan dan menghasilkan kode pemulihan. Pengguna lama dapat menautkan Google dari profil dengan mengonfirmasi kata sandi Pramuka.net. Aplikasi menyimpan ID Google saja, bukan email atau token Google. Reset kata sandi membatalkan semua sesi dan melepaskan tautan Google; pengguna dapat menautkannya kembali dengan kata sandi baru.
+
 ## Persiapan rilis
 
 Untuk preview, jalankan `npm run db:preview`, `npm run build`, lalu `npx --yes wrangler@4.103.0 pages deploy out --project-name pramuka-net --branch feat/production-accounts`. Verifikasi binding preview, akun di browser kedua, penolakan lintas akun, pemulihan, moderasi, dan URL lama.

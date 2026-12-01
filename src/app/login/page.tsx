@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/lib/auth-context";
+import { GoogleButton, GoogleNotice, useGoogleStart, useGoogleStatus } from "@/components/account/google-auth";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -16,6 +17,8 @@ export default function LoginPage() {
   const [recoveryCode, setRecoveryCode] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const { status: googleStatus, result: googleResult } = useGoogleStatus();
+  const google = useGoogleStart("login");
 
   useEffect(() => {
     if (user && !sessionError && !recoveryCode && !loading) router.replace("/profil");
@@ -25,7 +28,7 @@ export default function LoginPage() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (loading) return;
+    if (loading || google.busy) return;
     const form = new FormData(event.currentTarget);
     const submittedUsername = String(form.get("username") ?? "");
     const password = String(form.get("password") ?? "");
@@ -88,7 +91,7 @@ export default function LoginPage() {
                 </p>
               </div>
               <form key={resetting ? "reset" : "login"} method="post" onSubmit={handleSubmit}>
-                <fieldset className="space-y-4" disabled={loading}>
+                <fieldset className="space-y-4" disabled={loading || google.busy}>
                   <div>
                     <label htmlFor="username" className="mb-1.5 block text-sm font-medium">Username</label>
                     <Input
@@ -117,6 +120,7 @@ export default function LoginPage() {
                         maxLength={40}
                         required
                       />
+                      <p className="mt-1 text-xs text-muted-foreground">Mengatur ulang kata sandi juga memutus tautan Google, jika ada.</p>
                     </div>
                   )}
                   <div>
@@ -156,12 +160,21 @@ export default function LoginPage() {
                   </Button>
                 </fieldset>
               </form>
+              {!resetting && (
+                <div className="mt-4 space-y-3">
+                  <GoogleNotice result={googleResult} />
+                  {googleStatus?.enabled && (
+                    <GoogleButton label="Masuk dengan Google" busy={google.busy} disabled={loading} onClick={google.start} />
+                  )}
+                  {google.error && <p role="alert" className="text-sm text-destructive">{google.error}</p>}
+                </div>
+              )}
               <div className="mt-4 text-center">
                 <button
                   type="button"
                   className="text-sm font-medium text-primary hover:underline disabled:opacity-50"
                   onClick={() => showReset(!resetting)}
-                  disabled={loading}
+                  disabled={loading || google.busy}
                 >
                   {resetting ? "Kembali ke halaman masuk" : "Lupa kata sandi?"}
                 </button>

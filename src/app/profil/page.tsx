@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -34,6 +34,8 @@ import { GOLONGAN_LIST, ROLE_LABELS } from "@/lib/constants";
 import type { KategoriAnggota } from "@/lib/types";
 import { badgeIconMap } from "@/lib/icon-map";
 import { getInitials } from "@/lib/utils";
+import { GoogleNotice, redirectToGoogle, useGoogleStatus } from "@/components/account/google-auth";
+import { api } from "@/lib/api-client";
 
 export default function ProfilPage() {
   const { user, logout, isLoading, error: sessionError, refreshUser, updateUser } = useAuth();
@@ -45,6 +47,10 @@ export default function ProfilPage() {
   const [editForm, setEditForm] = useState({ name: "", golongan: "", gudep: "", bio: "" });
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState("");
+  const { status: googleStatus, setStatus: setGoogleStatus, result: googleResult, setResult: setGoogleResult } = useGoogleStatus();
+  const [googleBusy, setGoogleBusy] = useState(false);
+  const [googleError, setGoogleError] = useState("");
+  const [googleMessage, setGoogleMessage] = useState("");
 
   useEffect(() => {
     if (!isLoading && !user && !sessionError) router.replace("/login");
@@ -116,6 +122,34 @@ export default function ProfilPage() {
     });
   }
 
+  async function changeGoogleLink(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy || googleBusy || !googleStatus?.enabled) return;
+    const form = event.currentTarget;
+    const password = String(new FormData(form).get("password") ?? "");
+    form.reset();
+    setGoogleBusy(true);
+    setGoogleError("");
+    setGoogleMessage("");
+    setGoogleResult(null);
+    try {
+      if (googleStatus.linked) {
+        await api<{ ok: true }>("/api/auth/google-link", { method: "DELETE", data: { password } });
+        setGoogleStatus({ ...googleStatus, linked: false });
+        setGoogleMessage("Tautan akun Google diputus.");
+        setGoogleBusy(false);
+      } else {
+        const { authorizationUrl } = await api<{ authorizationUrl: string }>("/api/auth/google-link", {
+          method: "POST", data: { password },
+        });
+        redirectToGoogle(authorizationUrl);
+      }
+    } catch (cause) {
+      setGoogleError(cause instanceof Error ? cause.message : "Tidak dapat mengubah tautan akun Google.");
+      setGoogleBusy(false);
+    }
+  }
+
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
       {actionError && <p role="alert" className="mb-4 text-sm text-destructive">{actionError}</p>}
@@ -179,7 +213,7 @@ export default function ProfilPage() {
                 <Pencil className="h-4 w-4" />
                 Ubah Profil
               </Button>
-              <Button variant="outline" size="sm" disabled={busy} className="gap-1 rounded-full" onClick={handleLogout}>
+              <Button variant="outline" size="sm" disabled={busy || googleBusy} className="gap-1 rounded-full" onClick={handleLogout}>
                 <LogOut className="h-4 w-4" />
                 Keluar
               </Button>
@@ -187,6 +221,45 @@ export default function ProfilPage() {
           </div>
         </CardContent>
       </Card>
+
+      {(googleStatus?.enabled || googleResult) && (
+        <Card className="mb-8">
+          <CardContent className="space-y-3 p-6">
+            <h2 className="font-semibold">Akun Google</h2>
+            <GoogleNotice result={googleResult} />
+            {googleStatus?.linked && googleResult === "linked" && (
+              <p role="status" className="text-sm text-muted-foreground">Akun Google berhasil ditautkan.</p>
+            )}
+            {googleStatus?.enabled && (
+              <>
+                <p className="text-sm text-muted-foreground">
+                  {googleStatus.linked
+                    ? "Akun Google tertaut. Putuskan tautan terlebih dahulu untuk menggantinya."
+                    : "Tautkan akun Google agar bisa masuk dengan Google."}
+                </p>
+                <p id="google-password-hint" className="text-sm text-muted-foreground">
+                  Belum punya kata sandi? Pastikan kode pemulihanmu tersimpan sebelum keluar, lalu pilih
+                  {" "}“Lupa kata sandi?” di halaman masuk untuk membuat kata sandi. Ini juga memutus tautan Google yang ada.
+                </p>
+                <form method="post" onSubmit={changeGoogleLink}>
+                  <fieldset className="space-y-3" disabled={busy || googleBusy}>
+                    <div>
+                      <label htmlFor="google-password" className="mb-1.5 block text-sm font-medium">Kata sandi saat ini</label>
+                      <Input id="google-password" name="password" type="password" autoComplete="current-password"
+                        aria-describedby="google-password-hint" className="max-w-sm" required maxLength={128} />
+                    </div>
+                    <Button type="submit" variant="outline">
+                      {googleBusy ? "Memproses…" : googleStatus.linked ? "Putuskan tautan Google" : "Tautkan akun Google"}
+                    </Button>
+                  </fieldset>
+                </form>
+              </>
+            )}
+            {googleError && <p role="alert" className="text-sm text-destructive">{googleError}</p>}
+            {googleMessage && <p role="status" className="text-sm text-muted-foreground">{googleMessage}</p>}
+          </CardContent>
+        </Card>
+      )}
 
       {editOpen && (
         <Card className="mb-8">
