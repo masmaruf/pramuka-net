@@ -32,6 +32,9 @@ export interface Article {
   excerpt: string;
   content: string;
   thumbnailUrl?: string;
+  thumbnailAlt?: string;
+  thumbnailWidth?: number;
+  thumbnailHeight?: number;
   category: Category;
   tags: Tag[];
   author: Author;

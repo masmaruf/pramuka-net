@@ -18,13 +18,20 @@ export function ArticleCard({ article, featured = false }: { article: Article & 
   const { user } = useAuth();
   const { completed } = useActivity();
   const done = !!user && completed.includes(article.slug);
+  const hasEditorialCover = article.thumbnailWidth === 1200 && article.thumbnailHeight === 630;
   const readTime = article.wordCount === undefined
     ? estimateReadTime(article.content)
     : Math.max(1, Math.round(article.wordCount / 180));
   return (
     <Link href={articleHref(article)} className="group block min-w-0 rounded-xl">
       <Card className={cn("h-full gap-0 py-0 transition-shadow group-hover:shadow-md", featured && "md:grid md:grid-cols-[2fr_3fr]")}>
-        <ArticleThumbnail src={article.thumbnailUrl} className={featured ? "md:aspect-auto md:h-full md:min-h-48" : undefined} />
+        <ArticleThumbnail
+          src={article.thumbnailUrl}
+          className={cn(
+            hasEditorialCover && "aspect-[40/21] group-hover:[&>img]:scale-100!",
+            featured && (hasEditorialCover ? "md:self-center" : "md:aspect-auto md:h-full md:min-h-48"),
+          )}
+        />
         <CardContent className="flex flex-1 flex-col p-4 sm:p-5">
           <div className="mb-3 flex flex-wrap items-center gap-2">
             {isBacaanKind(article.kind) && <Badge variant="outline">{ARTICLE_KIND_LABELS[article.kind]}</Badge>}
@@ -81,6 +88,7 @@ export function ArticleCard({ article, featured = false }: { article: Article & 
                     day: "numeric",
                     month: "short",
                     year: "numeric",
+                    timeZone: "Asia/Jakarta",
                   })}
                 </time>
               </span>

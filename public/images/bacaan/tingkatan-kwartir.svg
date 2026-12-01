@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="judul deskripsi">
+  <title id="judul">Empat tingkatan kwartir</title>
+  <desc id="deskripsi">Dari wilayah terkecil ke terbesar: Ranting di kecamatan, Cabang di kabupaten atau kota, Daerah di provinsi, dan Nasional. Gugus depan bukan tingkatan kwartir.</desc>
+  <rect width="1200" height="600" fill="#203e39"/>
+  <g fill="none" stroke="#548478" stroke-width="2" opacity=".55">
+    <path d="M830 0Q909 65 1010 35T1200 36M774 0Q877 91 1003 64T1200 62M730 0Q833 114 999 93T1200 86"/>
+    <path d="M0 510Q141 531 205 600M0 538Q117 554 160 600M0 565Q85 575 115 600"/>
+  </g>
+  <text x="52" y="93" fill="#f6e6c5" font-family="system-ui,sans-serif" font-size="58" font-weight="750">Empat tingkatan kwartir</text>
+  <g fill="#f6e6c5">
+    <rect x="51" y="135" width="531" height="171" rx="32"/><rect x="618" y="135" width="531" height="171" rx="32"/>
+    <rect x="51" y="331" width="531" height="171" rx="32"/><rect x="618" y="331" width="531" height="171" rx="32"/>
+  </g>
+  <g fill="#326052"><circle cx="121" cy="220" r="37"/><circle cx="688" cy="220" r="37"/><circle cx="121" cy="416" r="37"/><circle cx="688" cy="416" r="37"/></g>
+  <g font-family="system-ui,sans-serif" font-size="46" font-weight="750" text-anchor="middle" fill="#f6e6c5">
+    <text x="121" y="236">1</text><text x="688" y="236">2</text><text x="121" y="432">3</text><text x="688" y="432">4</text>
+  </g>
+  <g font-family="system-ui,sans-serif">
+    <g fill="#203e39" font-size="58" font-weight="750">
+      <text x="181" y="212">Ranting</text><text x="748" y="212">Cabang</text>
+      <text x="181" y="408">Daerah</text><text x="748" y="408">Nasional</text>
+    </g>
+    <g fill="#843d32" font-size="44" font-weight="550">
+      <text x="181" y="267">Kecamatan</text><text x="748" y="267">Kabupaten/kota</text>
+      <text x="181" y="463">Provinsi</text><text x="748" y="463">Indonesia</text>
+    </g>
+    <text x="600" y="562" text-anchor="middle" fill="#f6e6c5" font-size="42" font-weight="600">Gugus depan bukan tingkatan kwartir.</text>
+  </g>
+</svg>

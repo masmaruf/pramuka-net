@@ -3,16 +3,32 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { PenLine } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { BacaanFeed } from "./feed";
+import { BacaanArchive, BacaanFeed } from "./feed";
 
-const description = "Liputan kegiatan, artikel, dan bacaan ringan dari komunitas Pramuka Indonesia.";
+const description = "Baca liputan kegiatan, artikel untuk anggota dan pembina, cerita pendek, serta tips Pramuka dari komunitas Indonesia.";
 const url = "https://www.pramuka.net/bacaan";
+const image = {
+  url: "/images/bacaan/kenalkan-bacaan.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Bacaan terbuka dengan kompas dan ilustrasi tenda Pramuka.",
+};
 
 export const metadata: Metadata = {
   title: "Bacaan Pramuka",
   description,
   alternates: { canonical: url },
-  openGraph: { title: "Bacaan Pramuka | Pramuka.net", description, url },
+  openGraph: {
+    type: "website",
+    title: "Bacaan Pramuka | Pramuka.net",
+    description,
+    url,
+    siteName: "Pramuka.net",
+    locale: "id_ID",
+    images: [image],
+  },
+  twitter: { card: "summary_large_image", title: "Bacaan Pramuka", description, images: [image] },
+  robots: { index: true, follow: true, googleBot: { "max-image-preview": "large" } },
 };
 
 export default function BacaanPage() {
@@ -29,7 +45,7 @@ export default function BacaanPage() {
           <PenLine aria-hidden="true" /> Kirim Tulisan
         </Link>
       </header>
-      <Suspense fallback={<p role="status" className="text-sm text-muted-foreground">Memuat bacaan…</p>}>
+      <Suspense fallback={<BacaanArchive />}>
         <BacaanFeed />
       </Suspense>
     </div>

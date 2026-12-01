@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import type { Metadata } from "next";
 import { Eye, Calendar, Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
@@ -13,7 +14,32 @@ import { ARTICLE_KIND_LABELS, bacaanHref, isBacaanKind } from "@/lib/article-kin
 import { articles, getArticleBySlug } from "@/lib/data";
 import { getInitials } from "@/lib/utils";
 import { estimateReadTime } from "@/lib/reading";
+import type { Article } from "@/lib/types";
 import { ReadingProgress } from "@/components/article/reading-progress";
+
+const siteUrl = "https://www.pramuka.net";
+const siteLogo = { url: `${siteUrl}/icons/icon-512.png`, width: 512, height: 512, alt: "Logo Pramuka.net" };
+
+function getArticleMetadata(article: Article) {
+  const { thumbnailUrl, thumbnailAlt, thumbnailWidth, thumbnailHeight } = article;
+  const image = thumbnailUrl
+    ? {
+        url: new URL(thumbnailUrl, siteUrl).href,
+        alt: thumbnailAlt ?? article.title,
+        width: thumbnailWidth,
+        height: thumbnailHeight,
+      }
+    : siteLogo;
+
+  return {
+    url: `${siteUrl}/artikel/${article.slug}`,
+    image,
+    publishedAt: article.publishedAt ?? article.createdAt,
+    hasWideImage: !!thumbnailUrl && (
+      image.width === undefined || image.height === undefined || image.width >= image.height * 1.5
+    ),
+  };
+}
 
 function getRelatedArticles(current: typeof articles[0], all: typeof articles, max = 3) {
   const currentTags = new Set(current.tags.map((t) => t.name.toLowerCase()));
@@ -38,21 +64,17 @@ export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
-}) {
+}): Promise<Metadata> {
   const { slug } = await params;
   const article = getArticleBySlug(slug);
   if (!article) return { title: "Artikel Tidak Ditemukan" };
-  const siteUrl = "https://www.pramuka.net";
-  const url = `${siteUrl}/artikel/${article.slug}`;
-  const ogImage = article.thumbnailUrl
-    ? `${siteUrl}${article.thumbnailUrl}`
-    : `${siteUrl}/icons/icon-512.png`;
+  const { url, image, publishedAt, hasWideImage } = getArticleMetadata(article);
   return {
     title: article.title,
     description: article.excerpt,
-    keywords: article.tags.map((t) => t.name),
     authors: [{ name: article.author.name }],
     alternates: { canonical: url },
+    robots: { index: true, follow: true, googleBot: { "max-image-preview": "large" } },
     openGraph: {
       type: "article",
       url,
@@ -60,16 +82,17 @@ export async function generateMetadata({
       description: article.excerpt,
       siteName: "Pramuka.net",
       locale: "id_ID",
-      images: [{ url: ogImage, width: 1200, height: 630, alt: article.title }],
-      publishedTime: article.publishedAt ?? article.createdAt,
+      images: [image],
+      publishedTime: publishedAt,
+      section: article.category.name,
       authors: [article.author.name],
       tags: article.tags.map((t) => t.name),
     },
     twitter: {
-      card: "summary_large_image",
+      card: hasWideImage ? "summary_large_image" : "summary",
       title: article.title,
       description: article.excerpt,
-      images: [ogImage],
+      images: [{ url: image.url, alt: image.alt }],
     },
   };
 }
@@ -91,27 +114,25 @@ export default async function ArticleDetailPage({
   const kind = isBacaanKind(article.kind) ? article.kind : undefined;
   const channel = kind ? { label: "Bacaan", href: bacaanHref(kind) } : { label: "Materi", href: "/artikel" };
   const topicHref = kind ? bacaanHref(kind, article.category.slug) : `/artikel?kategori=${article.category.slug}`;
-  const siteUrl = "https://www.pramuka.net";
-  const articleUrl = `${siteUrl}/artikel/${article.slug}`;
-  const ogImage = article.thumbnailUrl
-    ? `${siteUrl}${article.thumbnailUrl}`
-    : `${siteUrl}/icons/icon-512.png`;
+  const { url: articleUrl, image, publishedAt } = getArticleMetadata(article);
+  const { thumbnailUrl, thumbnailAlt, thumbnailWidth, thumbnailHeight } = article;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": kind === "berita" ? "NewsArticle" : "Article",
     headline: article.title,
     description: article.excerpt,
-    image: [ogImage],
-    author: { "@type": "Person", name: article.author.name },
-    datePublished: article.publishedAt ?? article.createdAt,
-    dateModified: article.publishedAt ?? article.createdAt,
+    inLanguage: "id-ID",
+    articleSection: article.category.name,
+    image: thumbnailUrl ? [{ "@type": "ImageObject", url: image.url, width: image.width, height: image.height }] : undefined,
+    author: { "@type": article.author.id === "redaksi" ? "Organization" : "Person", name: article.author.name },
+    datePublished: publishedAt,
     mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
     publisher: {
       "@type": "Organization",
       name: "Pramuka.net",
       url: siteUrl,
-      logo: { "@type": "ImageObject", url: `${siteUrl}/icons/icon-512.png` },
+      logo: { "@type": "ImageObject", url: siteLogo.url, width: siteLogo.width, height: siteLogo.height },
     },
   };
   const breadcrumbLd = {
@@ -139,11 +160,11 @@ export default async function ArticleDetailPage({
     <>
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
     />
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd).replace(/</g, "\\u003c") }}
     />
     <ReadingProgress />
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
@@ -202,12 +223,15 @@ export default async function ArticleDetailPage({
             </span>
           </div>
           <span className="flex items-center gap-1">
-            <Calendar className="h-4 w-4" />
-            {new Date(article.createdAt).toLocaleDateString("id-ID", {
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-            })}
+            <Calendar aria-hidden="true" className="h-4 w-4" />
+            <time dateTime={publishedAt}>
+              {new Date(publishedAt).toLocaleDateString("id-ID", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+                timeZone: "Asia/Jakarta",
+              })}
+            </time>
           </span>
           <span className="flex items-center gap-1">
             <Clock className="h-4 w-4" />
@@ -224,16 +248,31 @@ export default async function ArticleDetailPage({
       </header>
 
       {/* Cover */}
-      {article.thumbnailUrl && (
-        <div className="relative mb-8 h-64 w-full overflow-hidden rounded-xl sm:h-80">
+      {thumbnailUrl && (
+        thumbnailWidth && thumbnailHeight ? (
           <Image
-            src={article.thumbnailUrl}
-            alt={article.title}
-            fill
-            className="object-cover"
+            src={thumbnailUrl}
+            alt={thumbnailAlt ?? ""}
+            width={thumbnailWidth}
+            height={thumbnailHeight}
+            className="mb-8 h-auto w-full rounded-xl"
             unoptimized
+            loading="eager"
+            fetchPriority="high"
           />
-        </div>
+        ) : (
+          <div className="relative mb-8 aspect-video w-full overflow-hidden rounded-xl">
+            <Image
+              src={thumbnailUrl}
+              alt={thumbnailAlt ?? ""}
+              fill
+              className="object-cover"
+              unoptimized
+              loading="eager"
+              fetchPriority="high"
+            />
+          </div>
+        )
       )}
 
       <Separator className="mb-8" />
@@ -241,7 +280,7 @@ export default async function ArticleDetailPage({
       {/* Content */}
       {isHtmlContent ? (
         <article
-          className="prose prose-lg max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-li:text-muted-foreground prose-strong:text-foreground"
+          className="prose prose-lg max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-li:text-muted-foreground prose-strong:text-foreground [&_figure]:my-8 [&_figure_img]:h-auto [&_figure_img]:w-full [&_figure_img]:rounded-xl [&_figcaption]:mt-2 [&_figcaption]:text-sm [&_figcaption]:leading-relaxed [&_figcaption]:text-muted-foreground"
           dangerouslySetInnerHTML={{ __html: article.content }}
         />
       ) : (

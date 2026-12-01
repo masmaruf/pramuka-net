@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="judul deskripsi">
+  <title id="judul">Menemukan sudut cerita</title>
+  <desc id="deskripsi">Tenda miring ketika tali ditarik bersamaan. Regu menyepakati urutan menarik tali dan belajar menyamakan aba-aba sebelum mulai.</desc>
+  <defs>
+    <g id="tenda" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 0 78-93 159-73 212-7 99 16Z" fill="#b75942"/>
+      <path d="M0 0 78-93 99 16Z" fill="#e4c69d"/>
+      <path d="M22 3 75-70 91 13Z" fill="#203e39"/>
+      <path d="M78-93 99 16 212-7M78-93l81 20" fill="none" stroke="#f6e6c5" stroke-width="3"/>
+    </g>
+  </defs>
+  <rect width="1200" height="600" fill="#203e39"/>
+  <text x="56" y="91" fill="#f6e6c5" font-family="system-ui,sans-serif" font-size="59" font-weight="750">Menemukan sudut cerita</text>
+  <g fill="#f6e6c5">
+    <rect x="36" y="131" width="360" height="433" rx="30"/>
+    <rect x="420" y="131" width="360" height="433" rx="30"/>
+    <rect x="804" y="131" width="360" height="433" rx="30"/>
+  </g>
+  <g fill="#a6ba97">
+    <rect x="52" y="147" width="328" height="203" rx="23"/>
+    <rect x="436" y="147" width="328" height="203" rx="23"/>
+    <rect x="820" y="147" width="328" height="203" rx="23"/>
+  </g>
+  <g fill="#548478">
+    <ellipse cx="221" cy="313" rx="115" ry="10"/>
+    <ellipse cx="604" cy="313" rx="124" ry="10"/>
+  </g>
+  <use href="#tenda" transform="translate(113 292) skewX(19) scale(1.03)"/>
+  <g fill="none" stroke="#f6e6c5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M164 222l-79 63m19-1-19 1 5-18m183-64 74 65m-19-1 19 1-4-18"/>
+  </g>
+  <use href="#tenda" transform="translate(530 298) scale(.84)"/>
+  <path d="M530 298l-38 16m216-22 28 23" fill="none" stroke="#203e39" stroke-width="4" stroke-linecap="round"/>
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="9" fill="none">
+    <path d="M479 257l16 13 26-10m-45 14-4 27m16-28 11 27" stroke="#203e39"/>
+    <path d="M719 249l-11 21-20-4m36 8-12 28m14-27 14 25" stroke="#203e39"/>
+  </g>
+  <path d="M474 246q18-6 22 26l-25 7q-6-23 3-33m238-3q19-13 27 29l-25 8q-10-19-2-37" fill="#b75942"/>
+  <circle cx="477" cy="234" r="12" fill="#97583e"/><circle cx="721" cy="228" r="12" fill="#cb8963"/>
+  <path d="M464 234q-1-15 16-14 13 4 9 13m219-5q1-15 16-14 12 1 10 13" fill="#203e39"/>
+  <g transform="translate(982 251) rotate(-12)">
+    <rect x="-53" y="-75" width="106" height="150" rx="8" fill="#843d32"/>
+    <rect x="-47" y="-67" width="94" height="136" rx="4" fill="#f6e6c5"/>
+    <rect x="-24" y="-79" width="48" height="23" rx="7" fill="#203e39"/>
+    <path d="M-32-30l7 7 12-14m-19 39 7 7 12-14m-19 39 7 7 12-14" stroke="#326052" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-1-30h31M-1 2h31M-1 34h31" stroke="#b75942" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path d="M1056 199v25m-12-12h24m9 65v17m-9-9h18m-203-80v16m-8-8h16" fill="none" stroke="#f6e6c5" stroke-width="4" stroke-linecap="round"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle">
+    <g fill="#203e39" font-size="51" font-weight="750">
+      <text x="216" y="425">Momen</text>
+      <text x="600" y="425">Perubahan</text>
+      <text x="984" y="425">Pelajaran</text>
+    </g>
+    <g fill="#843d32" font-size="42" font-weight="550">
+      <text x="216" y="485">Tarik bersamaan.</text><text x="216" y="536">Tenda miring.</text>
+      <text x="600" y="485">Regu atur</text><text x="600" y="536">urutan menarik.</text>
+      <text x="984" y="485">Sepakati aba-aba</text><text x="984" y="536">sebelum mulai.</text>
+    </g>
+  </g>
+</svg>

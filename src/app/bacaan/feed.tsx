@@ -23,6 +23,10 @@ function changeFilters(href: string) {
   }
 }
 
+export function BacaanArchive() {
+  return <BacaanResults articles={bacaanAwal} showFeatured />;
+}
+
 export function BacaanFeed() {
   const search = useSearchParams();
   const jenis = search.get("jenis");
@@ -35,8 +39,6 @@ export function BacaanFeed() {
   const matching = sorted.filter((article) =>
     (!kind || article.kind === kind) && (!topic || article.category.slug === topic)
   );
-  const featured = kind || topic ? undefined : matching.find((article) => article.isEditorPick);
-  const latest = featured ? matching.filter((article) => article !== featured) : matching;
 
   return (
     <>
@@ -77,6 +79,28 @@ export function BacaanFeed() {
           <Button type="button" size="sm" variant="outline" onClick={reload}>Coba Lagi</Button>
         </div>
       )}
+      <BacaanResults
+        key={bacaanHref(kind, topic)}
+        articles={matching}
+        showFeatured={!kind && !topic}
+        isLoading={isLoading}
+        hasError={!!error}
+      />
+    </>
+  );
+}
+
+function BacaanResults({ articles, showFeatured, isLoading, hasError }: {
+  articles: Article[];
+  showFeatured: boolean;
+  isLoading?: boolean;
+  hasError?: boolean;
+}) {
+  const featured = showFeatured ? articles.find((article) => article.isEditorPick) : undefined;
+  const latest = featured ? articles.filter((article) => article !== featured) : articles;
+
+  return (
+    <>
       {featured && (
         <section aria-labelledby="bacaan-pilihan" className="mb-8">
           <h2 id="bacaan-pilihan" className="mb-3 text-xl font-bold">Pilihan Redaksi</h2>
@@ -86,7 +110,7 @@ export function BacaanFeed() {
       <section aria-labelledby="bacaan-terbaru">
         <h2 id="bacaan-terbaru" className="mb-3 text-xl font-bold">Terbaru</h2>
         {isLoading && <p role="status" className="mb-4 text-sm text-muted-foreground">Memuat bacaan komunitas…</p>}
-        {latest.length > 0 ? <BacaanGrid key={bacaanHref(kind, topic)} articles={latest} /> : !isLoading && !error && (
+        {latest.length > 0 ? <BacaanGrid articles={latest} /> : !isLoading && !hasError && (
           <p className="rounded-2xl border border-dashed bg-card px-4 py-10 text-center text-muted-foreground">
             Belum ada bacaan terbaru untuk pilihan ini.
           </p>

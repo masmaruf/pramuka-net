@@ -38,11 +38,13 @@ Artikel kontributor dipublikasikan setelah persetujuan moderator. Tautannya `/ba
 
 Kanal publik `/bacaan` memisahkan Berita, Artikel, dan Bacaan Ringan dari katalog pembelajaran `/artikel`. Filter jenis dan topik bisa dibagikan melalui URL, misalnya `/bacaan?jenis=berita&kategori=umum`. Cloudflare Pages mengarahkan `/berita` lama ke tab Berita; tautan tiap tulisan tetap. Kiriman nonmateri yang disetujui muncul di kanal dan dapat tampil di bagian Bacaan beranda menurut tanggal terbit.
 
+Sampul Bacaan editorial berukuran 1200 × 630 piksel. Regenerasi ilustrasi JPG dengan `node scripts/generate-bacaan-covers.mjs` setelah `npm ci`. Jika menambah atau mengganti sampul, isi `thumbnailAlt` sesuai gambar dan cantumkan URL gambar di `public/sitemap.xml`. Gambar tambahan dalam naskah memakai `figure` dengan teks alternatif, ukuran intrinsik, dan keterangan.
+
 ## Persiapan rilis
 
 Untuk preview, jalankan `npm run db:preview`, `npm run build`, lalu `npx --yes wrangler@4.103.0 pages deploy out --project-name pramuka-net --branch feat/production-accounts`. Verifikasi binding preview, akun di browser kedua, penolakan lintas akun, pemulihan, moderasi, dan URL lama.
 
-Untuk perubahan kanal Bacaan, pastikan migrasi `0006_bacaan.sql` sudah diterapkan sebelum deploy. Uji tab jenis, filter topik, pengalihan `/berita`, serta kiriman baru dari formulir hingga tampil setelah moderasi. Di katalog Materi, uji gabungan filter golongan dan kategori serta tombol Atur ulang. Thumbnail kartu memakai rasio 16:9, sedangkan thumbnail daftar ringkas di beranda memakai 4:3, termasuk saat gambar belum tersedia.
+Untuk perubahan kanal Bacaan, pastikan migrasi `0006_bacaan.sql` sudah diterapkan sebelum deploy. Uji tab jenis, filter topik, pengalihan `/berita`, serta kiriman baru dari formulir hingga tampil setelah moderasi. Di katalog Materi, uji gabungan filter golongan dan kategori serta tombol Atur ulang. Sampul Bacaan memakai rasio 1200:630, kartu Materi 16:9, dan thumbnail daftar ringkas di beranda 4:3.
 
 Sebelum rilis produksi, tetapkan operator moderasi, prosedur permintaan penghapusan data, dan verifikasi persetujuan wali sebelum mengeluarkan undangan untuk pengguna anak. Publik dapat membaca materi tanpa akun.
 

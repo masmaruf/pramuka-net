@@ -1,0 +1,256 @@
+import { writeFile } from 'node:fs/promises';
+import sharp from 'sharp';
+
+// Original Bacaan editorial artwork. Run with node scripts/generate-bacaan-covers.mjs.
+const pine = '#203e39', forest = '#326052', leaf = '#548478', mint = '#a6ba97';
+const sand = '#e4c69d', paper = '#f6e6c5', clay = '#b75942', rust = '#843d32';
+const ink = '#253633', ochre = '#d89a61', dusk = '#668b8a';
+const path = (d, fill, stroke = 'none', w = 1) => `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const line = (d, stroke, w = 5) => path(d, 'none', stroke, w);
+const rect = (x, y, w, h, fill, rx = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}"/>`;
+const oval = (x, y, rx, ry, fill) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}"/>`;
+const dot = (x, y, r, fill) => oval(x, y, r, r, fill);
+const at = (x, y, art, angle = 0, scale = 1) => `<g transform="translate(${x},${y}) rotate(${angle}) scale(${scale})">${art}</g>`;
+const fade = (alpha, art) => `<g opacity="${alpha}">${art}</g>`;
+const repeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
+const ground = (fill) => path('M0 430Q250 400 520 437T1200 423V630H0Z', fill);
+const hills = (a, b) => path('M0 385Q156 242 312 338T626 343Q750 270 902 290T1200 322V630H0Z', a)
+  + path('M0 437Q253 327 410 382T670 385Q880 308 1200 410V630H0Z', b);
+const sprig = (x, y, s, fill) => at(x, y, line('M0 0Q-4 -76 7 -140', fill, 4)
+  + path('M0 -38Q-43 -40 -51 -83Q-14 -78 0 -48M1 -52Q46 -57 52 -96Q20 -93 1 -65M3 -80Q-27 -91 -28 -122Q-5 -120 4 -94M5 -94Q31 -110 31 -137Q10 -128 5 -110M6 -121Q-10 -142 8 -160Q22 -140 6 -121', fill), 0, s);
+const pineTree = (x, y, s, fill) => at(x, y, path('M-5 0V-35H-45L-25 -62H-38L-19 -90H-28L0 -138 28 -90H19L38 -62H25L45 -35H5V0Z', fill), 0, s);
+const trees = (fill) => repeat(12, (i) => pineTree(20 + i * 108, 455 + (i % 3) * 9, 0.6 + (i * 7 % 11) / 10, fill));
+const tent = (x, y, s, wall = clay) => at(x, y,
+  path('M0 13L110 -105 236 -74 302 11 142 34Z', wall)
+  + path('M110 -105L142 34 0 13Z', sand)
+  + path('M110 -82L128 27 30 15Z', pine)
+  + path('M110 -82L82 23 30 15Z', forest)
+  + line('M110 -105L142 34 302 11M236 -74L110 -105 0 13', paper, 3)
+  + line('M-26 24L0 13M302 11L332 22', ink, 2)
+  + line('M-25 18v11M330 16v11', ink, 4), 0, s);
+const bottle = (x, y, fill, s = 1, angle = 0) => at(x, y,
+  path('M-19 -123H19V-108L29 -95Q37 -87 37 -72V-13Q37 0 24 0H-24Q-37 0 -37 -13V-72Q-37 -87 -29 -95L-19 -108Z', fill)
+  + rect(-23, -135, 46, 20, pine, 5)
+  + fade(0.22, rect(-36, -67, 72, 38, paper, 4))
+  + fade(0.5, line('M-24 -82V-18M-14 -129V-122M-4 -129V-122M6 -129V-122M16 -129V-122', paper, 2)), angle, s);
+const pencil = (x, y, angle, fill = clay) => at(x, y,
+  path('M0 -8H155V8H0L-31 0Z', fill) + path('M0 -8V8L-31 0Z', sand)
+  + path('M-31 0L-21 -3V3Z', ink) + line('M4 -3H139', paper, 2)
+  + rect(138, -8, 8, 16, mint), angle);
+const phone = (x, y, angle, screen, s = 1) => at(x, y,
+  rect(-98, -165, 196, 330, ink, 26) + rect(-90, -157, 180, 314, leaf, 20)
+  + `<clipPath id="screen"><rect x="-84" y="-150" width="168" height="300" rx="15"/></clipPath><g clip-path="url(#screen)">${screen}</g>`
+  + rect(-21, -149, 42, 7, ink, 3) + rect(-23, 139, 46, 4, paper, 2), angle, s);
+const face = (skin, flip = 1, headwear = false) => `<g transform="scale(${flip},1)">`
+  + rect(-11, 4, 20, 35, skin, 7)
+  + path('M-21 -13Q-19 -41 3 -44Q25 -43 27 -19L26 -8 32 -3 27 1Q27 20 12 23Q-6 24 -15 8Z', skin)
+  + path('M-20 2Q-32 -14 -25 -30Q-17 -51 6 -48Q22 -48 28 -29Q13 -31 1 -23L-7 -6Z', ink)
+  + dot(-13, -2, 6, skin) + line('M20 -9h2M20 9l5 -1', ink, 2)
+  + (headwear ? path('M-29 -23Q-26 -51 -5 -55Q18 -56 25 -35L43 -28Q34 -20 8 -22Z', forest) + line('M-25 -25L22 -31', mint, 3) : '') + '</g>';
+const scarf = (flip) => `<g transform="scale(${flip},1)">${path('M-25 36L4 64 22 32 30 41 16 65 25 93 10 86 4 70 -7 91 -15 84 -3 64 -32 46Z', rust)}${line('M-26 43L4 64 23 38', paper, 4)}${dot(5, 65, 5, ochre)}</g>`;
+const scout = (x, y, skin, shirt, reachX, reachY, flip = 1, hat = false) => at(x, y,
+  path('M-67 139L-53 69Q-43 43 -13 32L13 30Q48 38 57 69L76 143Z', shirt)
+  + line('M-22 102v31h26v-31zM22 99v31h27v-31z', fadeColor(shirt), 2)
+  + line(`M${flip * 43} 67L${reachX * .69} ${reachY + 19}`, shirt, 32)
+  + line(`M${reachX * .69} ${reachY + 19}L${reachX} ${reachY}`, skin, 17)
+  + face(skin, flip, hat) + scarf(flip));
+const fadeColor = (shirt) => shirt === sand ? ochre : '#9e654d';
+const notebook = (x, y, s = 1) => at(x, y,
+  path('M-220 -105Q-105 -139 0 -92Q106 -139 220 -105L237 113Q120 94 0 130Q-119 97 -237 113Z', rust)
+  + path('M-207 -115Q-102 -143 0 -98Q102 -143 207 -115L218 98Q115 81 0 118Q-110 81 -218 98Z', paper)
+  + path('M0 -98Q102 -143 207 -115L218 98Q115 81 0 118Z', '#f1d9ad')
+  + line('M0 -98V116M-218 94Q-108 79 0 115Q114 80 218 94', ochre, 3), 0, s);
+const compass = (x, y, s = 1) => at(x, y,
+  dot(0, 3, 59, pine) + dot(0, 0, 54, ochre) + dot(0, 0, 46, paper)
+  + repeat(8, (i) => at(0, 0, line('M0 -39v7', leaf, 2), i * 45))
+  + at(0, 0, path('M0 -35L11 3 0 35 -11 3Z', leaf) + path('M0 -35L11 3H-11Z', clay), 28)
+  + dot(0, 0, 4, ink), 0, s);
+
+const covers = {
+  'peran-regu': rect(0, 0, 1200, 630, forest)
+    + rect(167, 26, 866, 393, pine, 195) + fade(.3, oval(600, 241, 262, 206, leaf))
+    + repeat(13, (i) => fade(.22, line(`M${i * 100} 56v332`, mint, 2)))
+    + scout(448, 184, '#aa634a', sand, 123, 108)
+    + scout(753, 197, '#d59672', sand, -125, 112, -1, true)
+    + path('M0 473L308 334 867 334 1200 469V630H0Z', clay)
+    + path('M0 473L308 334 867 334 1200 469 866 577 312 577Z', sand)
+    + oval(598, 405, 133, 25, ochre)
+    + path('M550 404L566 248 594 207 641 238 664 397 609 427Z', paper)
+    + path('M594 207L609 427 664 397 641 238Z', '#cf9c69')
+    + line('M559 343L604 362 654 335M563 295L600 316 647 288M566 248L598 261 641 238M551 401L604 362 558 348M603 359L648 290 601 312M615 417L654 339', forest, 4)
+    + scout(331, 406, '#d3926f', sand, 181, -48, 1, true)
+    + scout(874, 414, '#915239', '#c79a70', -184, -32, -1)
+    + path('M0 552Q311 505 477 630H0Z M1200 552Q892 507 726 630H1200Z', pine)
+    + path('M432 434l47 -21 34 23 -49 23Z M701 451l52 -28 31 17 -50 29Z', paper),
+
+  'cek-foto': rect(0, 0, 1200, 630, pine)
+    + path('M0 394L1200 49V630H0Z', forest)
+    + fade(.36, repeat(14, (i) => line(`M0 ${405 + i * 28}L1200 ${60 + i * 28}`, leaf, 2)))
+    + at(711, 300, rect(-139, -107, 278, 214, rust, 3), 15)
+    + at(702, 278, rect(-139, -107, 278, 214, paper, 3) + rect(-125, -93, 250, 168, dusk)
+      + dot(70, -48, 28, sand) + path('M-125 34Q-35 -46 18 -13T125 -14V75H-125Z', leaf)
+      + tent(-67, 45, .42), 15)
+    + path('M312 630Q347 524 392 468L419 395Q437 366 457 386L456 438 516 427Q539 410 556 421Q574 432 552 458L508 507 462 630Z', '#ad694e')
+    + phone(496, 322, -15, rect(-84, -151, 168, 302, paper)
+      + rect(-84, -97, 168, 152, dusk) + dot(42, -61, 22, sand)
+      + path('M-84 15Q-29 -40 23 -10T84 -13V55H-84Z', forest) + tent(-57, 26, .36)
+      + line('M-62 -53v-22h22M40 -75h22v22M62 12v22H40M-40 34h-22V12', paper, 3)
+      + dot(0, 93, 21, forest) + line('M-10 93l7 7 13 -14', paper, 4)
+      + line('M-43 -120h86', ochre, 4))
+    + path('M372 497Q402 461 416 428Q434 411 445 429Q446 442 433 466L421 510Z', '#ca8767')
+    + path('M312 630Q326 573 354 531L462 573 449 630Z', clay)
+    + at(746, 375, line('M34 33l44 47', ochre, 17) + dot(0, 0, 52, ink) + dot(0, 0, 43, paper)
+      + dot(0, 0, 39, dusk) + path('M-36 14Q0 -7 35 8Q25 37 1 39Q-25 40 -36 14', leaf) + tent(-23, 14, .14)
+      + fade(.65, line('M-29 -5Q-23 -24 -8 -29', paper, 4))),
+
+  'gugus-depan-kwartir': rect(0, 0, 1200, 630, '#d6a779')
+    + dot(778, 122, 73, paper) + hills('#8da691', leaf)
+    + path('M0 457Q260 395 435 433Q652 486 814 356Q993 224 1200 302V630H0Z', forest)
+    + path('M0 546Q253 574 415 550Q553 522 552 461Q542 407 671 367T770 311Q736 284 799 259L868 232Q893 218 852 209L801 192Q787 186 810 181Q785 190 823 201Q898 217 881 239Q865 256 796 281Q777 293 793 306Q829 349 717 387Q632 417 635 451Q665 564 508 630H0Z', sand)
+    + fade(.57, trees(pine))
+    + rect(302, 330, 219, 145, sand, 4) + rect(479, 341, 56, 136, ochre)
+    + path('M268 335L354 248 495 248 556 334Z', rust) + path('M268 335L354 248 422 336Z', clay)
+    + rect(331, 378, 46, 97, pine, 3) + rect(414, 365, 43, 44, forest, 2)
+    + line('M436 368v37M418 387h35M320 463h70', paper, 3)
+    + at(509, 452, line('M0 0v-83', ink, 4) + path('M1 -82l46 3 -15 15 -31 -5Z', clay))
+    + [[624, 429, 1], [730, 358, .81], [800, 282, .68], [858, 220, .53]].map(([x, y, s]) => at(x, y,
+      oval(0, 4, 24, 7, '#b9855e') + path('M0 2Q-27 -19 -25 -36A25 25 0 1 1 25 -36Q27 -19 0 2Z', rust) + dot(0, -36, 10, paper), 0, s)).join('')
+    + sprig(215, 610, 1.03, mint) + sprig(966, 609, .9, mint),
+
+  'hujan-di-teras': rect(0, 0, 1200, 630, dusk)
+    + hills('#91aaa2', '#71958d') + rect(0, 364, 1200, 266, '#75928a')
+    + rect(277, 162, 185, 153, sand) + path('M251 168L321 107H437L488 168Z', rust)
+    + rect(315, 202, 79, 64, forest, 2) + line('M354 203v61M315 233h79', paper, 3)
+    + fade(.55, repeat(62, (i) => {
+      const x = (i * 91) % 1200, y = 69 + (i * 61) % 362;
+      return line(`M${x} ${y}l-22 42`, paper, 2);
+    }))
+    + fade(.47, repeat(10, (i) => oval(45 + i * 126, 360 + (i * 43) % 85, 28, 3, paper)))
+    + path('M0 0H1200V65L742 88H0Z', pine)
+    + path('M139 44H193V541H139Z M950 57H1006V532H950Z', forest)
+    + line('M143 81v429M955 78v425', mint, 3)
+    + path('M0 501L305 386 878 380 1200 493V630H0Z', '#b98261')
+    + path('M0 501L305 386 878 380 1200 493 894 629H304Z', sand)
+    + fade(.4, line('M168 540L1014 540M263 574L938 574', rust, 3))
+    + at(508, 485, path('M-167 -53L-57 -67 11 -55 134 -67 159 55 48 63 -41 57 -152 70Z', paper)
+      + path('M-147 33Q-86 -50 -32 -21T59 -7 128 -35V5Q62 14 27 33T-147 62Z', mint)
+      + line('M-126 42Q-87 2 -44 23T39 23Q61 7 99 -1L125 -13', forest, 5)
+      + line('M-56 -62L-42 57M12 -54L48 61', ochre, 2)
+      + dot(-109, 26, 7, clay) + dot(103, -3, 7, clay), -8)
+    + at(744, 494, rect(-81, -59, 162, 118, paper, 2)
+      + line('M-59 22L-26 -23H20L57 21M-42 22v-31M-39 21L-17 -10 6 20M22 23v-33M-58 24H58M-51 -32l-8 12M38 -31l-8 12M61 -31l-8 12', forest, 3), 12)
+    + pencil(686, 560, -10) + at(876, 443, oval(0, 29, 47, 13, ochre)
+      + line('M25 -23q40 -6 34 23q-4 15 -31 14', forest, 9) + path('M-35 -32H35L27 20Q0 41 -27 20Z', forest)
+      + oval(0, -32, 35, 11, paper) + oval(0, -31, 28, 7, rust)),
+
+  'aksi-lingkungan': rect(0, 0, 1200, 630, '#c4bf95')
+    + dot(787, 122, 81, paper) + hills(mint, leaf) + ground(forest)
+    + fade(.65, sprig(174, 497, 1.8, pine) + sprig(1057, 513, 1.85, pine) + sprig(983, 452, 1.25, mint))
+    + path('M369 165L430 90H756L831 165Z', pine) + path('M369 165L430 90H512L448 165Z', leaf)
+    + rect(414, 164, 21, 319, pine) + rect(772, 164, 21, 319, pine)
+    + rect(485, 201, 226, 243, sand, 8) + rect(501, 220, 194, 159, pine, 78)
+    + path('M595 240Q566 280 566 297a30 30 0 0 0 60 0Q626 280 595 240Z', dusk)
+    + line('M580 295q-1 13 11 17', paper, 3)
+    + rect(460, 426, 282, 126, leaf, 13) + rect(483, 420, 235, 26, pine, 6)
+    + fade(.44, repeat(11, (i) => line(`M${485 + 21 * i} 455v81`, mint, 2)))
+    + line('M544 329H649M595 329v30h41v19', sand, 11) + line('M584 319h22', clay, 6)
+    + fade(.8, line('M636 387v26M643 397v24', paper, 2))
+    + bottle(636, 478, ochre, .62) + bottle(510, 561, clay, .91, -9) + bottle(742, 562, sand, 1.06, 11)
+    + oval(389, 561, 74, 8, pine) + oval(817, 567, 46, 5, pine)
+    + sprig(329, 596, .75, mint) + sprig(901, 594, .9, mint),
+
+  'buku-saku-regu': rect(0, 0, 1200, 630, clay)
+    + path('M0 80L1200 329V630H0Z', rust)
+    + fade(.25, repeat(21, (i) => line(`M${i * 60 - 360} 0L${i * 60 + 248} 630`, sand, 2)))
+    + fade(.45, oval(623, 490, 338, 54, ink))
+    + at(619, 311, path('M-280 -163L-98 -194 -86 -119 -264 -101Z', mint)
+      + line('M-260 -144L-131 -167M-257 -131L-151 -152', forest, 2)
+      + notebook(0, 0, 1.12)
+      + path('M-30 100L-17 103 -29 174 -45 156 -63 168Z', clay)
+      + path('M-191 -58Q-164 -106 -127 -76Q-94 -43 -55 -60Q-43 -29 -55 -8Q-77 25 -129 6Q-158 -9 -188 14Z', mint)
+      + line('M-182 -19Q-160 -71 -134 -53T-83 -33L-59 -46', forest, 4)
+      + dot(-177, -25, 6, clay) + dot(-59, -46, 6, clay)
+      + repeat(3, (i) => line(`M-184 ${37 + i * 14}q68 -12 122 5`, ochre, 2))
+      + repeat(5, (i) => {
+        const y = -65 + 30 * i;
+        return rect(37, y, 14, 14, mint, 2) + line(`M64 ${y + 7}q57 -11 ${i % 2 ? 97 : 80} -4`, ochre, 2)
+          + (i < 3 ? line(`M39 ${y + 7}l4 4 8 -10`, forest, 2) : '');
+      }), -12)
+    + pencil(468, 498, 6, ochre) + sprig(275, 607, 1.38, sand) + sprig(956, 186, .89, ochre),
+
+  'kenalkan-bacaan': rect(0, 0, 1200, 630, pine)
+    + rect(207, 38, 786, 620, forest, 310)
+    + dot(714, 161, 83, ochre) + dot(714, 161, 67, sand)
+    + fade(.55, path('M0 435Q242 331 414 389T725 375Q924 329 1200 408V630H0Z', leaf))
+    + at(583, 280, tent(-156, -1, .91) + pineTree(-121, -17, .72, pine) + pineTree(-158, -7, .55, pine))
+    + at(447, 173, line('M-45 -45Q-3 8 53 -20', sand, 4)
+      + path('M-34 -33l17 12 -20 15Z', ochre) + path('M-13 -20l23 7 -19 19Z', clay) + path('M15 -14l24 -2 -12 23Z', sand))
+    + fade(.65, line('M338 250h13m-7 -7v13M754 83h17m-8 -8v16M509 106h14m-7 -7v14M834 259h14m-7 -7v14', paper, 3))
+    + at(600, 432, path('M-280 -46Q-153 -96 0 -43Q153 -96 280 -46L300 73Q139 48 0 115Q-140 48 -300 73Z', rust)
+      + path('M-270 -61Q-148 -110 0 -57Q148 -110 270 -61L286 59Q137 34 0 101Q-135 34 -286 59Z', paper)
+      + path('M0 -57Q148 -110 270 -61L286 59Q137 34 0 101Z', '#eac995')
+      + line('M0 -57V101M-286 59Q-136 34 0 101Q139 34 286 59', ochre, 3)
+      + repeat(4, (i) => line(`M-239 ${-41 + i * 20}Q-137 ${-69 + i * 20} -31 ${-30 + i * 20}M33 ${-30 + i * 20}Q144 ${-66 + i * 20} 237 ${-42 + i * 20}`, i === 0 ? clay : ochre, i === 0 ? 5 : 3)))
+    + compass(787, 461, .76) + sprig(273, 606, .98, mint) + sprig(945, 596, 1.12, mint),
+
+  'cerita-latihan': rect(0, 0, 1200, 630, '#cf9d75')
+    + dot(673, 130, 83, paper) + hills(mint, leaf) + trees(forest) + ground('#75927b')
+    + path('M0 571Q248 491 474 504T870 493Q1031 457 1200 514V630H0Z', forest)
+    + tent(540, 385, 1.02)
+    + at(573, 348, line('M-6 51l-23 43m29 -41 27 34', pine, 10) + line('M-10 20l-18 23m25 -21 25 -18', '#a86549', 8)
+      + path('M-23 24L-7 9 10 17 6 52 -16 54Z', sand) + dot(-1, 2, 10, '#a86549')
+      + path('M-11 4q-5 -16 11 -16q13 0 12 12Z', ink))
+    + path('M170 630Q198 454 308 380Q352 358 398 374Q463 395 500 475L524 630Z', sand)
+    + path('M350 362L402 379 459 446 437 480 402 428 385 457 362 441 386 405 340 388Z', rust)
+    + at(360, 341, face('#a76348', 1, true), -13, 1.46)
+    + path('M320 325Q339 306 362 319L382 352 367 381 341 377Q314 363 320 325Z', ink)
+    + path('M295 320Q298 264 349 255Q389 251 413 284L442 296Q426 311 371 315Z', forest)
+    + line('M300 320Q350 319 393 301', mint, 5)
+    + path('M428 498Q454 446 478 415Q488 392 506 404Q517 416 500 457L473 528Z', '#a76348')
+    + path('M402 477L453 453 482 506 462 554 419 527Z', ochre)
+    + phone(517, 373, 9, rect(-85, -151, 170, 302, paper) + rect(-85, -117, 170, 208, '#89a696')
+      + path('M-85 5Q-31 -44 17 -15T85 -17V92H-85Z', leaf) + tent(-62, 13, .40)
+      + dot(0, 114, 18, clay) + dot(0, 114, 9, paper), .37)
+    + path('M533 435Q540 409 556 398Q572 398 561 430L550 455Z', '#a76348')
+    + sprig(915, 600, 1.1, mint),
+
+  'rawat-tenda': rect(0, 0, 1200, 630, '#a8b6a1')
+    + dot(804, 105, 77, paper) + hills('#88a691', leaf) + ground(forest)
+    + fade(.7, sprig(128, 451, 1.29, pine) + sprig(1067, 459, 1.44, pine))
+    + line('M300 142v314M892 128v332', pine, 13) + line('M271 148Q603 219 921 133', sand, 5)
+    + path('M377 168Q477 193 602 186Q711 183 821 157L812 329Q722 354 621 336Q518 315 394 366Z', clay)
+    + path('M377 168Q477 193 602 186Q711 183 821 157L741 269 625 287 540 273 394 366Z', '#c86f4e')
+    + path('M602 186L621 336Q722 354 812 329L821 157 741 269Z', rust)
+    + line('M387 182Q605 221 807 172M401 350Q518 302 622 324Q723 340 802 320M602 193L620 325M749 260L809 181', sand, 3)
+    + repeat(4, (i) => at(417 + i * 119, 174 + [0, 12, 7, -10][i], rect(-5, -13, 10, 28, paper, 2), i * 7 - 10))
+    + fade(.45, line('M833 239q54 -18 89 -6M848 259q47 -16 74 -4M278 211q-28 -7 -59 -3', paper, 3))
+    + path('M249 479L822 422 953 541 388 618Z', sand)
+    + path('M249 479L388 618 953 541 949 551 388 630 244 490Z', ochre)
+    + at(472, 517, repeat(4, (i) => at(32 * i, -4 * i, line('M-15 -29h27v11M-15 -29v76l-5 -4', pine, 6) + line('M-12 -16v44', leaf, 2), 33)), -10)
+    + at(717, 514, repeat(5, (i) => line(`M-58 18c-31 -40 ${32 + i * 3} -67 ${87 + i * 2} -49c65 22 23 67 -18 58c-40 -9 -74 -19 -69 -39c5 -18 47 -25 70 -11`, i % 2 ? clay : rust, 3))
+      + line('M-5 21q-10 25 -49 26M14 -23q45 -14 76 3', rust, 4), -11)
+    + sprig(955, 609, .67, mint),
+};
+
+// Sparse, seeded marks keep the matte flat colors tactile without noisy JPEGs.
+let seed = 382932;
+function random() {
+  seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+  return seed / 2 ** 32;
+}
+const grain = [paper, pine].map((color) => fade(.12, repeat(5750, () => {
+  const x = (random() * 1200).toFixed(1), y = (random() * 630).toFixed(1);
+  return oval(x, y, (random() * 1.25 + .15).toFixed(1), (random() * .56 + .14).toFixed(1), color);
+}))).join('');
+
+await Promise.all(Object.entries(covers).map(async ([name, art]) => {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">${art}${grain}</svg>`;
+  const image = sharp(Buffer.from(svg)).removeAlpha();
+  let quality = 84;
+  let jpeg;
+  do {
+    jpeg = await image.clone().jpeg({ quality, mozjpeg: true }).toBuffer();
+    quality -= 4;
+  } while (jpeg.length > 65_000 && quality >= 60);
+  await writeFile(new URL(`../public/images/bacaan/${name}.jpg`, import.meta.url), jpeg);
+}));
