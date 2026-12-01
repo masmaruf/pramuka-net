@@ -2,7 +2,8 @@ import { scrypt, timingSafeEqual } from 'node:crypto';
 import { articles } from '../../../src/lib/data';
 import { GOLONGAN_LIST, KATEGORI_TAMBAHAN } from '../../../src/lib/constants';
 import { body, endpoint, fail, json, requiredString } from '../../_shared/http.js';
-import { getSession, issueSession, requireSession, revokeSession } from '../../_shared/session.js';
+import { getSession, issueSession, requireSession, revokeSession, sessionTokenHash } from '../../_shared/session.js';
+import { beginGoogleFlow, googleEnabled, googleSignup } from '../../_shared/google.js';
 import { accountStats } from '../../_shared/stats.js';
 
 const encoder = new TextEncoder();
@@ -52,7 +53,10 @@ function equalHash(actual, expected) {
 async function newCredentials(password) {
   const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
   const rawCode = hex(crypto.getRandomValues(new Uint8Array(16)));
-  const [passwordHash, recoveryHash] = await Promise.all([hashPassword(password, salt), digest(rawCode)]);
+  const [passwordHash, recoveryHash] = await Promise.all([
+    password === null ? hex(crypto.getRandomValues(new Uint8Array(32))) : hashPassword(password, salt),
+    digest(rawCode),
+  ]);
   return { salt, passwordHash, recoveryHash, recoveryCode: rawCode.match(/.{8}/g).join('-') };
 }
 
@@ -155,11 +159,12 @@ async function login(db, request) {
   return json({ user: payload }, 200, { 'Set-Cookie': cookie });
 }
 
-async function register(db, request) {
+async function register(db, request, env) {
   const { data, username } = await credentialInput(db, request, 'register');
   if (reservedUsernames.has(username)) fail(409, 'Username sudah digunakan');
   const name = requiredString(data.name, 3, 80, 'Nama');
-  const password = newPassword(data.password);
+  const withGoogle = data.google === true;
+  const password = withGoogle ? null : newPassword(data.password);
   const [golongan, kategori] = splitKategori(data.golongan);
   if (!golongan && !kategori) fail(400, 'Pilih golongan atau kategori');
   const gudep = optionalText(data.gudep, 100, 'Gudep');
@@ -170,20 +175,39 @@ async function register(db, request) {
   const validInvite = `SELECT 1 FROM registration_invites
     WHERE code_hash = ? AND username = ? AND used_at IS NULL AND expires_at > unixepoch()`;
   if (!await db.prepare(validInvite).bind(inviteHash, username).first()) fail(403, inviteError);
+  if (withGoogle && !googleEnabled(env, request)) fail(503, 'Pendaftaran dengan Google belum tersedia');
+  const signup = withGoogle ? await googleSignup(db, request) : null;
+  if (withGoogle && !signup) fail(403, 'Verifikasi Google telah berakhir. Mulai lagi.');
+  const validGoogle = signup
+    ? 'AND EXISTS (SELECT 1 FROM google_signups WHERE token_hash = ? AND subject = ? AND origin = ? AND expires_at > unixepoch())'
+    : '';
+  const googleParams = signup ? [signup.token_hash, signup.subject, new URL(request.url).origin] : [];
   const { salt, passwordHash, recoveryHash, recoveryCode } = await newCredentials(password);
   const id = crypto.randomUUID();
-  const [inserted] = await db.batch([
+  const statements = [
     db.prepare(`
-      INSERT INTO users (id, username, name, golongan, kategori_lain, gudep, password_salt, password_hash, recovery_code_hash, created_at)
-      SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE EXISTS (${validInvite})
-      ON CONFLICT(username) DO NOTHING RETURNING ${userColumns}
-    `).bind(id, username, name, golongan, kategori, gudep, salt, passwordHash, recoveryHash, new Date().toISOString(), inviteHash, username),
+      INSERT INTO users (id, username, name, golongan, kategori_lain, gudep, password_salt, password_hash, recovery_code_hash, created_at, google_subject)
+      SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE EXISTS (${validInvite}) ${validGoogle}
+      ON CONFLICT DO NOTHING RETURNING ${userColumns}
+    `).bind(id, username, name, golongan, kategori, gudep, salt, passwordHash, recoveryHash,
+      new Date().toISOString(), signup?.subject ?? null, inviteHash, username, ...googleParams),
     db.prepare(`UPDATE registration_invites SET used_by = ?, used_at = unixepoch()
       WHERE code_hash = ? AND EXISTS (SELECT 1 FROM users WHERE id = ?)`).bind(id, inviteHash, id),
-  ]);
+  ];
+  if (signup) {
+    statements.push(db.prepare(`DELETE FROM google_signups
+      WHERE token_hash = ? AND EXISTS (SELECT 1 FROM users WHERE id = ?)`).bind(signup.token_hash, id));
+  }
+  const [inserted] = await db.batch(statements);
   const user = inserted.results[0];
   if (!user) {
     if (!await db.prepare(validInvite).bind(inviteHash, username).first()) fail(403, inviteError);
+    if (signup) {
+      if (await db.prepare('SELECT 1 FROM users WHERE google_subject = ?').bind(signup.subject).first()) {
+        fail(409, 'Akun Google sudah terhubung. Gunakan Masuk dengan Google.');
+      }
+      if (!await googleSignup(db, request)) fail(403, 'Verifikasi Google telah berakhir. Mulai lagi.');
+    }
     fail(409, 'Username sudah digunakan');
   }
   const payload = await serializeUser(db, user);
@@ -207,7 +231,7 @@ async function resetPassword(db, request) {
   const { salt, passwordHash, recoveryHash, recoveryCode } = await newCredentials(password);
   // The new random hash marks the winning update so a concurrent reset with the old code cannot revoke sessions.
   const [updated] = await db.batch([
-    db.prepare(`UPDATE users SET password_salt = ?, password_hash = ?, recovery_code_hash = ?
+    db.prepare(`UPDATE users SET password_salt = ?, password_hash = ?, recovery_code_hash = ?, google_subject = NULL
       WHERE id = ? AND recovery_code_hash = ?`).bind(salt, passwordHash, recoveryHash, user.id, hash),
     db.prepare(`DELETE FROM sessions WHERE user_id = ? AND EXISTS (
       SELECT 1 FROM users WHERE id = ? AND recovery_code_hash = ?
@@ -242,6 +266,36 @@ async function updateProfile(db, request, env) {
   return json({ user: await serializeUser(db, user) });
 }
 
+async function changeGoogleLink(db, request, env) {
+  const session = await requireSession(request, env);
+  const linking = request.method === 'POST';
+  if (linking && !googleEnabled(env, request)) fail(503, 'Masuk dengan Google belum tersedia');
+  const sessionHash = await sessionTokenHash(request);
+  await incrementLimit(db, 'login', 'account', session.username);
+  const { password } = await body(request);
+  if (typeof password !== 'string' || !password || password.length > 128) fail(401, credentialsError);
+  const user = await db.prepare('SELECT password_salt, password_hash, google_subject FROM users WHERE id = ?')
+    .bind(session.id).first();
+  if (!user || !equalHash(await hashPassword(password, user.password_salt), user.password_hash)) {
+    fail(401, 'Kata sandi tidak cocok');
+  }
+  if (linking) {
+    if (user.google_subject) fail(409, 'Lepaskan akun Google yang lama sebelum menautkan akun lain');
+    return beginGoogleFlow(env, request, 'link', sessionHash);
+  }
+
+  const [removed] = await db.batch([
+    db.prepare(`UPDATE users SET google_subject = NULL
+      WHERE id = ? AND password_hash = ? AND google_subject = ?
+        AND EXISTS (SELECT 1 FROM sessions WHERE token_hash = ? AND user_id = ? AND expires_at > unixepoch())`)
+      .bind(session.id, user.password_hash, user.google_subject, sessionHash, session.id),
+    db.prepare('DELETE FROM sessions WHERE user_id = ? AND token_hash != ? AND changes() = 1')
+      .bind(session.id, sessionHash),
+  ]);
+  if (!removed.meta.changes) fail(409, 'Tautan Google sudah berubah. Muat ulang profil.');
+  return json({ ok: true });
+}
+
 export const onRequest = endpoint(async ({ request, env, params }) => {
   const db = env.DB;
   const [route, ...rest] = Array.isArray(params.route) ? params.route : [params.route];
@@ -257,7 +311,7 @@ export const onRequest = endpoint(async ({ request, env, params }) => {
       if (request.method === 'POST') return login(db, request);
       break;
     case 'register':
-      if (request.method === 'POST') return register(db, request);
+      if (request.method === 'POST') return register(db, request, env);
       break;
     case 'logout':
       if (request.method === 'POST') return json({ ok: true }, 200, { 'Set-Cookie': await revokeSession(db, request) });
@@ -267,6 +321,9 @@ export const onRequest = endpoint(async ({ request, env, params }) => {
       break;
     case 'profile':
       if (request.method === 'PATCH') return updateProfile(db, request, env);
+      break;
+    case 'google-link':
+      if (request.method === 'POST' || request.method === 'DELETE') return changeGoogleLink(db, request, env);
       break;
     default:
       fail(404, 'Rute akun tidak ditemukan');

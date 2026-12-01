@@ -22,14 +22,19 @@ export async function sha256(text) {
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-export async function getSession(request, env) {
+export async function sessionTokenHash(request) {
   const token = readToken(request);
-  if (!token) return null;
+  return token ? sha256(token) : null;
+}
+
+export async function getSession(request, env) {
+  const tokenHash = await sessionTokenHash(request);
+  if (!tokenHash) return null;
   return env.DB.prepare(`
     SELECT u.id, u.role, u.username, u.name, u.golongan, u.gudep, u.bio, u.created_at
     FROM sessions AS s JOIN users AS u ON u.id = s.user_id
     WHERE s.token_hash = ? AND s.expires_at > ?
-  `).bind(await sha256(token), Math.floor(Date.now() / 1000)).first();
+  `).bind(tokenHash, Math.floor(Date.now() / 1000)).first();
 }
 
 export async function requireSession(request, env) {
@@ -38,22 +43,23 @@ export async function requireSession(request, env) {
   return user;
 }
 
-export async function issueSession(db, userId, request, passwordHash) {
+export async function issueSession(db, userId, request, passwordHash, googleSubject) {
   const token = [...crypto.getRandomValues(new Uint8Array(32))].map((byte) => byte.toString(16).padStart(2, "0")).join("");
   const now = Math.floor(Date.now() / 1000);
-  const previous = readToken(request);
+  const previousHash = await sessionTokenHash(request);
   const statements = [db.prepare("DELETE FROM sessions WHERE expires_at <= ?").bind(now)];
-  if (previous) statements.push(db.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(await sha256(previous)));
+  if (previousHash) statements.push(db.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(previousHash));
+  const googleCheck = googleSubject === undefined ? "" : " AND google_subject = ?";
   statements.push(db.prepare(`
     INSERT INTO sessions (token_hash, user_id, expires_at)
-    SELECT ?, id, ? FROM users WHERE id = ? AND password_hash = ?
-  `).bind(await sha256(token), now + sessionSeconds, userId, passwordHash));
+    SELECT ?, id, ? FROM users WHERE id = ? AND password_hash = ?${googleCheck}
+  `).bind(await sha256(token), now + sessionSeconds, userId, passwordHash, ...(googleSubject === undefined ? [] : [googleSubject])));
   const results = await db.batch(statements);
   return results.at(-1).meta.changes ? makeCookie(request, token, sessionSeconds) : null;
 }
 
 export async function revokeSession(db, request) {
-  const token = readToken(request);
-  if (token) await db.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(await sha256(token)).run();
+  const tokenHash = await sessionTokenHash(request);
+  if (tokenHash) await db.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(tokenHash).run();
   return makeCookie(request, "", 0);
 }

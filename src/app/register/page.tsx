@@ -9,6 +9,8 @@ import { Input } from "@/components/ui/input";
 import { useAuth } from "@/lib/auth-context";
 import { KategoriAnggotaOptions } from "@/components/account/kategori-anggota-options";
 import type { KategoriAnggota } from "@/lib/types";
+import { GoogleButton, GoogleNotice, useGoogleStart, useGoogleStatus } from "@/components/account/google-auth";
+import { api } from "@/lib/api-client";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -16,6 +18,12 @@ export default function RegisterPage() {
   const [recoveryCode, setRecoveryCode] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const google = useGoogleStart("register");
+  const { status: googleStatus, setStatus: setGoogleStatus, loading: googleStatusLoading, result: googleResult, setResult: setGoogleResult } = useGoogleStatus();
+  const [cancellingGoogle, setCancellingGoogle] = useState(false);
+  const googlePending = googleResult === "verified" && googleStatus?.enabled === true && googleStatus.pending === true;
+  const awaitingGoogle = googleResult === "verified" && googleStatusLoading;
+  const busy = loading || google.busy || cancellingGoogle || awaitingGoogle;
 
   useEffect(() => {
     if (user && !sessionError && !recoveryCode && !loading) router.replace("/profil");
@@ -25,11 +33,11 @@ export default function RegisterPage() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (loading) return;
+    if (busy) return;
     const form = new FormData(event.currentTarget);
     const password = String(form.get("password") ?? "");
     setError("");
-    if (password !== form.get("confirm")) {
+    if (!googlePending && password !== form.get("confirm")) {
       setError("Konfirmasi kata sandi tidak sama");
       return;
     }
@@ -38,7 +46,7 @@ export default function RegisterPage() {
       setRecoveryCode(await register({
         name: String(form.get("name") ?? ""),
         username: String(form.get("username") ?? ""),
-        password,
+        ...(googlePending ? { google: true } : { password }),
         inviteCode: String(form.get("inviteCode") ?? ""),
         golongan: form.get("golongan") as KategoriAnggota,
         gudep: String(form.get("gudep") ?? ""),
@@ -50,6 +58,22 @@ export default function RegisterPage() {
     }
   }
 
+  async function cancelGoogle() {
+    if (busy || !googlePending) return;
+    setCancellingGoogle(true);
+    setError("");
+    try {
+      await api<{ ok: true }>("/api/google/cancel", { method: "POST", data: {} });
+      setGoogleStatus((status) => status && { ...status, pending: false });
+      setGoogleResult(null);
+      window.history.replaceState(null, "", "/register");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Tidak dapat membatalkan pendaftaran dengan Google.");
+    } finally {
+      setCancellingGoogle(false);
+    }
+  }
+
   return (
     <div className="flex min-h-[calc(100vh-10rem)] items-center justify-center px-4 py-12">
       <Card className="w-full max-w-md">
@@ -58,7 +82,7 @@ export default function RegisterPage() {
             <div className="space-y-4">
               <h1 className="text-2xl font-bold">Simpan kode pemulihanmu</h1>
               <p role="status" className="text-sm text-muted-foreground">
-                Kode ini hanya ditampilkan sekali. Simpan di tempat yang aman; kamu akan membutuhkannya jika lupa kata sandi.
+                Kode ini hanya ditampilkan sekali. Simpan di tempat yang aman; kamu bisa menggunakannya untuk mengatur ulang atau membuat kata sandi.
               </p>
               <code className="block select-all break-all rounded-md bg-muted p-3 text-center text-sm">
                 {recoveryCode}
@@ -80,8 +104,31 @@ export default function RegisterPage() {
                   Pendaftaran memakai undangan. Gunakan nama tampilan yang boleh muncul pada artikel terbit.
                 </p>
               </div>
+              <div className="mb-4 space-y-3">
+                <GoogleNotice result={googleResult} />
+                {awaitingGoogle ? (
+                  <p role="status" className="text-sm text-muted-foreground">Memeriksa verifikasi Google…</p>
+                ) : googlePending ? (
+                  <>
+                    <p role="status" className="text-sm text-muted-foreground">Akun Google terverifikasi. Lengkapi formulir dengan kode undanganmu.</p>
+                    <Button type="button" variant="outline" disabled={busy} onClick={cancelGoogle}>
+                      {cancellingGoogle ? "Membatalkan…" : "Batalkan pendaftaran dengan Google"}
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    {googleResult === "verified" && (
+                      <p role="alert" className="text-sm text-destructive">Verifikasi Google tidak tersedia atau sudah kedaluwarsa. Coba lagi atau daftar dengan kata sandi.</p>
+                    )}
+                    {googleStatus?.enabled && (
+                      <GoogleButton label="Daftar dengan Google" busy={google.busy} disabled={loading} onClick={google.start} />
+                    )}
+                  </>
+                )}
+                {google.error && <p role="alert" className="text-sm text-destructive">{google.error}</p>}
+              </div>
               <form method="post" onSubmit={handleSubmit}>
-                <fieldset className="space-y-4" disabled={loading}>
+                <fieldset className="space-y-4" disabled={busy}>
                   <div>
                     <label htmlFor="name" className="mb-1.5 block text-sm font-medium">Nama tampilan</label>
                     <Input
@@ -146,33 +193,37 @@ export default function RegisterPage() {
                       placeholder="cth. Gudep 05.123 Yogyakarta"
                     />
                   </div>
-                  <div>
-                    <label htmlFor="password" className="mb-1.5 block text-sm font-medium">Kata sandi</label>
-                    <Input
-                      id="password"
-                      name="password"
-                      type="password"
-                      autoComplete="new-password"
-                      className="h-11"
-                      minLength={12}
-                      maxLength={128}
-                      required
-                      aria-describedby="password-hint"
-                    />
-                    <p id="password-hint" className="mt-1 text-xs text-muted-foreground">Minimal 12 karakter.</p>
-                  </div>
-                  <div>
-                    <label htmlFor="confirm" className="mb-1.5 block text-sm font-medium">Konfirmasi kata sandi</label>
-                    <Input
-                      id="confirm"
-                      name="confirm"
-                      type="password"
-                      autoComplete="new-password"
-                      className="h-11"
-                      maxLength={128}
-                      required
-                    />
-                  </div>
+                  {!googlePending && !awaitingGoogle && (
+                    <>
+                      <div>
+                        <label htmlFor="password" className="mb-1.5 block text-sm font-medium">Kata sandi</label>
+                        <Input
+                          id="password"
+                          name="password"
+                          type="password"
+                          autoComplete="new-password"
+                          className="h-11"
+                          minLength={12}
+                          maxLength={128}
+                          required
+                          aria-describedby="password-hint"
+                        />
+                        <p id="password-hint" className="mt-1 text-xs text-muted-foreground">Minimal 12 karakter.</p>
+                      </div>
+                      <div>
+                        <label htmlFor="confirm" className="mb-1.5 block text-sm font-medium">Konfirmasi kata sandi</label>
+                        <Input
+                          id="confirm"
+                          name="confirm"
+                          type="password"
+                          autoComplete="new-password"
+                          className="h-11"
+                          maxLength={128}
+                          required
+                        />
+                      </div>
+                    </>
+                  )}
                   {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
                   <Button className="h-11 w-full" type="submit">
                     {loading ? "Memproses…" : "Daftar sekarang"}

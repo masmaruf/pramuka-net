@@ -21,9 +21,10 @@ export default function PrivasiPage() {
             Kami mengumpulkan informasi yang Anda berikan secara langsung saat:
           </p>
           <ul className="ml-6 list-disc space-y-2">
-            <li>Mendaftar akun (nama tampilan, nama pengguna, golongan, kata sandi, dan gudep jika diisi).</li>
+            <li>Mendaftar akun (nama tampilan, nama pengguna, golongan atau kategori, serta kata sandi dan gudep jika digunakan).</li>
             <li>Mengirim artikel (konten, kategori, dan tag).</li>
             <li>Menggunakan fitur belajar dan interaksi (progres, artikel tersimpan, suka, komentar, dan notifikasi).</li>
+            <li>Jika Anda memilih Google untuk masuk atau mendaftar, kami menyimpan pengenal akun Google untuk menghubungkan akun. Kami tidak menyimpan alamat email, kata sandi, atau token Google.</li>
           </ul>
         </section>
 
@@ -59,6 +60,7 @@ export default function PrivasiPage() {
             <li>Nama tampilan penulis dicantumkan pada artikel terbit; nama pengguna ditampilkan pada komentar dan papan peringkat bersama poin dan jumlah kontribusi.</li>
             <li>Jika diwajibkan oleh hukum yang berlaku</li>
             <li>Dengan Cloudflare sebagai penyedia hosting dan penyimpanan.</li>
+            <li>Dengan Google saat Anda menggunakan opsi masuk dengan Google.</li>
           </ul>
         </section>
 
