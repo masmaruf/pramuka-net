@@ -12,6 +12,112 @@ export function getBacaanAwal(categories: Category[]): Article[] {
   return [
     {
       ...editorial,
+      id: "redaksi-giliran-peran",
+      slug: "membagi-peran-agar-semua-anggota-regu-ikut-belajar",
+      title: "Membagi Peran agar Semua Anggota Regu Ikut Belajar",
+      kind: "artikel",
+      excerpt: "Coba rotasi tugas dalam dua putaran latihan, supaya anggota yang baru atau pendiam juga punya kesempatan mengambil keputusan.",
+      content: `<p>Empat anggota berdiri di sekitar meja, tetapi orang yang sama memegang alat, memberi arahan, dan menjawab pertanyaan pembina. Regu mungkin menyelesaikan tugas dengan cepat. Namun, saat orang itu absen, belum tentu anggota lain tahu cara memulai. Pembagian peran yang baik mengejar dua hal sekaligus: tugas selesai dan setiap anggota mendapat kesempatan belajar.</p>
+<h2>Bagi keputusan, bukan hanya pekerjaan</h2>
+<p>Untuk permainan menyusun menara dari kertas bekas, satu anggota memandu diskusi, satu merakit sesuai kesepakatan, satu menjaga waktu, dan satu mengamati bagian yang paling mudah goyah. Pengamat bukan penonton: sebelum putaran berakhir, ia menyampaikan satu usulan yang akan dicoba regu. Jika jumlah anggota berbeda, sesuaikan perannya dengan kebutuhan latihan, bukan sebaliknya.</p>
+<h2>Tukar peran setelah putaran pertama</h2>
+<p>Sebelum memulai putaran kedua, beri waktu singkat kepada pemegang peran lama untuk menjelaskan apa yang sudah dicoba. Setelah itu, biarkan pemegang peran baru mengambil keputusan. Pembina dapat membantu dengan pertanyaan seperti “Apa dua pilihanmu?” tanpa langsung menentukan jawabannya. Jika ada anggota yang belum siap memberi arahan kepada seluruh regu, ia bisa mulai dengan meminta satu usulan dari temannya.</p>
+<h2>Ukur kesempatan belajar</h2>
+<p>Pada akhir latihan, minta tiap anggota menyebutkan satu hal yang ia coba sendiri dan satu hal yang ia pelajari dari temannya. Bila seseorang hanya bisa menjawab “saya melihat”, tanyakan peran apa yang ingin ia coba minggu depan. Catat kesepakatan itu dan buka kembali catatannya sebelum tugas berikutnya dibagi.</p>`,
+      category: categories[1],
+      tags: [{ id: "regu", name: "regu" }, { id: "kepemimpinan", name: "kepemimpinan" }],
+      isEditorPick: true,
+    },
+    {
+      ...editorial,
+      id: "redaksi-cek-foto",
+      slug: "tiga-cek-sebelum-mengunggah-foto-kegiatan-pramuka",
+      title: "Tiga Cek Sebelum Mengunggah Foto Kegiatan Pramuka",
+      kind: "bacaan-ringan",
+      excerpt: "Sebelum menekan tombol unggah, cek izin, detail yang terlihat, dan siapa yang dapat melihat foto.",
+      content: `<p>Foto regu bisa jadi kenangan yang baik tanpa harus membuka identitas atau lokasi setiap pesertanya. Luangkan waktu untuk tiga cek ini sebelum mengunggah.</p>
+<ol>
+<li><strong>Cek izin.</strong> Tanyakan apakah orang dalam foto nyaman jika fotonya dibagikan. Jika melibatkan anak, pastikan juga orang tua atau walinya mengizinkan publikasi.</li>
+<li><strong>Cek latar.</strong> Perbesar foto untuk melihat apakah ada kartu nama, daftar hadir, nomor telepon, atau alamat yang ikut terpotret. Pilih foto lain jika detail itu tidak bisa dikeluarkan dari bingkai.</li>
+<li><strong>Cek penonton.</strong> Foto untuk grup keluarga belum tentu pantas dipasang di akun publik. Hindari membagikan lokasi kegiatan yang masih berlangsung bila tidak diperlukan.</li>
+</ol>
+<p>Jika ragu, pilih foto perlengkapan atau hasil karya. Ceritanya tetap sampai tanpa memperlihatkan wajah peserta.</p>`,
+      category: categories[4],
+      tags: [{ id: "dokumentasi", name: "dokumentasi" }, { id: "privasi", name: "privasi" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      id: "redaksi-gudep-kwartir",
+      slug: "beda-gugus-depan-dan-kwartir-pramuka",
+      title: "Apa Bedanya Gugus Depan dan Kwartir?",
+      kind: "artikel",
+      excerpt: "Gugus depan menyelenggarakan pendidikan kepramukaan. Kwartir mengelola Gerakan Pramuka pada tingkat wilayahnya.",
+      content: `<p>Seorang anggota baru ingin tahu jadwal latihan. Temannya sedang membaca pengumuman kegiatan yang melibatkan beberapa gugus depan. Keduanya mencari informasi tentang Pramuka, tetapi tempat bertanya bisa berbeda. Perbedaan itu lebih mudah dipahami jika kita memisahkan tempat anggota berlatih dari organisasi yang mengelola Gerakan Pramuka di suatu wilayah.</p>
+<h2>Gugus depan: tempat kegiatan belajar berlangsung</h2>
+<p>Undang-Undang Nomor 12 Tahun 2010 menempatkan gugus depan, sering disingkat <em>gudep</em>, sebagai satuan pendidikan dan organisasi terdepan penyelenggara pendidikan kepramukaan. Gugus depan tidak hanya ada di lingkungan pendidikan formal; ada pula yang berbasis komunitas. Jika kamu ingin mengetahui jadwal latihan rutin atau hendak bergabung, mulailah dengan bertanya kepada pembina gugus depan yang bersangkutan.</p>
+<h2>Kwartir: pengelola pada tingkat wilayah</h2>
+<p>Kwartir mengelola Gerakan Pramuka secara kolektif pada tiap tingkatan: <strong>ranting</strong> di kecamatan, <strong>cabang</strong> di kabupaten atau kota, <strong>daerah</strong> di provinsi, dan <strong>nasional</strong> untuk lingkup nasional. Kata “cabang” di “Kwartir Cabang” menunjukkan tingkatan wilayah, bukan nama regu atau gugus depan.</p>
+<h2>Contoh saat membaca pengumuman</h2>
+<p>Jika sebuah kegiatan diumumkan oleh kwartir cabang, periksa ketentuan dari penyelenggara, terutama siapa yang boleh ikut dan bagaimana pendaftarannya. Tanyakan juga kepada pembina apakah gugus depan akan mengirim peserta. Jangan menganggap semua kegiatan menerima pendaftaran langsung dari perorangan.</p>
+<p><strong>Sumber:</strong> <a href="https://peraturan.bpk.go.id/Details/38554/uu-no-12-tahun-2010">UU No. 12 Tahun 2010 tentang Gerakan Pramuka, JDIH BPK RI</a>, khususnya Pasal 1, 20–23, dan 28–31.</p>`,
+      category: categories[1],
+      tags: [{ id: "gugus-depan", name: "gugus depan" }, { id: "kwartir", name: "kwartir" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      id: "redaksi-hujan-di-teras",
+      slug: "cerita-pramuka-hujan-di-teras",
+      title: "Hujan di Teras",
+      kind: "bacaan-ringan",
+      excerpt: "Cerita pendek: ketika hujan membatalkan permainan di lapangan, Lani menemukan cara lain untuk mendengarkan regunya.",
+      content: `<p><em>Cerita fiksi.</em> Lani sudah menggambar lintasan permainan di buku tulisnya. Ketika hujan turun, pembina mengajak semua masuk ke ruang kelas. Dari jendela, Lani melihat genangan menutupi tanda kapur yang tadi ia buat.</p>
+<p>“Kita mulai dari peta saja,” kata Dita. Ia membalik kertas lintasan dan menggambar kotak-kotak. Tiap orang diminta menambah satu tempat di sekolah yang biasanya luput diperhatikan. Ada rak dengan buku pinjaman, bangku tempat penjaga beristirahat, dan lapangan kecil yang jarang dipakai.</p>
+<p>Lani ingin segera membuat aturan permainan baru. Namun, ia menunggu sampai Ari selesai menggambar. Di sudut petanya ada teras yang tidak pernah ia pikirkan. “Di sini enak buat menunggu adikku pulang,” kata Ari.</p>
+<p>Minggu berikutnya, lintasan lama dipakai lagi. Lani menambahkan satu pertanyaan di pos terakhir: “Tempat mana yang paling ingin kamu tunjukkan pada teman baru?” Kali ini, ia membawa kertas kosong lebih banyak.</p>`,
+      category: categories[6],
+      tags: [{ id: "cerita-regu", name: "cerita regu" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      id: "redaksi-aksi-lingkungan",
+      slug: "merancang-aksi-lingkungan-pramuka-dari-masalah-sekitar",
+      title: "Merancang Aksi Lingkungan dari Masalah di Sekitar",
+      kind: "artikel",
+      excerpt: "Mulai dari satu temuan yang bisa diamati, coba satu perubahan, lalu cek hasilnya pada latihan berikutnya.",
+      content: `<p>Selesai latihan, regu melihat gelas sekali pakai tertinggal di meja tempat minum. Mengumpulkannya memang perlu, tetapi masalah yang sama mungkin muncul minggu depan. Aksi lingkungan bisa dimulai dengan mencari tahu mengapa sampah itu muncul, lalu mencoba perubahan kecil yang bisa dilakukan berulang.</p>
+<h2>Amati satu tempat sebelum menawarkan solusi</h2>
+<p>Ajak anggota memperhatikan satu titik setelah latihan, misalnya meja tempat minum. Catat jumlah benda yang tampak tertinggal, tanpa mengorek wadah sampah. Tanyakan kepada pengelola tempat dan peserta apa yang mereka lihat. Mungkin minuman sudah disajikan dalam gelas sekali pakai, atau tempat pengumpulan gelas tidak terlihat dari meja.</p>
+<h2>Sepakati percobaan yang bisa dijalankan</h2>
+<p>Dengan izin pengelola, regu bisa mengingatkan peserta membawa botol sendiri dan menyiapkan titik isi ulang yang sudah tersedia. Jangan menganggap semua anggota punya botol cadangan. Sepakati dengan pengelola apakah ada gelas pakai ulang yang bisa dipinjam dan bagaimana gelas itu akan dicuci. Tetapkan siapa yang memasang pemberitahuan dan siapa yang membereskannya.</p>
+<h2>Bandingkan secara jujur</h2>
+<p>Hitung lagi pada latihan berikutnya di titik dan waktu yang sama. Catat juga jumlah peserta; tujuh gelas tertinggal saat latihan dihadiri enam puluh orang tidak langsung sebanding dengan lima gelas saat hadir lima belas orang. Bila perubahan belum membantu, tanyakan apa yang membuatnya sulit. Cukup perbaiki satu hal, lalu amati sekali lagi. Ukuran keberhasilan bukan foto kegiatan, melainkan kebiasaan yang dapat diteruskan regu.</p>`,
+      category: categories[3],
+      tags: [{ id: "sampah", name: "sampah" }, { id: "lingkungan", name: "lingkungan" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      id: "redaksi-buku-saku",
+      slug: "tiga-catatan-untuk-buku-saku-regu",
+      title: "Tiga Catatan untuk Buku Saku Regu",
+      kind: "bacaan-ringan",
+      excerpt: "Buku saku regu tak perlu panjang. Tulis keputusan, pelajaran, dan langkah berikutnya agar latihan tidak mulai dari nol.",
+      content: `<p>Sebelum bubar, buka satu halaman baru di buku saku regu. Tiga baris ini cukup untuk membantu kalian melanjutkan latihan minggu depan.</p>
+<ol>
+<li><strong>Keputusan:</strong> “Sabtu depan kita membagi tugas sebelum permainan dimulai.”</li>
+<li><strong>Pelajaran:</strong> “Arahan lebih mudah diikuti saat disampaikan satu per satu.”</li>
+<li><strong>Langkah berikutnya:</strong> “Giliran Nisa menyiapkan contoh instruksi. Coba dulu selama lima menit.”</li>
+</ol>
+<p>Tulis tanggal di atasnya. Simpan buku di tempat yang disepakati dan baca tiga catatan itu pada awal pertemuan berikutnya. Kalau langkahnya belum dijalankan, cari tahu kendalanya; tidak perlu menyalin ulang satu halaman.</p>`,
+      category: categories[1],
+      tags: [{ id: "regu", name: "regu" }, { id: "catatan", name: "catatan" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
       id: "redaksi-kanal-bacaan",
       slug: "kenalkan-kanal-bacaan-pramuka",
       title: "Kenalkan, Kanal Bacaan Pramuka",
