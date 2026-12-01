@@ -101,49 +101,57 @@ export const articles: Article[] = [
     excerpt:
       "Panduan lengkap menyalakan dan menjaga api unggun dengan teknik yang benar agar tetap aman selama berkemah.",
     content: `
-## Pendahuluan
+<h2 id="pendahuluan">Pendahuluan</h2>
 
-Api unggun merupakan salah satu keterampilan dasar yang wajib dikuasai oleh setiap anggota Pramuka. Selain untuk memasak dan menghangatkan badan, api unggun juga menjadi simbol kebersamaan dan semangat kepanduan.
+<p>Api unggun merupakan salah satu keterampilan dasar yang wajib dikuasai oleh setiap anggota Pramuka. Selain untuk memasak dan menghangatkan badan, api unggun juga menjadi simbol kebersamaan dan semangat kepanduan.</p>
 
-## Persiapan
+<h2 id="persiapan">Persiapan</h2>
 
-Sebelum menyalakan api unggun, pastikan kamu telah mempersiapkan:
+<p>Sebelum menyalakan api unggun, pastikan kamu telah mempersiapkan:</p>
 
-1. **Lokasi yang aman** - Pilih area terbuka yang jauh dari pohon dan semak kering
-2. **Bahan bakar** - Kumpulkan ranting kering, daun kering, dan kayu dalam tiga ukuran
-3. **Alat penyala** - Korek api tahan air atau firesteel
-4. **Air/pasir** - Untuk memadamkan api saat selesai
+<ol>
+  <li><strong>Lokasi yang aman</strong> - Pilih area terbuka yang jauh dari pohon dan semak kering</li>
+  <li><strong>Bahan bakar</strong> - Kumpulkan ranting kering, daun kering, dan kayu dalam tiga ukuran</li>
+  <li><strong>Alat penyala</strong> - Korek api tahan air atau firesteel</li>
+  <li><strong>Air/pasir</strong> - Untuk memadamkan api saat selesai</li>
+</ol>
 
-## Teknik Menyalakan
+<h2 id="teknik-menyalakan">Teknik Menyalakan</h2>
 
-### Metode Teepee (Tenda Indian)
+<h3>Metode Teepee (Tenda Indian)</h3>
 
-Metode ini adalah yang paling populer dan mudah dipelajari:
+<p>Metode ini adalah yang paling populer dan mudah dipelajari:</p>
 
-1. Buat gundukan kecil dari rumput kering atau serutan kayu sebagai tinder
-2. Susun ranting-ranting kecil membentuk kerucut di sekitar tinder
-3. Nyalakan tinder dari sisi yang terlindung angin
-4. Tambahkan ranting yang lebih besar secara bertahap
+<ol>
+  <li>Buat gundukan kecil dari rumput kering atau serutan kayu sebagai tinder</li>
+  <li>Susun ranting-ranting kecil membentuk kerucut di sekitar tinder</li>
+  <li>Nyalakan tinder dari sisi yang terlindung angin</li>
+  <li>Tambahkan ranting yang lebih besar secara bertahap</li>
+</ol>
 
-### Metode Log Cabin
+<h3>Metode Log Cabin</h3>
 
-Metode ini menghasilkan api yang lebih stabil dan tahan lama:
+<p>Metode ini menghasilkan api yang lebih stabil dan tahan lama:</p>
 
-1. Letakkan dua batang kayu besar secara paralel
-2. Susun dua batang lagi secara tegak lurus di atasnya
-3. Ulangi hingga membentuk struktur seperti cabin
-4. Isi bagian tengah dengan tinder dan ranting kecil
+<ol>
+  <li>Letakkan dua batang kayu besar secara paralel</li>
+  <li>Susun dua batang lagi secara tegak lurus di atasnya</li>
+  <li>Ulangi hingga membentuk struktur seperti cabin</li>
+  <li>Isi bagian tengah dengan tinder dan ranting kecil</li>
+</ol>
 
-## Keamanan
+<h2 id="keamanan">Keamanan</h2>
 
-- Jangan pernah tinggalkan api tanpa pengawasan
-- Padamkan api sepenuhnya sebelum meninggalkan lokasi
-- Siram dengan air dan aduk abu hingga benar-benar dingin
-- Patuhi peraturan kawasan tentang penggunaan api terbuka
+<ul>
+  <li>Jangan pernah tinggalkan api tanpa pengawasan</li>
+  <li>Padamkan api sepenuhnya sebelum meninggalkan lokasi</li>
+  <li>Siram dengan air dan aduk abu hingga benar-benar dingin</li>
+  <li>Patuhi peraturan kawasan tentang penggunaan api terbuka</li>
+</ul>
 
-## Kesimpulan
+<h2 id="kesimpulan">Kesimpulan</h2>
 
-Menguasai teknik membuat api unggun bukan hanya tentang keterampilan survival, tetapi juga tentang tanggung jawab terhadap alam. Seorang Pramuka sejati selalu menjaga kelestarian lingkungan di manapun berada.
+<p>Menguasai teknik membuat api unggun bukan hanya tentang keterampilan survival, tetapi juga tentang tanggung jawab terhadap alam. Seorang Pramuka sejati selalu menjaga kelestarian lingkungan di manapun berada.</p>
     `.trim(),
     category: categories[2],
     tags: [
@@ -174,50 +182,56 @@ Menguasai teknik membuat api unggun bukan hanya tentang keterampilan survival, t
     excerpt:
       "Telusuri perjalanan panjang Gerakan Pramuka Indonesia sejak pendiriannya hingga menjadi organisasi kepanduan terbesar di Asia.",
     content: `
-## Awal Mula Kepanduan di Indonesia
+<h2 id="awal-mula-kepanduan-di-indonesia">Awal Mula Kepanduan di Indonesia</h2>
 
-Gerakan kepanduan di Indonesia tidak bisa dilepaskan dari sejarah perjuangan kemerdekaan bangsa. Semangat kepanduan yang dibawa oleh Baden-Powell dari Inggris, diadaptasi oleh para pemuda Indonesia sebagai wadah pembentukan karakter dan semangat nasionalisme.
+<p>Gerakan kepanduan di Indonesia tidak bisa dilepaskan dari sejarah perjuangan kemerdekaan bangsa. Semangat kepanduan yang dibawa oleh Baden-Powell dari Inggris, diadaptasi oleh para pemuda Indonesia sebagai wadah pembentukan karakter dan semangat nasionalisme.</p>
 
-## Masa Pra-Kemerdekaan
+<h2 id="masa-pra-kemerdekaan">Masa Pra-Kemerdekaan</h2>
 
-Pada tahun 1912, organisasi kepanduan pertama di Indonesia bernama **Nederlandsche Padvinders Organisatie (NPO)** didirikan oleh pemerintah Hindia Belanda. Namun, para pemuda pribumi kemudian mendirikan organisasi kepanduan sendiri:
+<p>Pada tahun 1912, organisasi kepanduan pertama di Indonesia bernama <strong>Nederlandsche Padvinders Organisatie (NPO)</strong> didirikan oleh pemerintah Hindia Belanda. Namun, para pemuda pribumi kemudian mendirikan organisasi kepanduan sendiri:</p>
 
-- **Jong Java Padvinderij** (1916)
-- **Hizbul Wathan** (1918) - oleh Muhammadiyah
-- **Scouting Islam Indonesia** (1920)
-- **Kepanduan Bangsa Indonesia** (1931)
+<ul>
+  <li><strong>Jong Java Padvinderij</strong> (1916)</li>
+  <li><strong>Hizbul Wathan</strong> (1918) - oleh Muhammadiyah</li>
+  <li><strong>Scouting Islam Indonesia</strong> (1920)</li>
+  <li><strong>Kepanduan Bangsa Indonesia</strong> (1931)</li>
+</ul>
 
-## Lahirnya Gerakan Pramuka
+<h2 id="lahirnya-gerakan-pramuka">Lahirnya Gerakan Pramuka</h2>
 
-Pada tanggal **14 Agustus 1961**, Presiden Soekarno mengeluarkan Keputusan Presiden No. 238 Tahun 1961 yang menetapkan Gerakan Pramuka sebagai satu-satunya organisasi kepanduan di Indonesia. Tanggal ini kemudian diperingati sebagai **Hari Pramuka**.
+<p>Pada tanggal <strong>14 Agustus 1961</strong>, Presiden Soekarno mengeluarkan Keputusan Presiden No. 238 Tahun 1961 yang menetapkan Gerakan Pramuka sebagai satu-satunya organisasi kepanduan di Indonesia. Tanggal ini kemudian diperingati sebagai <strong>Hari Pramuka</strong>.</p>
 
-## Perkembangan Modern
+<h2 id="perkembangan-modern">Perkembangan Modern</h2>
 
-Saat ini, Gerakan Pramuka Indonesia memiliki lebih dari 21 juta anggota, menjadikannya organisasi kepanduan terbesar di Asia dan salah satu yang terbesar di dunia. Struktur keanggotaan terdiri dari:
+<p>Saat ini, Gerakan Pramuka Indonesia memiliki lebih dari 21 juta anggota, menjadikannya organisasi kepanduan terbesar di Asia dan salah satu yang terbesar di dunia. Struktur keanggotaan terdiri dari:</p>
 
-1. **Siaga** (7-10 tahun)
-2. **Penggalang** (11-15 tahun)
-3. **Penegak** (16-20 tahun)
-4. **Pandega** (21-25 tahun)
+<ol>
+  <li><strong>Siaga</strong> (7-10 tahun)</li>
+  <li><strong>Penggalang</strong> (11-15 tahun)</li>
+  <li><strong>Penegak</strong> (16-20 tahun)</li>
+  <li><strong>Pandega</strong> (21-25 tahun)</li>
+</ol>
 
-## Dasa Darma Pramuka
+<h2 id="dasa-darma-pramuka">Dasa Darma Pramuka</h2>
 
-Setiap anggota Pramuka berpegang pada Dasa Darma:
+<p>Setiap anggota Pramuka berpegang pada Dasa Darma:</p>
 
-1. Takwa kepada Tuhan Yang Maha Esa
-2. Cinta alam dan kasih sayang sesama manusia
-3. Patriot yang sopan dan kesatria
-4. Patuh dan suka bermusyawarah
-5. Rela menolong dan tabah
-6. Rajin, terampil, dan gembira
-7. Hemat, cermat, dan bersahaja
-8. Disiplin, berani, dan setia
-9. Bertanggung jawab dan dapat dipercaya
-10. Suci dalam pikiran, perkataan, dan perbuatan
+<ol>
+  <li>Takwa kepada Tuhan Yang Maha Esa</li>
+  <li>Cinta alam dan kasih sayang sesama manusia</li>
+  <li>Patriot yang sopan dan kesatria</li>
+  <li>Patuh dan suka bermusyawarah</li>
+  <li>Rela menolong dan tabah</li>
+  <li>Rajin, terampil, dan gembira</li>
+  <li>Hemat, cermat, dan bersahaja</li>
+  <li>Disiplin, berani, dan setia</li>
+  <li>Bertanggung jawab dan dapat dipercaya</li>
+  <li>Suci dalam pikiran, perkataan, dan perbuatan</li>
+</ol>
 
-## Kesimpulan
+<h2 id="kesimpulan">Kesimpulan</h2>
 
-Gerakan Pramuka telah menjadi bagian integral dari pembentukan karakter generasi muda Indonesia selama lebih dari enam dekade. Semangat Satya dan Darma Pramuka terus relevan dalam membentuk pemuda yang berkarakter, bertanggung jawab, dan cinta tanah air.
+<p>Gerakan Pramuka telah menjadi bagian integral dari pembentukan karakter generasi muda Indonesia selama lebih dari enam dekade. Semangat Satya dan Darma Pramuka terus relevan dalam membentuk pemuda yang berkarakter, bertanggung jawab, dan cinta tanah air.</p>
     `.trim(),
     category: categories[0],
     tags: [
@@ -249,49 +263,61 @@ Gerakan Pramuka telah menjadi bagian integral dari pembentukan karakter generasi
     excerpt:
       "Belajar sandi Morse dari dasar dengan metode yang menyenangkan dan mudah diingat, cocok untuk Penggalang.",
     content: `
-## Apa Itu Sandi Morse?
+<h2 id="apa-itu-sandi-morse">Apa Itu Sandi Morse?</h2>
 
-Sandi Morse adalah sistem komunikasi yang menggunakan kombinasi titik (.) dan garis (-) untuk merepresentasikan huruf dan angka. Dikembangkan oleh Samuel Morse pada tahun 1830-an, sandi ini masih menjadi keterampilan penting dalam kepanduan.
+<p>Sandi Morse adalah sistem komunikasi yang menggunakan kombinasi titik (.) dan garis (-) untuk merepresentasikan huruf dan angka. Dikembangkan oleh Samuel Morse pada tahun 1830-an, sandi ini masih menjadi keterampilan penting dalam kepanduan.</p>
 
-## Huruf Dasar
+<h2 id="huruf-dasar">Huruf Dasar</h2>
 
-| Huruf | Morse | Huruf | Morse |
-|-------|-------|-------|-------|
-| A | .- | N | -. |
-| B | -... | O | --- |
-| C | -.-. | P | .--. |
-| D | -.. | Q | --.- |
-| E | . | R | .-. |
-| F | ..-. | S | ... |
-| G | --. | T | - |
-| H | .... | U | ..- |
-| I | .. | V | ...- |
-| J | .--- | W | .-- |
-| K | -.- | X | -..- |
-| L | .-.. | Y | -.-- |
-| M | -- | Z | --.. |
+<div class="article-table" role="region" aria-labelledby="alfabet-morse" tabindex="0">
+  <table>
+    <caption id="alfabet-morse">Alfabet Morse A–Z</caption>
+    <thead>
+      <tr><th scope="col">Huruf</th><th scope="col">Morse</th><th scope="col">Huruf</th><th scope="col">Morse</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>A</td><td><code>.-</code></td><td>N</td><td><code>-.</code></td></tr>
+      <tr><td>B</td><td><code>-...</code></td><td>O</td><td><code>---</code></td></tr>
+      <tr><td>C</td><td><code>-.-.</code></td><td>P</td><td><code>.--.</code></td></tr>
+      <tr><td>D</td><td><code>-..</code></td><td>Q</td><td><code>--.-</code></td></tr>
+      <tr><td>E</td><td><code>.</code></td><td>R</td><td><code>.-.</code></td></tr>
+      <tr><td>F</td><td><code>..-.</code></td><td>S</td><td><code>...</code></td></tr>
+      <tr><td>G</td><td><code>--.</code></td><td>T</td><td><code>-</code></td></tr>
+      <tr><td>H</td><td><code>....</code></td><td>U</td><td><code>..-</code></td></tr>
+      <tr><td>I</td><td><code>..</code></td><td>V</td><td><code>...-</code></td></tr>
+      <tr><td>J</td><td><code>.---</code></td><td>W</td><td><code>.--</code></td></tr>
+      <tr><td>K</td><td><code>-.-</code></td><td>X</td><td><code>-..-</code></td></tr>
+      <tr><td>L</td><td><code>.-..</code></td><td>Y</td><td><code>-.--</code></td></tr>
+      <tr><td>M</td><td><code>--</code></td><td>Z</td><td><code>--..</code></td></tr>
+    </tbody>
+  </table>
+</div>
 
-## Tips Menghafal
+<h2 id="tips-menghafal">Tips Menghafal</h2>
 
-### Metode Kata Kunci
-Gunakan kata-kata yang membantu mengingat pola:
+<h3>Metode Kata Kunci</h3>
+<p>Gunakan kata-kata yang membantu mengingat pola:</p>
 
-- **A (.-)** = "a-LONG" (pendek-panjang)
-- **B (-...)** = "BOOT-le-leg-ged" (panjang-pendek-pendek-pendek)
-- **S (...)** = "si-si-si" (tiga pendek)
-- **O (---)** = "OOO-OOO-OOO" (tiga panjang)
-- **SOS (...---...)** = sinyal darurat universal
+<ul>
+  <li><strong>A (.-)</strong> = "a-LONG" (pendek-panjang)</li>
+  <li><strong>B (-...)</strong> = "BOOT-le-leg-ged" (panjang-pendek-pendek-pendek)</li>
+  <li><strong>S (...)</strong> = "si-si-si" (tiga pendek)</li>
+  <li><strong>O (---)</strong> = "OOO-OOO-OOO" (tiga panjang)</li>
+  <li><strong>SOS (...---...)</strong> = sinyal darurat universal</li>
+</ul>
 
-## Praktek di Lapangan
+<h2 id="praktek-di-lapangan">Praktek di Lapangan</h2>
 
-Sandi Morse dapat dipraktekkan menggunakan berbagai media:
-- **Senter** - nyala pendek untuk titik, nyala panjang untuk garis
-- **Peluit** - tiup pendek untuk titik, tiup panjang untuk garis
-- **Bendera semaphore** - kombinasikan dengan sandi bendera
+<p>Sandi Morse dapat dipraktekkan menggunakan berbagai media:</p>
+<ul>
+  <li><strong>Senter</strong> - nyala pendek untuk titik, nyala panjang untuk garis</li>
+  <li><strong>Peluit</strong> - tiup pendek untuk titik, tiup panjang untuk garis</li>
+  <li><strong>Bendera semaphore</strong> - kombinasikan dengan sandi bendera</li>
+</ul>
 
-## Kesimpulan
+<h2 id="kesimpulan">Kesimpulan</h2>
 
-Menguasai sandi Morse bukan hanya keterampilan kepanduan, tetapi juga melatih konsentrasi dan ketajaman pikiran. Latihan rutin akan membuat kamu semakin mahir!
+<p>Menguasai sandi Morse bukan hanya keterampilan kepanduan, tetapi juga melatih konsentrasi dan ketajaman pikiran. Latihan rutin akan membuat kamu semakin mahir!</p>
     `.trim(),
     category: categories[1],
     tags: [
@@ -322,29 +348,31 @@ Menguasai sandi Morse bukan hanya keterampilan kepanduan, tetapi juga melatih ko
     excerpt:
       "Mengenal lebih dalam tentang World Organization of the Scout Movement dan kontribusi Pramuka Indonesia di tingkat global.",
     content: `
-## Apa Itu WOSM?
+<h2 id="apa-itu-wosm">Apa Itu WOSM?</h2>
 
-**World Organization of the Scout Movement (WOSM)** adalah organisasi kepanduan dunia yang menaungi lebih dari 170 organisasi kepanduan nasional dengan total lebih dari 57 juta anggota. Didirikan pada tahun 1920, WOSM bertujuan untuk mempromosikan persatuan dan pemahaman antar bangsa melalui gerakan kepanduan.
+<p><strong>World Organization of the Scout Movement (WOSM)</strong> adalah organisasi kepanduan dunia yang menaungi lebih dari 170 organisasi kepanduan nasional dengan total lebih dari 57 juta anggota. Didirikan pada tahun 1920, WOSM bertujuan untuk mempromosikan persatuan dan pemahaman antar bangsa melalui gerakan kepanduan.</p>
 
-## Indonesia dalam WOSM
+<h2 id="indonesia-dalam-wosm">Indonesia dalam WOSM</h2>
 
-Gerakan Pramuka Indonesia resmi menjadi anggota WOSM sejak tahun 1953. Sebagai salah satu organisasi kepanduan terbesar di dunia, Indonesia memiliki peran signifikan dalam:
+<p>Gerakan Pramuka Indonesia resmi menjadi anggota WOSM sejak tahun 1953. Sebagai salah satu organisasi kepanduan terbesar di dunia, Indonesia memiliki peran signifikan dalam:</p>
 
-- **World Scout Jamboree** - Indonesia rutin mengirimkan kontingen
-- **Asia-Pacific Regional Scout Conference** - Berpartisipasi aktif dalam pengambilan keputusan regional
-- **Rover Moot** - Ajang pertemuan Pandega tingkat dunia
+<ul>
+  <li><strong>World Scout Jamboree</strong> - Indonesia rutin mengirimkan kontingen</li>
+  <li><strong>Asia-Pacific Regional Scout Conference</strong> - Berpartisipasi aktif dalam pengambilan keputusan regional</li>
+  <li><strong>Rover Moot</strong> - Ajang pertemuan Pandega tingkat dunia</li>
+</ul>
 
-## Kegiatan Internasional
+<h2 id="kegiatan-internasional">Kegiatan Internasional</h2>
 
-### World Scout Jamboree
-Jambore Dunia diadakan setiap 4 tahun sekali. Indonesia pernah mengirimkan ribuan kontingen dan bahkan pernah menjadi tuan rumah kegiatan kepanduan regional.
+<h3>World Scout Jamboree</h3>
+<p>Jambore Dunia diadakan setiap 4 tahun sekali. Indonesia pernah mengirimkan ribuan kontingen dan bahkan pernah menjadi tuan rumah kegiatan kepanduan regional.</p>
 
-### Messengers of Peace
-Program global WOSM yang mengajak Pramuka di seluruh dunia untuk berkontribusi dalam perdamaian dan pembangunan berkelanjutan melalui proyek komunitas.
+<h3>Messengers of Peace</h3>
+<p>Program global WOSM yang mengajak Pramuka di seluruh dunia untuk berkontribusi dalam perdamaian dan pembangunan berkelanjutan melalui proyek komunitas.</p>
 
-## Kesimpulan
+<h2 id="kesimpulan">Kesimpulan</h2>
 
-Keterlibatan Pramuka Indonesia di kancah internasional menunjukkan bahwa semangat kepanduan melampaui batas negara. Melalui WOSM, Pramuka Indonesia terus berkontribusi dalam membangun generasi muda yang berwawasan global.
+<p>Keterlibatan Pramuka Indonesia di kancah internasional menunjukkan bahwa semangat kepanduan melampaui batas negara. Melalui WOSM, Pramuka Indonesia terus berkontribusi dalam membangun generasi muda yang berwawasan global.</p>
     `.trim(),
     category: categories[7],
     tags: [
@@ -376,54 +404,64 @@ Keterlibatan Pramuka Indonesia di kancah internasional menunjukkan bahwa semanga
     excerpt:
       "Menguasai PPGD (Pertolongan Pertama Gawat Darurat) adalah bekal penting yang harus dimiliki setiap anggota Pramuka.",
     content: `
-## Pentingnya Pertolongan Pertama
+<h2 id="pentingnya-pertolongan-pertama">Pentingnya Pertolongan Pertama</h2>
 
-Setiap anggota Pramuka diharapkan mampu memberikan pertolongan pertama pada kecelakaan (P3K). Keterampilan ini bukan hanya berguna saat kegiatan di alam bebas, tetapi juga dalam kehidupan sehari-hari.
+<p>Setiap anggota Pramuka diharapkan mampu memberikan pertolongan pertama pada kecelakaan (P3K). Keterampilan ini bukan hanya berguna saat kegiatan di alam bebas, tetapi juga dalam kehidupan sehari-hari.</p>
 
-## Prinsip Dasar PPGD
+<h2 id="prinsip-dasar-ppgd">Prinsip Dasar PPGD</h2>
 
-### DRABCD
-1. **D**anger - Pastikan area aman
-2. **R**esponse - Cek respon korban
-3. **A**irway - Buka jalan napas
-4. **B**reathing - Periksa pernapasan
-5. **C**PR - Lakukan resusitasi jika perlu
-6. **D**efibrillation - Gunakan AED jika tersedia
+<h3>DRABCD</h3>
+<ol>
+  <li><strong>D</strong>anger - Pastikan area aman</li>
+  <li><strong>R</strong>esponse - Cek respon korban</li>
+  <li><strong>A</strong>irway - Buka jalan napas</li>
+  <li><strong>B</strong>reathing - Periksa pernapasan</li>
+  <li><strong>C</strong>PR - Lakukan resusitasi jika perlu</li>
+  <li><strong>D</strong>efibrillation - Gunakan AED jika tersedia</li>
+</ol>
 
-## Penanganan Luka Umum
+<h2 id="penanganan-luka-umum">Penanganan Luka Umum</h2>
 
-### Luka Sayat
-1. Cuci tangan sebelum menangani luka
-2. Bersihkan luka dengan air mengalir
-3. Tekan luka dengan kain bersih untuk menghentikan pendarahan
-4. Tutup dengan perban steril
+<h3>Luka Sayat</h3>
+<ol>
+  <li>Cuci tangan sebelum menangani luka</li>
+  <li>Bersihkan luka dengan air mengalir</li>
+  <li>Tekan luka dengan kain bersih untuk menghentikan pendarahan</li>
+  <li>Tutup dengan perban steril</li>
+</ol>
 
-### Luka Bakar
-1. Alirkan air dingin selama 10-20 menit
-2. Jangan pecahkan gelembung
-3. Tutup dengan perban longgar
-4. Segera bawa ke fasilitas kesehatan jika parah
+<h3>Luka Bakar</h3>
+<ol>
+  <li>Alirkan air dingin selama 10-20 menit</li>
+  <li>Jangan pecahkan gelembung</li>
+  <li>Tutup dengan perban longgar</li>
+  <li>Segera bawa ke fasilitas kesehatan jika parah</li>
+</ol>
 
-### Keseleo
-Gunakan metode **RICE**:
-- **R**est - Istirahatkan bagian yang cedera
-- **I**ce - Kompres es selama 15-20 menit
-- **C**ompression - Balut dengan elastic bandage
-- **E**levation - Tinggikan bagian yang cedera
+<h3>Keseleo</h3>
+<p>Gunakan metode <strong>RICE</strong>:</p>
+<ul>
+  <li><strong>R</strong>est - Istirahatkan bagian yang cedera</li>
+  <li><strong>I</strong>ce - Kompres es selama 15-20 menit</li>
+  <li><strong>C</strong>ompression - Balut dengan elastic bandage</li>
+  <li><strong>E</strong>levation - Tinggikan bagian yang cedera</li>
+</ul>
 
-## Kotak P3K Standar Pramuka
+<h2 id="kotak-p3k-standar-pramuka">Kotak P3K Standar Pramuka</h2>
 
-Setiap regu wajib membawa kotak P3K berisi:
-- Perban gulung dan plester
-- Kasa steril
-- Antiseptik (betadine/alkohol)
-- Gunting dan pinset
-- Obat pribadi
-- Sarung tangan lateks
+<p>Setiap regu wajib membawa kotak P3K berisi:</p>
+<ul>
+  <li>Perban gulung dan plester</li>
+  <li>Kasa steril</li>
+  <li>Antiseptik (betadine/alkohol)</li>
+  <li>Gunting dan pinset</li>
+  <li>Obat pribadi</li>
+  <li>Sarung tangan lateks</li>
+</ul>
 
-## Kesimpulan
+<h2 id="kesimpulan">Kesimpulan</h2>
 
-Keterampilan pertolongan pertama bisa menyelamatkan nyawa. Berlatihlah secara rutin dan pastikan selalu membawa kotak P3K saat kegiatan kepanduan.
+<p>Keterampilan pertolongan pertama bisa menyelamatkan nyawa. Berlatihlah secara rutin dan pastikan selalu membawa kotak P3K saat kegiatan kepanduan.</p>
     `.trim(),
     category: categories[5],
     tags: [
@@ -455,48 +493,60 @@ Keterampilan pertolongan pertama bisa menyelamatkan nyawa. Berlatihlah secara ru
     excerpt:
       "Teknik efisien mendirikan tenda dome sendirian dengan langkah-langkah yang sudah teruji di lapangan.",
     content: `
-## Persiapan
+<h2 id="persiapan">Persiapan</h2>
 
-Sebelum mendirikan tenda, pastikan:
-- Area datar dan bersih dari batu tajam
-- Arah pintu tenda tidak menghadap angin
-- Tanah tidak berada di cekungan (menghindari genangan air hujan)
+<p>Sebelum mendirikan tenda, pastikan:</p>
+<ul>
+  <li>Area datar dan bersih dari batu tajam</li>
+  <li>Arah pintu tenda tidak menghadap angin</li>
+  <li>Tanah tidak berada di cekungan (menghindari genangan air hujan)</li>
+</ul>
 
-## Langkah-langkah
+<h2 id="langkah-langkah">Langkah-langkah</h2>
 
-### 1. Bentangkan Tenda (1 menit)
-Keluarkan tenda dari tas dan bentangkan di atas tanah. Pastikan bagian bawah (flysheet) menghadap ke bawah.
+<h3>1. Bentangkan Tenda (1 menit)</h3>
+<p>Keluarkan tenda dari tas dan bentangkan di atas tanah. Pastikan bagian bawah (flysheet) menghadap ke bawah.</p>
 
-### 2. Pasang Tiang (3 menit)
-- Rangkai tiang-tiang fiber hingga terbentuk lengkungan
-- Silangkan dua tiang utama membentuk huruf X
-- Masukkan tiang ke dalam sleeve atau kaitkan ke klip
+<h3>2. Pasang Tiang (3 menit)</h3>
+<ul>
+  <li>Rangkai tiang-tiang fiber hingga terbentuk lengkungan</li>
+  <li>Silangkan dua tiang utama membentuk huruf X</li>
+  <li>Masukkan tiang ke dalam sleeve atau kaitkan ke klip</li>
+</ul>
 
-### 3. Dirikan Tenda (2 menit)
-- Angkat tiang secara bersamaan hingga tenda berdiri
-- Kaitkan ujung tiang ke grommet di setiap sudut
-- Pastikan tenda terbentang dengan baik
+<h3>3. Dirikan Tenda (2 menit)</h3>
+<ul>
+  <li>Angkat tiang secara bersamaan hingga tenda berdiri</li>
+  <li>Kaitkan ujung tiang ke grommet di setiap sudut</li>
+  <li>Pastikan tenda terbentang dengan baik</li>
+</ul>
 
-### 4. Pasang Rainfly (2 menit)
-- Lemparkan rainfly di atas tenda
-- Kaitkan ke setiap sudut dan kencangkan tali
-- Pastikan ventilasi tetap terbuka
+<h3>4. Pasang Rainfly (2 menit)</h3>
+<ul>
+  <li>Lemparkan rainfly di atas tenda</li>
+  <li>Kaitkan ke setiap sudut dan kencangkan tali</li>
+  <li>Pastikan ventilasi tetap terbuka</li>
+</ul>
 
-### 5. Pasang Pasak (2 menit)
-- Tancapkan pasak di setiap sudut dengan sudut 45 derajat
-- Kencangkan guy rope untuk stabilitas ekstra
-- Pastikan tenda tidak mudah terbang tertiup angin
+<h3>5. Pasang Pasak (2 menit)</h3>
+<ul>
+  <li>Tancapkan pasak di setiap sudut dengan sudut 45 derajat</li>
+  <li>Kencangkan guy rope untuk stabilitas ekstra</li>
+  <li>Pastikan tenda tidak mudah terbang tertiup angin</li>
+</ul>
 
-## Tips Pro
+<h2 id="tips-pro">Tips Pro</h2>
 
-- **Latihan di rumah** sebelum ke lapangan
-- **Beri nomor** pada tiang untuk memudahkan perakitan
-- **Gunakan footprint** untuk melindungi alas tenda
-- **Simpan dengan rapi** agar tidak ada bagian yang tertinggal
+<ul>
+  <li><strong>Latihan di rumah</strong> sebelum ke lapangan</li>
+  <li><strong>Beri nomor</strong> pada tiang untuk memudahkan perakitan</li>
+  <li><strong>Gunakan footprint</strong> untuk melindungi alas tenda</li>
+  <li><strong>Simpan dengan rapi</strong> agar tidak ada bagian yang tertinggal</li>
+</ul>
 
-## Kesimpulan
+<h2 id="kesimpulan">Kesimpulan</h2>
 
-Dengan latihan rutin, mendirikan tenda dome bisa dilakukan dalam waktu kurang dari 10 menit, bahkan sendirian. Kuncinya adalah persiapan dan mengenal setiap komponen tenda.
+<p>Dengan latihan rutin, mendirikan tenda dome bisa dilakukan dalam waktu kurang dari 10 menit, bahkan sendirian. Kuncinya adalah persiapan dan mengenal setiap komponen tenda.</p>
     `.trim(),
     category: categories[2],
     tags: [

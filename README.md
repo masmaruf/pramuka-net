@@ -36,9 +36,9 @@ npx --yes wrangler@4.103.0 d1 execute DB --remote --env preview --command "UPDAT
 
 Artikel kontributor dipublikasikan setelah persetujuan moderator. Tautannya `/baca?artikel=<slug>`; slug materi bawaan `/artikel/<slug>` tidak berubah. Isi kontribusi berupa teks biasa. Sampul mendukung JPG, PNG, dan WebP hingga 512 KB. Kiriman belum terbit dan notifikasi hanya dapat dibaca oleh pihak yang berwenang.
 
-Kanal publik `/bacaan` memisahkan Berita, Artikel, dan Bacaan Ringan dari katalog pembelajaran `/artikel`. Filter jenis dan topik bisa dibagikan melalui URL, misalnya `/bacaan?jenis=berita&kategori=umum`. Cloudflare Pages mengarahkan `/berita` lama ke tab Berita; tautan tiap tulisan tetap. Kiriman nonmateri yang disetujui muncul di kanal dan dapat tampil di bagian Bacaan beranda menurut tanggal terbit.
+Kanal publik `/bacaan` memisahkan Berita, Artikel, dan Bacaan Ringan dari katalog pembelajaran `/artikel`. Tulisan editorial memakai permalink `/bacaan/<permalinkSlug>`, misalnya `/bacaan/peran-anggota-regu`. Nilai `slug` lama tetap menjadi kunci aktivitas, simpanan, dan komentar. Cloudflare Pages mengalihkan URL editorial `/artikel/<slug>` dan kanal `/berita` melalui `public/_redirects`; cantumkan hanya URL kanonis di sitemap. Filter jenis dan topik bisa dibagikan seperti `/bacaan?jenis=berita&kategori=umum`. Kiriman nonmateri yang disetujui dapat tampil di kanal dan beranda menurut tanggal terbit.
 
-Sampul Bacaan editorial berukuran 1200 × 630 piksel. Regenerasi ilustrasi JPG dengan `node scripts/generate-bacaan-covers.mjs` setelah `npm ci`. Jika menambah atau mengganti sampul, isi `thumbnailAlt` sesuai gambar dan cantumkan URL gambar di `public/sitemap.xml`. Gambar tambahan dalam naskah memakai `figure` dengan teks alternatif, ukuran intrinsik, dan keterangan.
+Naskah bawaan ditulis dengan HTML semantik di repo, bukan dengan HTML kiriman pengguna. Gunakan `<h2 id="nama-bagian">Judul polos</h2>` agar bagian muncul di daftar isi. Gunakan `figure` dengan teks alternatif, ukuran intrinsik, dan keterangan untuk gambar tambahan. Sampul editorial berukuran 1200 × 630 piksel; regenerasi ilustrasi JPG dengan `node scripts/generate-bacaan-covers.mjs` setelah `npm ci`. Isi `thumbnailAlt` dan perbarui URL gambar di `public/sitemap.xml` saat mengganti sampul.
 
 ## Persiapan rilis
 

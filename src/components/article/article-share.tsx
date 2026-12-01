@@ -4,8 +4,6 @@ import { useState } from "react";
 import { Share2, Link2, Check } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 
-const SITE_URL = "https://www.pramuka.net";
-
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
@@ -22,9 +20,8 @@ function XIcon({ className }: { className?: string }) {
   );
 }
 
-export function ArticleShare({ slug, title }: { slug: string; title: string }) {
+export function ArticleShare({ url, title }: { url: string; title: string }) {
   const [feedback, setFeedback] = useState<"copied" | "failed" | null>(null);
-  const url = `${SITE_URL}/artikel/${slug}`;
   const text = `${title} — Pramuka.net`;
 
   async function handleCopy() {

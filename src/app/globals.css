@@ -150,6 +150,165 @@
   background-image: linear-gradient(to top, color-mix(in oklab, var(--accent) 28%, transparent) 38%, transparent 38%);
 }
 
+.article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 68ch);
+  justify-content: center;
+  gap: 2rem;
+  font-size: 1.0625rem;
+}
+
+@media (min-width: 64rem) {
+  .article-layout-with-toc {
+    grid-template-columns: minmax(0, 14rem) minmax(0, 68ch);
+    column-gap: 2.5rem;
+  }
+
+  .article-toc {
+    position: sticky;
+    top: calc(var(--site-header-height) + 1.5rem);
+    align-self: start;
+    max-height: calc(100dvh - var(--site-header-height) - 3rem);
+    overflow-y: auto;
+  }
+}
+
+.article-body {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.article-body > :first-child {
+  margin-block-start: 0;
+}
+
+.article-body :where(p, ul, ol, blockquote, figure, details, .article-note, .article-table) {
+  margin-block: 1.25em;
+}
+
+.article-body :where(h2, h3, h4) {
+  margin-block: 1.75em 0.55em;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.article-body h2 {
+  font-size: clamp(1.45rem, 1rem + 1.2vw, 1.875rem);
+}
+
+.article-body h3 {
+  font-size: 1.25rem;
+}
+
+.article-body :target {
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-underline-offset: 0.2em;
+}
+
+.article-body a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.article-body :where(ul, ol) {
+  padding-inline-start: 1.5em;
+}
+
+.article-body ul {
+  list-style-type: disc;
+}
+
+.article-body ol {
+  list-style-type: decimal;
+}
+
+.article-body li + li {
+  margin-block-start: 0.45em;
+}
+
+.article-body li > :where(ul, ol) {
+  margin-block: 0.45em;
+}
+
+.article-body :where(blockquote, .article-note, details) {
+  border-radius: var(--radius-md);
+  background: var(--card);
+  padding: 1em 1.2em;
+}
+
+.article-body :where(blockquote, .article-note) {
+  border-inline-start: 0.2rem solid var(--primary);
+}
+
+.article-body :where(blockquote, .article-note) > :first-child {
+  margin-block-start: 0;
+}
+
+.article-body :where(blockquote, .article-note, details) > :last-child {
+  margin-block-end: 0;
+}
+
+.article-body summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.article-body summary:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.article-body figure img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-xl);
+}
+
+.article-body figcaption {
+  margin-block-start: 0.65em;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.article-body .article-table {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.article-body table {
+  width: 100%;
+  min-width: max-content;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.article-body caption {
+  padding: 0.75em;
+  color: var(--muted-foreground);
+  text-align: start;
+}
+
+.article-body :where(th, td) {
+  min-width: 7rem;
+  padding: 0.65em 0.85em;
+  border-block-end: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.article-body th {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.article-body tbody tr:last-child :where(th, td) {
+  border-block-end: 0;
+}
+
 /* Cetak Kartu Lencana (versi offline): saat print, hanya kartu yang tercetak */
 @media print {
   body * {
