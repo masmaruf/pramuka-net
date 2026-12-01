@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "check": "npm run build && node --test tests/export.test.mjs",
     "start": "npx --yes wrangler@4.103.0 pages dev out --ip 127.0.0.1",
     "lint": "eslint",
     "pages:build": "next build",

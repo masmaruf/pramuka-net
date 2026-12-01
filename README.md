@@ -1,10 +1,17 @@
 # Pramuka.net
 
-Sumber [www.pramuka.net](https://www.pramuka.net/), platform pembelajaran Pramuka yang diterbitkan ke proyek Cloudflare Pages `pramuka-net`.
+Sumber [www.pramuka.net](https://www.pramuka.net/), platform pembelajaran dan komunitas Pramuka yang diterbitkan ke proyek Cloudflare Pages `pramuka-net`.
+
+## Tumpukan dan alat
+
+- **Antarmuka:** Next.js static export, React, TypeScript, Tailwind CSS, shadcn/ui dan Base UI. Hasil build disimpan di `out/`.
+- **Server:** Cloudflare Pages Functions dan D1; Wrangler menjalankan migrasi, preview, dan deploy.
+- **Repo:** `master` menjadi sumber produksi. GitHub Actions menjalankan `npm ci` dan `npm run check` pada PR dan push ke `master`. `check` membangun situs dan memeriksa tautan kanonis Bacaan, sitemap gambar, serta pengalihan di artefak. CI tidak membutuhkan kredensial Cloudflare dan tidak menerbitkan situs. Dependabot mengusulkan pembaruan npm dan Actions bulanan melalui PR.
+- **Editor:** Ekstensi ESLint dan Tailwind CSS IntelliSense direkomendasikan di [`.vscode/extensions.json`](.vscode/extensions.json), tetapi tidak wajib.
 
 ## Menjalankan lokal
 
-Gunakan Node.js seri 22 atau lebih baru yang didukung Wrangler.
+Gunakan Node.js 22 seperti pada `.nvmrc` dan CI.
 
 ```bash
 npm ci
@@ -37,6 +44,8 @@ npx --yes wrangler@4.103.0 d1 execute DB --remote --env preview --command "UPDAT
 Artikel kontributor dipublikasikan setelah persetujuan moderator. Tautannya `/baca?artikel=<slug>`; slug materi bawaan `/artikel/<slug>` tidak berubah. Isi kontribusi berupa teks biasa. Sampul mendukung JPG, PNG, dan WebP hingga 512 KB. Kiriman belum terbit dan notifikasi hanya dapat dibaca oleh pihak yang berwenang.
 
 Kanal publik `/bacaan` memisahkan Berita, Artikel, dan Bacaan Ringan dari katalog pembelajaran `/artikel`. Tulisan editorial memakai permalink `/bacaan/<permalinkSlug>`, misalnya `/bacaan/peran-anggota-regu`. Nilai `slug` lama tetap menjadi kunci aktivitas, simpanan, dan komentar. Cloudflare Pages mengalihkan URL editorial `/artikel/<slug>` dan kanal `/berita` melalui `public/_redirects`; cantumkan hanya URL kanonis di sitemap. Filter jenis dan topik bisa dibagikan seperti `/bacaan?jenis=berita&kategori=umum`. Kiriman nonmateri yang disetujui dapat tampil di kanal dan beranda menurut tanggal terbit.
+
+Pencarian Bacaan mencocokkan judul, ringkasan, topik, dan tag; parameter `q` bisa digabung dengan filter, misalnya `/bacaan?jenis=artikel&q=regu`. [RSS Bacaan](https://www.pramuka.net/rss.xml) memuat hingga 20 tulisan terbaru dari redaksi dan kiriman nonmateri yang sudah dipublikasikan. Feed tidak membutuhkan akun dan mengikuti status moderasi.
 
 Naskah bawaan ditulis dengan HTML semantik di repo, bukan dengan HTML kiriman pengguna. Gunakan `<h2 id="nama-bagian">Judul polos</h2>` agar bagian muncul di daftar isi. Gunakan `figure` dengan teks alternatif, ukuran intrinsik, dan keterangan untuk gambar tambahan. Sampul editorial berukuran 1200 × 630 piksel; regenerasi ilustrasi JPG dengan `node scripts/generate-bacaan-covers.mjs` setelah `npm ci`. Isi `thumbnailAlt` dan perbarui URL gambar di `public/sitemap.xml` saat mengganti sampul.
 

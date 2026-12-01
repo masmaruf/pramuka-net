@@ -1,11 +1,20 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArticleCard } from "@/components/article/article-card";
 import { Button } from "@/components/ui/button";
-import { ARTICLE_KIND_LABELS, BACAAN_KINDS, bacaanHref, isBacaanKind, type BacaanKind } from "@/lib/article-kind";
+import { Input } from "@/components/ui/input";
+import {
+  ARTICLE_KIND_LABELS,
+  BACAAN_KINDS,
+  BACAAN_QUERY_LIMIT,
+  bacaanHref,
+  isBacaanKind,
+  normalizeBacaanQuery,
+  type BacaanKind,
+} from "@/lib/article-kind";
 import { usePublicArticles } from "@/lib/article-store";
 import { bacaanAwal, categories } from "@/lib/data";
 import type { Article } from "@/lib/types";
@@ -32,40 +41,109 @@ export function BacaanFeed() {
   const jenis = search.get("jenis");
   const kind = isBacaanKind(jenis) ? jenis : undefined;
   const topic = categories.find(({ slug }) => slug === search.get("kategori"))?.slug;
+  const query = normalizeBacaanQuery(search.get("q"));
+  const searchInput = useRef<HTMLInputElement>(null);
   const { articles, isLoading, error, reload } = usePublicArticles("bacaan");
   const sorted = useMemo(() => [...articles, ...bacaanAwal].sort((a, b) =>
     Date.parse(b.publishedAt ?? b.createdAt) - Date.parse(a.publishedAt ?? a.createdAt)
   ), [articles]);
-  const matching = sorted.filter((article) =>
-    (!kind || article.kind === kind) && (!topic || article.category.slug === topic)
-  );
+  const matching = useMemo(() => {
+    if (!kind && !topic && !query) return sorted;
+    const tokens = query.toLowerCase().split(" ").filter(Boolean);
+
+    return sorted.filter((article) => {
+      if ((kind && article.kind !== kind) || (topic && article.category.slug !== topic)) return false;
+      if (!tokens.length) return true;
+      const fields = [article.title, article.excerpt, article.category.name, ...article.tags.map(({ name }) => name)];
+      const text = fields.join(" ").toLowerCase();
+      return tokens.every((token) => text.includes(token));
+    });
+  }, [sorted, kind, topic, query]);
+
+  useEffect(() => {
+    if (searchInput.current) searchInput.current.value = query;
+  }, [query]);
+
+  function applyQuery(value: string) {
+    const nextQuery = normalizeBacaanQuery(value);
+    if (searchInput.current) searchInput.current.value = nextQuery;
+    changeFilters(bacaanHref(kind, topic, nextQuery));
+  }
 
   return (
     <>
+      <form
+        action="/bacaan"
+        method="get"
+        role="search"
+        aria-label="Pencarian bacaan"
+        className="mb-5 space-y-2"
+        onSubmit={(event) => {
+          event.preventDefault();
+          applyQuery(searchInput.current?.value ?? "");
+        }}
+      >
+        {kind && <input type="hidden" name="jenis" value={kind} />}
+        {topic && <input type="hidden" name="kategori" value={topic} />}
+        <label htmlFor="bacaan-q" className="text-sm font-semibold">Cari bacaan</label>
+        <div className="flex flex-wrap items-center gap-2">
+          <Input
+            ref={searchInput}
+            type="search"
+            id="bacaan-q"
+            name="q"
+            defaultValue={query}
+            maxLength={BACAAN_QUERY_LIMIT}
+            enterKeyHint="search"
+            aria-describedby="bacaan-search-hint"
+            className="h-11 min-w-40 flex-1 bg-background"
+          />
+          <Button type="submit" className="min-h-11">Cari</Button>
+          {query && (
+            <Button
+              type="button"
+              variant="outline"
+              className="min-h-11"
+              onClick={() => {
+                applyQuery("");
+                searchInput.current?.focus();
+              }}
+            >
+              Hapus pencarian
+            </Button>
+          )}
+        </div>
+        <p id="bacaan-search-hint" className="text-sm text-muted-foreground">
+          Cari di judul, ringkasan, topik, dan tag.
+        </p>
+      </form>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b pb-3">
         <nav aria-label="Jenis bacaan" className="flex flex-wrap gap-1">
-          {tabs.map((tab) => (
-            <Link
-              key={tab.label}
-              href={bacaanHref(tab.kind, topic)}
-              prefetch={false}
-              onNavigate={(event) => {
-                event.preventDefault();
-                changeFilters(bacaanHref(tab.kind, topic));
-              }}
-              aria-current={kind === tab.kind ? "page" : undefined}
-              className={cn("inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-                kind === tab.kind ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground")}
-            >
-              {tab.label}
-            </Link>
-          ))}
+          {tabs.map((tab) => {
+            const href = bacaanHref(tab.kind, topic, query);
+            return (
+              <Link
+                key={tab.label}
+                href={href}
+                prefetch={false}
+                onNavigate={(event) => {
+                  event.preventDefault();
+                  changeFilters(href);
+                }}
+                aria-current={kind === tab.kind ? "page" : undefined}
+                className={cn("inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                  kind === tab.kind ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground")}
+              >
+                {tab.label}
+              </Link>
+            );
+          })}
         </nav>
         <label className="flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
           Topik
           <select
             value={topic ?? ""}
-            onChange={(event) => changeFilters(bacaanHref(kind, event.target.value || undefined))}
+            onChange={(event) => changeFilters(bacaanHref(kind, event.target.value || undefined, query))}
             className="min-h-11 max-w-full rounded-lg border bg-background px-3 text-foreground focus-visible:outline-ring"
           >
             <option value="">Semua topik</option>
@@ -80,9 +158,10 @@ export function BacaanFeed() {
         </div>
       )}
       <BacaanResults
-        key={bacaanHref(kind, topic)}
+        filterKey={bacaanHref(kind, topic, query)}
         articles={matching}
-        showFeatured={!kind && !topic}
+        showFeatured={!kind && !topic && !query}
+        searching={!!query}
         isLoading={isLoading}
         hasError={!!error}
       />
@@ -90,11 +169,13 @@ export function BacaanFeed() {
   );
 }
 
-function BacaanResults({ articles, showFeatured, isLoading, hasError }: {
+function BacaanResults({ articles, showFeatured, isLoading, hasError, searching, filterKey }: {
   articles: Article[];
   showFeatured: boolean;
   isLoading?: boolean;
   hasError?: boolean;
+  searching?: boolean;
+  filterKey?: string;
 }) {
   const featured = showFeatured ? articles.find((article) => article.isEditorPick) : undefined;
   const latest = featured ? articles.filter((article) => article !== featured) : articles;
@@ -108,11 +189,18 @@ function BacaanResults({ articles, showFeatured, isLoading, hasError }: {
         </section>
       )}
       <section aria-labelledby="bacaan-terbaru">
-        <h2 id="bacaan-terbaru" className="mb-3 text-xl font-bold">Terbaru</h2>
+        <h2 id="bacaan-terbaru" className="mb-3 text-xl font-bold">{searching ? "Hasil pencarian" : "Terbaru"}</h2>
+        {searching !== undefined && (
+          <p role="status" className={searching ? "mb-4 text-sm text-muted-foreground" : "sr-only"}>
+            {searching ? `${articles.length} bacaan ditemukan${isLoading || hasError ? " sejauh ini" : ""}.` : ""}
+          </p>
+        )}
         {isLoading && <p role="status" className="mb-4 text-sm text-muted-foreground">Memuat bacaan komunitas…</p>}
-        {latest.length > 0 ? <BacaanGrid articles={latest} /> : !isLoading && !hasError && (
+        {latest.length > 0 ? <BacaanGrid key={filterKey} articles={latest} /> : !isLoading && (!hasError || searching) && (
           <p className="rounded-2xl border border-dashed bg-card px-4 py-10 text-center text-muted-foreground">
-            Belum ada bacaan terbaru untuk pilihan ini.
+            {searching
+              ? (hasError ? "Tidak ada bacaan yang cocok di arsip redaksi." : "Tidak ada bacaan yang cocok dengan pencarian ini.")
+              : "Belum ada bacaan terbaru untuk pilihan ini."}
           </p>
         )}
       </section>
