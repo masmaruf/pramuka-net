@@ -77,9 +77,11 @@ export async function fetchGoogleProfile(accessToken) {
   };
 }
 
-// Halaman galat sederhana untuk callback OAuth (GET): tanpa JSON, supaya
-// pengguna yang diarahkan kembali dari Google melihat pesan yang jelas.
-export function oauthErrorPage(message) {
+// Halaman galat sederhana untuk alur OAuth (GET): tanpa JSON, supaya
+// pengguna yang mengeklik tombol Google atau diarahkan kembali dari Google
+// melihat pesan yang jelas. Dipakai juga saat Google belum dikonfigurasi
+// (status 503) — bukan JSON mentah.
+export function oauthErrorPage(message, status = 400) {
   const safe = message.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   return new Response(
     `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">` +
@@ -87,6 +89,6 @@ export function oauthErrorPage(message) {
     `<h1>Masuk dengan Google gagal</h1><p>${safe}</p>` +
     `<p><a href="/login">Kembali ke halaman masuk</a> atau coba daftar/masuk dengan email dan kata sandi.</p>` +
     `</body></html>`,
-    { status: 400, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-store' } },
+    { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-store' } },
   );
 }
