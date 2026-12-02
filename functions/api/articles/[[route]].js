@@ -200,10 +200,12 @@ async function edit(db, request, user, id) {
 
 async function remove(db, request, id, user) {
   const version = versionOf(await body(request));
-  const guard = user ? "author_id = ? AND status != 'diterima'" : "status = 'ditolak'";
+  // Penulis hanya boleh menghapus kirimannya yang belum terbit; moderator
+  // boleh menghapus artikel berstatus apa pun (hapus lunak + scrub isi).
+  const guard = user ? "AND author_id = ? AND status != 'diterima'" : "";
   const result = await db.prepare(`UPDATE contributions SET status = 'ditolak', version = version + 1,
-    deleted_at = ?, title = '', excerpt = '', content = '', tags = '[]', cover_data = NULL
-    WHERE id = ? AND version = ? AND deleted_at IS NULL AND ${guard}`)
+    deleted_at = ?, published_at = NULL, title = '', excerpt = '', content = '', tags = '[]', cover_data = NULL
+    WHERE id = ? AND version = ? AND deleted_at IS NULL ${guard}`)
     .bind(new Date().toISOString(), id, version, ...(user ? [user.id] : [])).run();
   if (user) await requireOwnChange(db, result, id, user.id);
   else requireChange(result);
@@ -213,13 +215,28 @@ async function remove(db, request, id, user) {
 async function moderate(db, request, id) {
   const input = await body(request);
   const version = versionOf(input);
-  if (typeof input.isEditorPick === "boolean" && input.status === undefined) {
+  // Edit isi oleh moderator: satu permintaan satu tindakan; status dan
+  // published_at tidak berubah (perbaikan admin tidak menurunkan artikel
+  // terbit ke antrean, berbeda dengan edit penulis yang kembali menunggu).
+  if (input.title !== undefined || input.content !== undefined) {
+    if (input.status !== undefined || input.isEditorPick !== undefined) {
+      fail(400, "Satu permintaan hanya untuk satu tindakan.");
+    }
+    requireChange(await db.prepare(`UPDATE contributions SET title = ?, category_id = ?, excerpt = ?,
+      content = ?, word_count = ?, cover_data = ?, tags = ?, kind = ?, version = version + 1
+      WHERE id = ? AND version = ? AND deleted_at IS NULL`)
+      .bind(...articleInput(input), id, version).run());
+  } else if (typeof input.isEditorPick === "boolean" && input.status === undefined) {
     requireChange(await db.prepare(`UPDATE contributions SET editor_pick = ?, version = version + 1
       WHERE id = ? AND version = ? AND deleted_at IS NULL AND status = 'diterima'`)
       .bind(Number(input.isEditorPick), id, version).run());
-  } else if (input.isEditorPick === undefined && (input.status === "diterima" || input.status === "ditolak")) {
+  } else if (input.isEditorPick === undefined &&
+      (input.status === "diterima" || input.status === "ditolak" || input.status === "menunggu")) {
     const accepted = input.status === "diterima";
-    const fromStates = accepted ? "status IN ('menunggu', 'ditolak')" : "status IN ('menunggu', 'diterima')";
+    const unpublishing = input.status === "menunggu";
+    const fromStates = accepted ? "status IN ('menunggu', 'ditolak')"
+      : unpublishing ? "status = 'diterima'"
+      : "status IN ('menunggu', 'diterima')";
     requireChange(await db.prepare(`UPDATE contributions SET status = ?, version = version + 1, editor_pick = 0, published_at = ?
       WHERE id = ? AND version = ? AND deleted_at IS NULL AND ${fromStates}`)
       .bind(input.status, accepted ? new Date().toISOString() : null, id, version).run());

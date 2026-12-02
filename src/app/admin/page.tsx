@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BarChart3, CheckCircle, Clock, Shield, Star, Trash2, XCircle } from "lucide-react";
+import { BarChart3, CheckCircle, Clock, Pencil, Shield, Star, Trash2, XCircle } from "lucide-react";
 import { AnalyticsCharts } from "@/components/admin/analytics-charts";
 import { ArticleThumbnail } from "@/components/article/article-thumbnail";
 import { Badge } from "@/components/ui/badge";
@@ -11,10 +11,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { api, ApiError } from "@/lib/api-client";
 import { ARTICLE_KIND_LABELS } from "@/lib/article-kind";
+import { categories } from "@/lib/data";
 import { useArticleStore, useModerationArticles, type Submission } from "@/lib/article-store";
 import { articleHref } from "@/lib/article-url";
 import { useAuth } from "@/lib/auth-context";
-import type { ArticleStatus } from "@/lib/types";
+import type { ArticleKind, ArticleStatus } from "@/lib/types";
 
 const statusGroups = [
   { value: "menunggu", label: "Menunggu Review", icon: Clock, color: "text-yellow-600" },
@@ -22,8 +23,9 @@ const statusGroups = [
   { value: "ditolak", label: "Ditolak", icon: XCircle, color: "text-red-500" },
 ] as const;
 const pageSize = 20;
+const inputClass = "w-full rounded-md border bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
-type Decision = { status: "diterima" | "ditolak" } | { isEditorPick: boolean } | "delete";
+type Decision = { status: "diterima" | "ditolak" | "menunggu" } | { isEditorPick: boolean } | "delete" | "edit";
 
 export default function AdminPage() {
   const { user, isLoading } = useAuth();
@@ -71,14 +73,16 @@ function ModerationQueue({ moderatorId }: { moderatorId: string }) {
     setExpandedId(null);
     setNotice(
       decision === "delete" ? "Artikel dihapus." :
+      decision === "edit" ? "Artikel diperbarui." :
       !("status" in decision) ? "Pilihan editor diperbarui." :
+      decision.status === "menunggu" ? "Penerbitan dibatalkan; artikel kembali ke antrean." :
       decision.status === "ditolak" && article.status === "diterima" ? "Artikel ditarik dari publikasi." :
       `Artikel ${decision.status}.`,
     );
     reload();
     if (article.author.id === moderatorId) {
       reloadOwn();
-      if (decision !== "delete" && "status" in decision && (decision.status === "diterima" || article.status === "diterima")) {
+      if (typeof decision === "object" && "status" in decision && (decision.status === "diterima" || article.status === "diterima")) {
         refreshUser().catch(() => {
           setNotice("Keputusan tersimpan. Muat ulang halaman untuk memperbarui statistik akunmu.");
         });
@@ -194,6 +198,13 @@ function ReviewArticle({
   const [error, setError] = useState("");
   const [stale, setStale] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [title, setTitle] = useState("");
+  const [categoryId, setCategoryId] = useState("");
+  const [kind, setKind] = useState<ArticleKind>("materi");
+  const [excerpt, setExcerpt] = useState("");
+  const [content, setContent] = useState("");
+  const [tagsText, setTagsText] = useState("");
   const inFlight = useRef(false);
   const path = `/api/articles/moderation/${encodeURIComponent(id)}`;
 
@@ -207,9 +218,51 @@ function ReviewArticle({
     return () => controller.abort();
   }, [path]);
 
+  function startEdit() {
+    if (!article) return;
+    setTitle(article.title);
+    setCategoryId(article.category.id);
+    setKind(article.kind ?? "materi");
+    setExcerpt(article.excerpt);
+    setContent(article.content);
+    setTagsText(article.tags.map((tag) => tag.name).join(", "));
+    setError("");
+    setEditing(true);
+  }
+
+  async function saveEdit() {
+    if (!article || inFlight.current) return;
+    inFlight.current = true;
+    setBusy(true);
+    setError("");
+    try {
+      await api(path, {
+        method: "PATCH",
+        data: {
+          version: article.version,
+          title: title.trim(),
+          categoryId,
+          kind,
+          excerpt: excerpt.trim(),
+          content: content.trim(),
+          tags: tagsText.split(",").map((tag) => tag.trim()).filter(Boolean),
+          thumbnailUrl: article.thumbnailUrl ?? null,
+        },
+      });
+      setEditing(false);
+      onChanged(article, "edit");
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Perubahan belum tersimpan.");
+      setStale(error instanceof ApiError && (error.status === 404 || error.status === 409));
+    } finally {
+      inFlight.current = false;
+      setBusy(false);
+    }
+  }
+
   async function apply(decision: Decision) {
-    if (!article || stale || inFlight.current) return;
-    if (decision === "delete" && !window.confirm("Hapus kiriman ini secara permanen dari situs?")) return;
+    if (!article || stale || inFlight.current || decision === "edit") return;
+    if (decision === "delete" && !window.confirm("Hapus artikel ini secara permanen dari situs?")) return;
     if (decision !== "delete" && "status" in decision && decision.status === "ditolak" &&
       article.status === "diterima" && !window.confirm("Tarik artikel ini dari publikasi?")) return;
     inFlight.current = true;
@@ -239,7 +292,59 @@ function ReviewArticle({
         </div>
       )}
       {!article && !error && <p role="status">Memuat isi artikel…</p>}
-      {article && (
+      {article && editing && (
+        <div className="space-y-4">
+          <div>
+            <label htmlFor={`edit-title-${article.id}`} className="mb-1.5 block text-sm font-medium">Judul</label>
+            <input id={`edit-title-${article.id}`} className={inputClass} value={title} maxLength={120}
+              onChange={(event) => setTitle(event.target.value)} />
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor={`edit-category-${article.id}`} className="mb-1.5 block text-sm font-medium">Kategori</label>
+              <select id={`edit-category-${article.id}`} className={inputClass} value={categoryId}
+                onChange={(event) => setCategoryId(event.target.value)}>
+                {categories.map((category) => (
+                  <option key={category.id} value={category.id}>{category.name}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor={`edit-kind-${article.id}`} className="mb-1.5 block text-sm font-medium">Jenis</label>
+              <select id={`edit-kind-${article.id}`} className={inputClass} value={kind}
+                onChange={(event) => setKind(event.target.value as ArticleKind)}>
+                {(Object.keys(ARTICLE_KIND_LABELS) as ArticleKind[]).map((value) => (
+                  <option key={value} value={value}>{ARTICLE_KIND_LABELS[value]}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label htmlFor={`edit-excerpt-${article.id}`} className="mb-1.5 block text-sm font-medium">Ringkasan</label>
+            <textarea id={`edit-excerpt-${article.id}`} className={inputClass} rows={3} value={excerpt} maxLength={320}
+              onChange={(event) => setExcerpt(event.target.value)} />
+          </div>
+          <div>
+            <label htmlFor={`edit-content-${article.id}`} className="mb-1.5 block text-sm font-medium">Isi artikel</label>
+            <textarea id={`edit-content-${article.id}`} className={inputClass} rows={12} value={content} maxLength={20000}
+              onChange={(event) => setContent(event.target.value)} />
+          </div>
+          <div>
+            <label htmlFor={`edit-tags-${article.id}`} className="mb-1.5 block text-sm font-medium">Tag (pisahkan dengan koma, maks. 5)</label>
+            <input id={`edit-tags-${article.id}`} className={inputClass} value={tagsText}
+              onChange={(event) => setTagsText(event.target.value)} />
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Sampul yang ada dipertahankan. Isi artikel minimal 50 kata. Status artikel tidak berubah setelah diedit.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Button disabled={busy} onClick={saveEdit}>Simpan Perubahan</Button>
+            <Button variant="outline" disabled={busy} onClick={() => setEditing(false)}>Batal</Button>
+            {busy && <p role="status" className="text-sm text-muted-foreground">Menyimpan perubahan…</p>}
+          </div>
+        </div>
+      )}
+      {article && !editing && (
         <>
           <h3 className="break-words font-semibold">{article.title}</h3>
           <p className="break-words text-sm text-muted-foreground">{article.excerpt}</p>
@@ -258,22 +363,23 @@ function ReviewArticle({
                 <XCircle aria-hidden="true" /> Tolak
               </Button>
             )}
-            {article.status === "ditolak" && (
-              <Button variant="destructive" disabled={busy || stale} onClick={() => apply("delete")}>
-                <Trash2 aria-hidden="true" /> Hapus Kiriman
-              </Button>
-            )}
             {article.status === "diterima" && (
               <>
                 <Link href={articleHref(article)} className="mr-2 text-sm text-primary underline">Buka Artikel Publik</Link>
                 <Button variant="outline" disabled={busy || stale} onClick={() => apply({ isEditorPick: !article.isEditorPick })}>
                   <Star aria-hidden="true" /> {article.isEditorPick ? "Hapus Editor Pick" : "Jadikan Editor Pick"}
                 </Button>
-                <Button variant="destructive" disabled={busy || stale} onClick={() => apply({ status: "ditolak" })}>
-                  <XCircle aria-hidden="true" /> Tarik dari Publikasi
+                <Button variant="outline" disabled={busy || stale} onClick={() => apply({ status: "menunggu" })}>
+                  <XCircle aria-hidden="true" /> Batal Terbit
                 </Button>
               </>
             )}
+            <Button variant="outline" disabled={busy || stale} onClick={startEdit}>
+              <Pencil aria-hidden="true" /> Edit Isi
+            </Button>
+            <Button variant="destructive" disabled={busy || stale} onClick={() => apply("delete")}>
+              <Trash2 aria-hidden="true" /> Hapus Artikel
+            </Button>
             {busy && <p role="status" className="text-sm text-muted-foreground">Menyimpan keputusan…</p>}
           </div>
         </>
