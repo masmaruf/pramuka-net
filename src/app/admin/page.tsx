@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BarChart3, CheckCircle, Clock, Pencil, Shield, Star, Trash2, XCircle } from "lucide-react";
 import { AnalyticsCharts } from "@/components/admin/analytics-charts";
+import { MembersAdmin } from "@/components/admin/members-admin";
 import { ArticleThumbnail } from "@/components/article/article-thumbnail";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -30,6 +31,7 @@ type Decision = { status: "diterima" | "ditolak" | "menunggu" } | { isEditorPick
 export default function AdminPage() {
   const { user, isLoading } = useAuth();
   const router = useRouter();
+  const [tab, setTab] = useState<"moderasi" | "member">("moderasi");
   const allowed = user?.role === "admin" || user?.role === "moderator";
 
   useEffect(() => {
@@ -37,7 +39,46 @@ export default function AdminPage() {
   }, [allowed, isLoading, router]);
 
   if (isLoading || !user || !allowed) return null;
-  return <ModerationQueue key={user.id} moderatorId={user.id} />;
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mb-8 flex items-center gap-3">
+        <Shield aria-hidden="true" className="h-8 w-8 text-primary" />
+        <div>
+          <h1 className="text-3xl font-bold">Panel Admin</h1>
+          <p className="text-muted-foreground">
+            {tab === "moderasi"
+              ? "Tinjau dan kelola kiriman komunitas sebelum dipublikasikan."
+              : "Lihat dan kelola member serta keanggotaannya."}
+          </p>
+        </div>
+      </div>
+      <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Bagian panel admin">
+        <Button
+          type="button"
+          role="tab"
+          aria-selected={tab === "moderasi"}
+          variant={tab === "moderasi" ? "default" : "outline"}
+          onClick={() => setTab("moderasi")}
+        >
+          Moderasi Artikel
+        </Button>
+        <Button
+          type="button"
+          role="tab"
+          aria-selected={tab === "member"}
+          variant={tab === "member" ? "default" : "outline"}
+          onClick={() => setTab("member")}
+        >
+          Member
+        </Button>
+      </div>
+      {tab === "moderasi" ? (
+        <ModerationQueue key={user.id} moderatorId={user.id} />
+      ) : (
+        <MembersAdmin key={user.id} currentUserId={user.id} />
+      )}
+    </div>
+  );
 }
 
 function ModerationQueue({ moderatorId }: { moderatorId: string }) {
@@ -91,14 +132,7 @@ function ModerationQueue({ moderatorId }: { moderatorId: string }) {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mb-8 flex items-center gap-3">
-        <Shield aria-hidden="true" className="h-8 w-8 text-primary" />
-        <div>
-          <h1 className="text-3xl font-bold">Panel Moderasi</h1>
-          <p className="text-muted-foreground">Tinjau dan kelola kiriman komunitas sebelum dipublikasikan.</p>
-        </div>
-      </div>
+    <div>
       {notice && <p role="status" className="mb-4 rounded-md bg-muted p-3 text-sm">{notice}</p>}
       {isLoading && <p role="status">Memuat artikel moderasi…</p>}
       {error && (

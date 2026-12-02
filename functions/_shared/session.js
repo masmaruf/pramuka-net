@@ -28,7 +28,7 @@ export async function getSession(request, env) {
   return env.DB.prepare(`
     SELECT u.id, u.role, u.username, u.name, u.golongan, u.gudep, u.bio, u.created_at
     FROM sessions AS s JOIN users AS u ON u.id = s.user_id
-    WHERE s.token_hash = ? AND s.expires_at > ?
+    WHERE s.token_hash = ? AND s.expires_at > ? AND u.status = 'aktif'
   `).bind(await sha256(token), Math.floor(Date.now() / 1000)).first();
 }
 

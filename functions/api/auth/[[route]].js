@@ -155,10 +155,10 @@ async function login(db, request) {
   if (typeof data.password !== 'string' || data.password.length === 0 || data.password.length > 128) {
     fail(401, credentialsError);
   }
-  const user = await db.prepare(`SELECT ${userColumns}, password_salt, password_hash FROM users WHERE username = ?`)
+  const user = await db.prepare(`SELECT ${userColumns}, status, password_salt, password_hash FROM users WHERE username = ?`)
     .bind(username).first();
   const hash = await hashPassword(data.password, user?.password_salt ?? emptySalt);
-  if (!equalHash(hash, user?.password_hash ?? emptyHash) || !user) fail(401, credentialsError);
+  if (!equalHash(hash, user?.password_hash ?? emptyHash) || !user || user.status !== 'aktif') fail(401, credentialsError);
   const payload = await serializeUser(db, user);
   const cookie = await issueSession(db, user.id, request, user.password_hash);
   if (!cookie) fail(401, credentialsError);
@@ -269,8 +269,9 @@ async function googleCallback(db, request, env) {
   if (!accessToken) return failPage('Google menolak penukaran kode masuk. Silakan coba lagi.');
   const profile = await fetchGoogleProfile(accessToken);
   if (!profile) return failPage('Profil Google tidak dapat dibaca. Silakan coba lagi.');
-  const existing = await db.prepare(`SELECT ${userColumns}, password_hash FROM users WHERE google_sub = ?`)
+  const existing = await db.prepare(`SELECT ${userColumns}, status, password_hash FROM users WHERE google_sub = ?`)
     .bind(profile.sub).first();
+  if (existing?.status === 'nonaktif') return failPage('Akun ini dinonaktifkan. Hubungi admin untuk mengaktifkan kembali.');
   let user = existing;
   let passwordHash = existing?.password_hash;
   if (!user) {
