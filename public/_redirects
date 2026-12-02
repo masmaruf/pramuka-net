@@ -18,3 +18,8 @@
 /artikel/menceritakan-latihan-pramuka-tanpa-sekadar-absen/ /bacaan/menulis-cerita-latihan 301
 /artikel/tiga-kebiasaan-merawat-tenda-sepulang-kemah /bacaan/merawat-tenda-sepulang-kemah 301
 /artikel/tiga-kebiasaan-merawat-tenda-sepulang-kemah/ /bacaan/merawat-tenda-sepulang-kemah 301
+
+# Event: URL cantik /event/<slug> ditampilkan lewat halaman detail statis.
+/event/kirim /event/kirim 200
+/event/detail /event/detail 200
+/event/* /event/detail?event=:splat 200

@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { api } from "./api-client";
 import { useAuth } from "./auth-context";
 
-export type NotificationType = "article_accepted" | "article_rejected" | "badge_earned" | "points_earned";
+export type NotificationType = "article_accepted" | "article_rejected" | "event_accepted" | "event_rejected" | "badge_earned" | "points_earned";
 export interface NotificationList {
   unreadCount: number;
   notifications: { id: string; type: NotificationType; title: string; message: string; createdAt: string; read: boolean }[];

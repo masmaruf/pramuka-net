@@ -19,6 +19,7 @@ const navLinks = [
   { href: "/artikel", label: "Materi" },
   { href: "/#program", label: "Program" },
   { href: "/bacaan", label: "Bacaan" },
+  { href: "/event", label: "Event" },
   { href: "/leaderboard", label: "Peringkat" },
   { href: "/badge", label: "Lencana" },
 ];

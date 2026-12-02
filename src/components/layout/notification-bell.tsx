@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Popover } from "@base-ui/react/popover";
-import { Bell, CheckCheck, Trash2, Award, FileText, Star, X, XCircle } from "lucide-react";
+import { Bell, CalendarCheck, CheckCheck, Trash2, Award, FileText, Star, X, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useActivity, type NotificationType } from "@/lib/activity-context";
 
@@ -20,6 +20,8 @@ function timeAgo(dateStr: string): string {
 const typeIcons: Record<NotificationType, typeof FileText> = {
   article_accepted: FileText,
   article_rejected: XCircle,
+  event_accepted: CalendarCheck,
+  event_rejected: XCircle,
   badge_earned: Award,
   points_earned: Star,
 };
@@ -27,6 +29,8 @@ const typeIcons: Record<NotificationType, typeof FileText> = {
 const typeColors: Record<NotificationType, string> = {
   article_accepted: "text-green-600",
   article_rejected: "text-red-500",
+  event_accepted: "text-green-600",
+  event_rejected: "text-red-500",
   badge_earned: "text-yellow-500",
   points_earned: "text-primary",
 };
