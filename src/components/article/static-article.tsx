@@ -1,64 +1,20 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
 import { Calendar, Clock, Eye } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { ARTICLE_KIND_LABELS, bacaanHref, isBacaanKind } from "@/lib/article-kind";
-import { articleHref } from "@/lib/article-url";
 import { estimateReadTime } from "@/lib/reading";
 import type { Article } from "@/lib/types";
 import { getInitials } from "@/lib/utils";
+import { articleDetails, siteLogo, siteUrl } from "@/lib/article-meta";
 import { RelatedArticles } from "./related-articles";
 import { ArticleInteractions } from "./article-interactions";
 import { ArticleShare } from "./article-share";
 import { MarkCompleteButton } from "./mark-complete-button";
 import { ReadingProgress } from "./reading-progress";
-
-const siteUrl = "https://www.pramuka.net";
-const siteLogo = { url: `${siteUrl}/icons/icon-512.png`, width: 512, height: 512, alt: "Logo Pramuka.net" };
-
-function articleDetails(article: Article) {
-  const { thumbnailUrl, thumbnailAlt, thumbnailWidth, thumbnailHeight } = article;
-  return {
-    url: new URL(articleHref(article), siteUrl).href,
-    publishedAt: article.publishedAt ?? article.createdAt,
-    image: thumbnailUrl
-      ? { url: new URL(thumbnailUrl, siteUrl).href, alt: thumbnailAlt, width: thumbnailWidth, height: thumbnailHeight }
-      : siteLogo,
-    hasWideImage: !!thumbnailUrl && (!thumbnailWidth || !thumbnailHeight || thumbnailWidth >= thumbnailHeight * 1.5),
-  };
-}
-
-export function staticArticleMetadata(article: Article): Metadata {
-  const { url, image, publishedAt, hasWideImage } = articleDetails(article);
-  return {
-    title: article.title,
-    description: article.excerpt,
-    authors: [{ name: article.author.name }],
-    alternates: { canonical: url },
-    robots: { index: true, follow: true, googleBot: { "max-image-preview": "large" } },
-    openGraph: {
-      type: "article",
-      url,
-      title: article.title,
-      description: article.excerpt,
-      siteName: "Pramuka.net",
-      locale: "id_ID",
-      images: [image],
-      publishedTime: publishedAt,
-      section: article.category.name,
-      authors: [article.author.name],
-      tags: article.tags.map((tag) => tag.name),
-    },
-    twitter: {
-      card: hasWideImage ? "summary_large_image" : "summary",
-      title: article.title,
-      description: article.excerpt,
-      images: [{ url: image.url, alt: image.alt }],
-    },
-  };
-}
 
 /** Only use with repository-authored articles. Contributor content is rendered separately. */
 export function StaticArticle({ article }: { article: Article }) {

@@ -23,7 +23,7 @@ const MAX_ARTICLE_BODY = 850 * 1024;
 const PAGE_SIZE = 40;
 const articleKinds = { materi: true, berita: true, artikel: true, "bacaan-ringan": true };
 const WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
-const fields = `c.id, c.slug, c.author_id, c.title, c.category_id, c.excerpt, c.tags,
+const fields = `c.id, c.slug, c.permalink_slug, c.author_id, c.title, c.category_id, c.excerpt, c.tags,
   c.kind, c.status, c.editor_pick, c.version, c.word_count, c.created_at, c.published_at,
   c.cover_data IS NOT NULL AS has_cover, u.name AS author_name, u.username AS author_username`;
 const from = "FROM contributions c JOIN users u ON u.id = c.author_id";
@@ -34,6 +34,7 @@ function serialize(row, { detail = false, publicRead = false } = {}) {
   return {
     id: row.id,
     slug: row.slug,
+    permalinkSlug: row.permalink_slug ?? undefined,
     title: row.title,
     excerpt: row.excerpt,
     content: detail ? row.content : "",
@@ -92,6 +93,19 @@ async function detail(db, where, values, publicRead = false) {
   return json({ article: serialize(row, { detail: true, publicRead }) });
 }
 
+async function publicDetail(db, slug) {
+  // Artikel redaksi dicari lewat slug internal ATAU permalink kanonisnya.
+  const row = await db.prepare(`SELECT ${fields}, c.content ${from}
+    WHERE c.deleted_at IS NULL AND (c.slug = ? OR c.permalink_slug = ?) AND ${publicWhere}`).bind(slug, slug).first();
+  if (!row) {
+    const exists = await db.prepare(`SELECT 1 FROM contributions
+      WHERE deleted_at IS NULL AND (slug = ? OR permalink_slug = ?)`).bind(slug, slug).first();
+    if (exists) fail(404, "Artikel tidak ditemukan.", { withdrawn: true });
+    fail(404, "Artikel tidak ditemukan.");
+  }
+  return json({ article: serialize(row, { detail: true, publicRead: true }) });
+}
+
 function validCover(value) {
   if (value === null || value === undefined) return null;
   if (typeof value !== "string" || value.length > 32 + 4 * Math.ceil(MAX_COVER_BYTES / 3)) {
@@ -117,7 +131,7 @@ function validCover(value) {
 
 async function getCover(db, slug) {
   const row = await db.prepare(`SELECT cover_data FROM contributions c
-    WHERE c.slug = ? AND c.deleted_at IS NULL AND ${publicWhere} AND c.cover_data IS NOT NULL`).bind(slug).first();
+    WHERE (c.slug = ? OR c.permalink_slug = ?) AND c.deleted_at IS NULL AND ${publicWhere} AND c.cover_data IS NOT NULL`).bind(slug, slug).first();
   if (!row) fail(404, "Gambar tidak ditemukan.");
   const [, type, encoded] = coverPattern.exec(row.cover_data);
   return new Response(Uint8Array.from(atob(encoded), (char) => char.charCodeAt(0)), {
@@ -213,7 +227,7 @@ async function remove(db, request, id, user) {
 }
 
 async function moderate(db, request, id) {
-  const input = await body(request);
+  const input = await body(request, MAX_ARTICLE_BODY);
   const version = versionOf(input);
   // Edit isi oleh moderator: satu permintaan satu tindakan; status dan
   // published_at tidak berubah (perbaikan admin tidak menurunkan artikel
@@ -276,9 +290,12 @@ export const onRequest = endpoint(async ({ env, request, params }) => {
     fail(405, "Metode tidak diizinkan.");
   }
 
-  if (slugPattern.test(path) && (parts.length === 1 || (parts.length === 2 && segment === "cover"))) {
+  // Slug kontribusi (kontribusi-<uuid>) atau slug publik artikel redaksi
+  // (slug internal / permalink kanonis).
+  const publicSlugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  if ((slugPattern.test(path) || publicSlugPattern.test(path)) && (parts.length === 1 || (parts.length === 2 && segment === "cover"))) {
     if (!isGet) fail(405, "Metode tidak diizinkan.");
-    return parts.length === 1 ? detail(db, `c.slug = ? AND ${publicWhere}`, [path], true) : getCover(db, path);
+    return parts.length === 1 ? publicDetail(db, path) : getCover(db, path);
   }
 
   fail(404, "Artikel tidak ditemukan.");

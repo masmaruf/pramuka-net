@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { StaticArticle, staticArticleMetadata } from "@/components/article/static-article";
+import { StaticArticle } from "@/components/article/static-article";
+import { staticArticleMetadata } from "@/lib/article-meta";
 import { getArticleBySlug, getMateri } from "@/lib/data";
 
 export function generateStaticParams() {

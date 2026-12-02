@@ -4,7 +4,7 @@ import { ArticleCard } from "./article-card";
 import { Separator } from "@/components/ui/separator";
 import { isBacaanKind } from "@/lib/article-kind";
 import { usePublicArticles } from "@/lib/article-store";
-import { articles as staticArticles } from "@/lib/data";
+import { articles as staticArticles, mergeArticles } from "@/lib/data";
 import { getRelatedArticles } from "@/lib/related-articles";
 import type { Article } from "@/lib/types";
 
@@ -24,7 +24,7 @@ export function RelatedArticles({
 }) {
   const channel = isBacaanKind(article.kind) ? "bacaan" : "materi";
   const { articles: communityArticles } = usePublicArticles(channel);
-  const related = getRelatedArticles(article, [...staticArticles, ...communityArticles]);
+  const related = getRelatedArticles(article, mergeArticles(staticArticles, communityArticles));
 
   if (related.length === 0) return null;
 

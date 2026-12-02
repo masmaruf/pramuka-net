@@ -16,7 +16,7 @@ import {
   type BacaanKind,
 } from "@/lib/article-kind";
 import { usePublicArticles } from "@/lib/article-store";
-import { bacaanAwal, categories } from "@/lib/data";
+import { bacaanAwal, categories, mergeArticles } from "@/lib/data";
 import type { Article } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -44,7 +44,7 @@ export function BacaanFeed() {
   const query = normalizeBacaanQuery(search.get("q"));
   const searchInput = useRef<HTMLInputElement>(null);
   const { articles, isLoading, error, reload } = usePublicArticles("bacaan");
-  const sorted = useMemo(() => [...articles, ...bacaanAwal].sort((a, b) =>
+  const sorted = useMemo(() => mergeArticles(bacaanAwal, articles).sort((a, b) =>
     Date.parse(b.publishedAt ?? b.createdAt) - Date.parse(a.publishedAt ?? a.createdAt)
   ), [articles]);
   const matching = useMemo(() => {

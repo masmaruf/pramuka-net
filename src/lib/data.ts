@@ -572,6 +572,18 @@ export const articles: Article[] = [
   ...bacaanAwal,
 ];
 
+/**
+ * Gabungkan artikel statis dan artikel dari DB: bila slug sama (artikel
+ * redaksi yang sudah dimigrasikan), versi DB menang supaya edit admin
+ * langsung terlihat di feed dan artikel terkait.
+ */
+export function mergeArticles(staticList: Article[], dbList: Article[]): Article[] {
+  const bySlug = new Map<string, Article>();
+  for (const article of staticList) bySlug.set(article.slug, article);
+  for (const article of dbList) bySlug.set(article.slug, article);
+  return [...bySlug.values()];
+}
+
 export function getArticleBySlug(slug: string): Article | undefined {
   return articles.find((a) => a.slug === slug);
 }

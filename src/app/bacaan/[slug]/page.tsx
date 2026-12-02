@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
-import { StaticArticle, staticArticleMetadata } from "@/components/article/static-article";
+import { staticArticleMetadata } from "@/lib/article-meta";
 import { bacaanAwal } from "@/lib/data";
+import { BacaanDetailLive } from "./live";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,5 +21,6 @@ export async function generateMetadata(props: Props) {
 }
 
 export default async function BacaanArticlePage(props: Props) {
-  return <StaticArticle article={await getBacaan(props)} />;
+  const article = await getBacaan(props);
+  return <BacaanDetailLive article={article} permalinkSlug={article.permalinkSlug ?? article.slug} />;
 }

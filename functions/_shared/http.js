@@ -1,12 +1,13 @@
 class HttpError extends Error {
-  constructor(status, message) {
+  constructor(status, message, extra) {
     super(message);
     this.status = status;
+    this.extra = extra;
   }
 }
 
-export function fail(status, message) {
-  throw new HttpError(status, message);
+export function fail(status, message, extra) {
+  throw new HttpError(status, message, extra);
 }
 
 export function json(data, status = 200, headers = {}) {
@@ -23,7 +24,7 @@ export function endpoint(handler) {
       if (!env.DB) fail(503, "Penyimpanan akun belum tersedia.");
       return await handler(context);
     } catch (error) {
-      if (error instanceof HttpError) return json({ error: error.message }, error.status);
+      if (error instanceof HttpError) return json({ error: error.message, ...(error.extra ?? {}) }, error.status);
       console.error("Pages API failure", request.method, new URL(request.url).pathname, error?.name);
       return json({ error: "Layanan sedang bermasalah. Silakan coba lagi." }, 500);
     }

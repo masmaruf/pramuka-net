@@ -1,0 +1,168 @@
+#!/usr/bin/env node
+/**
+ * Impor satu kali 9 artikel Bacaan redaksi dari hardcode
+ * (src/lib/bacaan-awal.ts) ke tabel D1 `contributions`, supaya bisa
+ * dikelola lewat CMS admin (/admin) seperti artikel komunitas.
+ *
+ * Cara pakai:
+ *   1. Terapkan dulu migrasinya:  npm run db:local        (lokal)
+ *                                 npx wrangler d1 migrations apply DB --remote   (produksi, setelah disetujui)
+ *   2. Hasilkan + jalankan impor: node scripts/import-bacaan-redaksi.mjs --execute --local
+ *                                 node scripts/import-bacaan-redaksi.mjs --execute --remote
+ *   Tanpa --execute, skrip hanya menulis scripts/import-bacaan-redaksi.sql
+ *   (ditinjau dulu, lalu dijalankan manual dengan wrangler d1 execute).
+ *
+ * Idempotent: tiap baris memakai `INSERT ... WHERE NOT EXISTS` dengan
+ * kunci permalink_slug (artikel) / id 'redaksi' (akun). Menjalankan ulang
+ * tidak membuat duplikat dan TIDAK menimpa edit admin yang sudah ada.
+ * UUID dibuat deterministik dari permalinkSlug, jadi impor lokal dan
+ * produksi menghasilkan id/slug yang sama.
+ *
+ * Yang diimpor per artikel: slug internal (identitas aktivitas seperti
+ * semula), permalink_slug (URL kanonis /bacaan/<permalinkSlug> tetap
+ * sama), kategori c1-c8, kind, sampul JPG sebagai cover_data, dan
+ * editor_pick. Penulis: akun sistem 'redaksi' (role contributor, tidak
+ * pernah login kata sandi; kredensial acak deterministik).
+ */
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const sqlPath = join(root, "scripts", "import-bacaan-redaksi.sql");
+const publishedAt = "2026-12-01T00:00:00.000Z";
+
+// Sama persis dengan src/lib/data.ts (urutan menentukan categories[N]).
+const categories = [
+  { id: "c1", name: "Sejarah & Budaya", slug: "sejarah-budaya" },
+  { id: "c2", name: "Pengetahuan Dasar", slug: "pengetahuan-dasar" },
+  { id: "c3", name: "Kemping & Petualangan", slug: "kemping-petualangan" },
+  { id: "c4", name: "Lingkungan Hidup", slug: "lingkungan-hidup" },
+  { id: "c5", name: "Teknologi Pramuka", slug: "teknologi-pramuka" },
+  { id: "c6", name: "Pertolongan Pertama", slug: "pertolongan-pertama" },
+  { id: "c7", name: "Umum", slug: "umum" },
+  { id: "c8", name: "Internasional", slug: "internasional" },
+];
+
+const articleKinds = new Set(["materi", "berita", "artikel", "bacaan-ringan"]);
+
+function sqlString(value) {
+  return `'${String(value).replace(/'/g, "''")}'`;
+}
+
+function uuidFrom(seed) {
+  const hash = createHash("sha256").update(seed).digest();
+  hash[6] = (hash[6] & 0x0f) | 0x50; // version 5
+  hash[8] = (hash[8] & 0x3f) | 0x80; // variant RFC 4122
+  const hex = hash.toString("hex");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
+}
+
+function hexFrom(seed) {
+  return createHash("sha256").update(seed).digest("hex");
+}
+
+function loadBacaanAwal() {
+  const source = readFileSync(join(root, "src/lib/bacaan-awal.ts"), "utf8")
+    .split("\n")
+    .filter((line) => !line.startsWith("import type"))
+    .join("\n")
+    .replace(/ as const/g, "")
+    .replace("export function getBacaanAwal", "function getBacaanAwal")
+    .replace(
+      "function getBacaanAwal(categories: Category[]): (Article & { kind: BacaanKind; permalinkSlug: string })[] {",
+      "function getBacaanAwal(categories) {",
+    );
+  const run = new Function("categories", `${source}\nreturn getBacaanAwal(categories);`);
+  const articles = run(categories);
+  if (!Array.isArray(articles) || articles.length === 0) {
+    throw new Error("bacaan-awal.ts tidak menghasilkan artikel.");
+  }
+  return articles;
+}
+
+function buildStatements(articles) {
+  const statements = [];
+  statements.push(
+    `-- Akun sistem redaksi (penulis 9 artikel). Tidak pernah login kata sandi.\n` +
+      `INSERT INTO users (id, username, name, role, golongan, gudep, bio, password_salt, password_hash, recovery_code_hash, created_at, google_sub, email, status)\n` +
+      `SELECT 'redaksi', 'redaksi', 'Redaksi Pramuka.net', 'contributor', NULL, NULL, NULL, ` +
+      `${sqlString(hexFrom("redaksi-bacaan:password-salt"))}, ` +
+      `${sqlString(hexFrom("redaksi-bacaan:password-hash"))}, ` +
+      `${sqlString(hexFrom("redaksi-bacaan:recovery-code-hash"))}, ` +
+      `${sqlString(publishedAt)}, NULL, NULL, 'aktif'\n` +
+      `WHERE NOT EXISTS (SELECT 1 FROM users WHERE id = 'redaksi');`,
+  );
+  for (const article of articles) {
+    // Validasi yang sama dengan articleInput di functions/api/articles/[[route]].js.
+    if (typeof article.title !== "string" || article.title.length < 1 || article.title.length > 120) {
+      throw new Error(`Judul tidak valid: ${article.permalinkSlug}`);
+    }
+    if (typeof article.excerpt !== "string" || article.excerpt.length < 1 || article.excerpt.length > 320) {
+      throw new Error(`Ringkasan tidak valid: ${article.permalinkSlug}`);
+    }
+    if (typeof article.content !== "string" || article.content.length < 1 || article.content.length > 20000) {
+      throw new Error(`Isi tidak valid: ${article.permalinkSlug}`);
+    }
+    if (!articleKinds.has(article.kind)) throw new Error(`Kind tidak valid: ${article.permalinkSlug}`);
+    if (!Array.isArray(article.tags) || article.tags.length > 5) {
+      throw new Error(`Tag tidak valid: ${article.permalinkSlug}`);
+    }
+    const wordCount = article.content.split(/\s+/).length;
+    if (wordCount < 50) throw new Error(`Artikel kurang dari 50 kata: ${article.permalinkSlug}`);
+    const coverPath = join(root, "public", article.thumbnailUrl.replace(/^\//, ""));
+    const coverBytes = readFileSync(coverPath);
+    if (coverBytes.length > 512 * 1024) {
+      throw new Error(`Sampul lebih dari 512 KB: ${article.permalinkSlug}`);
+    }
+    const coverData = `data:image/jpeg;base64,${coverBytes.toString("base64")}`;
+    const id = `kontribusi-${uuidFrom(`redaksi-bacaan:${article.permalinkSlug}`)}`;
+    const tags = JSON.stringify(article.tags.map((tag) => tag.name.toLowerCase()));
+    const statement =
+      `INSERT INTO contributions (id, slug, permalink_slug, author_id, title, category_id, excerpt, content, word_count, cover_data, tags, kind, status, editor_pick, version, created_at, published_at, deleted_at)\n` +
+      `SELECT ${sqlString(id)}, ${sqlString(article.slug)}, ${sqlString(article.permalinkSlug)}, 'redaksi', ` +
+      `${sqlString(article.title)}, ${sqlString(article.category.id)}, ${sqlString(article.excerpt)}, ` +
+      `${sqlString(article.content)}, ${wordCount}, ${sqlString(coverData)}, ${sqlString(tags)}, ` +
+      `${sqlString(article.kind)}, 'diterima', ${article.isEditorPick ? 1 : 0}, 1, ` +
+      `${sqlString(publishedAt)}, ${sqlString(publishedAt)}, NULL\n` +
+      `WHERE NOT EXISTS (SELECT 1 FROM contributions WHERE permalink_slug = ${sqlString(article.permalinkSlug)});`;
+    if (statement.length > 150000) {
+      throw new Error(`Pernyataan SQL terlalu besar (>150 KB): ${article.permalinkSlug}`);
+    }
+    statements.push(statement);
+  }
+  return statements;
+}
+
+const args = new Set(process.argv.slice(2));
+const execute = args.has("--execute");
+const remote = args.has("--remote");
+
+const articles = loadBacaanAwal();
+const statements = buildStatements(articles);
+const sql =
+  `-- Impor 9 artikel Bacaan redaksi dari src/lib/bacaan-awal.ts ke contributions.\n` +
+  `-- Dibangkitkan oleh scripts/import-bacaan-redaksi.mjs — jangan edit manual.\n` +
+  `-- Idempotent: jalankan ulang tidak membuat duplikat dan tidak menimpa edit admin.\n\n` +
+  `${statements.join("\n\n")}\n`;
+writeFileSync(sqlPath, sql);
+
+console.log(`9 artikel Bacaan redaksi -> ${sqlPath}`);
+for (const article of articles) {
+  const words = article.content.split(/\s+/).length;
+  console.log(`  ${article.permalinkSlug} | ${article.category.id} | ${article.kind} | ${words} kata`);
+}
+
+if (execute) {
+  const target = remote ? "remote (produksi)" : "lokal";
+  console.log(`Menjalankan impor ke D1 ${target} ...`);
+  const result = spawnSync(
+    "npx",
+    ["--yes", "wrangler@4.103.0", "d1", "execute", "DB", ...(remote ? ["--remote"] : ["--local"]), "--file", sqlPath],
+    { stdio: "inherit", cwd: root },
+  );
+  if (result.status !== 0) process.exit(result.status ?? 1);
+  console.log("Impor selesai.");
+}

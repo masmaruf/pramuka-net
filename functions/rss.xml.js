@@ -12,7 +12,12 @@ function escapeXml(text) {
 }
 
 function renderFeed(rows) {
-  const items = [...bacaanAwal, ...rows.map(({ published_at, ...article }) => ({ ...article, publishedAt: published_at }))]
+  // Artikel redaksi yang sudah di D1 menggantikan salinan hardcode-nya.
+  const dbPermalinks = new Set(rows.map((row) => row.permalink_slug).filter(Boolean));
+  const items = [
+    ...bacaanAwal.filter((article) => !dbPermalinks.has(article.permalinkSlug)),
+    ...rows.map(({ published_at, permalink_slug, ...article }) => ({ ...article, permalinkSlug: permalink_slug ?? undefined, publishedAt: published_at })),
+  ]
     .map((article) => ({ article, published: Date.parse(article.publishedAt) }))
     .filter(({ published }) => Number.isFinite(published))
     .sort((a, b) => b.published - a.published)
@@ -51,7 +56,7 @@ export async function onRequest({ request, env }) {
   if (!env.DB) return new Response(null, { status: 503, headers: cacheHeaders });
 
   try {
-    const { results } = await env.DB.prepare(`SELECT slug, title, excerpt, published_at
+    const { results } = await env.DB.prepare(`SELECT slug, permalink_slug, title, excerpt, published_at
       FROM contributions
       WHERE status = 'diterima' AND deleted_at IS NULL AND kind != 'materi'
       ORDER BY published_at DESC, id DESC LIMIT ?`).bind(limit).all();
