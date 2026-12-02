@@ -19,13 +19,6 @@
 /artikel/tiga-kebiasaan-merawat-tenda-sepulang-kemah /bacaan/merawat-tenda-sepulang-kemah 301
 /artikel/tiga-kebiasaan-merawat-tenda-sepulang-kemah/ /bacaan/merawat-tenda-sepulang-kemah 301
 
-# Kontribusi: URL query lama /baca?artikel=... -> permalink kanonis.
-/baca?artikel=kontribusi-bakti-sosial-pramuka-yang-tepat-sasaran-cara-men-833889ea-8444-49dc-a2ee-4f04cd52d478 /bacaan/bakti-sosial-tepat-sasaran-menentukan-penerima 301
-/baca?artikel=kontribusi-dari-rencana-sampai-evaluasi-enam-tahap-mengelol-66635571-2349-4b10-ad0e-b1593883bd27 /bacaan/enam-langkah-penerapan-manajemen-risiko-alam-terbuka 301
-/baca?artikel=kontribusi-kebun-regu-pramuka-panduan-memulai-dari-pot-atau-c6b8085a-9e94-4138-9b33-b04b0618720f /bacaan/kebun-regu-pramuka-pot-lahan-kecil 301
-/baca?artikel=kontribusi-patrimonito-lencana-warisan-dunia-wosm-unesco-un-fae9698c-f416-44e5-b754-16dfdd05a605 /bacaan/patrimonito-lencana-warisan-dunia-wosm-unesco 301
-/baca?artikel=kontribusi-revitalisasi-saka-tujuan-pembinaan-anggota-satua-8bc47c44-d1ef-4825-8cd7-a99000440d67 /bacaan/revitalisasi-saka-tujuan-pembinaan-anggota-saka 301
-
 # Event: URL cantik /event/<slug> ditampilkan lewat halaman detail statis.
 /event/kirim /event/kirim 200
 /event/detail /event/detail 200

@@ -1,5 +1,9 @@
 {
   "version": 1,
-  "include": ["/api/*", "/rss.xml"],
+  "include": [
+    "/api/*",
+    "/rss.xml",
+    "/baca"
+  ],
   "exclude": []
 }
