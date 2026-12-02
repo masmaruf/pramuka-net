@@ -17,7 +17,7 @@ import { ARTICLE_KIND_LABELS, bacaanHref, isBacaanKind } from "@/lib/article-kin
 import type { Contribution } from "@/lib/article-store";
 import { articleHref, isContributionSlug } from "@/lib/article-url";
 
-type Result = { article: Contribution } | { notFound: boolean };
+type Result = { article: Contribution } | { notFound: boolean; withdrawn?: boolean };
 
 export function ReadingStatus() {
   return (
@@ -46,7 +46,11 @@ function LoadContribution({ slug }: { slug: string }) {
         if (!signal.aborted) setResult(article?.status === "diterima" ? { article } : { notFound: true });
       },
       (error: Error) => {
-        if (!signal.aborted) setResult({ notFound: error instanceof ApiError && error.status === 404 });
+        if (!signal.aborted) setResult({
+          notFound: error instanceof ApiError && error.status === 404,
+          withdrawn: error instanceof ApiError &&
+            (error.data as { withdrawn?: boolean } | undefined)?.withdrawn === true,
+        });
       },
     );
     return () => controller.abort();
@@ -54,19 +58,19 @@ function LoadContribution({ slug }: { slug: string }) {
 
   if (!result) return <ReadingStatus />;
   if ("article" in result) return <ReadArticle article={result.article} />;
-  return <MissingArticle notFound={result.notFound} onRetry={() => {
+  return <MissingArticle notFound={result.notFound} withdrawn={result.withdrawn} onRetry={() => {
     setResult(null);
     setRevision((revision) => revision + 1);
   }} />;
 }
 
-function MissingArticle({ notFound, onRetry }: { notFound: boolean; onRetry?: () => void }) {
+function MissingArticle({ notFound, withdrawn, onRetry }: { notFound: boolean; withdrawn?: boolean; onRetry?: () => void }) {
   return (
     <div className="mx-auto max-w-2xl space-y-4 px-4 py-20 text-center">
       {notFound && <p className="text-sm font-semibold text-primary">404</p>}
-      <h1 className="text-3xl font-bold">{notFound ? "Artikel Tidak Ditemukan" : "Artikel Belum Bisa Dimuat"}</h1>
+      <h1 className="text-3xl font-bold">{withdrawn ? "Artikel Ditarik" : notFound ? "Artikel Tidak Ditemukan" : "Artikel Belum Bisa Dimuat"}</h1>
       <p className="text-muted-foreground">
-        {notFound ? "Artikel ini tidak tersedia untuk publik." : "Coba lagi untuk memuat artikel."}
+        {withdrawn ? "Artikel ini sudah ditarik dari publikasi oleh moderator." : notFound ? "Artikel ini tidak tersedia untuk publik." : "Coba lagi untuk memuat artikel."}
       </p>
       <div className="flex flex-wrap justify-center gap-2">
         {!notFound && <Button onClick={onRetry}>Coba Lagi</Button>}

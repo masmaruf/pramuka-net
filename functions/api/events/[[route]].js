@@ -101,7 +101,9 @@ async function getPoster(db, slug) {
   const row = await db.prepare(`SELECT poster_data FROM events e
     WHERE e.slug = ? AND e.deleted_at IS NULL AND ${publicWhere} AND e.poster_data IS NOT NULL`).bind(slug).first();
   if (!row) fail(404, "Poster tidak ditemukan.");
-  const [, type, encoded] = posterPattern.exec(row.poster_data);
+  const match = posterPattern.exec(row.poster_data);
+  if (!match) fail(404, "Poster tidak ditemukan.");
+  const [, type, encoded] = match;
   return new Response(Uint8Array.from(atob(encoded), (char) => char.charCodeAt(0)), {
     headers: {
       "Content-Type": type,

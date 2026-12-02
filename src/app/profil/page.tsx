@@ -452,7 +452,11 @@ export default function ProfilPage() {
                                   className="h-7 w-7 text-destructive"
                                   disabled={busy}
                                   aria-label={`Hapus ${article.title}`}
-                                  onClick={() => void perform(() => deleteArticle(article.id))}
+                                  onClick={() => {
+                                    if (window.confirm(`Hapus artikel "${article.title}"? Artikel yang dihapus tidak dapat dikembalikan.`)) {
+                                      void perform(() => deleteArticle(article.id));
+                                    }
+                                  }}
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
                                 </Button>

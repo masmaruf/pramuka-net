@@ -133,7 +133,9 @@ async function getCover(db, slug) {
   const row = await db.prepare(`SELECT cover_data FROM contributions c
     WHERE (c.slug = ? OR c.permalink_slug = ?) AND c.deleted_at IS NULL AND ${publicWhere} AND c.cover_data IS NOT NULL`).bind(slug, slug).first();
   if (!row) fail(404, "Gambar tidak ditemukan.");
-  const [, type, encoded] = coverPattern.exec(row.cover_data);
+  const match = coverPattern.exec(row.cover_data);
+  if (!match) fail(404, "Gambar tidak ditemukan.");
+  const [, type, encoded] = match;
   return new Response(Uint8Array.from(atob(encoded), (char) => char.charCodeAt(0)), {
     headers: {
       "Content-Type": type,
@@ -216,9 +218,12 @@ async function remove(db, request, id, user) {
   const version = versionOf(await body(request));
   // Penulis hanya boleh menghapus kirimannya yang belum terbit; moderator
   // boleh menghapus artikel berstatus apa pun (hapus lunak + scrub isi).
+  // editor_pick ikut direset: CHECK tabel melarang editor_pick = 1 bila
+  // status bukan 'diterima' — tanpa ini, hapus artikel Editor Pick yang
+  // sudah terbit gagal dengan 500 (CHECK constraint failed).
   const guard = user ? "AND author_id = ? AND status != 'diterima'" : "";
   const result = await db.prepare(`UPDATE contributions SET status = 'ditolak', version = version + 1,
-    deleted_at = ?, published_at = NULL, title = '', excerpt = '', content = '', tags = '[]', cover_data = NULL
+    editor_pick = 0, deleted_at = ?, published_at = NULL, title = '', excerpt = '', content = '', tags = '[]', cover_data = NULL
     WHERE id = ? AND version = ? AND deleted_at IS NULL ${guard}`)
     .bind(new Date().toISOString(), id, version, ...(user ? [user.id] : [])).run();
   if (user) await requireOwnChange(db, result, id, user.id);

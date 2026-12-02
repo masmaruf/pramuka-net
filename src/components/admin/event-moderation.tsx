@@ -256,7 +256,7 @@ function ReviewEvent({
                 <CheckCircle aria-hidden="true" /> {event.status === "ditolak" ? "Terima Ulang" : "Terima & Terbitkan"}
               </Button>
             )}
-            {event.status === "menunggu" && (
+            {event.status !== "ditolak" && (
               <Button variant="destructive" disabled={busy || stale} onClick={() => apply({ status: "ditolak" })}>
                 <XCircle aria-hidden="true" /> Tolak
               </Button>
