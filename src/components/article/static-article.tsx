@@ -11,12 +11,55 @@ import type { Article } from "@/lib/types";
 import { getInitials } from "@/lib/utils";
 import { articleDetails, siteLogo, siteUrl } from "@/lib/article-meta";
 import { RelatedArticles } from "./related-articles";
+import type { ReactNode } from "react";
 import { ArticleInteractions } from "./article-interactions";
 import { ArticleShare } from "./article-share";
 import { MarkCompleteButton } from "./mark-complete-button";
 import { ReadingProgress } from "./reading-progress";
 
-/** Only use with repository-authored articles. Contributor content is rendered separately. */
+/**
+ * Konten kontributor disimpan sebagai teks biasa (paragraf dipisah baris
+ * kosong, daftar diawali "• "). Render seperti pembaca /baca: tiap blok
+ * jadi <p>, baris "• " yang berurutan jadi <ul>. Artikel redaksi (HTML)
+ * tetap dirender seperti sebelumnya.
+ */
+function PlainTextBody({ content }: { content: string }) {
+  const blocks = content.split(/\n[^\S\n]*\n(?:[^\S\n]*\n)*/);
+  const nodes: ReactNode[] = [];
+  let list: string[] = [];
+  const flushList = () => {
+    if (list.length === 0) return;
+    const items = list;
+    list = [];
+    nodes.push(
+      <ul key={`daftar-${nodes.length}`}>
+        {items.map((item, index) => (
+          <li key={index}>{item.replace(/^•\s*/, "")}</li>
+        ))}
+      </ul>,
+    );
+  };
+  blocks.forEach((block, blockIndex) => {
+    const lines = block
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean);
+    if (lines.length === 0) return;
+    if (lines.every((line) => line.startsWith("• "))) {
+      list.push(...lines);
+      return;
+    }
+    flushList();
+    nodes.push(
+      <p key={`paragraf-${blockIndex}`} className="whitespace-pre-wrap">
+        {block.trim()}
+      </p>,
+    );
+  });
+  flushList();
+  return <>{nodes}</>;
+}
+
 export function StaticArticle({ article }: { article: Article }) {
   const kind = isBacaanKind(article.kind) ? article.kind : undefined;
   const channel = kind ? { label: "Bacaan", href: "/bacaan" } : { label: "Materi", href: "/artikel" };
@@ -24,6 +67,7 @@ export function StaticArticle({ article }: { article: Article }) {
     ? bacaanHref(kind, article.category.slug)
     : `/artikel?${new URLSearchParams({ kategori: article.category.slug })}`;
   const readTime = estimateReadTime(article.content);
+  const isPlainText = !article.content.includes("<");
   // Match the authored section convention without reparsing or rewriting the body.
   const sections = Array.from(article.content.matchAll(/<h2 id="([a-z0-9-]+)">([^<]+)<\/h2>/g));
   const hasToc = sections.length >= 2;
@@ -154,7 +198,13 @@ export function StaticArticle({ article }: { article: Article }) {
             </nav>
           )}
           <div className="min-w-0">
-            <div className="article-body" dangerouslySetInnerHTML={{ __html: article.content }} />
+            {isPlainText ? (
+              <div className="article-body">
+                <PlainTextBody content={article.content} />
+              </div>
+            ) : (
+              <div className="article-body" dangerouslySetInnerHTML={{ __html: article.content }} />
+            )}
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t pt-5">
               <div className="flex flex-wrap gap-2">
                 {article.tags.map((tag) => <Badge key={tag.id} variant="outline">#{tag.name}</Badge>)}

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, Star } from "lucide-react";
 import { ArticleInteractions } from "@/components/article/article-interactions";
 import { ArticleShare } from "@/components/article/article-share";
@@ -35,6 +35,7 @@ export function ContributionReader() {
 }
 
 function LoadContribution({ slug }: { slug: string }) {
+  const router = useRouter();
   const [result, setResult] = useState<Result | null>(null);
   const [revision, setRevision] = useState(0);
 
@@ -55,6 +56,15 @@ function LoadContribution({ slug }: { slug: string }) {
     );
     return () => controller.abort();
   }, [slug, revision]);
+
+  // Artikel yang sudah punya permalink kanonis tidak lagi dibaca lewat
+  // URL query: pindah ke /bacaan/<permalink> (301 utama ada di _redirects;
+  // ini penutup bila aturan edge tidak jalan, mis. dari cache lama).
+  useEffect(() => {
+    if (result && "article" in result && result.article.permalinkSlug) {
+      router.replace(articleHref(result.article));
+    }
+  }, [result, router]);
 
   if (!result) return <ReadingStatus />;
   if ("article" in result) return <ReadArticle article={result.article} />;

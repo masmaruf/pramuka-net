@@ -251,5 +251,298 @@ export function getBacaanAwal(categories: Category[]): (Article & { kind: Bacaan
       tags: [{ id: "tenda", name: "tenda" }],
       isEditorPick: false,
     },
+    {
+      author: { id: "25bd39ec-4fde-4db9-9e0b-0232f797223c", name: "Ma'ruf Cahyadi", username: "kakmaruf" },
+      status: "diterima",
+      views: 0,
+      createdAt: "2026-12-02",
+      publishedAt: "2026-12-02",
+      id: "kontribusi-833889ea-8444-49dc-a2ee-4f04cd52d478",
+      slug: "kontribusi-bakti-sosial-pramuka-yang-tepat-sasaran-cara-men-833889ea-8444-49dc-a2ee-4f04cd52d478",
+      permalinkSlug: "bakti-sosial-tepat-sasaran-menentukan-penerima",
+      title: "Bakti Sosial Pramuka yang Tepat Sasaran: Cara Menentukan Siapa yang Benar-Benar Butuh",
+      kind: "artikel",
+      excerpt: "Bakti sosial yang baik dimulai bukan dari apa yang mudah dilakukan, melainkan dari siapa yang benar-benar butuh. Panduan menentukan penerima bakti secara tepat: bertanya ke pengurus setempat, memverifikasi kebutuhan, menyesuaikan kemampuan regu, dan menindaklanjuti sesudahnya.",
+      thumbnailUrl: "/api/articles/kontribusi-bakti-sosial-pramuka-yang-tepat-sasaran-cara-men-833889ea-8444-49dc-a2ee-4f04cd52d478/cover",
+      thumbnailAlt: "Sampul artikel Bakti Sosial Pramuka yang Tepat Sasaran: Cara Menentukan Siapa yang Benar-Benar Butuh",
+      content: `Bakti sosial yang paling sering gagal bukan yang dananya kecil, melainkan yang penerimanya salah. Paket dibagikan ke orang yang tidak membutuhkan, sementara keluarga yang benar-benar kesulitan justru tidak terdata. Agar bakti tidak menjadi sekadar acara foto bersama, penerima harus ditentukan dengan cara yang benar — sebelum satu paket pun dibeli.
+
+Artikel ini fokus pada satu hal: cara menentukan siapa yang benar-benar butuh. Untuk contoh bentuk-bentuk proyek bakti, pembina bisa melihat artikel proyek bakti masyarakat untuk SKU Penegak yang sudah terbit di situs ini.
+
+Mulai dari Pertanyaan, Bukan dari Barang
+
+Kesalahan paling umum adalah memulai dari barang: "kita punya dana sekian, kita beli paket sembako, lalu kita cari penerimanya." Urutan itu terbalik. Urutan yang benar dimulai dari pertanyaan: siapa di lingkungan sekitar yang sedang kesulitan, dan kesulitan apa yang mereka alami?
+
+Bakti yang tepat sasaran selalu dimulai dari kebutuhan penerima, bukan dari kemudahan pelaksana. Bentuk bantuan yang paling mudah dilakukan — misalnya membagikan paket yang sama ke semua orang — sering kali bukan bentuk bantuan yang paling dibutuhkan.
+
+Bertanya ke Pengurus Setempat
+
+Sumber informasi terbaik tentang siapa yang membutuhkan bukanlah asumsi regu, melainkan pengurus setempat: ketua RT, ketua RW, kader posyandu, pengurus masjid atau tempat ibadah, dan karang taruna. Mereka tahu siapa warga yang sedang sakit berkepanjangan, siapa yang kehilangan pekerjaan, siapa lansia yang tinggal sendiri, dan siapa yang baru tertimpa musibah.
+
+Datangi mereka dengan sikap meminta arahan, bukan memberitahu rencana. Jelaskan kemampuan regu secara jujur — berapa orang, berapa dana, bantuan apa yang bisa diberikan — lalu mintalah mereka mengusulkan penerima yang paling membutuhkan. Pengurus setempat juga bisa mencegah kesalahan memalukan, seperti memberi bantuan ke keluarga yang sebenarnya mampu, atau melewatkan keluarga yang paling membutuhkan karena tidak pernah bersuara.
+
+Memverifikasi Kebutuhan, Bukan Sekadar Nama
+
+Nama dari pengurus setempat masih perlu diverifikasi dengan kunjungan singkat. Kunjungan ini bukan inspeksi yang menghakimi, melainkan silaturahmi: berbincang, melihat kondisi, dan mendengar langsung apa yang mereka butuhkan.
+
+Verifikasi penting karena kebutuhan tiap keluarga berbeda. Satu keluarga mungkin paling membutuhkan sembako, keluarga lain paling membutuhkan bantuan membersihkan rumah pasca banjir, keluarga lain lagi paling membutuhkan pendampingan belajar untuk anaknya. Bakti yang memaksakan satu bentuk bantuan untuk semua penerima adalah bakti yang tidak mendengarkan.
+
+Catat hasil kunjungan dengan sederhana: nama keluarga, kondisi yang ditemui, kebutuhan yang disampaikan, dan bentuk bantuan yang disepakati. Catatan ini menjadi dasar pembagian tugas regu — dan menjadi bukti pertanggungjawaban kepada donatur.
+
+Menyesuaikan Kemampuan Regu
+
+Setelah kebutuhan terpetakan, sesuaikan dengan kemampuan regu secara realistis. Lebih baik membantu lima keluarga dengan tuntas daripada dua puluh keluarga dengan setengah-setengah. Bila kebutuhan penerima melebihi kemampuan regu, jangan memaksakan: sampaikan dengan jujur, bantu sebagian yang paling mendesak, dan rujuk sisanya ke pihak yang lebih mampu — misalnya melalui pengurus setempat.
+
+Penyesuaian ini juga berlaku untuk waktu. Bakti yang membutuhkan tindak lanjut — misalnya pendampingan belajar selama sebulan — hanya boleh dijanjikan bila regu benar-benar bisa hadir selama itu. Janji yang tidak ditepati lebih merusak daripada bantuan yang tidak diberikan.
+
+Menindaklanjuti Setelah Kegiatan
+
+Bakti tidak selesai saat paket diserahkan. Satu atau dua minggu kemudian, regu kembali mengunjungi penerima: apakah bantuan bermanfaat, apakah ada kebutuhan lanjutan, dan apakah ada yang perlu diperbaiki dari cara regu bekerja. Kunjungan lanjutan ini sering mengungkap hal yang tidak terlihat pada kunjungan pertama — dan mengubah penerima sekali menjadi hubungan yang berlanjut.
+
+Hasil tindak lanjut dibahas dalam evaluasi regu: berapa penerima yang benar-benar terbantu, di mana proses penentuan penerima meleset, dan apa yang diperbaiki pada bakti berikutnya. Evaluasi yang jujur — termasuk mengakui penerima yang ternyata kurang tepat — adalah cara regu belajar menjadi lebih tepat sasaran dari waktu ke waktu.
+
+Ukuran Keberhasilan yang Sebenarnya
+
+Bakti sosial yang tepat sasaran tidak diukur dari jumlah paket yang dibagikan atau jumlah foto yang diunggah. Ia diukur dari satu pertanyaan sederhana: apakah bantuan sampai ke orang yang benar-benar membutuhkannya, dalam bentuk yang benar-benar mereka butuhkan?
+
+Bila jawabannya ya, bakti itu berhasil — berapa pun jumlahnya. Dan bila regu sudah terbiasa menentukan penerima dengan cara ini, setiap bakti berikutnya akan semakin tepat, semakin dihormati warga, dan semakin bermakna bagi pesertanya sendiri.`,
+      category: categories[6],
+      tags: [{ id: "bakti-sosial", name: "bakti sosial" }, { id: "kegiatan-pramuka", name: "kegiatan pramuka" }, { id: "penggalang", name: "penggalang" }, { id: "penegak", name: "penegak" }, { id: "masyarakat", name: "masyarakat" }],
+      isEditorPick: false,
+    },
+    {
+      author: { id: "25bd39ec-4fde-4db9-9e0b-0232f797223c", name: "Ma'ruf Cahyadi", username: "kakmaruf" },
+      status: "diterima",
+      views: 0,
+      createdAt: "2026-12-02",
+      publishedAt: "2026-12-02",
+      id: "kontribusi-66635571-2349-4b10-ad0e-b1593883bd27",
+      slug: "kontribusi-dari-rencana-sampai-evaluasi-enam-tahap-mengelol-66635571-2349-4b10-ad0e-b1593883bd27",
+      permalinkSlug: "enam-langkah-penerapan-manajemen-risiko-alam-terbuka",
+      title: "Dari Rencana Sampai Evaluasi: Enam Tahap Mengelola Risiko Kegiatan Alam",
+      kind: "artikel",
+      excerpt: "Manajemen risiko bukan dokumen yang dibuat sekali lalu disimpan. Ia alur kerja enam tahap yang berjalan dari sebelum kegiatan dimulai sampai setelah kegiatan selesai dan dievaluasi.",
+      thumbnailUrl: "/api/articles/kontribusi-dari-rencana-sampai-evaluasi-enam-tahap-mengelol-66635571-2349-4b10-ad0e-b1593883bd27/cover",
+      thumbnailAlt: "Sampul artikel Dari Rencana Sampai Evaluasi: Enam Tahap Mengelola Risiko Kegiatan Alam",
+      content: `Bukan Dokumen, Melainkan Alur Kerja
+
+Manajemen risiko sering disalahartikan sebagai berkas yang cukup dibuat sekali, ditandatangani, lalu disimpan. Padahal ia adalah alur kerja yang hidup: dimulai sejak kegiatan dirancang, dijaga selama kegiatan berjalan, dan ditutup dengan evaluasi setelah kegiatan selesai. Enam tahap berikut bisa dipakai sebagai kerangka kerja untuk kegiatan luar ruang apa pun, dari jelajah satu hari sampai perkemahan beberapa hari.
+
+Tahap 1: Kenali Bahayanya Sejak Perencanaan
+
+Segera setelah rute dan bentuk kegiatan ditetapkan, susun daftar kemungkinan bahaya untuk tiap segmen: penyeberangan sungai, tanjakan terjal, area terbuka yang panas, atau titik-titik yang jauh dari akses kendaraan. Libatkan pembina pendamping dalam penyusunan daftar ini — makin banyak sudut pandang, makin sedikit titik buta. Gunakan lima kelompok sumber risiko dari artikel sebelumnya sebagai panduan agar tidak ada kelompok yang terlewat.
+
+Tahap 2: Taksir Tingkatnya Secara Realistis
+
+Setiap bahaya yang terdaftar kemudian ditaksir: seberapa mungkin ia terjadi dalam kondisi kegiatan yang direncanakan, seberapa parah dampaknya bila benar-benar terjadi, dan seberapa sulit penyelamatan bila korban berada di titik itu. Penaksiran ini harus realistis — tidak meremehkan, tidak pula membesar-besarkan. Hasilnya adalah gambaran kegiatan mana yang berisiko rendah, sedang, atau tinggi, dan bagian mana yang butuh perhatian lebih.
+
+Tahap 3: Cegah dan Kurangi
+
+Untuk bahaya yang risikonya tinggi, susun langkah pencegahan dan mitigasi: ubah rute, geser jadwal menghindari cuaca buruk, tambah jumlah pendamping, siapkan perlengkapan pengaman, atau sederhanakan aktivitasnya. Prinsipnya sederhana: bila risikonya tidak bisa dihilangkan, ia harus ditekan sampai ke tingkat yang bisa diterima — dan caranya dicatat, bukan hanya diniatkan.
+
+Tahap 4: Siapkan Rencana Tanggap Darurat
+
+Meski semua pencegahan sudah dilakukan, kemungkinan terburuk tetap harus disiapkan. Rencana tanggap darurat (SOP) menjawab pertanyaan-pertanyaan mendasar: siapa yang melakukan apa saat keadaan darurat terjadi, ke mana korban dievakuasi, di mana titik kumpulnya, bagaimana menghubungi puskesmas atau rumah sakit terdekat, dan siapa yang menghubungi orang tua peserta. SOP ini harus diketahui seluruh pembina pendamping, bukan hanya penanggung jawab kegiatan.
+
+Tahap 5: Awasi Secara Aktif Selama Kegiatan
+
+Rencana yang bagus tidak berguna bila ditinggalkan di tenda. Selama kegiatan, pembina mengawasi secara aktif: memeriksa kondisi peserta berkala, memantau perubahan cuaca, dan memastikan aturan tetap dijalankan. Pengawasan aktif juga berarti berani mengubah rencana di tengah jalan — memotong rute, menambah istirahat, atau menghentikan aktivitas — bila kondisi di lapangan berubah. Mengubah rencana bukan tanda gagal; itu tanda pengelolaannya bekerja.
+
+Tahap 6: Evaluasi dan Dokumentasikan Setelah Kegiatan
+
+Setelah kegiatan selesai, luangkan waktu untuk evaluasi: apa yang terjadi di lapangan dibanding prediksi, langkah mana yang berjalan, dan apa yang perlu diperbaiki. Hasil evaluasi didokumentasikan dan menjadi rujukan saat merancang kegiatan berikutnya. Kegiatan yang dievaluasi dengan jujur akan semakin aman dari waktu ke waktu, karena setiap angkatan belajar dari pengalaman angkatan sebelumnya.
+
+Libatkan Peserta Sesuai Tahapannya
+
+Manajemen risiko tidak harus menjadi urusan pembina semata. Peserta didik bisa dilibatkan secara bertahap sesuai usia dan golongannya: Penggalang diajak mengenali bahaya sederhana di sekitarnya dan mematuhi aturan keselamatan; Penegak sudah bisa dilibatkan menyusun daftar bahaya dan langkah pencegahannya. Keterlibatan ini sekaligus pendidikan karakter — peserta belajar bahwa keselamatan adalah tanggung jawab bersama, bukan sekadar perintah dari pembina.
+
+Penutup Seri: Sembilan Sisi Penilaian
+
+Enam tahap ini adalah kerangka kerjanya. Artikel keempat sekaligus penutup seri ini membahas alat penilaiannya: sembilan sisi yang perlu dicek agar keputusan "lanjut atau tunda" sebuah kegiatan didasarkan pada pertimbangan yang utuh, bukan sekadar perasaan.`,
+      category: categories[2],
+      tags: [{ id: "manajemen-risiko", name: "manajemen risiko" }, { id: "kegiatan-alam-terbuka", name: "kegiatan alam terbuka" }, { id: "sop-kegiatan", name: "sop kegiatan" }, { id: "pembina-pramuka", name: "pembina pramuka" }],
+      isEditorPick: false,
+    },
+    {
+      author: { id: "25bd39ec-4fde-4db9-9e0b-0232f797223c", name: "Ma'ruf Cahyadi", username: "kakmaruf" },
+      status: "diterima",
+      views: 0,
+      createdAt: "2026-12-02",
+      publishedAt: "2026-12-02",
+      id: "kontribusi-c6b8085a-9e94-4138-9b33-b04b0618720f",
+      slug: "kontribusi-kebun-regu-pramuka-panduan-memulai-dari-pot-atau-c6b8085a-9e94-4138-9b33-b04b0618720f",
+      permalinkSlug: "kebun-regu-pramuka-pot-lahan-kecil",
+      title: "Kebun Regu Pramuka: Panduan Memulai dari Pot atau Lahan Kecil",
+      kind: "artikel",
+      excerpt: "Kebun regu tidak membutuhkan lahan luas. Panduan memulai dari pot atau lahan kecil: menentukan tempat, memilih tanaman berdasarkan kondisi lokal, membagi jadwal perawatan, membuat catatan pertumbuhan, dan menghubungkannya dengan pelajaran sains dan pangan.",
+      thumbnailUrl: "/api/articles/kontribusi-kebun-regu-pramuka-panduan-memulai-dari-pot-atau-c6b8085a-9e94-4138-9b33-b04b0618720f/cover",
+      thumbnailAlt: "Sampul artikel Kebun Regu Pramuka: Panduan Memulai dari Pot atau Lahan Kecil",
+      content: `Kebun regu sering tertunda karena satu anggapan: perlu lahan luas. Padahal kebun yang paling berhasil justru yang dimulai kecil — beberapa pot di sudut pangkalan, atau satu bedeng kecil di samping aula. Yang penting bukan luasnya, melainkan kepemilikannya: ada regu yang merasa kebun itu miliknya, dan ada jadwal yang memastikan kebun itu dirawat.
+
+Artikel ini fokus pada kebun skala regu yang dimulai dari pot atau lahan kecil, dengan regu sebagai pemiliknya. Untuk gagasan kebun sekolah dalam bingkai ketahanan pangan, pembina bisa melihat artikel kebun sekolah yang sudah terbit di situs ini.
+
+Menentukan Tempat
+
+Tiga syarat tempat yang baik: cahaya matahari yang cukup sepanjang hari, sumber air yang terjangkau, dan keamanan dari gangguan — hewan, kendaraan, atau orang yang tidak sengaja merusak. Sudut pangkalan yang dekat dengan titik air dan mudah diawasi sering lebih baik daripada lahan luas yang jauh dan sepi.
+
+Mulailah dengan batas yang jelas: berapa pot, atau bedeng sebesar apa. Kebun kecil yang terawat penuh jauh lebih membanggakan daripada kebun besar yang setengah terbengkalai.
+
+Memilih Tanaman Berdasarkan Kondisi Lokal
+
+Inilah langkah yang paling sering salah: memilih tanaman karena terlihat menarik, bukan karena cocok. Tanaman harus dipilih berdasarkan kondisi lokal — cahaya, air, media tanam, musim, dan ruang yang tersedia. Kriteria pilihannya: tahan terhadap kondisi setempat, perawatannya sesuai waktu yang dimiliki regu, dan waktu panennya tidak terlalu lama sehingga peserta sempat melihat hasilnya dalam satu semester.
+
+Untuk jenis tanaman spesifik, jangan menebak: mintalah rekomendasi dinas pertanian atau penyuluh lokal. Mereka tahu varietas apa yang cocok untuk daerah, musim, dan media tanam setempat. Rekomendasi lokal ini adalah bagian dari pelajaran juga — bertanya kepada ahlinya adalah keterampilan, bukan kelemahan.
+
+Membagi Jadwal Perawatan
+
+Kebun mati bukan karena tidak ditanam, melainkan karena tidak ada yang merasa bertanggung jawab. Bagi kebun per regu: tiap regu mengadopsi beberapa pot atau satu bedeng, dengan jadwal perawatan tertulis yang ditempel di papan pangkalan — siapa menyiram hari apa, siapa membersihkan gulma minggu ini.
+
+Jadwal harus realistis dengan kalender latihan: bila latihan hanya seminggu sekali, pilih tanaman dan media yang tidak menuntut penyiraman harian, atau atur piket tambahan yang disepakati bersama. Jadwal yang tidak realistis hanya akan dilanggar, lalu kebun ditinggalkan.
+
+Membuat Catatan Pertumbuhan
+
+Setiap regu memegang buku catatan kebun: tanggal tanam, tinggi tanaman setiap minggu, jumlah daun, hama yang muncul, dan tindakan yang diambil. Catatan ini dibahas singkat setiap bulan: tanaman mana yang tumbuh baik dan kenapa, mana yang bermasalah dan apa solusinya.
+
+Catatan pertumbuhan menghubungkan kebun dengan pelajaran: sains (fotosintesis, siklus hidup, ekosistem tanah), matematika (mengukur pertumbuhan, menghitung hasil), dan pangan (dari mana makanan berasal dan berapa usaha yang dibutuhkan untuk menghasilkannya). Kebun yang dicatat adalah laboratorium hidup; kebun yang tidak dicatat hanya pajangan.
+
+Memanen dan Merayakan
+
+Panen, sekecil apa pun, harus dirayakan: hasil kebun dimasak bersama, dibagikan ke warga pangkalan, atau dipamerkan dengan catatan pertumbuhannya. Perayaan panen menutup lingkaran belajar — dari menanam, merawat, mencatat, sampai menikmati hasil — dan memberi alasan kuat untuk menanam lagi musim berikutnya.
+
+Kebun regu tidak perlu besar untuk mengajarkan hal besar: tanggung jawab yang berlanjut, kesabaran menunggu hasil, dan pemahaman bahwa makanan tidak datang begitu saja. Semua itu bisa dimulai dari satu pot di sudut pangkalan.`,
+      category: categories[3],
+      tags: [{ id: "kebun-regu", name: "kebun regu" }, { id: "lingkungan", name: "lingkungan" }, { id: "kegiatan-pramuka", name: "kegiatan pramuka" }, { id: "penggalang", name: "penggalang" }, { id: "proyek", name: "proyek" }],
+      isEditorPick: false,
+    },
+    {
+      author: { id: "25bd39ec-4fde-4db9-9e0b-0232f797223c", name: "Ma'ruf Cahyadi", username: "kakmaruf" },
+      status: "diterima",
+      views: 0,
+      createdAt: "2026-12-02",
+      publishedAt: "2026-12-02",
+      id: "kontribusi-fae9698c-f416-44e5-b754-16dfdd05a605",
+      slug: "kontribusi-patrimonito-lencana-warisan-dunia-wosm-unesco-un-fae9698c-f416-44e5-b754-16dfdd05a605",
+      permalinkSlug: "patrimonito-lencana-warisan-dunia-wosm-unesco",
+      title: "Patrimonito: Lencana Warisan Dunia WOSM–UNESCO untuk Penegak dan Pandega",
+      kind: "artikel",
+      excerpt: "Patrimonito adalah lencana pengakuan Warisan Dunia dari WOSM dan UNESCO untuk anak muda usia 15–26 tahun. Dua tahapnya: Discovery, lalu bakti sukarela di sebuah situs Warisan Dunia — dan Indonesia punya sepuluh situs yang bisa jadi lokasi proyek.",
+      thumbnailUrl: "/api/articles/kontribusi-patrimonito-lencana-warisan-dunia-wosm-unesco-un-fae9698c-f416-44e5-b754-16dfdd05a605/cover",
+      thumbnailAlt: "Sampul artikel Patrimonito: Lencana Warisan Dunia WOSM–UNESCO untuk Penegak dan Pandega",
+      content: `Bayangkan sebuah lencana yang diakui dua lembaga sekaligus: Organisasi Kepanduan Sedunia (WOSM) dan UNESCO. Itulah Patrimonito — lencana pengakuan Warisan Dunia yang menantang anak muda untuk belajar tentang sebuah situs Warisan Dunia, lalu berbuat nyata untuk melestarikannya.
+
+Nama Patrimonito berasal dari bahasa Spanyol dan berarti "warisan kecil". Sosoknya — penjaga warisan muda — sudah lama menjadi maskot Program Pendidikan Warisan Dunia UNESCO. Ketika WOSM dan UNESCO bekerja sama, maskot itu menjadi lencana: Patrimonito Scout Badge.
+
+Siapa yang Bisa Ikut?
+
+Program ini terbuka untuk anak muda usia 15–26 tahun, baik anggota Pramuka maupun bukan. Di Indonesia, sasarannya paling pas adalah Penegak dan Pandega — golongan yang memang sedang dilatih berpikir global dan bertindak lokal.
+
+Tidak ada syarat harus pernah ke luar negeri. Proyeknya justru dikerjakan di situs warisan yang ada di sekitar kita. Yang dibutuhkan adalah rasa ingin tahu tentang warisan budaya dan alam, serta kesediaan meluangkan waktu untuk sebuah proyek sukarela.
+
+Dua Tahap Menuju Lencana
+
+Jalan menuju lencana Patrimonito mengikuti dua tahap dari Scouts of the World Award, kendaraan pendidikan program ini:
+
+1. Discovery — menemukan isu. Peserta mengikuti lokakarya Discovery dan memilih satu tantangan global yang terkait dengan sebuah situs Warisan Dunia atau situs dalam Daftar Tentatif UNESCO. Tantangan itu harus berkaitan dengan pembangunan, perdamaian, atau lingkungan. Tahap ini biasanya berlangsung beberapa hari, dan disarankan dilakukan di situs warisan itu sendiri atau di dekatnya.
+
+2. Voluntary Service — bakti sukarela. Setelah Discovery, peserta merancang dan melaksanakan proyek sukarela di situs tersebut, lalu menulis laporan proyek. Proyek bisa dilakukan sendiri sebagai pemimpin perkemahan atau sebagai relawan dalam proyek yang sudah disiapkan — termasuk proyek World Heritage Volunteers.
+
+Setelah kedua tahap selesai dan laporan diterima, peserta berhak atas lencana Patrimonito dan sertifikatnya. Mereka juga tercatat dalam jaringan Scouts of the World Award.
+
+Desain lencananya sendiri bercerita: bentuk persegi yang terinspirasi lambang Warisan Dunia, dengan sosok Patrimonito di tengah, logo UNESCO dan lambang Pramuka Dunia, serta warna biru UNESCO dan ungu WOSM yang seimbang — simbol dua organisasi yang bekerja bersama.
+
+Sepuluh Situs Warisan Dunia di Indonesia
+
+Indonesia memiliki sepuluh situs dalam Daftar Warisan Dunia UNESCO — enam budaya dan empat alam:
+
+• Budaya: Candi Borobudur, Candi Prambanan, Situs Manusia Purba Sangiran, Lansekap Budaya Provinsi Bali (Subak), Warisan Tambang Batubara Ombilin di Sawahlunto, Sumbu Kosmologis Yogyakarta.
+
+• Alam: Taman Nasional Ujung Kulon, Taman Nasional Komodo, Taman Nasional Lorentz, Warisan Hutan Hujan Tropis Sumatra.
+
+Artinya, hampir setiap Kwartir Daerah punya situs yang terjangkau untuk dijadikan lokasi proyek. Ambalan di Yogyakarta bisa bekerja di sekitar Sumbu Kosmologis; Racana di Jawa Tengah bisa memilih Borobudur atau Sangiran; satuan di Sumatra bisa mengangkat hutan hujan tropis.
+
+Ide Proyek untuk Ambalan dan Racana
+
+Proyek Patrimonito tidak harus besar. Yang penting nyata, terdokumentasi, dan bermanfaat bagi situs serta masyarakat sekitarnya. Beberapa contoh:
+
+• Dokumentasi dan cerita: mewawancarai juru kunci, pemandu, atau warga sekitar situs, lalu menyusunnya menjadi panduan wisata edukasi sederhana atau konten media sosial.
+
+• Bakti dan bersih situs: kerja bakti membersihkan area situs bersama pengelola, lengkap dengan pemilahan sampah dan pencatatan temuan.
+
+• Kampanye kesadaran: pameran foto, pojok warisan di sanggar, atau sesi berbagi di sekolah tentang nilai dan ancaman yang dihadapi situs tersebut.
+
+• Pendampingan wisata: membantu pengelola menyambut pengunjung pada hari-hari ramai, misalnya dengan menjadi pemandu cilik untuk rombongan pelajar.
+
+Setiap proyek sebaiknya dikaitkan dengan satu tantangan global yang jelas — misalnya pelestarian lingkungan, pendidikan, atau perdamaian antarbudaya — karena itulah yang dinilai dalam tahap Discovery.
+
+Cara Memulai di Gudep
+
+• Diskusikan di Dewan Ambalan atau Racana: pilih satu situs yang paling dekat dan satu isu yang paling dirasakan di sana.
+
+• Hubungi pengelola situs: sampaikan rencana proyek dan mintalah izin serta pendampingan. Pengelola situs biasanya menyambut baik inisiatif anak muda.
+
+• Tunjuk koordinator: satu orang Penegak atau Pandega menjadi penanggung jawab, didampingi Pembina sebagai pendamping — bukan sebagai pelaksana.
+
+• Susun rencana tertulis: tujuan, jadwal, pembagian tugas, kebutuhan dana, dan cara mendokumentasikan kegiatan.
+
+• Laksanakan, laporkan, bagikan: selesaikan proyek, tulis laporannya, dan bagikan hasilnya — misalnya lewat media sosial atau dibagikan ke jaringan Scouts of the World Award.
+
+Patrimonito bukan sekadar lencana untuk disematkan di seragam. Ia adalah cara Pramuka ikut menjaga warisan yang menjadi milik bersama umat manusia — dimulai dari situs yang ada di halaman belakang kita sendiri.
+
+Sumber
+
+• Patrimonito – Better World Framework, WOSM (https://sdgs.scout.org/challenges/patrimonito/nso)
+
+• Better World Framework – World Scouting (https://sdgs.scout.org/post/better-world-framework-39)
+
+• World Heritage Education Programme – UNESCO (https://whc.unesco.org/en/wheducation/)`,
+      category: categories[7],
+      tags: [{ id: "patrimonito", name: "patrimonito" }, { id: "wosm", name: "wosm" }, { id: "unesco", name: "unesco" }, { id: "warisan-dunia", name: "warisan dunia" }, { id: "penegak", name: "penegak" }],
+      isEditorPick: false,
+    },
+    {
+      author: { id: "25bd39ec-4fde-4db9-9e0b-0232f797223c", name: "Ma'ruf Cahyadi", username: "kakmaruf" },
+      status: "diterima",
+      views: 0,
+      createdAt: "2026-12-02",
+      publishedAt: "2026-12-02",
+      id: "kontribusi-8bc47c44-d1ef-4825-8cd7-a99000440d67",
+      slug: "kontribusi-revitalisasi-saka-tujuan-pembinaan-anggota-satua-8bc47c44-d1ef-4825-8cd7-a99000440d67",
+      permalinkSlug: "revitalisasi-saka-tujuan-pembinaan-anggota-saka",
+      title: "Revitalisasi Saka: Tujuan Pembinaan Anggota Satuan Karya",
+      kind: "artikel",
+      excerpt: "Menurut Pasal 4 Jukran 03 Tahun 2021, pembinaan Saka membentuk warga negara yang cinta tanah air, aktif, produktif, dan kreatif — dengan tiga arah: karakter kebangsaan, karakter kepribadian, dan penguasaan kompetensi.",
+      thumbnailUrl: "/api/articles/kontribusi-revitalisasi-saka-tujuan-pembinaan-anggota-satua-8bc47c44-d1ef-4825-8cd7-a99000440d67/cover",
+      thumbnailAlt: "Sampul artikel Revitalisasi Saka: Tujuan Pembinaan Anggota Satuan Karya",
+      content: `Kwartir Nasional Gerakan Pramuka telah mengeluarkan Petunjuk Penyelenggaraan Gerakan Pramuka Nomor 03 Tahun 2021 tentang Peraturan Satuan Karya. Peraturan ini menggantikan Petunjuk Penyelenggaraan tentang Satuan Karya Pramuka (Saka) yang ditetapkan dengan Keputusan Kwarnas Gerakan Pramuka Nomor 170.A Tahun 2008, yang dianggap sudah tidak sesuai lagi dengan kebutuhan dan perkembangan Gerakan Pramuka.
+
+Mengacu pada Jukran Nomor 03 Tahun 2021, khususnya Pasal 4 tentang tujuan dan sasaran pembinaan Saka, tujuan pembinaan Saka adalah membentuk anggota Saka agar menjadi warga negara yang cinta tanah air, aktif, produktif dan kreatif, memiliki jiwa kerelawanan, kewirausahaan, kemandirian dan profesionalisme, dengan menguasai kompetensi dan kecakapan hidup dalam bidang ilmu pengetahuan, teknologi, seni, etika dan sikap kerja, serta menguasai keahlian dan keterampilan fungsional di bidang tertentu yang selaras dengan perkembangan zaman — yang menjadi solusi untuk memperoleh pendidikan nonformal yang unggul dan berkualitas.
+
+Tiga Arah Tujuan Pembinaan Anggota Saka
+
+Berdasarkan tujuan sebagaimana tercantum dalam Jukran 03 tentang Peraturan Satuan Karya, arah tujuan pembinaan anggota Saka dapat dikelompokkan dalam tiga hal berikut.
+
+Karakter kebangsaan. Membina anggota Satuan Karya Pramuka agar memiliki karakter kebangsaan yang kuat, seperti cinta tanah air, aktif membangun masyarakat, produktif dalam mengelola kekayaan alam dan seisinya untuk meningkatkan kesejahteraan hidup, serta kreatif dalam menciptakan dan mengelola alam dan seisinya untuk kemajuan bersama. Anggota Saka tidak hanya dididik untuk dirinya sendiri, tetapi juga untuk memberi manfaat bagi lingkungannya.
+
+Karakter kepribadian. Membina anggota Satuan Karya Pramuka agar memiliki jiwa kerelawanan, kewirausahaan, dan profesionalisme, sehingga menjadi pribadi yang mandiri dalam kehidupannya. Tiga jiwa ini saling melengkapi: relawan yang mau berbagi, wirausahawan yang mampu menciptakan peluang, dan profesional yang bekerja dengan standar dan tanggung jawab.
+
+Penguasaan kompetensi (skill). Membina anggota Satuan Karya Pramuka agar menguasai kompetensi dan kecakapan hidup dalam bidang ilmu pengetahuan, teknologi, seni, etika dan sikap kerja, serta menguasai keahlian dan keterampilan fungsional di bidang tertentu yang selaras dengan perkembangan zaman. Kompetensi inilah yang membuat lulusan Saka diakui — bukan sekadar pernah ikut kegiatan, tetapi benar-benar mampu bekerja di bidangnya.
+
+Tahapan Pembinaan Anggota Saka
+
+Pada Lampiran 3 Jukran Gerakan Pramuka Nomor 03 Tahun 2021, proses dan tahapan pembinaan anggota Saka digambarkan sebagai perjalanan bertahap. Keanggotaan Saka idealnya berlangsung antara enam bulan sampai dua belas bulan.
+
+Namun demikian, para anggota Saka yang ingin mengembangkan diri lebih lanjut bisa terus menjadi anggota Saka untuk mendalami kompetensi sesuai keinginannya, hingga kompetensi tersebut layak diuji oleh lembaga lain untuk memperoleh sertifikasi kompetensi. Dengan begitu, Saka bukan sekadar tempat singgah, melainkan jalur pembinaan yang bisa mengantar anggotanya sampai pada pengakuan formal atas keahliannya.
+
+Apa Artinya bagi Pembina
+
+Tujuan pembinaan Saka yang dirumuskan dalam Pasal 4 memberi pembina tiga pertanyaan untuk menguji setiap program: apakah kegiatan ini membentuk karakter kebangsaan, apakah ia menumbuhkan kemandirian dan jiwa kerelawanan, dan apakah ia menambah kompetensi yang benar-benar berguna? Program yang hanya mengisi waktu tanpa menjawab ketiganya perlu ditinjau ulang.
+
+Tiga arah itu juga menjelaskan mengapa Saka berbeda dari ekstrakurikuler biasa. Anggota Saka tidak hanya belajar keterampilan, tetapi belajar menjadi warga negara yang aktif dan produktif — yang mengelola kekayaan alam untuk kesejahteraan bersama, menciptakan peluang usaha, dan siap mengabdi sebagai relawan profesional. Itulah ukuran keberhasilan pembinaan Saka yang sesungguhnya.
+
+Artikel ini adalah bagian pertama dari seri Revitalisasi Satuan Karya Pramuka. Baca juga: Kompetensi Lulusan Pendidikan Saka, Tata Cara Mendirikan Pangkalan Saka, dan Pengelolaan Pangkalan Saka.`,
+      category: categories[1],
+      tags: [{ id: "saka", name: "saka" }, { id: "satuan-karya", name: "satuan karya" }, { id: "pembinaan", name: "pembinaan" }, { id: "pendidikan-kepramukaan", name: "pendidikan kepramukaan" }],
+      isEditorPick: false,
+    },
   ];
 }
