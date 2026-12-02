@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/lib/auth-context";
 import { KategoriAnggotaOptions } from "@/components/account/kategori-anggota-options";
+import { AuthDivider, GoogleSignInButton } from "@/components/account/google-sign-in-button";
 import type { KategoriAnggota } from "@/lib/types";
 
 export default function RegisterPage() {
@@ -39,7 +40,6 @@ export default function RegisterPage() {
         name: String(form.get("name") ?? ""),
         username: String(form.get("username") ?? ""),
         password,
-        inviteCode: String(form.get("inviteCode") ?? ""),
         golongan: form.get("golongan") as KategoriAnggota,
         gudep: String(form.get("gudep") ?? ""),
       }));
@@ -77,9 +77,11 @@ export default function RegisterPage() {
               <div className="mb-6 text-center">
                 <h1 className="text-2xl font-bold">Daftar akun Pramuka.net</h1>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Pendaftaran memakai undangan. Gunakan nama tampilan yang boleh muncul pada artikel terbit.
+                  Daftar gratis. Gunakan nama tampilan yang boleh muncul pada artikel terbit.
                 </p>
               </div>
+              <GoogleSignInButton />
+              <AuthDivider />
               <form method="post" onSubmit={handleSubmit}>
                 <fieldset className="space-y-4" disabled={loading}>
                   <div>
@@ -111,12 +113,6 @@ export default function RegisterPage() {
                       aria-describedby="username-hint"
                     />
                     <p id="username-hint" className="mt-1 text-xs text-muted-foreground">Gunakan 3–20 huruf, angka, atau garis bawah.</p>
-                  </div>
-                  <div>
-                    <label htmlFor="inviteCode" className="mb-1.5 block text-sm font-medium">Kode undangan</label>
-                    <Input id="inviteCode" name="inviteCode" required minLength={32} maxLength={32} autoComplete="off"
-                      autoCapitalize="none" spellCheck={false} className="h-11" aria-describedby="invite-hint" />
-                    <p id="invite-hint" className="mt-1 text-xs text-muted-foreground">Gunakan kode dan nama pengguna yang diberikan pengelola. Kode hanya berlaku sekali.</p>
                   </div>
                   <div>
                     <label htmlFor="golongan" className="mb-1.5 block text-sm font-medium">Golongan atau kategori</label>

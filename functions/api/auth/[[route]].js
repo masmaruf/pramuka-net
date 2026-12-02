@@ -4,6 +4,15 @@ import { GOLONGAN_LIST, KATEGORI_TAMBAHAN } from '../../../src/lib/constants';
 import { body, endpoint, fail, json, requiredString } from '../../_shared/http.js';
 import { getSession, issueSession, requireSession, revokeSession } from '../../_shared/session.js';
 import { accountStats } from '../../_shared/stats.js';
+import {
+  exchangeGoogleCode,
+  fetchGoogleProfile,
+  googleAuthUrl,
+  googleConfig,
+  makeStateCookie,
+  oauthErrorPage,
+  readStateCookie,
+} from '../../_shared/google.js';
 
 const encoder = new TextEncoder();
 const golonganValues = new Set(GOLONGAN_LIST.map(({ name }) => name));
@@ -17,6 +26,7 @@ const limits = {
   login: { ip: 30, account: 10, window: 15 * 60 },
   register: { ip: 10, account: 5, window: 60 * 60 },
   'reset-password': { ip: 12, account: 6, window: 15 * 60 },
+  google: { ip: 30, account: 30, window: 15 * 60 },
 };
 
 function hex(bytes) {
@@ -163,29 +173,16 @@ async function register(db, request) {
   const [golongan, kategori] = splitKategori(data.golongan);
   if (!golongan && !kategori) fail(400, 'Pilih golongan atau kategori');
   const gudep = optionalText(data.gudep, 100, 'Gudep');
-  const inviteCode = typeof data.inviteCode === 'string' ? data.inviteCode.trim().toLowerCase() : '';
-  const inviteError = 'Kode undangan tidak valid atau sudah digunakan';
-  if (!/^[a-f0-9]{32}$/.test(inviteCode)) fail(403, inviteError);
-  const inviteHash = await digest(inviteCode);
-  const validInvite = `SELECT 1 FROM registration_invites
-    WHERE code_hash = ? AND username = ? AND used_at IS NULL AND expires_at > unixepoch()`;
-  if (!await db.prepare(validInvite).bind(inviteHash, username).first()) fail(403, inviteError);
+  // Pendaftaran terbuka: tidak ada lagi kode undangan. Tabel
+  // registration_invites dibiarkan apa adanya (tidak lagi dipakai).
   const { salt, passwordHash, recoveryHash, recoveryCode } = await newCredentials(password);
   const id = crypto.randomUUID();
-  const [inserted] = await db.batch([
-    db.prepare(`
-      INSERT INTO users (id, username, name, golongan, kategori_lain, gudep, password_salt, password_hash, recovery_code_hash, created_at)
-      SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE EXISTS (${validInvite})
-      ON CONFLICT(username) DO NOTHING RETURNING ${userColumns}
-    `).bind(id, username, name, golongan, kategori, gudep, salt, passwordHash, recoveryHash, new Date().toISOString(), inviteHash, username),
-    db.prepare(`UPDATE registration_invites SET used_by = ?, used_at = unixepoch()
-      WHERE code_hash = ? AND EXISTS (SELECT 1 FROM users WHERE id = ?)`).bind(id, inviteHash, id),
-  ]);
-  const user = inserted.results[0];
-  if (!user) {
-    if (!await db.prepare(validInvite).bind(inviteHash, username).first()) fail(403, inviteError);
-    fail(409, 'Username sudah digunakan');
-  }
+  const user = await db.prepare(`
+    INSERT INTO users (id, username, name, golongan, kategori_lain, gudep, password_salt, password_hash, recovery_code_hash, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(username) DO NOTHING RETURNING ${userColumns}
+  `).bind(id, username, name, golongan, kategori, gudep, salt, passwordHash, recoveryHash, new Date().toISOString()).first();
+  if (!user) fail(409, 'Username sudah digunakan');
   const payload = await serializeUser(db, user);
   const cookie = await issueSession(db, user.id, request, passwordHash);
   if (!cookie) fail(401, credentialsError);
@@ -217,6 +214,89 @@ async function resetPassword(db, request) {
   return json({ recoveryCode });
 }
 
+function googleUsernameBase(email) {
+  const local = (email ?? '').split('@', 1)[0].toLowerCase().replaceAll(/[^a-z0-9_]/g, '');
+  return local.length >= 3 ? local.slice(0, 20) : 'pengguna';
+}
+
+async function findAvailableUsername(db, base) {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const candidate = attempt === 0 ? base : `${base.slice(0, 15)}_${hex(crypto.getRandomValues(new Uint8Array(2)))}`;
+    const taken = await db.prepare('SELECT 1 FROM users WHERE username = ?').bind(candidate).first();
+    if (!taken) return candidate;
+  }
+  return `pengguna_${hex(crypto.getRandomValues(new Uint8Array(4)))}`;
+}
+
+function googleIp(request) {
+  return request.headers.get('CF-Connecting-IP') || 'unknown';
+}
+
+async function googleStart(db, request, env) {
+  const config = googleConfig(env);
+  if (!config) fail(503, 'Masuk dengan Google belum dikonfigurasi. Silakan daftar atau masuk dengan email dan kata sandi.');
+  await incrementLimit(db, 'google', 'ip', googleIp(request));
+  const state = hex(crypto.getRandomValues(new Uint8Array(16)));
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: googleAuthUrl(request, config.clientId, state),
+      'Set-Cookie': makeStateCookie(request, state, 600),
+      'Cache-Control': 'private, no-store',
+    },
+  });
+}
+
+async function googleCallback(db, request, env) {
+  const config = googleConfig(env);
+  if (!config) fail(503, 'Masuk dengan Google belum dikonfigurasi. Silakan daftar atau masuk dengan email dan kata sandi.');
+  await incrementLimit(db, 'google', 'ip', googleIp(request));
+  const url = new URL(request.url);
+  const code = url.searchParams.get('code') ?? '';
+  const state = url.searchParams.get('state') ?? '';
+  const expectedState = readStateCookie(request);
+  const clearState = makeStateCookie(request, '', 0);
+  const failPage = (message) => {
+    const page = oauthErrorPage(message);
+    page.headers.set('Set-Cookie', clearState);
+    return page;
+  };
+  if (!code || !state || !expectedState || state.length !== expectedState.length
+    || !timingSafeEqual(encoder.encode(state), encoder.encode(expectedState))) {
+    return failPage('Tautan masuk tidak valid atau sudah kedaluwarsa. Silakan coba lagi dari halaman masuk.');
+  }
+  const accessToken = await exchangeGoogleCode(request, config, code);
+  if (!accessToken) return failPage('Google menolak penukaran kode masuk. Silakan coba lagi.');
+  const profile = await fetchGoogleProfile(accessToken);
+  if (!profile) return failPage('Profil Google tidak dapat dibaca. Silakan coba lagi.');
+  const existing = await db.prepare(`SELECT ${userColumns}, password_hash FROM users WHERE google_sub = ?`)
+    .bind(profile.sub).first();
+  let user = existing;
+  let passwordHash = existing?.password_hash;
+  if (!user) {
+    const username = await findAvailableUsername(db, googleUsernameBase(profile.email));
+    const name = (profile.name ?? username).slice(0, 80);
+    if (name.length < 3) return failPage('Nama dari akun Google terlalu pendek.');
+    const { salt, passwordHash: freshHash, recoveryHash } = await newCredentials(crypto.randomUUID());
+    const id = crypto.randomUUID();
+    user = await db.prepare(`
+      INSERT INTO users (id, username, name, google_sub, email, password_salt, password_hash, recovery_code_hash, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(username) DO NOTHING RETURNING ${userColumns}
+    `).bind(id, username, name, profile.sub, profile.email, salt, freshHash, recoveryHash, new Date().toISOString()).first();
+    if (!user) return failPage('Username dari akun Google sudah digunakan. Silakan daftar dengan email dan kata sandi.');
+    passwordHash = freshHash;
+  }
+  const payload = await serializeUser(db, user);
+  const cookie = await issueSession(db, user.id, request, passwordHash);
+  if (!cookie) return failPage('Sesi tidak dapat dibuat. Silakan coba lagi.');
+  // Set-Cookie tidak boleh digabung dalam satu header: kirim dua header terpisah.
+  const headers = new Headers({ Location: '/profil', 'Cache-Control': 'private, no-store' });
+  headers.append('Set-Cookie', cookie);
+  headers.append('Set-Cookie', clearState);
+  return new Response(null, { status: 302, headers });
+}
+
 async function updateProfile(db, request, env) {
   const session = await requireSession(request, env);
   const data = await body(request);
@@ -245,7 +325,14 @@ async function updateProfile(db, request, env) {
 export const onRequest = endpoint(async ({ request, env, params }) => {
   const db = env.DB;
   const [route, ...rest] = Array.isArray(params.route) ? params.route : [params.route];
-  if (!route || rest.length) fail(404, 'Rute akun tidak ditemukan');
+  if (!route) fail(404, 'Rute akun tidak ditemukan');
+  if (route === 'google') {
+    if (request.method !== 'GET') fail(405, 'Metode tidak diizinkan');
+    if (rest.length === 0) return googleStart(db, request, env);
+    if (rest.length === 1 && rest[0] === 'callback') return googleCallback(db, request, env);
+    fail(404, 'Rute akun tidak ditemukan');
+  }
+  if (rest.length) fail(404, 'Rute akun tidak ditemukan');
   switch (route) {
     case 'session': {
       if (request.method !== 'GET') break;

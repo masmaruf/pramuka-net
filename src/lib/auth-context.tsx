@@ -22,7 +22,6 @@ interface RegisterData {
   name: string;
   username: string;
   password: string;
-  inviteCode: string;
   golongan: KategoriAnggota;
   gudep?: string;
 }

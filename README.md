@@ -23,7 +23,6 @@ npm run db:local
 ```bash
 npm run build
 npm start -- --port 8797
-npm run account:invite -- --local pembina_uji
 ```
 Buka URL lokal yang dicetak Wrangler. `npm start` menyajikan `out/` dengan tanggal kompatibilitas yang sama dengan Pages produksi; perintah ini tidak mengunggah data atau memicu deploy. Jalankan build lagi setelah mengubah kode.
 
@@ -31,7 +30,22 @@ Buka URL lokal yang dicetak Wrangler. `npm start` menyajikan `out/` dengan tangg
 
 Materi bawaan tetap berasal dari [`src/lib/data.ts`](src/lib/data.ts). [`functions/`](functions/) menangani API dengan binding D1 `DB`: akun, sesi, progres, simpanan, suka, komentar, kontribusi, notifikasi, dan peringkat. Database lokal, preview, dan produksi terpisah. Jangan mengimpor database dari repo Worker yang lama atau mengunggah data demo `localStorage`. Pengguna lama perlu akun baru; browser akan menghapus kunci kredensial demo yang lama.
 
-Pendaftaran memakai kode sekali pakai yang terikat ke username dan berlaku 24 jam. Jalankan `npm run account:invite -- --preview <username>` untuk preview, atau `npm run account:invite -- --production <username>` hanya untuk akun yang telah disetujui. Bagikan kode secara privat. Setelah daftar, pengguna harus menyimpan kode pemulihan; reset kata sandi membatalkan seluruh sesi lama. Tidak ada email pemulihan, akun admin bawaan, atau kata sandi di Git. Sesi memakai cookie `HttpOnly`, `Secure` pada HTTPS, dan kedaluwarsa setelah tujuh hari.
+Pendaftaran terbuka: siapa pun bisa daftar langsung dengan email dan kata sandi, tanpa kode undangan. Setelah daftar, pengguna harus menyimpan kode pemulihan; reset kata sandi membatalkan seluruh sesi lama. Tidak ada email pemulihan, akun admin bawaan, atau kata sandi di Git. Sesi memakai cookie `HttpOnly`, `Secure` pada HTTPS, dan kedaluwarsa setelah tujuh hari.
+
+## Masuk dengan Google
+
+Tombol "Lanjutkan dengan Google" ada di halaman `/login` dan `/register`. Alurnya memakai OAuth 2.0 (Authorization Code, scope `openid email profile`); endpointnya `GET /api/auth/google` (mulai) dan `GET /api/auth/google/callback`. Akun Google baru dibuat otomatis dengan username dari alamat email dan golongan kosong (dilengkapi di profil); akun yang sudah tertaut langsung masuk. Kredensial dibaca dari env `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET` — tanpa keduanya tombol tetap tampil tetapi endpoint menjawab 503 dan alur email + kata sandi tetap jalan.
+
+Buat kredensialnya di [Google Cloud Console](https://console.cloud.google.com/apis/credentials):
+
+1. Buat/pilih proyek, lalu **APIs & Services → Credentials → Create Credentials → OAuth client ID**.
+2. Application type: **Web application**. Isi **Authorized redirect URIs** dengan persis:
+   - `https://www.pramuka.net/api/auth/google/callback` (produksi)
+   - `http://127.0.0.1:8788/api/auth/google/callback` (dev lokal, bila diuji dari mesin ini)
+3. Salin Client ID dan Client Secret, lalu:
+   - Lokal: salin `.dev.vars.example` ke `.dev.vars` dan isi keduanya (file ini tidak di-commit).
+   - Produksi: setel sebagai secret/variabel Pages `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET` di dashboard Cloudflare (Pages → pramuka-net → Settings → Environment variables), lalu deploy ulang.
+4. Terapkan migrasi `0007_google_signin.sql` ke D1 lingkungan yang dimaksud sebelum deploy (`npm run db:local` untuk lokal; `npx --yes wrangler@4.103.0 d1 migrations apply DB --remote` untuk produksi).
 
 Pendaftaran dan profil menyediakan empat golongan peserta didik, serta Pembina, Pelatih, Anggota Dewasa, dan Umum. Pilihan kategori tidak mengubah hak akses. Filter materi dan misi khusus golongan tetap berdasarkan golongan peserta didik yang tercantum pada materi.
 
@@ -55,6 +69,6 @@ Untuk preview, jalankan `npm run db:preview`, `npm run build`, lalu `npx --yes w
 
 Untuk perubahan kanal Bacaan, pastikan migrasi `0006_bacaan.sql` sudah diterapkan sebelum deploy. Uji tab jenis, filter topik, pengalihan `/berita`, serta kiriman baru dari formulir hingga tampil setelah moderasi. Di katalog Materi, uji gabungan filter golongan dan kategori serta tombol Atur ulang. Sampul Bacaan memakai rasio 1200:630, kartu Materi 16:9, dan thumbnail daftar ringkas di beranda 4:3.
 
-Sebelum rilis produksi, tetapkan operator moderasi, prosedur permintaan penghapusan data, dan verifikasi persetujuan wali sebelum mengeluarkan undangan untuk pengguna anak. Publik dapat membaca materi tanpa akun.
+Sebelum rilis produksi, tetapkan operator moderasi, prosedur permintaan penghapusan data, dan verifikasi persetujuan wali untuk pengguna anak. Publik dapat membaca materi tanpa akun.
 
 Setelah ada persetujuan rilis, jalankan migrasi **produksi** dari commit yang sudah diuji (`npx --yes wrangler@4.103.0 d1 migrations apply DB --remote`), lalu deploy artefaknya dengan `npx --yes wrangler@4.103.0 pages deploy out --project-name pramuka-net --branch master --commit-hash <sha>`. Verifikasi API, cookie dan URL publik di `www.pramuka.net`. Jika rilis harus dibatalkan, kembalikan deployment Cloudflare sebelumnya; jangan hapus database atau memundurkan migrasi sambil pengguna masih dapat menulis.
