@@ -9,7 +9,7 @@ export default function SyaratPage() {
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
       <h1 className="mb-2 text-3xl font-bold">Syarat & Ketentuan</h1>
       <p className="mb-10 text-sm text-muted-foreground">
-        Terakhir diperbarui: Juni 2025
+        Terakhir diperbarui: Desember 2026
       </p>
 
       <div className="space-y-8 text-muted-foreground">
@@ -32,7 +32,7 @@ export default function SyaratPage() {
           <ul className="ml-6 list-disc space-y-2">
             <li>Anda bertanggung jawab atas keamanan akun Anda</li>
             <li>Gunakan nama tampilan yang aman untuk dipublikasikan. Jangan cantumkan data pribadi dalam komentar, nama pengguna, atau artikel.</li>
-            <li>Pendaftaran dilakukan dengan undangan setelah verifikasi kelayakan oleh pengelola. Untuk pengguna anak, pengelola harus memperoleh persetujuan orang tua atau wali sebelum mengeluarkan undangan.</li>
+            <li>Pendaftaran terbuka: siapa pun dapat membuat akun langsung tanpa kode undangan, dengan email dan kata sandi atau melalui akun Google. Pengguna anak sebaiknya mendaftar dengan pendampingan orang tua atau wali.</li>
             <li>Materi publik tetap dapat dibaca tanpa akun.</li>
           </ul>
         </section>

@@ -29,6 +29,7 @@ const footerGroups = [
     links: [
       { href: "/tentang", label: "Tentang Kami" },
       { href: "/kebijakan", label: "Kebijakan Moderasi" },
+      { href: "/faq", label: "Pertanyaan Umum" },
       { href: "/hubungi", label: "Hubungi Kami" },
     ],
   },

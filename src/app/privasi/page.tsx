@@ -9,7 +9,7 @@ export default function PrivasiPage() {
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
       <h1 className="mb-2 text-3xl font-bold">Kebijakan Privasi</h1>
       <p className="mb-10 text-sm text-muted-foreground">
-        Berlaku untuk akun yang disimpan di server Pramuka.net.
+        Berlaku untuk akun yang disimpan di server Pramuka.net. Terakhir diperbarui: Desember 2026.
       </p>
 
       <div className="space-y-8 text-muted-foreground">
