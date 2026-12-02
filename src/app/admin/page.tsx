@@ -406,7 +406,7 @@ function ReviewArticle({
                 <CheckCircle aria-hidden="true" /> {article.status === "ditolak" ? "Terima Ulang" : "Terima & Terbitkan"}
               </Button>
             )}
-            {article.status === "menunggu" && (
+            {article.status !== "ditolak" && (
               <Button variant="destructive" disabled={busy || stale} onClick={() => apply({ status: "ditolak" })}>
                 <XCircle aria-hidden="true" /> Tolak
               </Button>

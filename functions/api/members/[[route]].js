@@ -48,7 +48,9 @@ async function listMembers(db, request, staff) {
   const values = [];
   if (query) {
     // Pencarian nama/username/email; LIKE memakai parameter terikat.
-    conditions.push("(username LIKE ? COLLATE NOCASE OR name LIKE ? COLLATE NOCASE OR email LIKE ? COLLATE NOCASE)");
+    // ESCAPE wajib: tanpa itu backslash hasil escape di bawah diabaikan
+    // SQLite, sehingga pencarian berisi % atau _ berperilaku salah.
+    conditions.push("(username COLLATE NOCASE LIKE ? ESCAPE '\\' OR name COLLATE NOCASE LIKE ? ESCAPE '\\' OR email COLLATE NOCASE LIKE ? ESCAPE '\\')");
     const term = `%${query.replaceAll(/[%_\\]/g, "\\$&")}%`;
     values.push(term, term, term);
   }
