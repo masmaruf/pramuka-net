@@ -234,7 +234,9 @@ function googleIp(request) {
 
 async function googleStart(db, request, env) {
   const config = googleConfig(env);
-  if (!config) fail(503, 'Masuk dengan Google belum dikonfigurasi. Silakan daftar atau masuk dengan email dan kata sandi.');
+  // Tombol Google adalah tautan biasa (GET): jawab dengan halaman HTML yang
+  // jelas, bukan JSON mentah, saat Google belum dikonfigurasi.
+  if (!config) return oauthErrorPage('Masuk dengan Google belum dikonfigurasi. Silakan daftar atau masuk dengan email dan kata sandi.', 503);
   await incrementLimit(db, 'google', 'ip', googleIp(request));
   const state = hex(crypto.getRandomValues(new Uint8Array(16)));
   return new Response(null, {
@@ -249,7 +251,7 @@ async function googleStart(db, request, env) {
 
 async function googleCallback(db, request, env) {
   const config = googleConfig(env);
-  if (!config) fail(503, 'Masuk dengan Google belum dikonfigurasi. Silakan daftar atau masuk dengan email dan kata sandi.');
+  if (!config) return oauthErrorPage('Masuk dengan Google belum dikonfigurasi. Silakan daftar atau masuk dengan email dan kata sandi.', 503);
   await incrementLimit(db, 'google', 'ip', googleIp(request));
   const url = new URL(request.url);
   const code = url.searchParams.get('code') ?? '';

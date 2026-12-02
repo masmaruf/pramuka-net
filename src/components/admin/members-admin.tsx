@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { api, ApiError } from "@/lib/api-client";
+import { useAuth } from "@/lib/auth-context";
 
 const roles = ["member", "contributor", "moderator", "admin"] as const;
 type Role = (typeof roles)[number];
@@ -43,10 +44,18 @@ const roleLabels: Record<Role, string> = {
 const inputClass =
   "rounded-md border bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
+const pageSize = 20;
+
 export function MembersAdmin({ currentUserId }: { currentUserId: string }) {
+  const { user } = useAuth();
+  // Hanya admin yang boleh mengubah member (API juga menolak moderator: 403).
+  // Sembunyikan kontrolnya dari moderator supaya tidak bisa diklik sia-sia.
+  const isAdmin = user?.role === "admin";
   const [members, setMembers] = useState<Member[]>([]);
   const [total, setTotal] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [offset, setOffset] = useState(0);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [query, setQuery] = useState("");
@@ -59,24 +68,36 @@ export function MembersAdmin({ currentUserId }: { currentUserId: string }) {
   const [roleDraft, setRoleDraft] = useState<Role>("member");
   const mounted = useRef(false);
 
-  const load = useCallback(async () => {
-    setIsLoading(true);
+  // nextOffset 0 = muat ulang dari awal (dipakai saat filter berubah);
+  // nextOffset > 0 = tambah halaman berikutnya di bawah daftar yang ada.
+  const load = useCallback(async (nextOffset = 0) => {
+    if (nextOffset === 0) {
+      setIsLoading(true);
+    } else {
+      setLoadingMore(true);
+    }
     setError("");
     try {
       const params = new URLSearchParams();
       if (query.trim()) params.set("q", query.trim());
       if (roleFilter) params.set("role", roleFilter);
       if (statusFilter) params.set("status", statusFilter);
+      params.set("limit", String(pageSize));
+      params.set("offset", String(nextOffset));
       const result = await api<{ members: Member[]; total: number }>(
         `/api/members?${params.toString()}`,
       );
       if (!mounted.current) return;
-      setMembers(result.members);
+      setMembers((prev) => (nextOffset === 0 ? result.members : [...prev, ...result.members]));
+      setOffset(nextOffset + result.members.length);
       setTotal(result.total);
     } catch (error) {
       if (mounted.current) setError(error instanceof Error ? error.message : "Daftar member gagal dimuat.");
     } finally {
-      if (mounted.current) setIsLoading(false);
+      if (mounted.current) {
+        setIsLoading(false);
+        setLoadingMore(false);
+      }
     }
   }, [query, roleFilter, statusFilter]);
 
@@ -302,6 +323,10 @@ export function MembersAdmin({ currentUserId }: { currentUserId: string }) {
                               <p className="rounded-md bg-muted p-3 text-sm">
                                 Ini akunmu sendiri. Role dan status akun sendiri tidak dapat diubah dari sini.
                               </p>
+                            ) : !isAdmin ? (
+                              <p className="rounded-md bg-muted p-3 text-sm">
+                                Kamu masuk sebagai moderator: hanya admin yang dapat mengubah role atau status member.
+                              </p>
                             ) : (
                               <div className="flex flex-wrap items-end gap-3">
                                 <div>
@@ -368,6 +393,20 @@ export function MembersAdmin({ currentUserId }: { currentUserId: string }) {
               </Card>
             ))}
           </section>
+          {members.length > 0 && members.length < total && (
+            <div className="mt-6 text-center">
+              <Button
+                type="button"
+                variant="outline"
+                disabled={loadingMore}
+                onClick={() => void load(offset)}
+              >
+                {loadingMore
+                  ? "Memuat…"
+                  : `Tampilkan lebih banyak (${members.length} dari ${total})`}
+              </Button>
+            </div>
+          )}
         </>
       )}
     </div>
