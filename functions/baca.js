@@ -3,7 +3,8 @@
 // /baca?artikel=... jatuh ke satu aturan), jadi redirect dilakukan di sini
 // lewat D1. Tanpa ?artikel= atau bila slug tak dikenal, teruskan ke halaman
 // statis /baca seperti biasa. Kegagalan apa pun tidak boleh merusak /baca.
-export async function onRequest({ request, env, context }) {
+export async function onRequest(context) {
+  const { request, env } = context;
   try {
     const url = new URL(request.url);
     const slug = url.searchParams.get("artikel");
