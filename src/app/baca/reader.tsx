@@ -3,8 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, Copy, Star } from "lucide-react";
+import { ArrowLeft, Star } from "lucide-react";
 import { ArticleInteractions } from "@/components/article/article-interactions";
+import { ArticleShare } from "@/components/article/article-share";
+import { RelatedArticles } from "@/components/article/related-articles";
 import { ArticleThumbnail } from "@/components/article/article-thumbnail";
 import { MarkCompleteButton } from "@/components/article/mark-complete-button";
 import { ReadingProgress } from "@/components/article/reading-progress";
@@ -75,18 +77,8 @@ function MissingArticle({ notFound, onRetry }: { notFound: boolean; onRetry?: ()
 }
 
 function ReadArticle({ article }: { article: Contribution }) {
-  const [copyMessage, setCopyMessage] = useState("");
   const kind = isBacaanKind(article.kind) ? article.kind : undefined;
   const readTime = Math.max(1, Math.round(article.wordCount / 180));
-
-  async function copyLink() {
-    try {
-      await navigator.clipboard.writeText(new URL(articleHref(article), window.location.origin).href);
-      setCopyMessage("Tautan artikel disalin.");
-    } catch {
-      setCopyMessage("Tautan tidak dapat disalin otomatis. Salin alamat dari bilah browser.");
-    }
-  }
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
@@ -124,13 +116,16 @@ function ReadArticle({ article }: { article: Contribution }) {
             {article.tags.map((tag) => <li key={tag.id}><Badge variant="secondary">{tag.name}</Badge></li>)}
           </ul>
         )}
-        <div className="mt-8 flex flex-wrap items-center gap-3 border-t pt-6">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t pt-6">
           <MarkCompleteButton slug={article.slug} />
-          <Button variant="outline" onClick={copyLink}><Copy aria-hidden="true" /> Salin Tautan</Button>
-          <p role="status" className={copyMessage ? "basis-full text-sm text-muted-foreground" : "sr-only"}>{copyMessage}</p>
+          <ArticleShare
+            url={new URL(articleHref(article), window.location.origin).href}
+            title={article.title}
+          />
         </div>
       </article>
       <ArticleInteractions slug={article.slug} />
+      <RelatedArticles article={article} channelLabel={kind ? "Bacaan" : "Materi"} />
     </div>
   );
 }

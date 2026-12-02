@@ -4,14 +4,12 @@ import type { Metadata } from "next";
 import { Calendar, Clock, Eye } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { ARTICLE_KIND_LABELS, bacaanHref, isBacaanKind } from "@/lib/article-kind";
 import { articleHref } from "@/lib/article-url";
-import { articles } from "@/lib/data";
 import { estimateReadTime } from "@/lib/reading";
 import type { Article } from "@/lib/types";
 import { getInitials } from "@/lib/utils";
-import { ArticleCard } from "./article-card";
+import { RelatedArticles } from "./related-articles";
 import { ArticleInteractions } from "./article-interactions";
 import { ArticleShare } from "./article-share";
 import { MarkCompleteButton } from "./mark-complete-button";
@@ -62,23 +60,6 @@ export function staticArticleMetadata(article: Article): Metadata {
   };
 }
 
-function getRelatedArticles(current: Article) {
-  const currentTags = new Set(current.tags.map((tag) => tag.name.toLowerCase()));
-  const bacaan = isBacaanKind(current.kind);
-  return articles
-    .filter((article) => article.id !== current.id && isBacaanKind(article.kind) === bacaan)
-    .map((article) => {
-      let score = article.category.id === current.category.id ? 2 : 0;
-      for (const tag of article.tags) {
-        if (currentTags.has(tag.name.toLowerCase())) score += 3;
-      }
-      return { article, score };
-    })
-    .filter(({ score }) => score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 3);
-}
-
 /** Only use with repository-authored articles. Contributor content is rendered separately. */
 export function StaticArticle({ article }: { article: Article }) {
   const kind = isBacaanKind(article.kind) ? article.kind : undefined;
@@ -87,7 +68,6 @@ export function StaticArticle({ article }: { article: Article }) {
     ? bacaanHref(kind, article.category.slug)
     : `/artikel?${new URLSearchParams({ kategori: article.category.slug })}`;
   const readTime = estimateReadTime(article.content);
-  const related = getRelatedArticles(article);
   // Match the authored section convention without reparsing or rewriting the body.
   const sections = Array.from(article.content.matchAll(/<h2 id="([a-z0-9-]+)">([^<]+)<\/h2>/g));
   const hasToc = sections.length >= 2;
@@ -230,17 +210,7 @@ export function StaticArticle({ article }: { article: Article }) {
         </div>
       </article>
 
-      {related.length > 0 && (
-        <>
-          <Separator className="my-10" />
-          <section aria-labelledby="related-articles-title">
-            <h2 id="related-articles-title" className="mb-6 text-2xl font-bold">{channel.label} Terkait</h2>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {related.map(({ article: relatedArticle }) => <ArticleCard key={relatedArticle.id} article={relatedArticle} />)}
-            </div>
-          </section>
-        </>
-      )}
+      <RelatedArticles article={article} channelLabel={channel.label} />
     </div>
   );
 }
