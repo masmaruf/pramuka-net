@@ -4,16 +4,22 @@ import { getSession, requireSession } from "../../_shared/session.js";
 import { leaderboard } from "../../_shared/stats.js";
 
 const staticSlugs = new Set(articles.map(({ slug }) => slug));
+// Slug kanonis di URL (/bacaan/<permalinkSlug>) dipetakan ke slug internal,
+// supaya API aktivitas menerima identitas publik yang sama dengan sitemap.
+const permalinkSlugs = new Map(
+  articles.filter((article) => article.permalinkSlug).map(({ permalinkSlug, slug }) => [permalinkSlug, slug]),
+);
 const tables = { bookmark: "bookmarks", progress: "reading_progress", like: "likes" };
 const pageSize = 25;
 const dateNow = "strftime('%Y-%m-%dT%H:%M:%fZ','now')";
 
 async function knownSlug(db, slug) {
   if (typeof slug !== "string" || slug.length > 120 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) fail(404, "Artikel tidak ditemukan.");
-  if (!staticSlugs.has(slug) && !await db.prepare("SELECT 1 FROM contributions WHERE slug = ? AND status = 'diterima'").bind(slug).first()) {
+  const canonical = permalinkSlugs.get(slug) ?? slug;
+  if (!staticSlugs.has(canonical) && !await db.prepare("SELECT 1 FROM contributions WHERE slug = ? AND status = 'diterima'").bind(canonical).first()) {
     fail(404, "Artikel tidak ditemukan.");
   }
-  return slug;
+  return canonical;
 }
 
 async function notificationList(db, userId) {
