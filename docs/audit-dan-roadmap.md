@@ -61,7 +61,7 @@
 - [x] Satu status D1 mengendalikan URL Bacaan, sampul publik, katalog, sitemap, dan RSS. Naskah dapat dibaca tanpa JavaScript; permalink dan kunci progres tetap saat edit.
 - [x] Halaman informasi memiliki canonical masing-masing; halaman akun dan kiriman memakai `noindex`. Halaman Event memiliki gambar cadangan untuk kartu berbagi.
 - [x] Halaman Hubungi menyediakan jalur bantuan akun, laporan/koreksi, penghapusan data, dan keberatan moderasi; menu navigasi utama tidak lagi menampilkan Program, tanpa menghapus URL halaman Program.
-- [x] Empat artikel Saka membentuk seri navigasi bersama; halaman artikel hanya menautkan tulisan yang masih berstatus terbit di D1.
+- [x] Halaman Bacaan menampilkan navigasi seri Saka yang hanya menautkan artikel berstatus terbit di D1.
 - [ ] Verifikasi alur mailbox setelah pengguna menekan mailto; formulir Hubungi belum mengirim pesan langsung. Tetapkan penanggung jawab dan cadangan, lalu uji penanganan laporan atau permintaan penghapusan yang sebenarnya. Akun lama tidak diubah; tinjau perlindungannya sebelum memperluas akses bagi pengguna anak.
 - [ ] Verifikasi Search Console, kartu nyata di WhatsApp/Facebook, metrik performa lapangan, dan ambang operasional sebelum promosi akun berskala besar.
 - [ ] Uji batas CPU login pada deployment dengan melihat metrik Workers serta jenis paket aktif. Workers Free membatasi CPU 10 ms per permintaan, sedangkan paket Paid memiliki batas berbeda; jangan menurunkan faktor hash kata sandi untuk melewati limit. [Dokumentasi limit CPU](https://developers.cloudflare.com/workers/platform/limits/#cpu-time).

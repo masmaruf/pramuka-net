@@ -86,7 +86,7 @@ test("Program stays available by URL but is removed from the primary menu", asyn
   }
 });
 
-test("Saka series links only to currently published articles and marks the current step", async () => {
+test("Saka series links only to currently published articles", async () => {
   const slugs = [
     "revitalisasi-saka-tujuan-pembinaan-anggota-saka",
     "revitalisasi-saka-kompetensi-lulusan-pendidikan-saka",
@@ -112,6 +112,10 @@ test("Saka series links only to currently published articles and marks the curre
   assert.ok(markup.includes("Bagian 2 dari 3"));
   assert.ok(!markup.includes("pengelolaan-pangkalan-saka"));
   assert.equal(await publishedSeriesMarkup(db, "artikel-lain"), "");
+  const listing = await publishedSeriesMarkup(db);
+  assert.equal((listing.match(/href="\/bacaan\//g) ?? []).length, 3);
+  assert.equal((listing.match(/aria-current="step"/g) ?? []).length, 0);
+  assert.ok(listing.includes("Panduan Satuan Karya (Saka)"));
 });
 
 test("D1 article links retain canonical, legacy Bacaan and Materi URL contracts", () => {
