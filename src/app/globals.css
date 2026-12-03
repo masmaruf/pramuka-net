@@ -158,6 +158,27 @@
   font-size: 1.0625rem;
 }
 
+.article-toc summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.article-toc summary:focus-visible {
+  border-radius: 0.25rem;
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.article-toc nav {
+  margin-block-start: 0.75rem;
+}
+
+.article-toc a:focus-visible {
+  border-radius: 0.25rem;
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
 @media (min-width: 64rem) {
   .article-layout-with-toc {
     grid-template-columns: minmax(0, 14rem) minmax(0, 68ch);
@@ -176,6 +197,29 @@
 .article-body {
   line-height: 1.8;
   overflow-wrap: anywhere;
+}
+
+.article-body :where(img, video, iframe) {
+  max-width: 100%;
+}
+
+.article-body pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 40rem) {
+  .article-layout {
+    font-size: 1rem;
+  }
+
+  .article-body {
+    line-height: 1.75;
+  }
+
+  .article-body :where(p, ul, ol, blockquote, figure, details, .article-note, .article-table) {
+    margin-block: 1.1em;
+  }
 }
 
 .article-body > :first-child {

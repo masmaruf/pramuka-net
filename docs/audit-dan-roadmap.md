@@ -64,6 +64,7 @@
 - [x] Halaman Bacaan menampilkan navigasi seri Saka yang hanya menautkan artikel berstatus terbit di D1.
 - [x] Bacaan memuat 9 artikel per halaman melalui cursor; pencarian/filter tetap berjalan pada hasil yang dimuat dan memberi tahu pembaca saat masih ada halaman berikutnya.
 - [x] Metadata Bacaan diperjelas dengan `CollectionPage`, canonical, deskripsi dan gambar sosial; kartu Bacaan hanya menampilkan kategori, penulis, tanggal, dan progres baca bila tersedia.
+- [x] Detail artikel Materi/Bacaan memakai metadata sosial dan schema `Article`/`NewsArticle` serta `BreadcrumbList`; daftar isi dapat dibuka/tutup dengan keyboard, dan tampilan ponsel lulus cek overflow di staging/lokal.
 - [ ] Verifikasi Search Console melalui DNS Cloudflare, lalu kirim `https://www.pramuka.net/sitemap.xml`. Alternatif tag HTML memakai `GOOGLE_SITE_VERIFICATION` pada waktu build.
 - [ ] Aktifkan GA4 atau Meta Pixel hanya setelah Measurement ID/Pixel ID diberikan, kebijakan privasi diperbarui, dan persetujuan analitik/pemasaran diuji. Saat ini tidak ada skrip tracking tersebut.
 - [ ] Verifikasi alur mailbox setelah pengguna menekan mailto; formulir Hubungi belum mengirim pesan langsung. Tetapkan penanggung jawab dan cadangan, lalu uji penanganan laporan atau permintaan penghapusan yang sebenarnya. Akun lama tidak diubah; tinjau perlindungannya sebelum memperluas akses bagi pengguna anak.
