@@ -1,4 +1,3 @@
-import { articleHref } from "../../src/lib/article-url";
 
 export const siteOrigin = "https://www.pramuka.net";
 export const published = "c.status = 'diterima' AND c.deleted_at IS NULL";
@@ -9,7 +8,10 @@ export function validPublicSlug(value) {
 }
 
 export function publishedHref(row) {
-  return articleHref({ slug: row.slug, permalinkSlug: row.permalink_slug, kind: row.kind });
+  if (row.permalink_slug) return `/bacaan/${encodeURIComponent(row.permalink_slug)}`;
+  if (row.kind && row.kind !== "materi") return `/bacaan/${encodeURIComponent(row.slug)}`;
+  if (row.slug.startsWith("kontribusi-")) return `/baca?artikel=${encodeURIComponent(row.slug)}`;
+  return `/artikel/${encodeURIComponent(row.slug)}`;
 }
 
 export function coverHref(row) {

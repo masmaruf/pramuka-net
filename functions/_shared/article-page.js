@@ -1,4 +1,5 @@
 import { escapeHtml, publicContentHtml } from "./public-content.js";
+import { publishedSeriesMarkup } from "./content-series.js";
 import { coverHref, privateHeaders, published, publishedHref, siteOrigin, validPublicSlug } from "./published.js";
 
 const htmlHeaders = { ...privateHeaders, "Content-Type": "text/html; charset=utf-8" };
@@ -40,7 +41,7 @@ function metadata(row, path, cover) {
   return tags.replace(/<(meta|link)\b/g, '<$1 data-article-meta=""');
 }
 
-function articleHtml(row, cover) {
+function articleHtml(row, cover, seriesMarkup) {
   const title = escapeHtml(row.title);
   const content = publicContentHtml(row.content, row.username === "redaksi");
   const headings = Array.from(content.matchAll(/<h2 id="([a-z0-9-]+)">([^<]+)<\/h2>/g));
@@ -51,6 +52,7 @@ function articleHtml(row, cover) {
 <header class="my-6 space-y-4"><h1 class="break-words text-3xl font-bold sm:text-5xl">${title}</h1>
 <p class="text-lg text-muted-foreground">${escapeHtml(row.excerpt)}</p>
 <p class="text-sm text-muted-foreground">${escapeHtml(row.author_name)} · <time datetime="${escapeHtml(row.published_at)}">${escapeHtml(new Date(row.published_at).toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "long", year: "numeric" }))}</time></p></header>
+${seriesMarkup}
 ${cover ? `<img src="${escapeHtml(cover)}" alt="Ilustrasi ${title}" class="mb-8 max-h-96 w-full rounded-xl object-cover" width="1200" height="630" fetchpriority="high">` : ""}
 <div class="mx-auto max-w-[68ch]">${toc}<div class="article-body">${content}</div>
 <p class="mt-6 text-sm"><a href="/hubungi#lapor-konten" class="text-primary underline">Laporkan konten atau usulkan koreksi</a></p></div></article>`;
@@ -81,12 +83,14 @@ export async function serveArticle(context, key, channel) {
     // /baca is the same exported application shell for both permalink styles.
     const shell = await env.ASSETS.fetch(new URL("/baca", requestUrl));
     if (!shell.ok) return unavailable("Artikel belum bisa dimuat", 503, head);
-    const cover = coverHref(row);
+    const seriesMarkup = channel === "bacaan" && row.permalink_slug
+      ? await publishedSeriesMarkup(env.DB, row.permalink_slug)
+      : "";
     const result = new HTMLRewriter()
       .on("head > title", { element(element) { element.setInnerContent(`${row.title} | Pramuka.net`); } })
       .on('link[rel="canonical"], meta[name="description"], meta[name="robots"], meta[name^="twitter:"], meta[property^="og:"]', { element(element) { element.remove(); } })
       .on("head", { element(element) { element.append(metadata(row, target, cover), { html: true }); } })
-      .on("#article-preview", { element(element) { element.setInnerContent(articleHtml(row, cover), { html: true }); } })
+      .on("#article-preview", { element(element) { element.setInnerContent(articleHtml(row, cover, seriesMarkup), { html: true }); } })
       .transform(shell);
     return new Response(result.body, { headers: htmlHeaders });
   } catch (error) {

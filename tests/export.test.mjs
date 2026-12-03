@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
+import { publishedHref } from "../functions/_shared/published.js";
+import { publishedSeriesMarkup } from "../functions/_shared/content-series.js";
 
 const output = new URL("../out/", import.meta.url);
 const origin = "https://www.pramuka.net";
@@ -82,4 +84,39 @@ test("Program stays available by URL but is removed from the primary menu", asyn
   for (const pathname of ["/program/sku", "/program/skk", "/program/kursus-pembina", "/program/jambore-kemah"]) {
     await access(new URL(pathname.slice(1) + ".html", output));
   }
+});
+
+test("Saka series links only to currently published articles and marks the current step", async () => {
+  const slugs = [
+    "revitalisasi-saka-tujuan-pembinaan-anggota-saka",
+    "revitalisasi-saka-kompetensi-lulusan-pendidikan-saka",
+    "revitalisasi-saka-tata-cara-mendirikan-pangkalan-saka",
+    "revitalisasi-saka-pengelolaan-pangkalan-saka",
+  ];
+  const publishedSlugs = new Set(slugs.filter((slug) => !slug.includes("pengelolaan")));
+  const db = {
+    prepare(sql) {
+      assert.match(sql, /status = 'diterima'/);
+      assert.match(sql, /deleted_at IS NULL/);
+      return {
+        bind(...values) {
+          assert.deepEqual(values, slugs);
+          return { all: async () => ({ results: [...publishedSlugs].map((slug) => ({ permalink_slug: slug, title: `Judul ${slug}` })) }) };
+        },
+      };
+    },
+  };
+  const markup = await publishedSeriesMarkup(db, slugs[1]);
+  assert.equal((markup.match(/href="\/bacaan\//g) ?? []).length, 3);
+  assert.equal((markup.match(/aria-current="step"/g) ?? []).length, 1);
+  assert.ok(markup.includes("Bagian 2 dari 3"));
+  assert.ok(!markup.includes("pengelolaan-pangkalan-saka"));
+  assert.equal(await publishedSeriesMarkup(db, "artikel-lain"), "");
+});
+
+test("D1 article links retain canonical, legacy Bacaan and Materi URL contracts", () => {
+  assert.equal(publishedHref({ slug: "kontribusi-kegiatan", permalink_slug: "kegiatan-pramuka", kind: "artikel" }), "/bacaan/kegiatan-pramuka");
+  assert.equal(publishedHref({ slug: "kontribusi-kegiatan", permalink_slug: null, kind: "artikel" }), "/bacaan/kontribusi-kegiatan");
+  assert.equal(publishedHref({ slug: "kontribusi-materi", permalink_slug: null, kind: "materi" }), "/baca?artikel=kontribusi-materi");
+  assert.equal(publishedHref({ slug: "teknik-membuat-api-unggun", permalink_slug: null, kind: "materi" }), "/artikel/teknik-membuat-api-unggun");
 });
