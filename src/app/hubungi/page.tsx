@@ -1,24 +1,41 @@
 import type { Metadata } from "next";
-import { Mail, Users } from "lucide-react";
+import { Mail } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { ContactForm } from "./contact-form";
 
+const url = "/hubungi";
+const title = "Hubungi Kami";
+const description = "Hubungi redaksi Pramuka.net untuk bantuan akun, laporan atau koreksi konten, dan permintaan penghapusan data.";
+
 export const metadata: Metadata = {
-  title: "Hubungi Kami",
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: { url, title, description },
+  twitter: { card: "summary", title, description },
 };
 
-const contacts = [
+const contactEmail = "redaksi@pramuka.net";
+const topics = [
   {
-    icon: Mail,
-    title: "Email",
-    desc: "redaksi@pramuka.net",
-    sub: "Balasan dalam 1-2 hari kerja",
+    id: "bantuan-akun",
+    subject: "Bantuan Akun",
+    instructions: "Sertakan nama pengguna dan jelaskan kendala masuk atau pemulihan akun.",
   },
   {
-    icon: Users,
-    title: "Komunitas Online",
-    desc: "Pramuka.net adalah komunitas online",
-    sub: "Kanal utama kami adalah email di atas",
+    id: "lapor-konten",
+    subject: "Laporan atau Koreksi Konten",
+    instructions: "Sertakan tautan halaman, bagian yang dilaporkan, serta alasan atau sumber koreksi.",
+  },
+  {
+    id: "hapus-data",
+    subject: "Penghapusan Akun atau Data",
+    instructions: "Sertakan nama pengguna dan jelaskan apakah Anda ingin menghapus akun, data tertentu, atau konten yang perlu ditarik.",
+  },
+  {
+    id: "keberatan-moderasi",
+    subject: "Keberatan Moderasi",
+    instructions: "Sertakan nama pengguna, judul atau tautan artikel, keputusan yang dipersoalkan, dan alasan peninjauan ulang.",
   },
 ];
 
@@ -28,28 +45,32 @@ export default function HubungiPage() {
       <div className="mb-10">
         <h1 className="text-3xl font-bold">Hubungi Kami</h1>
         <p className="mt-2 text-lg text-muted-foreground">
-          Ada pertanyaan atau masukan? Kami senang mendengar darimu
+          Pilih topik untuk membuka draf email, atau tulis langsung ke{" "}
+          <a href={`mailto:${contactEmail}`} className="text-primary underline">{contactEmail}</a>.
+          Jangan sertakan kata sandi, kode pemulihan, atau dokumen identitas.
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-5">
-        {/* Contact Info */}
-        <div className="space-y-4 lg:col-span-2">
-          {contacts.map((c) => (
-            <Card key={c.title}>
+        <section aria-label="Topik bantuan" className="space-y-4 lg:col-span-2">
+          {topics.map(({ id, subject, instructions }) => (
+            <Card key={id} id={id} className="scroll-mt-24">
               <CardContent className="flex items-start gap-4 p-5">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                  <c.icon className="h-5 w-5 text-primary" />
+                  <Mail aria-hidden="true" className="h-5 w-5 text-primary" />
                 </div>
                 <div>
-                  <h3 className="font-semibold">{c.title}</h3>
-                  <p className="text-sm">{c.desc}</p>
-                  <p className="text-xs text-muted-foreground">{c.sub}</p>
+                  <h2 className="font-semibold">
+                    <a href={`mailto:${contactEmail}?subject=${encodeURIComponent(subject)}`} className="text-primary underline">
+                      {subject}
+                    </a>
+                  </h2>
+                  <p className="mt-1 text-sm text-muted-foreground">{instructions}</p>
                 </div>
               </CardContent>
             </Card>
           ))}
-        </div>
+        </section>
 
         {/* Contact Form */}
         <Card className="lg:col-span-3">

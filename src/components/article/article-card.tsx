@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { Eye, Calendar, Star, Clock, CheckCircle2 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -23,7 +22,7 @@ export function ArticleCard({ article, featured = false }: { article: Article & 
     ? estimateReadTime(article.content)
     : Math.max(1, Math.round(article.wordCount / 180));
   return (
-    <Link href={articleHref(article)} className="group block min-w-0 rounded-xl">
+    <a href={articleHref(article)} className="group block min-w-0 rounded-xl">
       <Card className={cn("h-full gap-0 py-0 transition-shadow group-hover:shadow-md", featured && "md:grid md:grid-cols-[2fr_3fr]")}>
         <ArticleThumbnail
           src={article.thumbnailUrl}
@@ -96,6 +95,6 @@ export function ArticleCard({ article, featured = false }: { article: Article & 
           </div>
         </CardContent>
       </Card>
-    </Link>
+    </a>
   );
 }

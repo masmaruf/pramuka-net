@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { PenLine, Rss } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { BacaanArchive, BacaanFeed } from "./feed";
+import { BacaanFeed } from "./feed";
 
 const description = "Baca liputan kegiatan, artikel untuk anggota dan pembina, cerita pendek, serta tips Pramuka dari komunitas Indonesia.";
 const url = "https://www.pramuka.net/bacaan";
@@ -54,7 +54,7 @@ export default function BacaanPage() {
           </Link>
         </div>
       </header>
-      <Suspense fallback={<BacaanArchive />}>
+      <Suspense fallback={<div id="bacaan-preview" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: "" }} />}>
         <BacaanFeed />
       </Suspense>
     </div>

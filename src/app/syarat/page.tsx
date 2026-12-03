@@ -1,7 +1,16 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+
+const url = "/syarat";
+const title = "Syarat & Ketentuan";
+const description = "Ketentuan penggunaan Pramuka.net, termasuk pendaftaran akun, tanggung jawab pengguna, hak cipta, dan moderasi.";
 
 export const metadata: Metadata = {
-  title: "Syarat & Ketentuan",
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: { url, title, description },
+  twitter: { card: "summary", title, description },
 };
 
 export default function SyaratPage() {
@@ -32,7 +41,8 @@ export default function SyaratPage() {
           <ul className="ml-6 list-disc space-y-2">
             <li>Anda bertanggung jawab atas keamanan akun Anda</li>
             <li>Gunakan nama tampilan yang aman untuk dipublikasikan. Jangan cantumkan data pribadi dalam komentar, nama pengguna, atau artikel.</li>
-            <li>Pendaftaran terbuka: siapa pun dapat membuat akun langsung tanpa kode undangan, dengan email dan kata sandi atau melalui akun Google. Pengguna anak sebaiknya mendaftar dengan pendampingan orang tua atau wali.</li>
+            <li>Untuk sementara, pendaftaran mandiri hanya bagi pengguna berusia 18 tahun ke atas sampai tersedia proses persetujuan orang tua atau wali. Pendaftar menyatakan telah memenuhi batas usia, tanpa memasukkan tanggal lahir atau kode undangan.</li>
+            <li>Aturan usia ini tidak mengubah akun yang sudah ada. Masuk menggunakan nama pengguna dan kata sandi. Masuk dengan Google belum tersedia.</li>
             <li>Materi publik tetap dapat dibaca tanpa akun.</li>
           </ul>
         </section>
@@ -72,10 +82,10 @@ export default function SyaratPage() {
             5. Moderasi
           </h2>
           <p>
-            Semua artikel melewati proses moderasi sebelum diterbitkan. Tim
-            moderator berhak menerima, menolak, atau meminta revisi atas
-            artikel yang dikirimkan. Keputusan moderasi bersifat final namun
-            kontributor berhak meminta klarifikasi.
+            Artikel kontribusi diperiksa sebelum diterbitkan. Moderator dapat
+            menerima atau menolak artikel. Kontributor dapat meminta penjelasan
+            atau peninjauan ulang melalui{" "}
+            <Link href="/hubungi#keberatan-moderasi" className="text-primary hover:underline">Keberatan Moderasi</Link>.
           </p>
         </section>
 

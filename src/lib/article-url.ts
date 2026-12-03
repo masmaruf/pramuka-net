@@ -15,8 +15,9 @@ export function isContributionArticle(article: Pick<Article, "id">): boolean {
   return isContributionId(article.id);
 }
 
-export function articleHref({ slug, permalinkSlug }: Pick<Article, "slug" | "permalinkSlug">): string {
+export function articleHref({ slug, permalinkSlug, kind }: Pick<Article, "slug" | "permalinkSlug" | "kind">): string {
   if (permalinkSlug) return `/bacaan/${encodeURIComponent(permalinkSlug)}`;
+  if (kind && kind !== "materi") return `/bacaan/${encodeURIComponent(slug)}`;
   if (isContributionSlug(slug)) return `/baca?artikel=${encodeURIComponent(slug)}`;
   return `/artikel/${encodeURIComponent(slug)}`;
 }

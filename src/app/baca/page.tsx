@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { ContributionReader, ReadingStatus } from "./reader";
+import { ContributionReader } from "./reader";
 
-export const metadata: Metadata = { title: "Artikel Komunitas" };
+export const metadata: Metadata = { title: "Artikel Komunitas", robots: { index: false, follow: true } };
 
 export default function BacaPage() {
   return (
-    <Suspense fallback={<ReadingStatus />}>
+    <>
+      <div id="article-preview" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: "" }} />
       <ContributionReader />
-    </Suspense>
+    </>
   );
 }

@@ -17,13 +17,13 @@ async function sitemap() {
   return { pages, images };
 }
 
-test("sitemap URLs serve exported pages; Bacaan canonicals match links and images exist", async () => {
+test("static sitemap URLs and images serve exported files; Bacaan details are not exported", async () => {
   const { pages, images } = await sitemap();
-  const archive = await html("/bacaan");
-  const editorialPaths = new Set(pages.map((url) => url.pathname).filter((path) => path.startsWith("/bacaan/")));
-  const linkedPaths = [...archive.matchAll(/<a\b[^>]*href="(\/bacaan\/[^"?#]+)"/g)].map((match) => match[1]);
-  assert.ok(linkedPaths.length > 0, "Bacaan archive is missing crawlable editorial links");
-  for (const path of linkedPaths) assert.ok(editorialPaths.has(path), `noncanonical archive link: ${path}`);
+  await assert.rejects(html("/bacaan/peran-anggota-regu"), { code: "ENOENT" });
+  const { include } = JSON.parse(await readFile(new URL("_routes.json", output), "utf8"));
+  for (const route of ["/baca", "/bacaan", "/bacaan/*", "/sitemap.xml", "/rss.xml"]) {
+    assert.ok(include.includes(route), `missing Pages Function route: ${route}`);
+  }
   assert.ok(images.length > 0, "missing image sitemap entries");
   assert.equal(new Set(pages.map((url) => url.href)).size, pages.length, "duplicate sitemap page");
 
@@ -31,7 +31,7 @@ test("sitemap URLs serve exported pages; Bacaan canonicals match links and image
     assert.equal(url.origin, origin);
     assert.equal(url.search + url.hash, "", url.href);
     const page = await html(url.pathname);
-    if (url.pathname === "/bacaan" || url.pathname.startsWith("/bacaan/")) {
+    if (url.pathname === "/bacaan") {
       assert.ok(page.includes(`rel="canonical" href="${url.href}"`), url.href);
     }
   }));
@@ -42,7 +42,7 @@ test("sitemap URLs serve exported pages; Bacaan canonicals match links and image
   }));
 });
 
-test("legacy Bacaan redirects are permanent, do not conflict, and lead to exported pages", async () => {
+test("legacy Bacaan redirects are permanent and do not shadow static canonical URLs", async () => {
   const { pages } = await sitemap();
   const indexed = new Set(pages.map((url) => url.pathname));
   const rules = await readFile(new URL("_redirects", output), "utf8");
@@ -57,10 +57,19 @@ test("legacy Bacaan redirects are permanent, do not conflict, and lead to export
     assert.equal(status, "301", source);
     assert.equal(target.origin, origin);
     assert.ok(target.pathname === "/bacaan" || target.pathname.startsWith("/bacaan/"), source);
-    assert.ok(!indexed.has(source) && indexed.has(target.pathname), source);
-    await html(target.pathname);
+    assert.ok(!indexed.has(source), source);
+    if (target.pathname === "/bacaan") await html(target.pathname);
   }
   assert.equal(paths.get("/berita"), "/bacaan?jenis=berita");
   assert.equal(paths.get("/berita/"), "/bacaan?jenis=berita");
   assert.equal(paths.get("/artikel/membagi-peran-agar-semua-anggota-regu-ikut-belajar"), "/bacaan/peran-anggota-regu");
+});
+
+test("support pages have self-canonicals while account and workflow pages opt out of indexing", async () => {
+  for (const pathname of ["/artikel", "/faq", "/panduan", "/hubungi", "/tentang", "/kebijakan", "/privasi", "/syarat", "/event"]) {
+    assert.ok((await html(pathname)).includes(`rel="canonical" href="${origin}${pathname}"`), pathname);
+  }
+  for (const pathname of ["/login", "/register", "/profil", "/admin", "/kirim-artikel", "/event/kirim", "/event/detail"]) {
+    assert.match(await html(pathname), /<meta name="robots" content="noindex\b/);
+  }
 });

@@ -16,7 +16,7 @@ import {
   type BacaanKind,
 } from "@/lib/article-kind";
 import { usePublicArticles } from "@/lib/article-store";
-import { bacaanAwal, categories, mergeArticles } from "@/lib/data";
+import { categories } from "@/lib/data";
 import type { Article } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -32,10 +32,6 @@ function changeFilters(href: string) {
   }
 }
 
-export function BacaanArchive() {
-  return <BacaanResults articles={bacaanAwal} showFeatured />;
-}
-
 export function BacaanFeed() {
   const search = useSearchParams();
   const jenis = search.get("jenis");
@@ -44,9 +40,7 @@ export function BacaanFeed() {
   const query = normalizeBacaanQuery(search.get("q"));
   const searchInput = useRef<HTMLInputElement>(null);
   const { articles, isLoading, error, reload } = usePublicArticles("bacaan");
-  const sorted = useMemo(() => mergeArticles(bacaanAwal, articles).sort((a, b) =>
-    Date.parse(b.publishedAt ?? b.createdAt) - Date.parse(a.publishedAt ?? a.createdAt)
-  ), [articles]);
+  const sorted = articles;
   const matching = useMemo(() => {
     if (!kind && !topic && !query) return sorted;
     const tokens = query.toLowerCase().split(" ").filter(Boolean);
@@ -199,7 +193,7 @@ function BacaanResults({ articles, showFeatured, isLoading, hasError, searching,
         {latest.length > 0 ? <BacaanGrid key={filterKey} articles={latest} /> : !isLoading && (!hasError || searching) && (
           <p className="rounded-2xl border border-dashed bg-card px-4 py-10 text-center text-muted-foreground">
             {searching
-              ? (hasError ? "Tidak ada bacaan yang cocok di arsip redaksi." : "Tidak ada bacaan yang cocok dengan pencarian ini.")
+              ? (hasError ? "Bacaan tidak dapat diperiksa saat ini." : "Tidak ada bacaan yang cocok dengan pencarian ini.")
               : "Belum ada bacaan terbaru untuk pilihan ini."}
           </p>
         )}

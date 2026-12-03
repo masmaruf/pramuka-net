@@ -8,7 +8,7 @@ Untuk pengembangan berikutnya, lihat [audit kesiapan dan roadmap Pramuka.net](do
 
 - **Antarmuka:** Next.js static export, React, TypeScript, Tailwind CSS, shadcn/ui dan Base UI. Hasil build disimpan di `out/`.
 - **Server:** Cloudflare Pages Functions dan D1; Wrangler menjalankan migrasi, preview, dan deploy.
-- **Repo:** `master` menjadi sumber produksi. GitHub Actions menjalankan `npm ci` dan `npm run check` pada PR dan push ke `master`. `check` membangun situs dan memeriksa tautan kanonis Bacaan, sitemap gambar, serta pengalihan di artefak. CI tidak membutuhkan kredensial Cloudflare dan tidak menerbitkan situs. Dependabot mengusulkan pembaruan npm dan Actions bulanan melalui PR.
+- **Repo:** `master` menjadi sumber produksi. GitHub Actions menjalankan `npm ci` dan `npm run check` pada PR dan push ke `master`. `check` membangun situs dan memeriksa artefak, pengalihan, serta metadata SEO. CI tidak membutuhkan kredensial Cloudflare dan tidak menerbitkan situs. Dependabot mengusulkan pembaruan npm dan Actions bulanan melalui PR.
 - **Editor:** Ekstensi ESLint dan Tailwind CSS IntelliSense direkomendasikan di [`.vscode/extensions.json`](.vscode/extensions.json), tetapi tidak wajib.
 
 ## Menjalankan lokal
@@ -19,6 +19,14 @@ Gunakan Node.js 22 seperti pada `.nvmrc` dan CI.
 npm ci
 npm run db:local
 ```
+
+Jika D1 baru belum memiliki penulis untuk migrasi historis `0013`, siapkan dahulu akun arsip sintetis **hanya untuk lokal/preview**. Jalankan perintah berikut terhadap D1 lokal atau tambahkan `--remote --env preview` untuk preview:
+
+```bash
+npx --yes wrangler@4.103.0 d1 execute DB --local --command "INSERT INTO users (id, username, name, role, password_salt, password_hash, recovery_code_hash, created_at) SELECT '25bd39ec-4fde-4db9-9e0b-0232f797223c', 'arsip_preview', 'Penulis Arsip (Preview)', 'contributor', lower(hex(randomblob(32))), lower(hex(randomblob(32))), lower(hex(randomblob(32))), '2026-12-02T00:00:00.000Z' WHERE NOT EXISTS (SELECT 1 FROM users WHERE id = '25bd39ec-4fde-4db9-9e0b-0232f797223c')"
+```
+
+Jalankan ulang migrasi, lalu ubah `status` akun sintetis menjadi `nonaktif`. Untuk menyediakan sembilan artikel redaksi, jalankan `node scripts/import-bacaan-redaksi.mjs` dan jalankan SQL yang dihasilkan dengan `wrangler d1 execute DB --local --file scripts/import-bacaan-redaksi.sql` (atau `--remote --env preview` untuk preview). Jangan jalankan *seed* ini terhadap produksi yang sudah mempunyai artikelnya.
 
 `npm run dev` hanya menjalankan antarmuka Next.js. Untuk menguji login dan semua fitur akun pada runtime Cloudflare yang sama:
 
@@ -32,24 +40,9 @@ Buka URL lokal yang dicetak Wrangler. `npm start` menyajikan `out/` dengan tangg
 
 Materi bawaan tetap berasal dari [`src/lib/data.ts`](src/lib/data.ts). [`functions/`](functions/) menangani API dengan binding D1 `DB`: akun, sesi, progres, simpanan, suka, komentar, kontribusi, notifikasi, dan peringkat. Database lokal, preview, dan produksi terpisah. Jangan mengimpor database dari repo Worker yang lama atau mengunggah data demo `localStorage`. Pengguna lama perlu akun baru; browser akan menghapus kunci kredensial demo yang lama.
 
-Pendaftaran terbuka dengan username dan kata sandi, tanpa kode undangan atau kolom email. Setelah daftar, pengguna harus menyimpan kode pemulihan; reset kata sandi membatalkan seluruh sesi lama. Tidak ada email pemulihan, akun admin bawaan, atau kata sandi di Git. Sesi memakai cookie `HttpOnly`, `Secure` pada HTTPS, dan kedaluwarsa setelah tujuh hari.
+Pendaftaran baru memakai username dan kata sandi, tanpa undangan atau email. Pendaftar harus menyatakan usia minimal 18 tahun; tanggal lahir tidak dikumpulkan. Siaga dan Penggalang tidak tersedia pada pendaftaran baru. Akun yang sudah ada tidak diubah. Kategori profil tetap tidak mengubah hak akses. Setelah daftar, simpan kode pemulihan; reset kata sandi membatalkan seluruh sesi lama. Sesi memakai cookie `HttpOnly`, `Secure` pada HTTPS, dan kedaluwarsa setelah tujuh hari.
 
-## Masuk dengan Google
-
-Tombol "Lanjutkan dengan Google" ada di halaman `/login` dan `/register`. Alurnya memakai OAuth 2.0 (Authorization Code, scope `openid email profile`); endpointnya `GET /api/auth/google` (mulai) dan `GET /api/auth/google/callback`. Akun Google baru dibuat otomatis dengan username dari alamat email dan golongan kosong (dilengkapi di profil); akun yang sudah tertaut langsung masuk. Kredensial dibaca dari env `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET` — tanpa keduanya tombol tetap tampil tetapi endpoint menjawab 503 dan alur username + kata sandi tetap tersedia.
-
-Buat kredensialnya di [Google Cloud Console](https://console.cloud.google.com/apis/credentials):
-
-1. Buat/pilih proyek, lalu **APIs & Services → Credentials → Create Credentials → OAuth client ID**.
-2. Application type: **Web application**. Isi **Authorized redirect URIs** dengan persis:
-   - `https://www.pramuka.net/api/auth/google/callback` (produksi)
-   - `http://127.0.0.1:8788/api/auth/google/callback` (dev lokal, bila diuji dari mesin ini)
-3. Salin Client ID dan Client Secret, lalu:
-   - Lokal: salin `.dev.vars.example` ke `.dev.vars` dan isi keduanya (file ini tidak di-commit).
-   - Produksi: setel sebagai secret/variabel Pages `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET` di dashboard Cloudflare (Pages → pramuka-net → Settings → Environment variables), lalu deploy ulang.
-4. Terapkan migrasi `0007_google_signin.sql` ke D1 lingkungan yang dimaksud sebelum deploy (`npm run db:local` untuk lokal; `npx --yes wrangler@4.103.0 d1 migrations apply DB --remote` untuk produksi).
-
-Pendaftaran dan profil menyediakan empat golongan peserta didik, serta Pembina, Pelatih, Anggota Dewasa, dan Umum. Pilihan kategori tidak mengubah hak akses. Filter materi dan misi khusus golongan tetap berdasarkan golongan peserta didik yang tercantum pada materi.
+**Google OAuth ditunda.** Tidak ada tombol masuk dengan Google. Endpoint awal dan callback menjawab `503` sekalipun secret OAuth terpasang. Jangan siapkan secret sampai konfigurasi dan kebijakan penautan akun ditinjau.
 
 Setelah operator mendaftar, promosikan username yang sudah diverifikasi melalui akses DBA ke lingkungan **yang dimaksud**. Jangan menyalin akun dari preview ke produksi. Contoh untuk preview:
 
@@ -57,20 +50,16 @@ Setelah operator mendaftar, promosikan username yang sudah diverifikasi melalui 
 npx --yes wrangler@4.103.0 d1 execute DB --remote --env preview --command "UPDATE users SET role='moderator' WHERE username='pembina_uji'"
 ```
 
-Artikel kontributor dipublikasikan setelah persetujuan moderator. Tautannya `/baca?artikel=<slug>`; slug materi bawaan `/artikel/<slug>` tidak berubah. Isi kontribusi berupa teks biasa. Sampul mendukung JPG, PNG, dan WebP hingga 512 KB. Kiriman belum terbit dan notifikasi hanya dapat dibaca oleh pihak yang berwenang.
+Artikel kontributor berupa teks biasa dan baru dapat dibaca publik setelah persetujuan moderator. Untuk menerbitkan, moderator mengonfirmasi pemeriksaan sumber, izin media, dan data pribadi anak. Jika menolak atau menarik artikel, moderator wajib memberi alasan; alasan terkirim ke notifikasi penulis dan tidak masuk API publik. Penulis dapat menggunakan jalur [keberatan](https://www.pramuka.net/hubungi#keberatan-moderasi). Sampul mendukung JPG, PNG, dan WebP hingga 512 KB.
 
-Kanal publik `/bacaan` memisahkan Berita, Artikel, dan Bacaan Ringan dari katalog pembelajaran `/artikel`. Tulisan editorial memakai permalink `/bacaan/<permalinkSlug>`, misalnya `/bacaan/peran-anggota-regu`. Nilai `slug` lama tetap menjadi kunci aktivitas, simpanan, dan komentar. Cloudflare Pages mengalihkan URL editorial `/artikel/<slug>` dan kanal `/berita` melalui `public/_redirects`; cantumkan hanya URL kanonis di sitemap. Filter jenis dan topik bisa dibagikan seperti `/bacaan?jenis=berita&kategori=umum`. Kiriman nonmateri yang disetujui dapat tampil di kanal dan beranda menurut tanggal terbit.
+D1 menjadi sumber publikasi untuk `/bacaan`, `/bacaan/<slug>`, `/rss.xml`, dan entri dinamis `/sitemap.xml`. Pages Functions menyajikan naskah dan metadata di HTML awal. Slug internal tetap menjadi kunci aktivitas. URL lama menuju canonical saat naskah terbit; artikel yang ditarik memberi `404` dan keluar dari daftar, RSS, serta sitemap tanpa build ulang. Slug Materi statis `/artikel/<slug>` tidak berubah. Kiriman jenis Materi tanpa permalink tetap memakai `/baca?artikel=<slug>`.
 
-Pencarian Bacaan mencocokkan judul, ringkasan, topik, dan tag; parameter `q` bisa digabung dengan filter, misalnya `/bacaan?jenis=artikel&q=regu`. [RSS Bacaan](https://www.pramuka.net/rss.xml) memuat hingga 20 tulisan terbaru dari redaksi dan kiriman nonmateri yang sudah dipublikasikan. Feed tidak membutuhkan akun dan mengikuti status moderasi.
-
-Naskah bawaan ditulis dengan HTML semantik di repo, bukan dengan HTML kiriman pengguna. Gunakan `<h2 id="nama-bagian">Judul polos</h2>` agar bagian muncul di daftar isi. Gunakan `figure` dengan teks alternatif, ukuran intrinsik, dan keterangan untuk gambar tambahan. Sampul editorial berukuran 1200 × 630 piksel; regenerasi ilustrasi JPG dengan `node scripts/generate-bacaan-covers.mjs` setelah `npm ci`. Isi `thumbnailAlt` dan perbarui URL gambar di `public/sitemap.xml` saat mengganti sampul.
+Pencarian Bacaan mencocokkan judul, ringkasan, topik, dan tag; filter dapat dibagikan seperti `/bacaan?jenis=artikel&q=regu`. RSS memuat maksimal 20 tulisan nonmateri terbaru. Naskah HTML editorial milik `redaksi` disanitasi. Gunakan `<h2 id="nama-bagian">Judul polos</h2>` agar bagian masuk daftar isi dan `figure` dengan teks alternatif untuk ilustrasi tambahan. Sitemap menggunakan sampul D1 saat tersedia; `public/sitemap.xml` hanya memuat URL tetap.
 
 ## Persiapan rilis
 
-Untuk preview, jalankan `npm run db:preview`, `npm run build`, lalu `npx --yes wrangler@4.103.0 pages deploy out --project-name pramuka-net --branch feat/production-accounts`. Verifikasi binding preview, akun di browser kedua, penolakan lintas akun, pemulihan, moderasi, dan URL lama.
-
-Untuk perubahan kanal Bacaan, pastikan migrasi `0006_bacaan.sql` sudah diterapkan sebelum deploy. Uji tab jenis, filter topik, pengalihan `/berita`, serta kiriman baru dari formulir hingga tampil setelah moderasi. Di katalog Materi, uji gabungan filter golongan dan kategori serta tombol Atur ulang. Sampul Bacaan memakai rasio 1200:630, kartu Materi 16:9, dan thumbnail daftar ringkas di beranda 4:3.
-
-Sebelum rilis produksi, tetapkan operator moderasi, prosedur permintaan penghapusan data, dan verifikasi persetujuan wali untuk pengguna anak. Publik dapat membaca materi tanpa akun.
+1. Terapkan migrasi D1 preview: `npm run db:preview`. Jalankan `npm run check`, lalu `npx --yes wrangler@4.103.0 pages deploy out --project-name pramuka-net --branch p0-readiness`.
+2. Di preview, uji daftar 18+, masuk, pemulihan, dan keluar. Gunakan akun sintetis yang berbeda untuk penulis dan moderator. Uji draf, persetujuan, penarikan artikel bersampul, pemeliharaan slug saat edit, notifikasi penulis, dan bahwa URL serta sampul publik, RSS dan sitemap mengikuti keputusan.
+3. Periksa versi seluler, pengalihan `/berita` dan URL lama, metadata halaman informasi, serta status respons sebelum dan sesudah publikasi. Promosi pendaftaran berskala besar tetap menunggu penetapan operator moderasi dan penghapusan data.
 
 Setelah ada persetujuan rilis, jalankan migrasi **produksi** dari commit yang sudah diuji (`npx --yes wrangler@4.103.0 d1 migrations apply DB --remote`), lalu deploy artefaknya dengan `npx --yes wrangler@4.103.0 pages deploy out --project-name pramuka-net --branch master --commit-hash <sha>`. Verifikasi API, cookie dan URL publik di `www.pramuka.net`. Jika rilis harus dibatalkan, kembalikan deployment Cloudflare sebelumnya; jangan hapus database atau memundurkan migrasi sambil pengguna masih dapat menulis.

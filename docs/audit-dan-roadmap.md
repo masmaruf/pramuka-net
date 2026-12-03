@@ -53,6 +53,18 @@
 | P1 | Siapkan distribusi sosial dan pemantauan trafik | Pratinjau nyata tampil pada tautan prioritas, UTM memakai nama kanal/kampanye tanpa PII, dashboard/alert dan rollback diuji, serta respons awal dan gambar lebih ringan berdasarkan pengukuran. | Distribusi + operasi |
 | P2 | Isi jalur belajar dan agenda secara rutin | Redaksi menunjuk halaman utama per topik, menerbitkan atau menyegarkan konten yang tidak duplikatif, serta mendapatkan agenda/liputan dari sumber yang bisa ditinjau. Evaluasi kategori berdasarkan kueri dan kebutuhan pembaca, bukan jumlah tulisan saja. | Redaksi + pembina |
 
+### Checklist implementasi kesiapan
+
+- [x] Daftar dengan username dan kata sandi untuk usia 18+ berdasarkan konfirmasi pengguna, tanpa menyimpan tanggal lahir. Akun lama dan akses baca publik tetap tersedia.
+- [x] Tombol dan endpoint Google ditunda; panduan akun, privasi, dan syarat diselaraskan.
+- [x] Moderator wajib memeriksa sumber, izin media, serta data anak sebelum terbit. Penolakan dan penarikan artikel meminta alasan untuk notifikasi privat. Panduan dan formulir memakai minimum 50 kata.
+- [x] Satu status D1 mengendalikan URL Bacaan, sampul publik, katalog, sitemap, dan RSS. Naskah dapat dibaca tanpa JavaScript; permalink dan kunci progres tetap saat edit.
+- [x] Halaman informasi memiliki canonical masing-masing; halaman akun dan kiriman memakai `noindex`. Halaman Event memiliki gambar cadangan untuk kartu berbagi.
+- [x] Halaman Hubungi menyediakan jalur bantuan akun, laporan/koreksi, penghapusan data, dan keberatan moderasi.
+- [ ] Verifikasi pengiriman email, tetapkan penanggung jawab dan cadangan, serta uji penanganan laporan atau permintaan penghapusan yang sebenarnya. Tinjau pelindungan akun lama dan persetujuan wali sebelum membuka pendaftaran anak.
+- [ ] Verifikasi Search Console, kartu nyata di WhatsApp/Facebook, metrik performa lapangan, dan ambang operasional sebelum promosi akun berskala besar.
+- [ ] Selesaikan batas runtime autentikasi Cloudflare sebelum promosi pendaftaran. Uji Wrangler lokal dan permintaan daftar/pemulihan di preview berhasil, tetapi login preview juga sempat menerima `503 Worker exceeded resource limits`. Tinjau metrik dan kuota Workers; jangan turunkan faktor kerja hash kata sandi hanya untuk lolos batas.
+
 ## 4. Standar penerbitan dan distribusi
 
 | Jenis | Isi minimum sebelum terbit | Langkah berikutnya untuk pembaca |

@@ -7,7 +7,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/lib/auth-context";
-import { AuthDivider, GoogleSignInButton } from "@/components/account/google-sign-in-button";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -88,12 +87,6 @@ export default function LoginPage() {
                     : "Gunakan username dan kata sandi akunmu."}
                 </p>
               </div>
-              {!resetting && (
-                <>
-                  <GoogleSignInButton />
-                  <AuthDivider />
-                </>
-              )}
               <form key={resetting ? "reset" : "login"} method="post" onSubmit={handleSubmit}>
                 <fieldset className="space-y-4" disabled={loading}>
                   <div>
@@ -179,6 +172,10 @@ export default function LoginPage() {
                   <Link href="/register" className="font-medium text-primary hover:underline">Daftar sekarang</Link>
                 </p>
               )}
+              <p className="mt-4 text-center text-sm text-muted-foreground">
+                Artikel publik bisa dibaca tanpa akun. Butuh bantuan?{" "}
+                <Link href="/hubungi" className="underline hover:text-foreground">Hubungi kami</Link>.
+              </p>
             </>
           )}
         </CardContent>

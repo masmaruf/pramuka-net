@@ -6,7 +6,7 @@ import { useAuth } from "./auth-context";
 import type { Article, ArticleKind } from "./types";
 
 export type Contribution = Article & { wordCount: number };
-export type Submission = Contribution & { version: number };
+export type Submission = Contribution & { version: number; decisionReason?: string };
 
 export interface ArticleDraft {
   title: string;

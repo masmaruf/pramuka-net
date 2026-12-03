@@ -98,7 +98,7 @@ function EditSubmission({ editId, ownerId }: { editId: string; ownerId: string }
           notFound ? "Kiriman tidak tersedia untuk akunmu." : error}
       </p>
       <div className="flex flex-wrap gap-2">
-        {article && <Link href={articleHref(article)} className={buttonVariants()}>Baca Artikel</Link>}
+        {article && <a href={articleHref(article)} className={buttonVariants()}>Baca Artikel</a>}
         {error && (
           <Button onClick={() => { setError(""); setRevision((revision) => revision + 1); }}>Coba Lagi</Button>
         )}
