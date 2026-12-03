@@ -63,6 +63,9 @@
 - [x] Halaman Hubungi menyediakan jalur bantuan akun, laporan/koreksi, penghapusan data, dan keberatan moderasi; menu navigasi utama tidak lagi menampilkan Program, tanpa menghapus URL halaman Program.
 - [x] Halaman Bacaan menampilkan navigasi seri Saka yang hanya menautkan artikel berstatus terbit di D1.
 - [x] Bacaan memuat 9 artikel per halaman melalui cursor; pencarian/filter tetap berjalan pada hasil yang dimuat dan memberi tahu pembaca saat masih ada halaman berikutnya.
+- [x] Metadata Bacaan diperjelas dengan `CollectionPage`, canonical, deskripsi dan gambar sosial; kartu Bacaan hanya menampilkan kategori, penulis, tanggal, dan progres baca bila tersedia.
+- [ ] Verifikasi Search Console melalui DNS Cloudflare, lalu kirim `https://www.pramuka.net/sitemap.xml`. Alternatif tag HTML memakai `GOOGLE_SITE_VERIFICATION` pada waktu build.
+- [ ] Aktifkan GA4 atau Meta Pixel hanya setelah Measurement ID/Pixel ID diberikan, kebijakan privasi diperbarui, dan persetujuan analitik/pemasaran diuji. Saat ini tidak ada skrip tracking tersebut.
 - [ ] Verifikasi alur mailbox setelah pengguna menekan mailto; formulir Hubungi belum mengirim pesan langsung. Tetapkan penanggung jawab dan cadangan, lalu uji penanganan laporan atau permintaan penghapusan yang sebenarnya. Akun lama tidak diubah; tinjau perlindungannya sebelum memperluas akses bagi pengguna anak.
 - [ ] Verifikasi Search Console, kartu nyata di WhatsApp/Facebook, metrik performa lapangan, dan ambang operasional sebelum promosi akun berskala besar.
 - [ ] Uji batas CPU login pada deployment dengan melihat metrik Workers serta jenis paket aktif. Workers Free membatasi CPU 10 ms per permintaan, sedangkan paket Paid memiliki batas berbeda; jangan menurunkan faktor hash kata sandi untuk melewati limit. [Dokumentasi limit CPU](https://developers.cloudflare.com/workers/platform/limits/#cpu-time).
@@ -77,6 +80,12 @@
 | Informasi layanan | Pemilik halaman, langkah yang sesuai dengan produk, pilihan bantuan, dan riwayat pembaruan. | Selesaikan kebutuhan tanpa akun jika memungkinkan; arahkan ke dukungan bila buntu. |
 
 Mulai dari konten yang sudah ada, bukan membuat URL serupa: halaman SKU mengarah ke penjelasan SKU/TKU; halaman Bacaan menautkan empat tulisan Saka sebagai seri yang hanya menampilkan URL masih terbit; jadikan administrasi, program mingguan, dan Persami sebagai rangkaian Penggalang. Untuk setiap unggahan sosial, bagikan URL kanonis tulisan atau agenda yang relevan, bukan semua ke beranda. Contoh penamaan kampanye: `utm_source=whatsapp&utm_medium=social&utm_campaign=latihan-penggalang`. Jangan masukkan username, email, atau nomor telepon ke UTM atau analitik.
+
+### Penyiapan Search Console dan analitik
+
+- Gunakan properti Domain `pramuka.net` di Google Search Console dan verifikasi dengan TXT record pada DNS Cloudflare; ini mencakup host `www` dan lebih stabil daripada tag HTML. Setelah verifikasi, kirim sitemap `https://www.pramuka.net/sitemap.xml` dan periksa URL Bacaan serta satu halaman detail.
+- Jika memilih verifikasi HTML, tetapkan `GOOGLE_SITE_VERIFICATION` pada environment saat `npm run build`; layout hanya menambahkan tag ketika nilainya ada. Jangan commit token atau kredensial.
+- GA4 memerlukan Measurement ID berformat `G-…`; Meta Pixel memerlukan Pixel ID. Belum ada ID atau tracker aktif di repo. Sebelum mengaktifkan, putuskan persetujuan sebelum pelacakan opsional, perbarui kebijakan privasi, dan uji di staging bahwa skrip/event tidak berjalan sebelum persetujuan. Jangan kirim PII di parameter event.
 
 ## 5. Tolok ukur dan keputusan rilis
 

@@ -77,6 +77,18 @@ test("support pages have self-canonicals while account and workflow pages opt ou
   }
 });
 
+test("Bacaan exposes collection SEO metadata without enabling visitor trackers", async () => {
+  const page = await html("/bacaan");
+  assert.match(page, /<title>Bacaan Pramuka: Artikel, Berita &amp; Cerita \| Pramuka\.net<\/title>/);
+  assert.ok(page.includes(`rel="canonical" href="${origin}/bacaan"`));
+  assert.match(page, /name="description" content="Artikel, berita, dan bacaan ringan tentang Pramuka/);
+  const schema = page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(schema, "missing Bacaan collection schema");
+  assert.equal(JSON.parse(schema[1])["@type"], "CollectionPage");
+  assert.doesNotMatch(page, /google-site-verification" content=""/);
+  assert.doesNotMatch(page, /googletagmanager\.com\/gtag|connect\.facebook\.net\/en_US\/fbevents/);
+});
+
 test("Program stays available by URL but is removed from the primary menu", async () => {
   const home = await html("/");
   const navigation = [...home.matchAll(/<nav aria-label="Navigasi utama"[^>]*>([\s\S]*?)<\/nav>/g)].map((match) => match[1]);

@@ -78,6 +78,9 @@ export default function PrivasiPage() {
           <p>
             Cookie sesi menjaga akun tetap masuk sampai maksimal tujuh hari dan tidak dapat dibaca oleh skrip halaman. Pilihan tema tetap disimpan di perangkat.
           </p>
+          <p>
+            Saat ini Pramuka.net belum memasang Google Analytics atau Meta Pixel. Jika pengukuran pihak ketiga diaktifkan kelak, kebijakan ini dan pilihan persetujuan akan diperbarui sebelum skrip tersebut berjalan.
+          </p>
         </section>
 
         <section>

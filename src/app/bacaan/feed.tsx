@@ -243,12 +243,12 @@ function BacaanResults({ articles, showFeatured, isLoading, isLoadingMore, hasMo
     <>
       {featured && (
         <section aria-labelledby="bacaan-pilihan" className="mb-8">
-          <h2 id="bacaan-pilihan" className="mb-3 text-xl font-bold">Pilihan Redaksi</h2>
-          <ArticleCard article={featured} featured />
+          <h2 id="bacaan-pilihan" className="mb-3 text-2xl font-bold sm:text-3xl">Pilihan Redaksi</h2>
+          <ArticleCard article={featured} featured compactMeta />
         </section>
       )}
       <section aria-labelledby="bacaan-terbaru">
-        <h2 id="bacaan-terbaru" className="mb-3 text-xl font-bold">{searching ? "Hasil pencarian" : "Terbaru"}</h2>
+        <h2 id="bacaan-terbaru" className="mb-3 text-2xl font-bold sm:text-3xl">{searching ? "Hasil pencarian" : "Terbaru"}</h2>
         {searching !== undefined && (
           <p role="status" className={searching ? "mb-4 text-sm text-muted-foreground" : "sr-only"}>
             {searching ? `${articles.length} bacaan ditemukan${isLoading || hasError || hasMore ? " sejauh ini" : ""}.` : ""}
@@ -278,7 +278,7 @@ function BacaanResults({ articles, showFeatured, isLoading, isLoadingMore, hasMo
 function BacaanGrid({ articles }: { articles: Article[] }) {
   return (
     <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {articles.map((article) => <ArticleCard key={article.id} article={article} />)}
+      {articles.map((article) => <ArticleCard key={article.id} article={article} compactMeta />)}
     </div>
   );
 }

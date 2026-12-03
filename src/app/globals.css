@@ -200,6 +200,10 @@
   font-size: 1.25rem;
 }
 
+.article-body h4 {
+  font-size: 1.0625rem;
+}
+
 .article-body :target {
   text-decoration: underline;
   text-decoration-color: var(--primary);

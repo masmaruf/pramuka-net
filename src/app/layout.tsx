@@ -32,6 +32,9 @@ export const metadata: Metadata = {
     "Web pembelajaran dan materi Pramuka Indonesia: SKU, SKK, teknik kepramukaan, dan jalur belajar Siaga sampai Pandega. Belajar mandiri, gratis.",
   metadataBase: new URL(siteUrl),
   alternates: { canonical: siteUrl },
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
   keywords: [
     "pramuka",
     "kepanduan",
