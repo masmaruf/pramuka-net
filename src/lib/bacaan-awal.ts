@@ -545,6 +545,325 @@ Artikel ini adalah bagian pertama dari seri Revitalisasi Satuan Karya Pramuka. B
       isEditorPick: false,
     },
     {
+      author: { id: "redaksi", name: "Redaksi Pramuka.net", username: "redaksi" },
+      status: "diterima",
+      views: 0,
+      createdAt: "2026-12-03",
+      publishedAt: "2026-12-03",
+      id: "kontribusi-9cf4aa2a-f61f-440b-ba6c-e5d7fc0f0bf3",
+      slug: "kontribusi-revitalisasi-saka-kompetensi-lulusan-pendidikan-9cf4aa2a-f61f-440b-ba6c-e5d7fc0f0bf3",
+      permalinkSlug: "revitalisasi-saka-kompetensi-lulusan-pendidikan-saka",
+      title: "Revitalisasi Saka: Kompetensi Lulusan Pendidikan Saka",
+      kind: "artikel",
+      excerpt: "Tiga kompetensi lulusan pendidikan Saka menurut Jukran 03/2021: job creation, vokasional, dan kader pembangunan bangsa sebagai relawan profesional.",
+      thumbnailUrl: "/api/articles/kontribusi-revitalisasi-saka-kompetensi-lulusan-pendidikan-9cf4aa2a-f61f-440b-ba6c-e5d7fc0f0bf3/cover",
+      thumbnailAlt: "Sampul artikel Revitalisasi Saka: Kompetensi Lulusan Pendidikan Saka",
+      content: `Kwartir Nasional Gerakan Pramuka telah mengeluarkan Petunjuk Penyelenggaraan Gerakan Pramuka Nomor 03 Tahun 2021 tentang Peraturan Satuan Karya. Peraturan ini menggantikan Petunjuk Penyelenggaraan tentang Satuan Karya Pramuka (Saka) yang ditetapkan dengan Keputusan Kwarnas Gerakan Pramuka Nomor 170.A Tahun 2008, yang dianggap sudah tidak sesuai lagi dengan kebutuhan dan perkembangan Gerakan Pramuka.
+
+Mengacu pada Jukran Nomor 03 Tahun 2021, khususnya Bab X Pasal 61, capaian pembelajaran atau kompetensi yang diharapkan dikuasai atau dimiliki oleh anggota Saka terdiri dari kompetensi job creation, vokasional, dan kader pembangunan bangsa — baik yang mampu bekerja sebagai relawan profesional atau talents scouting (sumber rekrutmen) lembaga-lembaga negara. Proses pembinaan Saka harus berbasis kompetensi yang fungsional, sehingga lulusan pendidikan Saka diakui oleh masyarakat ataupun lembaga-lembaga calon penggunanya.
+
+Kata kuncinya adalah fungsional: kompetensi yang dilatih di Saka harus bisa dipakai, bukan sekadar dihafal. Anggota yang mengikuti pembinaan selama dua tahun diharapkan pulang dengan keterampilan nyata — entah itu menciptakan lapangan kerja, menjalankan sebuah profesi, atau memimpin program kerelawanan di masyarakatnya.
+
+Job Creation: Pendidikan Kewirausahaan
+
+Job creation atau pendidikan kewirausahaan adalah pembinaan untuk membekali anggota Saka agar setelah mengikuti pembinaan memiliki kompetensi sehingga mampu menciptakan lapangan kerja berbasis entrepreneurship, khususnya bidang socioentrepreneurship, technoentrepreneurship, dan ecoentrepreneurship.
+
+Setidaknya terdapat empat kompetensi utama yang harus dimiliki oleh seorang entrepreneur dan menjadi materi dalam latihan Saka, yaitu:
+
+• Kompetensi teknik, yaitu kemampuan merancang bangun berupa produk atau sistem operasi yang bisa dijual atau laku di pasar.
+
+• Kompetensi marketing, yaitu kemampuan menemukan pasar, mengidentifikasi pelanggan, mengembangkan strategi penjualan (luring maupun daring), serta menjaga dan mengembangkan kelangsungan usaha.
+
+• Kompetensi finansial, yaitu kemampuan mengelola keuangan usaha, mencari dan mendapatkan modal, mengembangkan modal, serta mengatur penggunaan uang secara tepat dan benar.
+
+• Kompetensi human relations, yaitu kemampuan mengembangkan hubungan personal secara bertanggung jawab — baik hubungan dengan pelanggan, pemasok, pemilik modal, maupun hubungan dengan masyarakat secara luas.
+
+Untuk mendukung kegiatan job creation, pangkalan Saka harus mampu menjalin kerja sama dengan tokoh masyarakat, dunia usaha, dan dunia industri, baik untuk membantu pelatihan menciptakan produk, memasarkan, maupun manajemen keuangan. Dapat pula setiap pangkalan menciptakan satu produk unggulan dan memiliki bapak asuh, baik dari kalangan masyarakat, dunia industri, maupun dunia usaha.
+
+Vokasional: Pendidikan untuk Bekerja
+
+Pendidikan vokasional dapat diartikan sebagai "pendidikan untuk bekerja". Melalui pembinaan ini diharapkan anggota Saka memiliki kompetensi dan kecakapan hidup untuk melaksanakan pekerjaan atau menjabat profesi tertentu. Pendidikan vokasional disebut juga dengan pendidikan keahlian.
+
+Melalui pendidikan keahlian, para anggota Saka diharapkan mampu mengembangkan aspek: pemahaman dan penerapan ilmu pengetahuan dan praktik keahlian profesional tertentu; menguasai kompetensi dan keterampilan fungsional di bidang tertentu; memiliki etika profesi dan sikap kerja yang positif dan produktif; memiliki sikap tanggung jawab terhadap orang lain; mampu mengembangkan keterlibatan dalam pengembangan profesi; dan sikap belajar sepanjang hayat.
+
+Pembinaan anggota Saka berbasis keahlian sangat beragam, mulai dari profesi di bidang kehutanan, lingkungan hidup, pertanian, kebaharian, kedirgantaraan, media kreatif, dan sebagainya.
+
+Kader Pembangunan Bangsa: Relawan Profesional
+
+Pendidikan menjadi kader pembangunan bangsa atau warga negara aktif adalah pembinaan anggota Saka agar memiliki kompetensi atau kecakapan hidup untuk melaksanakan kerja kerelawanan dalam bidang pengembangan dan pemberdayaan masyarakat. Melalui pendidikan ini, pembinaan anggota Saka juga membekali anggota agar menjadi "sumber rekrutmen" tenaga terlatih yang siap mengikuti seleksi menjadi abdi negara, baik ASN maupun TNI/POLRI.
+
+Dalam hal pendidikan kerelawanan, para anggota Saka dilatih pemahaman dan keterampilannya tentang tugas dan etika relawan, bekerja dengan tim, merencanakan dan melaksanakan program, membangun jaringan, pengorganisasian tim, dan melaksanakan evaluasi program kerelawanan. Ke depan, kerelawanan harus dilaksanakan dengan prinsip dan kerja profesional — tuntutan inilah yang kemudian melahirkan istilah dan profesi "relawan profesional".
+
+Artikel ini adalah bagian kedua dari seri Revitalisasi Satuan Karya Pramuka. Baca juga: Tujuan Pembinaan Anggota Satuan Karya, Tata Cara Mendirikan Pangkalan Saka, dan Pengelolaan Pangkalan Saka.`,
+      category: categories[1],
+      tags: [{ id: "saka", name: "saka" }, { id: "satuan-karya", name: "satuan karya" }, { id: "kompetensi", name: "kompetensi" }, { id: "pendidikan-kepramukaan", name: "pendidikan kepramukaan" }],
+      isEditorPick: false,
+    },
+    {
+      author: { id: "redaksi", name: "Redaksi Pramuka.net", username: "redaksi" },
+      status: "diterima",
+      views: 0,
+      createdAt: "2026-12-03",
+      publishedAt: "2026-12-03",
+      id: "kontribusi-701582f2-052f-4cee-bd9b-0ab6854f2bc4",
+      slug: "kontribusi-revitalisasi-saka-tata-cara-mendirikan-pangkalan-701582f2-052f-4cee-bd9b-0ab6854f2bc4",
+      permalinkSlug: "revitalisasi-saka-tata-cara-mendirikan-pangkalan-saka",
+      title: "Revitalisasi Saka: Tata Cara Mendirikan Pangkalan Saka",
+      kind: "artikel",
+      excerpt: "Tata cara mendirikan Pangkalan Saka menurut Jukran 03/2021: siapa pemrakarsa, lokasi administratif dan fisik, pengesahan, dan Sanggar Bakti.",
+      thumbnailUrl: "/api/articles/kontribusi-revitalisasi-saka-tata-cara-mendirikan-pangkalan-701582f2-052f-4cee-bd9b-0ab6854f2bc4/cover",
+      thumbnailAlt: "Sampul artikel Revitalisasi Saka: Tata Cara Mendirikan Pangkalan Saka",
+      content: `Kwartir Nasional Gerakan Pramuka telah mengeluarkan Petunjuk Penyelenggaraan Gerakan Pramuka Nomor 03 Tahun 2021 tentang Peraturan Satuan Karya. Peraturan ini menggantikan Petunjuk Penyelenggaraan tentang Satuan Karya Pramuka (Saka) yang ditetapkan dengan Keputusan Kwarnas Gerakan Pramuka Nomor 170.A Tahun 2008, yang dianggap sudah tidak sesuai lagi dengan kebutuhan dan perkembangan Gerakan Pramuka.
+
+Salah satu isi petunjuk penyelenggaraan tersebut adalah tata cara mendirikan Pangkalan Satuan Karya Pramuka. Pangkalan Saka merupakan ujung tombak pembinaan atau pelaksana layanan pembinaan Satuan Karya Pramuka kepada para anggota. Dengan kedudukan seperti ini, keberadaan pangkalan Saka sangat penting artinya dan menjadi tolok ukur terlaksana atau tidaknya pembinaan Saka.
+
+Siapa yang Berinisiatif Mendirikan
+
+Mengacu pada Pasal 33 Jukran Nomor 03 Tahun 2021, inisiatif pendirian Pangkalan Satuan Karya Pramuka dapat dilaksanakan oleh:
+
+• Pimpinan Saka Tingkat Nasional bersama Kwarnas, yang dimaksudkan sebagai laboratorium "Pangkalan Saka Percontohan Tingkat Nasional". Dalam mendirikan pangkalan percontohan, Pimpinan Saka Nasional bersama Kwarnas menjalin kerja sama dengan Kwarda, Kwarcab, dan Kwarran serta Pinsaka Daerah dan Pinsaka Cabang. Tugas dan wewenang masing-masing pihak dapat diatur dalam Petunjuk Teknis Pendirian Pangkalan Saka Percontohan Tingkat Nasional.
+
+• Pimpinan Saka Tingkat Daerah bersama Kwarda, yang dimaksudkan sebagai laboratorium "Pangkalan Saka Percontohan Tingkat Daerah". Dalam mendirikan pangkalan percontohan daerah, Pimpinan Saka Daerah bersama Kwarda menjalin kerja sama dengan Kwarcab dan Kwarran serta Pinsaka Cabang. Tugas dan wewenang masing-masing pihak dapat diatur dalam Petunjuk Teknis Pendirian Pangkalan Saka Percontohan Tingkat Daerah.
+
+• Pimpinan Saka Tingkat Cabang bersama Kwarcab, yang menjalin kerja sama dengan Kwarran atau langsung berkoordinasi dengan para Pembina Ambalan dan Racana serta para Penegak dan Pandega yang berinisiatif mendirikan Pangkalan Saka di wilayahnya sesuai ketentuan yang berlaku.
+
+Pangkalan Saka Percontohan
+
+Pangkalan Saka Percontohan adalah pangkalan Saka yang pembentukan, pembinaan, dan pengembangannya dibantu secara langsung oleh Pimpinan Saka Nasional maupun Pimpinan Saka Daerah. Bantuan dimaksud mulai dari supervisi, evaluasi, dan monitoring tata kelola serta implementasi kurikulum (penerapan SKK/TKK Saka) hingga bantuan dalam bentuk bantuan SDM terlatih, sarana prasarana latihan, sarana dan prasarana praktik, kerja sama kemitraan, maupun pendanaan.
+
+Pangkalan Saka Percontohan yang dianggap sudah mampu mandiri dan berkembang sesuai standar yang ditetapkan, selanjutnya diserahkan pembinaan dan pengembangannya kepada Pimpinan Saka Cabang, Kwarcab, maupun Kwarran. Dengan demikian, Pangkalan Saka Percontohan menjadi Pangkalan Saka reguler, dengan keterlibatan Pimpinan Saka Nasional dan Pimpinan Saka Daerah sesuai hierarki yang telah ditetapkan.
+
+Lokasi dan Kedudukan Pangkalan Saka
+
+Lokasi Pangkalan Saka dapat dibedakan menjadi dua. Pertama, lokasi secara administratif, pembinaan, dan pengembangan. Kedua, lokasi dalam arti fisik, yaitu tempat para anggota Saka berkumpul, berlatih, mengembangkan diri, dan juga semacam kantor untuk penyelenggaraan tata kelola organisasi dan administrasi Pangkalan Saka.
+
+Lokasi administratif. Pangkalan Saka berkedudukan di bawah koordinasi, pembinaan, dan pengawasan Kwarran atau Kwarcab. Kwartir Cabang yang memiliki wilayah luas — terdiri dari beberapa kecamatan dan tiap kecamatan terdapat potensi atau instansi pengampu Saka — maka Pangkalan Saka di samping didirikan di tingkat Kwartir Cabang dapat pula didirikan di tingkat Kwartir Ranting. Contohnya: Pangkalan Saka Bakti Husada didirikan di Puskesmas, Pangkalan Saka Bhayangkara didirikan di Polsek, dan Pangkalan Saka Wira Kartika didirikan di Koramil.
+
+Lokasi fisik. Pangkalan Saka dapat menggunakan sarana prasarana kantor, pusdiklat, laboratorium, kantor UPT, Balai Besar, dan berbagai sarana prasarana lain yang dimiliki lembaga atau kementerian atau pemerintah pusat pengampu Saka yang berada di wilayah kabupaten/kota atau kecamatan; sarana prasarana serupa yang dimiliki lembaga atau dinas provinsi yang terkait dengan pembinaan Saka; sarana prasarana yang dimiliki lembaga atau dinas kabupaten/kota yang terkait dengan pembinaan Saka; serta sarana prasarana BUMN/BUMD yang terkait dengan lembaga, kementerian, atau dinas pengampu Saka.
+
+Sebagaimana tercantum dalam Pasal 34 Jukran 03 Tahun 2021, pengesahan Pangkalan Saka merupakan wewenang Kwartir Cabang atau Kwarran atas usulan para pemrakarsa.
+
+Sanggar Bakti dan Organisasi Pangkalan
+
+Mengacu pada Pasal 21 Jukran 03 Tahun 2021, Pangkalan Saka dikelola dengan prinsip dari, oleh, dan untuk Pramuka Penegak/Pandega di bawah bimbingan orang dewasa. Penamaan Pangkalan Saka dapat berasal dari nama pahlawan bangsa, tokoh budaya, tokoh ilmu pengetahuan, nama tanaman langka, dan jenis teknologi yang disesuaikan dengan bidang pembinaan masing-masing Saka.
+
+Pangkalan Saka dapat membentuk sekretariat atau tempat kegiatan yang disebut Sanggar Bakti Saka. Dalam bagian penjelasan Jukran 03 Tahun 2021 disebutkan bahwa Pangkalan Saka disebut pula Sanggar Bakti Saka, sebagai wadah untuk menghimpun anggota Saka berlatih dan mengembangkan diri sesuai bidang Saka yang diminatinya.
+
+Organisasi Pangkalan Saka terdiri dari Majelis Pembimbing Saka, Pimpinan Pangkalan Saka, Dewan Saka, dan Dewan Kehormatan Saka. Uraian tugas masing-masing bagian dapat dilihat pada Pasal 21 ayat 5, 6, 7, 8, dan 9 Jukran 03 Tahun 2021, sedangkan organigram Pangkalan Saka tercantum dalam Lampiran II Jukran 03 Tahun 2021. Organigram tersebut bersifat acuan — masing-masing Pangkalan Saka dapat mengembangkannya sesuai situasi dan kondisi yang ada.
+
+Artikel ini adalah bagian ketiga dari seri Revitalisasi Satuan Karya Pramuka. Baca juga: Tujuan Pembinaan Anggota Satuan Karya, Kompetensi Lulusan Pendidikan Saka, dan Pengelolaan Pangkalan Saka.`,
+      category: categories[1],
+      tags: [{ id: "saka", name: "saka" }, { id: "satuan-karya", name: "satuan karya" }, { id: "pangkalan-saka", name: "pangkalan saka" }, { id: "organisasi-pramuka", name: "organisasi pramuka" }],
+      isEditorPick: false,
+    },
+    {
+      author: { id: "redaksi", name: "Redaksi Pramuka.net", username: "redaksi" },
+      status: "diterima",
+      views: 0,
+      createdAt: "2026-12-03",
+      publishedAt: "2026-12-03",
+      id: "kontribusi-00a31b86-0291-4339-9ba5-ed2f6919b3d5",
+      slug: "kontribusi-revitalisasi-saka-pengelolaan-pangkalan-saka-00a31b86-0291-4339-9ba5-ed2f6919b3d5",
+      permalinkSlug: "revitalisasi-saka-pengelolaan-pangkalan-saka",
+      title: "Revitalisasi Saka: Pengelolaan Pangkalan Saka",
+      kind: "artikel",
+      excerpt: "Cara mengelola Pangkalan atau Sanggar Bakti Saka: keanggotaan, Dewan Saka, peran Pamong dan Instruktur, serta kerja sama untuk peningkatan kapasitas.",
+      thumbnailUrl: "/api/articles/kontribusi-revitalisasi-saka-pengelolaan-pangkalan-saka-00a31b86-0291-4339-9ba5-ed2f6919b3d5/cover",
+      thumbnailAlt: "Sampul artikel Revitalisasi Saka: Pengelolaan Pangkalan Saka",
+      content: `Kwartir Nasional Gerakan Pramuka telah mengeluarkan Petunjuk Penyelenggaraan Gerakan Pramuka Nomor 03 Tahun 2021 tentang Peraturan Satuan Karya. Peraturan ini menggantikan Petunjuk Penyelenggaraan tentang Satuan Karya Pramuka (Saka) yang ditetapkan dengan Keputusan Kwarnas Gerakan Pramuka Nomor 170.A Tahun 2008. Salah satu pertimbangan penggantian ini adalah Jukran Nomor 170.A dianggap sudah tidak sesuai lagi dengan kebutuhan dan perkembangan Gerakan Pramuka.
+
+Salah satu muatan dalam Petunjuk Penyelenggaraan Nomor 03 Tahun 2021 adalah pengelolaan Pangkalan atau Sanggar Bakti Saka sebagai lokasi atau ujung tombak kegiatan dan pembinaan anggota Saka. Prinsip pengelolaannya adalah "dari, oleh, dan untuk" Pramuka Penegak dan Pandega anggota Saka yang bersangkutan, di bawah pembinaan dan bimbingan Pamong dan Instruktur Saka.
+
+Para pengurus dan anggota Dewan Saka, di bawah bimbingan Pamong dan Instruktur Saka, harus mampu membangun Pangkalan atau Sanggar Saka sebagai lingkungan pembinaan anggota Saka yang menyenangkan, saling berbagi dan bergotong royong, bersama-sama meningkatkan kecakapan hidup yang berguna bagi masa depan, serta bersama-sama mengembangkan sarana prasarana dan jaringan kerja sama dengan berbagai pihak. Pangkalan atau Sanggar Bakti Saka harus menjadi lingkungan pendidikan yang sehat dan menyenangkan untuk melatih keterampilan fungsional para anggota Saka.
+
+Unsur-Unsur Pengelolaan Pangkalan Saka
+
+Keanggotaan. Keanggotaan merupakan unsur penting untuk menopang keberadaan Pangkalan atau Sanggar Bakti Saka. Dalam satu pangkalan idealnya terdapat 40 anggota Saka untuk satu angkatan. Masing-masing anggota dikelompokkan dalam krida-krida yang ditetapkan secara nasional atau krida-krida yang disusun berdasarkan kearifan dan kebutuhan lokal. Dalam hal pendirian krida-krida yang bersifat lokal, Pamong dan Instruktur Saka harus melaporkannya kepada Kwartir Cabang melalui Pimpinan Saka.
+
+Untuk menjaga kesinambungan pembinaan, setiap Pangkalan atau Sanggar Bakti Saka melaksanakan tahapan pembinaan dari masa rekrutmen, masa orientasi, masa pembinaan, hingga masa pengembangan. Jangka waktu pembinaan anggota Saka sekurang-kurangnya tiga bulan dan selama-lamanya dua tahun, sesuai Jukran 03 Tahun 2021.
+
+Kepengurusan. Kepengurusan Pangkalan atau Sanggar Bakti Saka dilaksanakan oleh Dewan Saka yang berasal dari para anggota Saka — sekaligus sebagai penerapan prinsip "dari, oleh, dan untuk Pramuka Penegak dan Pandega". Karena itu, keaktifan dan kemampuan pengurus Dewan Saka sangat menentukan berkualitas atau tidaknya sebuah Pangkalan atau Sanggar Bakti Saka.
+
+Peran orang dewasa. Unsur utama orang dewasa dalam pengelolaan Pangkalan atau Sanggar Bakti Saka adalah para Pamong Saka yang dibantu oleh Instruktur Saka. Dalam melaksanakan tugas pokok dan fungsinya, Pamong dan Instruktur Saka harus menerapkan sistem among: ing ngarsa sung tuladha, ing madya mangun karsa, tut wuri handayani.
+
+Pimpinan Saka. Setiap Pangkalan atau Sanggar Bakti Saka berhak mengajukan bantuan kepada Pimpinan Saka Nasional, Daerah, dan Cabang. Bantuan dimaksud baik dalam bentuk sarana prasarana, materi pembinaan, narasumber belajar, pendanaan, program kegiatan, kerja sama dengan instansi lain, pemanfaatan aset kementerian atau lembaga dan dinas yang berada di daerah, baik untuk pangkalan Saka maupun tempat kegiatan Saka, serta penguatan organisasi.
+
+Peningkatan Kapasitas Pangkalan Saka
+
+Kerja sama dengan gudep sekitar. Para pengurus Pangkalan atau Sanggar Bakti Saka — baik Dewan Saka, Pamong, maupun Instruktur Saka — harus menjalin hubungan erat dengan gugus depan di sekitar pangkalan, khususnya ambalan dan racana, sebagai sumber rekrutmen anggota Saka. Kerja sama dapat dilaksanakan melalui saling kunjung, kegiatan ekshibisi, kegiatan bersama, dan mengerjakan proyek bakti bersama.
+
+Kerja sama dengan tokoh masyarakat. Untuk mengembangkan kapasitas organisasi dan meningkatkan kualitas pembinaan anggota Saka, pengurus pangkalan dapat menjalin kerja sama atau meminta dukungan tokoh masyarakat yang terkait dengan bidang Saka masing-masing. Dukungan dimaksud dapat berupa sarana prasarana, bimbingan dan arahan, serta kerja sama program.
+
+Kerja sama dengan lembaga pemerintah. Pengurus pangkalan juga dapat menjalin kerja sama dengan lembaga atau instansi pemerintah di luar instansi pengampu Saka masing-masing. Kerja sama diutamakan pada program pembinaan, misalnya dengan pusat pelatihan tenaga kerja, pusat pelatihan UKM dan koperasi, serta pusat pengembangan sumber daya manusia.
+
+Kerja sama dengan lembaga swasta. Pengurus pangkalan dapat bekerja sama dengan lembaga swasta — dunia usaha, dunia industri, asosiasi profesi, lembaga swadaya masyarakat, dan berbagai potensi masyarakat lainnya — yang dapat mendukung peningkatan kualitas pembinaan dan pengembangan anggota Saka. Kerja sama dapat berupa program bersama, pelatihan, dan tempat magang.
+
+Kerja sama dengan lembaga sertifikasi kompetensi. Meskipun tidak wajib, para anggota Saka yang mengikuti pembinaan selama dua tahun di Pangkalan atau Sanggar Bakti Saka diharapkan telah memiliki keterampilan atau kompetensi yang dapat disertifikasi. Untuk mendukung hal itu, pengurus pangkalan hendaknya menjalin kerja sama dengan lembaga penyelenggara sertifikasi kompetensi sebagai tempat para anggota Saka yang ingin menguji kompetensinya untuk memperoleh sertifikasi.
+
+Artikel ini adalah bagian keempat dari seri Revitalisasi Satuan Karya Pramuka. Baca juga: Tujuan Pembinaan Anggota Satuan Karya, Kompetensi Lulusan Pendidikan Saka, dan Tata Cara Mendirikan Pangkalan Saka.`,
+      category: categories[1],
+      tags: [{ id: "saka", name: "saka" }, { id: "satuan-karya", name: "satuan karya" }, { id: "pangkalan-saka", name: "pangkalan saka" }, { id: "organisasi-pramuka", name: "organisasi pramuka" }],
+      isEditorPick: false,
+    },
+    {
+      author: { id: "redaksi", name: "Redaksi Pramuka.net", username: "redaksi" },
+      status: "diterima",
+      views: 0,
+      createdAt: "2026-12-03",
+      publishedAt: "2026-12-03",
+      id: "kontribusi-1ee95637-df50-438d-829e-d3ac22436e4b",
+      slug: "kontribusi-messengers-of-peace-duta-perdamaian-pramuka-duni-1ee95637-df50-438d-829e-d3ac22436e4b",
+      permalinkSlug: "messengers-of-peace-duta-perdamaian-pramuka-dunia",
+      title: "Messengers of Peace: Duta Perdamaian Pramuka Dunia",
+      kind: "artikel",
+      excerpt: "Mengenal Messengers of Peace, inisiatif perdamaian WOSM: dampak global, tema aksi, dan cara Pramuka Indonesia ikut serta.",
+      thumbnailUrl: "/api/articles/kontribusi-messengers-of-peace-duta-perdamaian-pramuka-duni-1ee95637-df50-438d-829e-d3ac22436e4b/cover",
+      thumbnailAlt: "Sampul artikel Messengers of Peace: Duta Perdamaian Pramuka Dunia",
+      content: `Apa yang terjadi ketika 57 juta Pramuka di seluruh dunia bergerak dengan satu tujuan yang sama? Jawabannya tercatat dalam angka: sejak 2010, anggota Gerakan Pramuka telah menyumbangkan hampir 3 miliar jam bakti masyarakat untuk Tujuan Pembangunan Berkelanjutan (SDGs) melalui Messengers of Peace — inisiatif utama Organisasi Kepanduan Sedunia (WOSM) untuk perdamaian dan pembangunan.
+
+Inisiatif ini melibatkan anak muda dari hampir semua organisasi Pramuka nasional di dunia. Jumlah aksinya pun luar biasa: lebih dari 16 juta proyek dan aksi lokal telah tercatat, menjangkau lebih dari 4,7 juta penerima manfaat.
+
+Apa Itu Messengers of Peace?
+
+Messengers of Peace — Duta Perdamaian — adalah gerakan global yang membangun budaya damai dan pembangunan berkelanjutan. Pramuka memimpin aksi kemanusiaan, pembangunan perdamaian, kesetaraan gender, dukungan untuk pengungsi, keterlibatan warga, dan banyak lagi.
+
+Filosofinya sederhana: dengan menolong orang lain, Pramuka mewujudkan janji dan darma Pramuka, sekaligus menciptakan dunia yang lebih baik dan lebih inklusif. Perdamaian di sini bukan hanya ketiadaan perang — melainkan solidaritas, dialog, dan pengertian dalam kehidupan sehari-hari.
+
+Program ini juga mendapat dukungan jangka panjang: pendanaan Messengers of Peace dari Kerajaan Arab Saudi baru-baru ini diperpanjang untuk satu dekade ke depan, dan WOSM terus mengadakan pertemuan kepemimpinan muda — termasuk acara di Riyadh yang diikuti 60 Pramuka dari berbagai negara.
+
+Tema-Tema Aksi
+
+Proyek Messengers of Peace dapat mengambil banyak bentuk, selama membawa perdamaian dan kebaikan bagi masyarakat. Tema-tema yang umum:
+
+• Aksi kemanusiaan: tanggap bencana, dapur umum, penggalangan bantuan untuk korban banjir, gempa, atau kebakaran.
+
+• Pembangunan perdamaian: dialog antar kelompok, kegiatan yang mempertemukan anak muda dari latar berbeda, dan kampanye anti perundungan.
+
+• Kesetaraan gender: proyek yang memastikan perempuan dan laki-laki mendapat kesempatan yang sama dalam kegiatan Pramuka dan masyarakat.
+
+• Dukungan untuk pengungsi: pengumpulan pakaian dan kebutuhan pokok, kelas belajar, dan kegiatan persahabatan untuk anak-anak pengungsi.
+
+• Keterlibatan warga: bakti masyarakat, kerja bakti lingkungan, dan advokasi kebijakan yang baik untuk lingkungan sekitar.
+
+Setiap proyek, sekecil apa pun, dapat dicatat dan dibagikan sebagai bagian dari gerakan global ini.
+
+Cara Ikut: Rancang, Laksanakan, Ceritakan
+
+Mengikuti Messengers of Peace tidak membutuhkan pendaftaran yang rumit. Langkahnya mengikuti pola yang sudah akrab bagi Pembina:
+
+• Rancang proyek bersama peserta. Diskusikan di Dewan Regu atau Dewan Ambalan: masalah apa di sekitar kita yang paling membutuhkan uluran tangan? Siapa yang akan dibantu, dan bagaimana caranya?
+
+• Laksanakan dengan peserta sebagai pelaku. Pembina mendampingi, bukan mengambil alih. Pemimpin regu yang memimpin pelaksanaan di lapangan.
+
+• Catat jam dan hasilnya. Hitung jam bakti yang disumbangkan, jumlah penerima manfaat, dan perubahan yang terjadi. Catatan ini menjadi bahan laporan proyek.
+
+• Bagikan ceritanya. Unggah proyek ke scout.org agar tercatat dalam gerakan global, dan ceritakan di media sosial Gudep supaya menginspirasi satuan lain.
+
+Tidak ada batas minimal jam atau besar proyek. Satu aksi bakti di kampung sendiri sudah cukup untuk menjadi seorang Messenger of Peace.
+
+Ide Proyek untuk Pramuka Indonesia
+
+Indonesia adalah negara yang rawan bencana sekaligus kaya keragaman — dua hal yang membuat proyek Messengers of Peace sangat relevan:
+
+• Tanggap bencana: regu siaga bencana di Gudep — pengumpulan logistik, dapur umum, dan pendampingan anak-anak korban bencana.
+
+• Bakti masyarakat: bedah rumah tidak layak huni, perbaikan sarana ibadah atau sekolah, dan santunan untuk warga kurang mampu.
+
+• Dialog antarbudaya: pertukaran kunjungan antar Gudep dari latar berbeda, perkemahan bersama, dan pentas seni lintas budaya.
+
+• Anti perundungan: kampanye di sekolah tentang sikap saling menghormati, dengan Pramuka sebagai teladan.
+
+• Peduli pengungsi: kerja sama dengan lembaga kemanusiaan setempat untuk membantu pengungsi atau pendatang baru di lingkungan sekitar.
+
+Proyek-proyek ini sekaligus melatih kepemimpinan peserta: mereka belajar merencanakan, mengorganisasi, bekerja sama dengan pihak luar, dan mempertanggungjawabkan hasilnya.
+
+Perdamaian Dimulai dari Regu
+
+Messengers of Peace menunjukkan bahwa perdamaian bukan urusan para pemimpin dunia saja. Ia dibangun dari ribuan aksi kecil — seorang Penggalang yang membantu tetangga, sebuah regu yang membersihkan masjid, sebuah Ambalan yang menggalang bantuan untuk korban bencana.
+
+Setiap jam bakti yang dicatat adalah bukti bahwa Pramuka Indonesia adalah bagian dari gerakan itu. Dan setiap proyek yang dibagikan adalah undangan bagi Pramuka lain untuk ikut serta.
+
+Sumber
+
+• Peace – World Scouting (https://www.scout.org/what-we-do/young-people-and-communities/peace)
+
+• Better World Framework – World Scouting (https://sdgs.scout.org/post/better-world-framework-39)`,
+      category: categories[7],
+      tags: [{ id: "messengers-of-peace", name: "messengers of peace" }, { id: "perdamaian", name: "perdamaian" }, { id: "wosm", name: "wosm" }, { id: "aksi-kemanusiaan", name: "aksi kemanusiaan" }, { id: "sdgs", name: "sdgs" }],
+      isEditorPick: false,
+    },
+    {
+      author: { id: "redaksi", name: "Redaksi Pramuka.net", username: "redaksi" },
+      status: "diterima",
+      views: 0,
+      createdAt: "2026-12-03",
+      publishedAt: "2026-12-03",
+      id: "kontribusi-7db8c8ae-7135-4105-b661-a86e202b6a82",
+      slug: "kontribusi-sembilan-sisi-penilaian-risiko-kegiatan-pramuka-7db8c8ae-7135-4105-b661-a86e202b6a82",
+      permalinkSlug: "sembilan-sisi-penilaian-risiko-kegiatan-pramuka",
+      title: "Sembilan Sisi Penilaian Risiko Kegiatan Pramuka",
+      kind: "artikel",
+      excerpt: "Sembilan sisi penilaian risiko kegiatan luar ruang: empat sisi inti dan lima sisi konteks, cara memakai, kaidah keputusan, dan contoh susur sungai.",
+      thumbnailUrl: "/api/articles/kontribusi-sembilan-sisi-penilaian-risiko-kegiatan-pramuka-7db8c8ae-7135-4105-b661-a86e202b6a82/cover",
+      thumbnailAlt: "Sampul artikel Sembilan Sisi Penilaian Risiko Kegiatan Pramuka",
+      content: `Penilaian yang Utuh, Bukan Sekadar Perasaan
+
+Keputusan "kegiatan ini aman" tidak boleh lahir dari perasaan saja. Ada kegiatan yang tampak ringan tetapi menyimpan bahaya besar, dan ada pula kegiatan yang tampak ekstrem tetapi sesungguhnya terkendali karena persiapannya matang. Agar penilaiannya utuh, pembina bisa memeriksa sembilan sisi berikut. Kesembilannya saling bersinggungan — tidak ada satu sisi pun yang berdiri sendiri.
+
+Empat Sisi Inti
+
+• Kemungkinan terjadi. Seberapa besar peluang bahaya itu muncul dalam kondisi kegiatan yang direncanakan? Menyeberangi sungai saat musim hujan jelas berbeda peluangnya dengan menyeberangi sungai yang sama di musim kemarau.
+
+• Dampak bila terjadi. Seberapa parah akibatnya bagi peserta bila bahaya itu benar-benar terjadi? Luka ringan dan tenggelam berada di ujung yang sangat berbeda, dan keduanya harus dibedakan sejak awal.
+
+• Tingkat risiko. Gabungan dari dua sisi di atas menghasilkan kesimpulan: kegiatan ini berisiko rendah, sedang, atau tinggi. Tingkat inilah yang menjadi dasar keputusan berikutnya.
+
+• Sikap terhadap risiko. Setelah tingkatnya diketahui, pembina menentukan sikap: apakah risiko itu diterima, dikurangi dengan mitigasi, dihindari dengan mengubah rencana, atau dialihkan — misalnya dengan memindahkan aktivitas ke lokasi yang lebih aman.
+
+Lima Sisi Konteks
+
+• Medan dan lokasi. Setiap tempat punya bahaya khasnya: sungai punya arus dan kedalaman, pantai punya ombak dan pasang, gunung punya tanjakan dan kabut, hutan punya kerapatan dan satwa, perkemahan punya api dan sanitasi. Penilaian harus spesifik pada tempatnya, bukan disamaratakan.
+
+• Waktu dan musim. Musim hujan, musim pancaroba, siang yang terik, atau malam yang gelap — semuanya mengubah tingkat risiko kegiatan yang sama. Jadwal pelaksanaan adalah bagian dari penilaian, bukan sekadar urusan kalender.
+
+• Jumlah peserta. Makin banyak peserta, makin berat beban pengawasan dan pengelolaan. Kegiatan untuk 20 peserta dan 100 peserta tidak bisa dinilai dengan ukuran yang sama, meski rutenya identik.
+
+• Tingkat penyelenggaraan. Kegiatan tingkat gudep, ranting, cabang, daerah, hingga nasional memiliki kompleksitas koordinasi yang berbeda. Makin tinggi tingkatnya, makin banyak simpul koordinasi yang harus dijaga agar tidak menjadi sumber risiko baru.
+
+• Komposisi peserta. Kegiatan yang diikuti peserta putra saja, putri saja, atau campuran memiliki kebutuhan perlindungan yang berbeda-beda — termasuk dalam merumuskan langkah perlindungannya, dari pembagian tenda sampai penempatan pendamping.
+
+Cara Memakai Kesembilan Sisi Ini
+
+Menerapkannya tidak serumit kelihatannya. Cukup tiga langkah sederhana:
+
+• Petakan kondisi kegiatan berdasarkan kesembilan sisi di atas.
+
+• Beri tanda pada sisi yang membuat risiko membesar.
+
+• Sesuaikan keputusan dan langkah mitigasi sebelum kegiatan dimulai.
+
+Kaidah Keputusan
+
+Hasil pemetaan itu kemudian menjadi dasar keputusan:
+
+• Bila terlalu banyak sisi berada pada kategori tinggi, kegiatannya layak ditinjau ulang. Memaksakannya justru menambah masalah.
+
+• Bila sisi-sisinya berada pada kategori rendah dan sedang, kegiatan dapat dilaksanakan dengan dilengkapi panduan manajemen risiko.
+
+• Bila kategorinya campuran, porsi aktivitas yang berisiko tinggi jangan terlalu banyak dan harus mendapat perhatian khusus. Kaidahnya: makin tinggi risiko sebuah aktivitas, makin sedikit porsinya dalam keseluruhan kegiatan.
+
+Contoh Penerapan: Susur Sungai
+
+Sebuah gudep merencanakan susur sungai untuk 40 Penggalang putra dan putri, Sabtu pagi pukul 09.00–12.00, dengan tujuan mengenal vegetasi dan bentang alam sungai. Medannya sungai dengan variasi kedalaman, dan cuaca sedang tidak menentu karena masa pancaroba. Dengan sembilan sisi, pembina bisa menalar begini: kemungkinan kejadian sedang-tinggi karena arus dan cuaca; dampaknya sedang-tinggi karena kedalaman bervariasi dan peserta masih Penggalang; sikap yang diambil adalah mengurangi — memilih segmen sungai yang dangkal, menambah pendamping di titik dalam, menyiapkan titik evakuasi, dan menetapkan batas waktu yang tegas. Sisi konteksnya: jumlah peserta 40 menuntut rasio pendamping yang cukup; komposisi campuran menuntut penempatan pendamping putra dan putri; waktu pagi di musim pancaroba menuntut pemantauan cuaca sampai menit terakhir. Dari pemetaan itu, keputusan "lanjut dengan mitigasi" menjadi keputusan yang beralasan, bukan sekadar nekat.
+
+Penutup Seri
+
+Dengan artikel ini, seri Manajemen Risiko Kegiatan Alam Terbuka lengkap: dari alasan mengapa risiko harus dikelola, lima sumbernya, enam tahap penerapannya, sampai sembilan sisi penilaiannya. Kerangka ini bisa dipakai untuk kegiatan apa pun — dan akan semakin tajam bila setiap kegiatan yang sudah berjalan dievaluasi dengan jujur, lalu catatannya dipakai merancang kegiatan berikutnya.`,
+      category: categories[2],
+      tags: [{ id: "manajemen-risiko", name: "manajemen risiko" }, { id: "penilaian-risiko", name: "penilaian risiko" }, { id: "kegiatan-alam-terbuka", name: "kegiatan alam terbuka" }, { id: "pembina-pramuka", name: "pembina pramuka" }],
+      isEditorPick: false,
+    },
+    {
       author: { id: "25bd39ec-4fde-4db9-9e0b-0232f797223c", name: "Ma'ruf Cahyadi", username: "kakmaruf" },
       status: "diterima",
       views: 0,
