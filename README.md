@@ -2,6 +2,8 @@
 
 Sumber [www.pramuka.net](https://www.pramuka.net/), platform pembelajaran dan komunitas Pramuka yang diterbitkan ke proyek Cloudflare Pages `pramuka-net`.
 
+Untuk pengembangan berikutnya, lihat [audit kesiapan dan roadmap Pramuka.net](docs/audit-dan-roadmap.md): peta konten, onboarding, Google Search, media sosial, dan persiapan trafik.
+
 ## Tumpukan dan alat
 
 - **Antarmuka:** Next.js static export, React, TypeScript, Tailwind CSS, shadcn/ui dan Base UI. Hasil build disimpan di `out/`.
@@ -30,11 +32,11 @@ Buka URL lokal yang dicetak Wrangler. `npm start` menyajikan `out/` dengan tangg
 
 Materi bawaan tetap berasal dari [`src/lib/data.ts`](src/lib/data.ts). [`functions/`](functions/) menangani API dengan binding D1 `DB`: akun, sesi, progres, simpanan, suka, komentar, kontribusi, notifikasi, dan peringkat. Database lokal, preview, dan produksi terpisah. Jangan mengimpor database dari repo Worker yang lama atau mengunggah data demo `localStorage`. Pengguna lama perlu akun baru; browser akan menghapus kunci kredensial demo yang lama.
 
-Pendaftaran terbuka: siapa pun bisa daftar langsung dengan email dan kata sandi, tanpa kode undangan. Setelah daftar, pengguna harus menyimpan kode pemulihan; reset kata sandi membatalkan seluruh sesi lama. Tidak ada email pemulihan, akun admin bawaan, atau kata sandi di Git. Sesi memakai cookie `HttpOnly`, `Secure` pada HTTPS, dan kedaluwarsa setelah tujuh hari.
+Pendaftaran terbuka dengan username dan kata sandi, tanpa kode undangan atau kolom email. Setelah daftar, pengguna harus menyimpan kode pemulihan; reset kata sandi membatalkan seluruh sesi lama. Tidak ada email pemulihan, akun admin bawaan, atau kata sandi di Git. Sesi memakai cookie `HttpOnly`, `Secure` pada HTTPS, dan kedaluwarsa setelah tujuh hari.
 
 ## Masuk dengan Google
 
-Tombol "Lanjutkan dengan Google" ada di halaman `/login` dan `/register`. Alurnya memakai OAuth 2.0 (Authorization Code, scope `openid email profile`); endpointnya `GET /api/auth/google` (mulai) dan `GET /api/auth/google/callback`. Akun Google baru dibuat otomatis dengan username dari alamat email dan golongan kosong (dilengkapi di profil); akun yang sudah tertaut langsung masuk. Kredensial dibaca dari env `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET` — tanpa keduanya tombol tetap tampil tetapi endpoint menjawab 503 dan alur email + kata sandi tetap jalan.
+Tombol "Lanjutkan dengan Google" ada di halaman `/login` dan `/register`. Alurnya memakai OAuth 2.0 (Authorization Code, scope `openid email profile`); endpointnya `GET /api/auth/google` (mulai) dan `GET /api/auth/google/callback`. Akun Google baru dibuat otomatis dengan username dari alamat email dan golongan kosong (dilengkapi di profil); akun yang sudah tertaut langsung masuk. Kredensial dibaca dari env `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET` — tanpa keduanya tombol tetap tampil tetapi endpoint menjawab 503 dan alur username + kata sandi tetap tersedia.
 
 Buat kredensialnya di [Google Cloud Console](https://console.cloud.google.com/apis/credentials):
 
