@@ -73,3 +73,13 @@ test("support pages have self-canonicals while account and workflow pages opt ou
     assert.match(await html(pathname), /<meta name="robots" content="noindex\b/);
   }
 });
+
+test("Program stays available by URL but is removed from the primary menu", async () => {
+  const home = await html("/");
+  const navigation = [...home.matchAll(/<nav aria-label="Navigasi utama"[^>]*>([\s\S]*?)<\/nav>/g)].map((match) => match[1]);
+  assert.ok(navigation.length > 0, "missing primary navigation");
+  for (const menu of navigation) assert.doesNotMatch(menu, /(?:>|\s)Program(?:<|\s)/);
+  for (const pathname of ["/program/sku", "/program/skk", "/program/kursus-pembina", "/program/jambore-kemah"]) {
+    await access(new URL(pathname.slice(1) + ".html", output));
+  }
+});

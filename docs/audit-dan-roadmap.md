@@ -60,10 +60,10 @@
 - [x] Moderator wajib memeriksa sumber, izin media, serta data anak sebelum terbit. Penolakan dan penarikan artikel meminta alasan untuk notifikasi privat. Panduan dan formulir memakai minimum 50 kata.
 - [x] Satu status D1 mengendalikan URL Bacaan, sampul publik, katalog, sitemap, dan RSS. Naskah dapat dibaca tanpa JavaScript; permalink dan kunci progres tetap saat edit.
 - [x] Halaman informasi memiliki canonical masing-masing; halaman akun dan kiriman memakai `noindex`. Halaman Event memiliki gambar cadangan untuk kartu berbagi.
-- [x] Halaman Hubungi menyediakan jalur bantuan akun, laporan/koreksi, penghapusan data, dan keberatan moderasi.
-- [ ] Verifikasi pengiriman email, tetapkan penanggung jawab dan cadangan, serta uji penanganan laporan atau permintaan penghapusan yang sebenarnya. Tinjau pelindungan akun lama dan persetujuan wali sebelum membuka pendaftaran anak.
+- [x] Halaman Hubungi menyediakan jalur bantuan akun, laporan/koreksi, penghapusan data, dan keberatan moderasi; menu navigasi utama tidak lagi menampilkan Program, tanpa menghapus URL halaman Program.
+- [ ] Verifikasi alur mailbox setelah pengguna menekan mailto; formulir Hubungi belum mengirim pesan langsung. Tetapkan penanggung jawab dan cadangan, lalu uji penanganan laporan atau permintaan penghapusan yang sebenarnya. Akun lama tidak diubah; tinjau perlindungannya sebelum memperluas akses bagi pengguna anak.
 - [ ] Verifikasi Search Console, kartu nyata di WhatsApp/Facebook, metrik performa lapangan, dan ambang operasional sebelum promosi akun berskala besar.
-- [ ] Selesaikan batas runtime autentikasi Cloudflare sebelum promosi pendaftaran. Uji Wrangler lokal dan permintaan daftar/pemulihan di preview berhasil, tetapi login preview juga sempat menerima `503 Worker exceeded resource limits`. Tinjau metrik dan kuota Workers; jangan turunkan faktor kerja hash kata sandi hanya untuk lolos batas.
+- [ ] Uji batas CPU login pada deployment dengan melihat metrik Workers serta jenis paket aktif. Workers Free membatasi CPU 10 ms per permintaan, sedangkan paket Paid memiliki batas berbeda; jangan menurunkan faktor hash kata sandi untuk melewati limit. [Dokumentasi limit CPU](https://developers.cloudflare.com/workers/platform/limits/#cpu-time).
 
 ## 4. Standar penerbitan dan distribusi
 
