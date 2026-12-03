@@ -3,6 +3,7 @@ import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 import { publishedHref } from "../functions/_shared/published.js";
 import { publishedSeriesMarkup } from "../functions/_shared/content-series.js";
+import { onRequest as articlesEndpoint } from "../functions/api/articles/[[route]].js";
 
 const output = new URL("../out/", import.meta.url);
 const origin = "https://www.pramuka.net";
@@ -123,4 +124,56 @@ test("D1 article links retain canonical, legacy Bacaan and Materi URL contracts"
   assert.equal(publishedHref({ slug: "kontribusi-kegiatan", permalink_slug: null, kind: "artikel" }), "/bacaan/kontribusi-kegiatan");
   assert.equal(publishedHref({ slug: "kontribusi-materi", permalink_slug: null, kind: "materi" }), "/baca?artikel=kontribusi-materi");
   assert.equal(publishedHref({ slug: "teknik-membuat-api-unggun", permalink_slug: null, kind: "materi" }), "/artikel/teknik-membuat-api-unggun");
+});
+
+test("public Bacaan endpoint returns bounded cursor pages", async () => {
+  const rows = Array.from({ length: 10 }, (_, index) => ({
+    id: `kontribusi-00000000-0000-4000-8000-${String(index + 1).padStart(12, "0")}`,
+    slug: `kontribusi-artikel-${index}`,
+    permalink_slug: `artikel-${index}`,
+    author_id: `author-${index}`,
+    title: `Artikel ${index}`,
+    category_id: "c1",
+    excerpt: "Ringkasan artikel.",
+    tags: "[]",
+    kind: "artikel",
+    status: "diterima",
+    editor_pick: 0,
+    version: 1,
+    word_count: 50,
+    created_at: "2026-06-01T00:00:00.000Z",
+    published_at: `2026-06-${String(20 - index).padStart(2, "0")}T00:00:00.000Z`,
+    has_cover: 0,
+    author_name: "Redaksi",
+    author_username: "redaksi",
+  }));
+  let boundLimit = 0;
+  const db = {
+    prepare(sql) {
+      assert.match(sql, /ORDER BY c\.published_at DESC/);
+      return {
+        bind(...values) {
+          boundLimit = values.at(-1);
+          return { all: async () => ({ results: rows }) };
+        },
+      };
+    },
+  };
+  const response = await articlesEndpoint({
+    request: new Request("https://www.pramuka.net/api/articles?kanal=bacaan&limit=9"),
+    env: { DB: db },
+    params: { route: [] },
+  });
+  assert.equal(response.status, 200);
+  assert.equal(boundLimit, 10);
+  const page = await response.json();
+  assert.equal(page.articles.length, 9);
+  assert.equal(page.nextCursor, `${rows[8].published_at}~${rows[8].id}`);
+
+  const invalid = await articlesEndpoint({
+    request: new Request("https://www.pramuka.net/api/articles?kanal=bacaan&limit=41"),
+    env: { DB: db },
+    params: { route: [] },
+  });
+  assert.equal(invalid.status, 400);
 });

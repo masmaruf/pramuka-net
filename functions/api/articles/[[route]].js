@@ -63,7 +63,14 @@ async function list(db, request, where, values, viewerId = null) {
   const bacaan = channel === "bacaan";
   const column = bacaan ? "published_at" : "created_at";
   const brief = bacaan && search.get("ringkas") === "1";
-  const limit = brief ? 3 : PAGE_SIZE;
+  let limit = brief ? 3 : PAGE_SIZE;
+  const requestedLimit = search.get("limit");
+  if (bacaan && !brief && requestedLimit !== null) {
+    if (!/^[1-9]\d?$/.test(requestedLimit) || Number(requestedLimit) > PAGE_SIZE) {
+      fail(400, "Ukuran halaman Bacaan tidak valid.");
+    }
+    limit = Number(requestedLimit);
+  }
   if (bacaan) where += " AND c.kind != 'materi'";
   if (channel === "materi") where += " AND c.kind = 'materi'";
   const cursor = search.get("cursor");
