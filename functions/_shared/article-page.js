@@ -81,11 +81,12 @@ export async function serveArticle(context, key, channel) {
     if (head) return new Response(null, { headers: htmlHeaders });
 
     // /baca is the same exported application shell for both permalink styles.
-    const shell = await env.ASSETS.fetch(new URL("/baca", requestUrl));
-    if (!shell.ok) return unavailable("Artikel belum bisa dimuat", 503, head);
     const seriesMarkup = channel === "bacaan" && row.permalink_slug
       ? await publishedSeriesMarkup(env.DB, row.permalink_slug)
       : "";
+    // Fetch the streamed shell only after D1 work; transform it immediately.
+    const shell = await env.ASSETS.fetch(new URL("/baca", requestUrl));
+    if (!shell.ok) return unavailable("Artikel belum bisa dimuat", 503, head);
     const result = new HTMLRewriter()
       .on("head > title", { element(element) { element.setInnerContent(`${row.title} | Pramuka.net`); } })
       .on('link[rel="canonical"], meta[name="description"], meta[name="robots"], meta[name^="twitter:"], meta[property^="og:"]', { element(element) { element.remove(); } })
