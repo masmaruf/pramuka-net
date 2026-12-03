@@ -81,6 +81,7 @@ export async function serveArticle(context, key, channel) {
     // /baca is the same exported application shell for both permalink styles.
     const shell = await env.ASSETS.fetch(new URL("/baca", requestUrl));
     if (!shell.ok) return unavailable("Artikel belum bisa dimuat", 503, head);
+    const cover = coverHref(row);
     const result = new HTMLRewriter()
       .on("head > title", { element(element) { element.setInnerContent(`${row.title} | Pramuka.net`); } })
       .on('link[rel="canonical"], meta[name="description"], meta[name="robots"], meta[name^="twitter:"], meta[property^="og:"]', { element(element) { element.remove(); } })
