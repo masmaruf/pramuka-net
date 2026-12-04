@@ -20,8 +20,8 @@ export function ThemeToggle() {
         aria-label="Pengaturan tampilan"
         render={<Button variant="ghost" size="icon" className="size-11" />}
       >
-        <Sun aria-hidden="true" className="size-[1.125rem] dark:hidden" />
-        <Moon aria-hidden="true" className="hidden size-[1.125rem] dark:block" />
+        <Sun aria-hidden="true" className="size-4.5 dark:hidden" />
+        <Moon aria-hidden="true" className="hidden size-4.5 dark:block" />
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner align="end" sideOffset={8} className="z-60">

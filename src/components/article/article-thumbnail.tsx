@@ -7,12 +7,14 @@ export function ArticleThumbnail({
   src,
   compact = false,
   preload = false,
+  zoom = true,
   className,
   children,
 }: {
   src?: string;
   compact?: boolean;
   preload?: boolean;
+  zoom?: boolean;
   className?: string;
   children?: ReactNode;
 }) {
@@ -32,7 +34,7 @@ export function ArticleThumbnail({
           fill
           unoptimized
           preload={preload}
-          className="object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105"
+          className={cn("object-cover motion-safe:transition-transform", zoom && "motion-safe:group-hover:scale-105")}
         />
       ) : (
         <BookOpen aria-hidden="true" className={cn("text-primary/60", compact ? "size-6" : "size-10")} />

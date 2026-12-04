@@ -6,7 +6,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import type { Article } from "@/lib/types";
-import { ARTICLE_KIND_LABELS, isBacaanKind } from "@/lib/article-kind";
 import { articleHref } from "@/lib/article-url";
 import { cn, getInitials } from "@/lib/utils";
 import { estimateReadTime } from "@/lib/reading";
@@ -50,8 +49,9 @@ export function ArticleCard({ article, featured = false, compactMeta = false }: 
         <ArticleThumbnail
           src={article.thumbnailUrl}
           preload={featured}
+          zoom={!hasEditorialCover}
           className={cn(
-            hasEditorialCover && "aspect-[40/21] group-hover:[&>img]:scale-100!",
+            hasEditorialCover && "aspect-[40/21]",
             featured && (hasEditorialCover ? "md:self-center" : "md:aspect-auto md:h-full md:min-h-48"),
           )}
         />
@@ -68,7 +68,6 @@ export function ArticleCard({ article, featured = false, compactMeta = false }: 
             </div>
           ) : (
             <div className="mb-3 flex flex-wrap items-center gap-2">
-              {isBacaanKind(article.kind) && <Badge variant="outline">{ARTICLE_KIND_LABELS[article.kind]}</Badge>}
               <Badge variant="secondary" className="text-xs">{article.category.name}</Badge>
               {levelLabel && (
                 <Badge variant="outline" className="gap-1 text-xs">

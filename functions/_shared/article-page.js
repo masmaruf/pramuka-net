@@ -4,7 +4,7 @@ import { coverHref, privateHeaders, published, publishedHref, siteOrigin, validP
 const htmlHeaders = { ...privateHeaders, "Content-Type": "text/html; charset=utf-8" };
 
 function unavailable(message, status, head) {
-  return new Response(head ? null : `<!doctype html><html lang="id"><meta charset="utf-8"><title>${message} | Pramuka.net</title><main><h1>${message}</h1><p><a href="/bacaan">Kembali ke Bacaan Pramuka</a></p></main></html>`, {
+  return new Response(head ? null : `<!doctype html><html lang="id"><meta charset="utf-8"><title>${message} | Pramuka.net</title><main><h1>${message}</h1><p><a href="/bacaan">Kembali ke Bacaan &amp; Berita</a></p></main></html>`, {
     status, headers: { ...htmlHeaders, "X-Robots-Tag": "noindex" },
   });
 }
@@ -15,7 +15,7 @@ function metadata(row, path, cover) {
   const canonical = `${siteOrigin}${path}`;
   const image = `${siteOrigin}${cover ?? "/icons/icon-512.png"}`;
   const imageAlt = cover ? `Ilustrasi ${row.title}` : "Logo Pramuka.net";
-  const section = row.kind === "materi" ? "Materi Pramuka"
+  const section = row.kind === "materi" ? "Materi Belajar"
     : row.kind === "berita" ? "Berita"
       : row.kind === "artikel" ? "Artikel Pramuka" : "Bacaan Ringan";
   const tagNames = JSON.parse(row.tags || "[]").filter((tag) => typeof tag === "string" && tag.trim()).map((tag) => tag.trim());
@@ -37,7 +37,7 @@ function metadata(row, path, cover) {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Beranda", item: siteOrigin },
-      { "@type": "ListItem", position: 2, name: row.kind === "materi" ? "Materi" : "Bacaan", item: `${siteOrigin}${row.kind === "materi" ? "/artikel" : "/bacaan"}` },
+      { "@type": "ListItem", position: 2, name: row.kind === "materi" ? "Materi Belajar" : "Bacaan & Berita", item: `${siteOrigin}${row.kind === "materi" ? "/artikel" : "/bacaan"}` },
       { "@type": "ListItem", position: 3, name: row.title, item: canonical },
     ],
   };
@@ -78,11 +78,11 @@ function articleHtml(row, cover) {
 <nav aria-label="Daftar isi artikel"><ol class="list-decimal space-y-1 ps-5">${headings.map(({ id, label }) => `<li><a class="block rounded-sm py-1.5 leading-snug text-primary underline underline-offset-4" href="#${escapeHtml(id)}">${label}</a></li>`).join("")}</ol></nav>
 </details>`;
   const channel = row.kind === "materi" ? "/artikel" : "/bacaan";
-  const channelLabel = row.kind === "materi" ? "Materi" : "Bacaan";
+  const channelLabel = row.kind === "materi" ? "Materi Belajar" : "Bacaan & Berita";
   const readTime = Math.max(1, Math.ceil((Number(row.word_count) || 0) / 180));
   return `<article class="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-<p class="mb-5"><a href="${channel}" class="inline-flex min-h-11 items-center gap-2 rounded-full border bg-card px-4 text-sm font-semibold text-foreground">\u2190 Kembali ke ${channelLabel}</a></p>
-<nav aria-label="Jejak navigasi" class="mb-6 text-sm text-muted-foreground"><ol class="flex flex-wrap items-center gap-x-2 gap-y-1"><li><a href="/" class="hover:text-primary">Beranda</a></li><li aria-hidden="true">/</li><li><a href="${channel}" class="hover:text-primary">${channelLabel}</a></li><li aria-hidden="true">/</li><li aria-current="page" class="break-words font-medium text-foreground">${title}</li></ol></nav>
+<p class="mb-5"><a href="${channel}" class="inline-flex min-h-11 items-center gap-2 rounded-full border bg-card px-4 text-sm font-semibold text-foreground">\u2190 Kembali ke ${escapeHtml(channelLabel)}</a></p>
+<nav aria-label="Jejak navigasi" class="mb-6 text-sm text-muted-foreground"><ol class="flex flex-wrap items-center gap-x-2 gap-y-1"><li><a href="/" class="hover:text-primary">Beranda</a></li><li aria-hidden="true">/</li><li><a href="${channel}" class="hover:text-primary">${escapeHtml(channelLabel)}</a></li><li aria-hidden="true">/</li><li aria-current="page" class="break-words font-medium text-foreground">${title}</li></ol></nav>
 <header class="mb-8 space-y-3 border-t-2 border-primary pt-6 sm:space-y-4 sm:pt-8"><h1 class="max-w-[24ch] break-words text-balance text-3xl leading-tight font-bold sm:text-5xl">${title}</h1>
 <p class="max-w-[60ch] text-lg leading-relaxed text-muted-foreground">${escapeHtml(row.excerpt)}</p>
 <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground"><span class="font-medium text-foreground">${escapeHtml(row.author_name)}</span><span aria-hidden="true">·</span><time datetime="${escapeHtml(row.published_at)}">${escapeHtml(new Date(row.published_at).toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "long", year: "numeric" }))}</time><span aria-hidden="true">·</span><span>${readTime} menit baca</span></p></header>

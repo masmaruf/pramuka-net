@@ -62,7 +62,7 @@ export function NotificationBell() {
         aria-label={unreadCount ? `Notifikasi, ${unreadCount} belum dibaca` : "Notifikasi"}
         render={<Button variant="ghost" size="icon" className="relative size-11" />}
       >
-        <Bell aria-hidden="true" className="size-[1.125rem]" />
+        <Bell aria-hidden="true" className="size-4.5" />
         {unreadCount > 0 && (
           <span aria-hidden="true" className="absolute right-0.5 top-0.5 flex size-4 items-center justify-center rounded-full bg-destructive text-[10px] font-bold text-white">
             {unreadCount > 9 ? "9+" : unreadCount}
