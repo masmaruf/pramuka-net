@@ -143,8 +143,9 @@ function buildStatements(articles) {
       `${sqlString(article.kind)}, 'diterima', ${article.isEditorPick ? 1 : 0}, 1, ` +
       `${sqlString(articleCreatedAt)}, ${sqlString(articlePublishedAt)}, NULL\n` +
       `WHERE NOT EXISTS (SELECT 1 FROM contributions WHERE permalink_slug = ${sqlString(article.permalinkSlug)});`;
-    if (statement.length > 150000) {
-      throw new Error(`Pernyataan SQL terlalu besar (>150 KB): ${article.permalinkSlug}`);
+    const statementBytes = Buffer.byteLength(statement, "utf8");
+    if (statementBytes > 90000) {
+      throw new Error(`Pernyataan SQL terlalu besar (${statementBytes} byte; batas aman 90 KB): ${article.permalinkSlug}`);
     }
     statements.push(statement);
   }
