@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, Calendar, Star, Clock, CheckCircle2 } from "lucide-react";
+import { Eye, Calendar, Star, Clock, CheckCircle2, Users } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -18,9 +18,16 @@ export function ArticleCard({ article, featured = false, compactMeta = false }: 
   const { completed } = useActivity();
   const done = !!user && completed.includes(article.slug);
   const hasEditorialCover = article.thumbnailWidth === 1200 && article.thumbnailHeight === 630;
+  // Level: golongan bila ada (mis. Penggalang, Penegak); bila tidak ada,
+  // badge kategori di bawah sudah menjadi penanda level bacaan.
+  const levelLabel = article.golongan?.length
+    ? article.golongan.length >= 4
+      ? "Semua golongan"
+      : article.golongan.join(" · ")
+    : null;
   const readTime = compactMeta ? 0 : article.wordCount === undefined
     ? estimateReadTime(article.content)
-    : Math.max(1, Math.round(article.wordCount / 180));
+    : Math.max(1, Math.round(article.wordCount / 200));
   const publishedAt = article.publishedAt ?? article.createdAt;
   const publishedDate = new Date(publishedAt).toLocaleDateString("id-ID", {
     day: "numeric",
@@ -54,6 +61,12 @@ export function ArticleCard({ article, featured = false, compactMeta = false }: 
             <div className="mb-3 flex flex-wrap items-center gap-2">
               {isBacaanKind(article.kind) && <Badge variant="outline">{ARTICLE_KIND_LABELS[article.kind]}</Badge>}
               <Badge variant="secondary" className="text-xs">{article.category.name}</Badge>
+              {levelLabel && (
+                <Badge variant="outline" className="gap-1 text-xs">
+                  <Users className="h-3 w-3" />
+                  {levelLabel}
+                </Badge>
+              )}
               {article.isEditorPick && (
                 <Badge className="gap-1 bg-accent text-accent-foreground text-xs">
                   <Star className="h-3 w-3" />
