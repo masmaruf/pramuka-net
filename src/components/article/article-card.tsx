@@ -18,7 +18,7 @@ export function ArticleCard({ article, featured = false, compactMeta = false }: 
   const { completed } = useActivity();
   const done = !!user && completed.includes(article.slug);
   const hasEditorialCover = article.thumbnailWidth === 1200 && article.thumbnailHeight === 630;
-  const readTime = compactMeta ? 0 : article.wordCount === undefined
+  const readTime = article.wordCount === undefined
     ? estimateReadTime(article.content)
     : Math.max(1, Math.round(article.wordCount / 180));
   const publishedAt = article.publishedAt ?? article.createdAt;
@@ -42,6 +42,9 @@ export function ArticleCard({ article, featured = false, compactMeta = false }: 
           {compactMeta ? (
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <Badge variant="secondary" className="text-xs">{article.category.name}</Badge>
+              {article.golongan?.map((golongan) => (
+                <Badge key={golongan} variant="outline" className="text-xs">{golongan}</Badge>
+              ))}
               {done && (
                 <Badge className="gap-1 bg-primary text-primary-foreground text-xs">
                   <CheckCircle2 className="h-3 w-3" />
@@ -53,6 +56,9 @@ export function ArticleCard({ article, featured = false, compactMeta = false }: 
             <div className="mb-3 flex flex-wrap items-center gap-2">
               {isBacaanKind(article.kind) && <Badge variant="outline">{ARTICLE_KIND_LABELS[article.kind]}</Badge>}
               <Badge variant="secondary" className="text-xs">{article.category.name}</Badge>
+              {article.golongan?.map((golongan) => (
+                <Badge key={golongan} variant="outline" className="text-xs">{golongan}</Badge>
+              ))}
               {article.isEditorPick && (
                 <Badge className="gap-1 bg-accent text-accent-foreground text-xs">
                   <Star className="h-3 w-3" />
@@ -79,7 +85,10 @@ export function ArticleCard({ article, featured = false, compactMeta = false }: 
           {compactMeta ? (
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t pt-3 text-xs text-muted-foreground">
               <span className="min-w-0 truncate">{article.author.name}</span>
-              <time className="shrink-0" dateTime={publishedAt}>{publishedDate}</time>
+              <span className="flex shrink-0 items-center gap-2">
+                <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{readTime} mnt</span>
+                <time className="shrink-0" dateTime={publishedAt}>{publishedDate}</time>
+              </span>
             </div>
           ) : (
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t pt-3">

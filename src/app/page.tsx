@@ -12,8 +12,11 @@ import {
   Tent,
   Eye,
   Calendar,
+  HeartHandshake,
+  Search,
 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArticleCard } from "@/components/article/article-card";
@@ -142,26 +145,45 @@ const jalur = [
   },
 ];
 
-const steps = [
-  {
-    icon: Users,
-    title: "Buat Profil",
-    desc: "Lengkapi identitas Pramuka dan tampilkan jejak kontribusimu",
-  },
+const audiens = [
   {
     icon: BookOpen,
-    title: "Pilih Materi",
-    desc: "Ikuti jalur belajar sesuai golongan dan kebutuhanmu",
+    title: "Pelajar Pramuka",
+    desc: "Materi belajar sesuai golonganmu \u2014 Siaga, Penggalang, Penegak, sampai Pandega.",
+    cta: "Mulai belajar",
+    href: "/artikel",
   },
   {
-    icon: CheckCircle,
-    title: "Praktik & Raih Badge",
-    desc: "Praktikkan materinya, kumpulkan badge dan portofolio publik",
+    icon: GraduationCap,
+    title: "Pembina",
+    desc: "Kursus pembina, materi latihan, dan bacaan untuk membina regu dan ambalan.",
+    cta: "Lihat kursus pembina",
+    href: "/program/kursus-pembina",
+  },
+  {
+    icon: HeartHandshake,
+    title: "Orang Tua / Wali",
+    desc: "Kenali kegiatan Pramuka anak Anda lewat berita dan bacaan ringan.",
+    cta: "Baca berita & bacaan",
+    href: "/bacaan",
+  },
+];
+
+const steps = [
+  {
+    icon: BookOpen,
+    title: "Baca dulu",
+    desc: "Pilih materi atau bacaan apa saja \u2014 gratis, langsung dibaca tanpa daftar",
+  },
+  {
+    icon: Users,
+    title: "Buat profil",
+    desc: "Daftar gratis untuk menyimpan progres, misi, dan badge yang kamu raih",
   },
   {
     icon: Award,
-    title: "Bangun Reputasi",
-    desc: "Karya dan pencapaianmu tampil sebagai profil Pramuka digital",
+    title: "Praktik & raih badge",
+    desc: "Ikuti misi belajar, praktikkan di latihan, dan kumpulkan badge",
   },
 ];
 
@@ -224,8 +246,9 @@ export default function HomePage() {
                 Saja
               </h1>
               <p className="mt-4 max-w-xl text-base text-muted-foreground sm:mt-5 sm:text-lg">
-                Pelajari SKU, SKK, dan teknik kepramukaan secara mandiri. Pilih
-                materi gratis sesuai golonganmu, dari Siaga sampai Pandega.
+                Pramuka.net adalah tempat belajar Gerakan Pramuka: materi,
+                bacaan, dan berita untuk pelajar Pramuka, pembina, dan orang
+                tua. Semua gratis dan bisa langsung dibaca tanpa daftar.
               </p>
               <div className="mt-6 grid grid-cols-1 gap-3 sm:mt-8 sm:flex sm:flex-wrap">
                 <Link href="/artikel" className={primaryAction}>
@@ -236,6 +259,38 @@ export default function HomePage() {
                   Jelajahi Program
                 </a>
               </div>
+              <form
+                action="/artikel"
+                method="get"
+                role="search"
+                aria-label="Cari materi dan bacaan"
+                className="mt-6 sm:mt-8"
+              >
+                <label htmlFor="cari-beranda" className="sr-only">
+                  Cari materi atau bacaan
+                </label>
+                <div className="flex max-w-xl items-center gap-2">
+                  <div className="relative min-w-0 flex-1">
+                    <Search
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
+                    />
+                    <Input
+                      id="cari-beranda"
+                      name="q"
+                      type="search"
+                      placeholder="Cari materi, mis. morse, tali-temali, atau P3K"
+                      className="h-12 rounded-full bg-background pl-11 pr-4 text-base"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className={cn(buttonVariants({ size: "lg" }), "h-12 shrink-0 rounded-full px-5")}
+                  >
+                    Cari
+                  </button>
+                </div>
+              </form>
               <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t pt-4 text-sm text-muted-foreground sm:mt-8 sm:gap-x-6">
                 <li><strong className="text-foreground">{materi.length}</strong> Materi</li>
                 <li><strong className="text-foreground">{categories.length}</strong> Kategori</li>
@@ -283,6 +338,49 @@ export default function HomePage() {
                 </CardContent>
               </Card>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Untuk siapa — pintu masuk per audiens */}
+      <section
+        aria-labelledby="judul-untuk-siapa"
+        className="border-b bg-muted/60 py-12 sm:py-16"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionTitle
+            id="judul-untuk-siapa"
+            first="Untuk Siapa"
+            second="Pramuka.net?"
+            desc="Pilih sesuai peranmu — kami arahkan ke bacaan yang paling cocok."
+          />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {audiens.map((a) => (
+              <Link
+                key={a.href}
+                href={a.href}
+                className={cn(
+                  "group flex min-w-0 flex-col gap-3 rounded-3xl border bg-card p-5 transition-shadow hover:shadow-lg sm:p-6",
+                  linkFocus
+                )}
+              >
+                <span className="flex size-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
+                  <a.icon aria-hidden="true" className="size-6" />
+                </span>
+                <span>
+                  <span className="block text-xl font-extrabold group-hover:text-primary">
+                    {a.title}
+                  </span>
+                  <span className="mt-1 block text-sm text-muted-foreground">
+                    {a.desc}
+                  </span>
+                </span>
+                <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                  {a.cta}
+                  <ArrowRight aria-hidden="true" className="size-4" />
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -560,16 +658,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Alur belajar */}
+      {/* Mulai dari sini — untuk pengunjung baru */}
       <section className="bg-primary/5 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
-            first="Alur Belajar"
-            second="di Pramuka.net"
-            desc="Baca materinya, praktikkan di latihan, lalu tampilkan pencapaianmu di Pramuka.net."
+            first="Mulai dari Sini"
+            second="— 3 Langkah Saja"
+            desc="Baru pertama kali di sini? Ikuti tiga langkah mudah ini."
             center
           />
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
             {steps.map((step, i) => (
               <div key={step.title} className="relative text-center">
                 <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
