@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu as AccountMenu } from "@base-ui/react/menu";
-import { Menu, Search, User, LogOut, Shield, PenLine, BookOpen } from "lucide-react";
+import { Menu, Search, User, LogOut, Shield, PenLine, BookOpen, GraduationCap, HeartHandshake } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -21,6 +21,12 @@ const navLinks = [
   { href: "/event", label: "Event" },
   { href: "/leaderboard", label: "Peringkat" },
   { href: "/badge", label: "Lencana" },
+];
+
+const audienceLinks = [
+  { href: "/artikel", label: "Saya pelajar Pramuka", desc: "Materi belajar sesuai golongan", icon: BookOpen },
+  { href: "/program/kursus-pembina", label: "Saya pembina", desc: "Kursus & materi membina", icon: GraduationCap },
+  { href: "/bacaan", label: "Saya orang tua / wali", desc: "Berita & bacaan ringan", icon: HeartHandshake },
 ];
 
 const accountLinks = [
@@ -184,6 +190,27 @@ export function Navbar() {
                 <SheetDescription>Pilih materi, bacaan, program, atau fitur akun.</SheetDescription>
               </SheetHeader>
               <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3">
+                <div className="mb-3 rounded-2xl border bg-muted/50 p-3">
+                  <p className="px-1 pb-2 text-xs font-bold tracking-wide text-muted-foreground uppercase">
+                    Baru di sini? Mulai dari sini
+                  </p>
+                  <div className="space-y-1">
+                    {audienceLinks.map(({ href, label, desc, icon: Icon }) => (
+                      <Link
+                        key={href}
+                        href={href}
+                        onNavigate={() => setMobileOpen(false)}
+                        className={cn(accountItem, "min-h-11")}
+                      >
+                        <Icon aria-hidden="true" className="size-4 shrink-0 text-primary" />
+                        <span className="min-w-0">
+                          <span className="block truncate font-semibold">{label}</span>
+                          <span className="block truncate text-xs text-muted-foreground">{desc}</span>
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
                 <nav aria-label="Navigasi seluler" className="space-y-1">
                   <NavLinks pathname={pathname} onNavigate={() => setMobileOpen(false)} />
                 </nav>

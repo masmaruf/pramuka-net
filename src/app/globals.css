@@ -210,15 +210,15 @@
 
 @media (max-width: 40rem) {
   .article-layout {
-    font-size: 1rem;
+    font-size: 1.0625rem;
   }
 
   .article-body {
-    line-height: 1.75;
+    line-height: 1.8;
   }
 
   .article-body :where(p, ul, ol, blockquote, figure, details, .article-note, .article-table) {
-    margin-block: 1.1em;
+    margin-block: 1.25em;
   }
 }
 

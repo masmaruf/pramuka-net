@@ -81,6 +81,7 @@ function articleHtml(row, cover) {
   const channelLabel = row.kind === "materi" ? "Materi" : "Bacaan";
   const readTime = Math.max(1, Math.ceil((Number(row.word_count) || 0) / 180));
   return `<article class="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+<p class="mb-5"><a href="${channel}" class="inline-flex min-h-11 items-center gap-2 rounded-full border bg-card px-4 text-sm font-semibold text-foreground">\u2190 Kembali ke ${channelLabel}</a></p>
 <nav aria-label="Jejak navigasi" class="mb-6 text-sm text-muted-foreground"><ol class="flex flex-wrap items-center gap-x-2 gap-y-1"><li><a href="/" class="hover:text-primary">Beranda</a></li><li aria-hidden="true">/</li><li><a href="${channel}" class="hover:text-primary">${channelLabel}</a></li><li aria-hidden="true">/</li><li aria-current="page" class="break-words font-medium text-foreground">${title}</li></ol></nav>
 <header class="mb-8 space-y-3 border-t-2 border-primary pt-6 sm:space-y-4 sm:pt-8"><h1 class="max-w-[24ch] break-words text-balance text-3xl leading-tight font-bold sm:text-5xl">${title}</h1>
 <p class="max-w-[60ch] text-lg leading-relaxed text-muted-foreground">${escapeHtml(row.excerpt)}</p>

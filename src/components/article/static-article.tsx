@@ -1,7 +1,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Calendar, Clock, Eye } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, Eye } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { ARTICLE_KIND_LABELS, bacaanHref, isBacaanKind } from "@/lib/article-kind";
@@ -108,6 +108,15 @@ export function StaticArticle({ article }: { article: Article }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd).replace(/</g, "\\u003c") }} />
       <ReadingProgress />
+      <div className="mx-auto mb-5 max-w-4xl">
+        <Link
+          href={channel.href}
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border bg-card px-4 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          <ArrowLeft aria-hidden="true" className="size-4" />
+          Kembali ke {channel.label}
+        </Link>
+      </div>
       <nav aria-label="Jejak navigasi" className="mx-auto mb-7 max-w-4xl">
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
           <li><Link href="/" className="hover:underline">Beranda</Link></li>

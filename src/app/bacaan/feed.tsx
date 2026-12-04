@@ -154,9 +154,10 @@ export function BacaanFeed() {
             maxLength={BACAAN_QUERY_LIMIT}
             enterKeyHint="search"
             aria-describedby="bacaan-search-hint"
-            className="h-11 min-w-40 flex-1 bg-background"
+            placeholder="Cari bacaan, mis. api unggun atau jambore"
+            className="h-12 min-w-40 flex-1 bg-background text-base"
           />
-          <Button type="submit" className="min-h-11">Cari</Button>
+          <Button type="submit" className="min-h-12">Cari</Button>
           {query && (
             <Button
               type="button"
