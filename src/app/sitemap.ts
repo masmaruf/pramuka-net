@@ -28,7 +28,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   const content = new Map<string, MetadataRoute.Sitemap[number]>();
   for (const article of mergeArticles(bacaanAwal, articles)) {
-    const url = new URL(articleHref(article), siteUrl).href;
+    const href = articleHref(article);
+    // Hanya halaman yang diekspor statis yang masuk sitemap statis.
+    // Detail Bacaan (/bacaan/<slug>) disajikan Pages Function dan
+    // ditambahkan ke sitemap saat runtime oleh functions/sitemap.xml.js
+    // dari D1 — memasukkannya di sini akan menggandakan entri di sitemap live.
+    if (!href.startsWith("/artikel/")) continue;
+    const url = new URL(href, siteUrl).href;
     content.set(url, {
       url,
       ...(article.thumbnailUrl?.startsWith("/images/") ? { images: [new URL(article.thumbnailUrl, siteUrl).href] } : {}),

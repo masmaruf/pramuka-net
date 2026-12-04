@@ -36,13 +36,13 @@ function useBacaanPages() {
   const [state, setState] = useState<PageState | null>(null);
   const [isLoadingPage, setIsLoadingPage] = useState(false);
   const reload = useCallback(() => {
+    setIsLoadingPage(true);
     setRequest({ cursor: null });
     setRevision((value) => value + 1);
   }, []);
 
   useEffect(() => {
     const controller = new AbortController();
-    setIsLoadingPage(true);
     const params = new URLSearchParams({ kanal: "bacaan", limit: String(pageSize) });
     if (request.cursor) params.set("cursor", request.cursor);
     api<{ articles: Article[]; nextCursor: string | null }>(`/api/articles?${params.toString()}`, { signal: controller.signal })
@@ -71,8 +71,9 @@ function useBacaanPages() {
   const current = state?.revision === revision ? state : null;
   const loadMore = useCallback(() => {
     if (!current?.nextCursor || isLoadingPage) return;
+    setIsLoadingPage(true);
     setRequest({ cursor: current.nextCursor });
-  }, [current?.nextCursor, isLoadingPage]);
+  }, [current, isLoadingPage]);
 
   return {
     articles: current?.articles ?? emptyArticles,

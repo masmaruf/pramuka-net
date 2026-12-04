@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BarChart3, CheckCircle, Clock, Pencil, Shield, Star, Trash2, XCircle } from "lucide-react";
 import { AnalyticsCharts } from "@/components/admin/analytics-charts";
