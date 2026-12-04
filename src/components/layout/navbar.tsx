@@ -19,8 +19,6 @@ const navLinks = [
   { href: "/artikel", label: "Materi Belajar" },
   { href: "/bacaan", label: "Bacaan & Berita" },
   { href: "/event", label: "Event" },
-  { href: "/leaderboard", label: "Peringkat" },
-  { href: "/badge", label: "Lencana" },
 ];
 
 const audienceLinks = [

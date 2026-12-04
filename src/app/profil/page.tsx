@@ -281,6 +281,11 @@ export default function ProfilPage() {
                   <span className="text-sm text-muted-foreground">Role</span>
                   <Badge variant="outline">{ROLE_LABELS[user.role]}</Badge>
                 </div>
+                <Link href="/leaderboard" className="mt-4 inline-block">
+                  <Button size="sm" variant="outline" className="rounded-full">
+                    Lihat Peringkat
+                  </Button>
+                </Link>
               </div>
             </CardContent>
           </Card>
@@ -336,9 +341,16 @@ export default function ProfilPage() {
           {/* Badge Diraih */}
           <Card>
             <CardContent className="p-5">
-              <div className="mb-4 flex items-center gap-2">
-                <Trophy className="h-5 w-5 text-primary" />
-                <h2 className="font-semibold">Badge Diraih</h2>
+              <div className="mb-4 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Trophy className="h-5 w-5 text-primary" />
+                  <h2 className="font-semibold">Badge Diraih</h2>
+                </div>
+                <Link href="/badge">
+                  <Button variant="ghost" size="sm">
+                    Lihat Semua Lencana
+                  </Button>
+                </Link>
               </div>
               {earnedBadges.length > 0 ? (
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">

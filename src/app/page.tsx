@@ -12,7 +12,6 @@ import {
   HeartHandshake,
   Search,
   Tent,
-  Eye,
   Calendar,
 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
@@ -22,7 +21,7 @@ import { ArticleCard } from "@/components/article/article-card";
 import { FadeIn } from "@/components/motion/motion-primitives";
 import { ArticleThumbnail } from "@/components/article/article-thumbnail";
 import { LatestBacaan } from "@/components/article/latest-bacaan";
-import { bacaanAwal, badges, categories, getMateri } from "@/lib/data";
+import { bacaanAwal, getMateri } from "@/lib/data";
 import { estimateReadTime } from "@/lib/reading";
 import { cn, getInitials } from "@/lib/utils";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -80,6 +79,9 @@ function SectionTitle({
   );
 }
 
+// Kartu Program memakai token merek (teal + stabilo) dari globals.css —
+// bukan hex arbitrer di markup. Warna kartu sengaja tetap sama di tema
+// terang dan gelap.
 const programs = [
   {
     slug: "sku",
@@ -87,9 +89,8 @@ const programs = [
     title: "SKU",
     subtitle: "Syarat Kecakapan Umum",
     desc: "Jenjang kecakapan wajib untuk Siaga, Penggalang, Penegak, dan Pandega.",
-    bg: "#007C74",
-    fg: "#ffffff",
-    sub: "#DAF7F4",
+    card: "bg-brand-teal text-white",
+    sub: "text-brand-tint",
   },
   {
     slug: "skk",
@@ -97,9 +98,8 @@ const programs = [
     title: "SKK",
     subtitle: "Syarat Kecakapan Khusus",
     desc: "Tanda Kecakapan Khusus sesuai minat, bakat, dan keahlianmu.",
-    bg: "#005A55",
-    fg: "#ffffff",
-    sub: "#DAF7F4",
+    card: "bg-brand-deep text-white",
+    sub: "text-brand-tint",
   },
   {
     slug: "kursus-pembina",
@@ -107,9 +107,8 @@ const programs = [
     title: "Kursus Pembina",
     subtitle: "KMD, KML, hingga KPD",
     desc: "Jenjang kursus Pembina Pramuka Mahir Dasar sampai Pelatih.",
-    bg: "#FFEB4E",
-    fg: "#181B1E",
-    sub: "#181B1E",
+    card: "bg-accent text-accent-foreground",
+    sub: "text-accent-foreground",
   },
   {
     slug: "jambore-kemah",
@@ -117,9 +116,8 @@ const programs = [
     title: "Jambore & Kemah",
     subtitle: "Kegiatan besar",
     desc: "Perkemahan, jambore, dan pertemuan besar Pramuka di semua tingkat.",
-    bg: "#DAF7F4",
-    fg: "#181B1E",
-    sub: "#007C74",
+    card: "bg-brand-tint text-accent-foreground",
+    sub: "text-primary",
   },
 ];
 
@@ -215,7 +213,6 @@ export default function HomePage() {
   const featured = byViews.find((a) => a.thumbnailUrl) ?? byViews[0];
   const latest = byDate[0];
   const latestList = byDate.slice(1, 5);
-  const populer = byViews.slice(0, 3);
   // Kartu hanya butuh judul/ringkasan/sampul + wordCount untuk waktu baca;
   // isi lengkap tidak ikut ter-serialisasi ke payload RSC beranda.
   const starterBacaan = starterSlugs.flatMap((slug) => {
@@ -336,13 +333,6 @@ export default function HomePage() {
                   </Link>
                 </p>
               </form>
-              </FadeIn>
-              <FadeIn delay={0.4}>
-                <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t pt-4 text-sm text-muted-foreground sm:mt-8 sm:gap-x-6">
-                  <li><strong className="text-foreground">{materi.length}</strong> Materi Belajar</li>
-                  <li><strong className="text-foreground">{categories.length}</strong> Kategori</li>
-                  <li><strong className="text-foreground">{programs.length}</strong> Program</li>
-                </ul>
               </FadeIn>
             </div>
 
@@ -484,9 +474,9 @@ export default function HomePage() {
                 href={`/program/${p.slug}`}
                 className={cn(
                   "group relative flex h-full min-h-52 min-w-0 flex-col justify-between gap-4 overflow-hidden rounded-3xl p-5 transition-shadow hover:shadow-lg sm:min-h-56",
-                  linkFocus
+                  linkFocus,
+                  p.card
                 )}
-                style={{ backgroundColor: p.bg, color: p.fg }}
               >
                 <div className="absolute -right-10 -top-10 size-40 rounded-full bg-white/10" />
                 <div className="absolute -bottom-14 -left-8 size-32 rounded-full bg-white/10" />
@@ -496,7 +486,7 @@ export default function HomePage() {
                 </div>
                 <div className="relative">
                   <h3 className="text-2xl font-extrabold">{p.title}</h3>
-                  <p className="text-sm font-semibold" style={{ color: p.sub }}>
+                  <p className={cn("text-sm font-semibold", p.sub)}>
                     {p.subtitle}
                   </p>
                   <p className="mt-2 text-sm">{p.desc}</p>
@@ -641,51 +631,6 @@ export default function HomePage() {
       </section>
 
 
-      {/* Populer */}
-      <section className="py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeIn inView>
-            <SectionTitle
-              first="Materi Belajar"
-              second="Populer"
-              desc="Materi dengan jumlah tayangan terbanyak."
-            />
-          </FadeIn>
-          <div className="space-y-4">
-            {populer.map((a, i) => (
-              <FadeIn key={a.id} inView delay={i * 0.06} className="min-w-0">
-              <Link
-               
-                href={`/artikel/${a.slug}`}
-                className={cn(
-                  "group grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1 rounded-2xl border bg-card p-3 transition-shadow hover:shadow-md sm:flex sm:gap-5 sm:p-5",
-                  linkFocus
-                )}
-              >
-                <span aria-hidden="true" className="row-span-2 self-start text-2xl font-extrabold text-primary/60 sm:self-auto sm:text-4xl">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <ArticleThumbnail src={a.thumbnailUrl} compact className="row-span-2 self-center" />
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-bold wrap-anywhere group-hover:text-primary">
-                    {a.title}
-                  </h3>
-                  <p className="mt-0.5 text-sm text-muted-foreground wrap-anywhere">
-                    {a.category.name} · {a.author.name}
-                  </p>
-                </div>
-                <span className="col-start-3 flex shrink-0 items-center gap-1 text-xs text-muted-foreground sm:text-sm">
-                  <Eye aria-hidden="true" className="size-4 shrink-0" />
-                  {a.views.toLocaleString("id-ID")} <span className="sr-only">kali dibaca</span>
-                </span>
-              </Link>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Bacaan Pramuka */}
       <section className="border-y bg-muted/60 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeIn inView>
@@ -702,38 +647,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Reputasi / Badge */}
-      <section className="py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeIn inView>
-            <SectionTitle
-              first="Reputasi Lintas"
-              second="Ekosistem"
-              desc="Badge, challenge, dan karya menjadi portofolio publik Pramuka-mu"
-              center
-            />
-          </FadeIn>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
-            {badges.map((badge, i) => (
-              <FadeIn key={badge.id} inView delay={i * 0.04} className="min-w-0">
-              <Card className="h-full min-w-0 rounded-3xl py-0 text-center">
-                <CardContent className="p-3 sm:p-4">
-                  <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-primary/10 sm:size-14">
-                    <Award aria-hidden="true" className="size-7 text-primary" />
-                  </div>
-                  <h3 className="text-sm font-semibold wrap-anywhere">{badge.name}</h3>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {badge.description}
-                  </p>
-                </CardContent>
-              </Card>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Alur belajar */}
       <section className="bg-primary/5 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeIn inView>
@@ -763,29 +676,6 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-12 sm:py-16">
-        <FadeIn inView className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-          <CheckCircle aria-hidden="true" className="mx-auto mb-4 size-12 text-primary" />
-          <h2 className="text-2xl font-extrabold text-balance sm:text-3xl">
-            Siap Mulai <span className="hl">Belajar Pramuka?</span>
-          </h2>
-          <p className="mt-3 text-base text-muted-foreground sm:text-lg">
-            Satukan materi, badge, dan progres belajar dalam satu identitas
-            komunitas yang mudah dibagikan.
-          </p>
-          <div className="mx-auto mt-6 grid max-w-xs grid-cols-1 justify-center gap-3 sm:mt-8 sm:flex sm:max-w-none sm:flex-wrap">
-            <Link href="/artikel" className={primaryAction}>
-              Mulai Belajar Gratis
-              <ArrowRight aria-hidden="true" className="size-4" />
-            </Link>
-            <Link href="/register" className={secondaryAction}>
-              Buat Profil
-            </Link>
-          </div>
-        </FadeIn>
       </section>
     </>
   );

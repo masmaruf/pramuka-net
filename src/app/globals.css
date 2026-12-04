@@ -28,6 +28,9 @@
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-tint: var(--brand-tint);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -63,6 +66,12 @@
   --muted-foreground: oklch(0.50 0.02 50);
   --accent: oklch(0.92 0.16 100);
   --accent-foreground: oklch(0.20 0.02 90);
+  /* Warna merek NU Institute (teal + stabilo) untuk kartu Program:
+     sengaja tetap sama di tema terang dan gelap, jadi didefinisikan
+     sekali di sini sebagai token — bukan hex arbitrer di markup. */
+  --brand-teal: #007C74;
+  --brand-deep: #005A55;
+  --brand-tint: #DAF7F4;
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.90 0.01 85);
   --input: oklch(0.90 0.01 85);

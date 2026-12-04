@@ -1,8 +1,8 @@
 import Link from "next/link";
 
 // Footer minimal untuk web app: hanya tautan esensial yang tidak ada di
-// navigasi utama. Tautan ke materi, program, badge, dan leaderboard sudah
-// terjangkau dari navbar / beranda, begitu pula filter kategori di /artikel.
+// navigasi utama. Peringkat dan Lencana sengaja tidak ada di menu utama —
+// pengguna yang login menjangkaunya dari halaman profil.
 const footerLinks = [
   { href: "/panduan", label: "Panduan Kontribusi" },
   { href: "/tentang", label: "Tentang Kami" },
