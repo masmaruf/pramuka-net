@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BarChart3, CheckCircle, Clock, Pencil, Shield, Star, Trash2, XCircle } from "lucide-react";
@@ -255,6 +255,11 @@ function ReviewArticle({
   const [tagsText, setTagsText] = useState("");
   const [reason, setReason] = useState("");
   const [editorialChecked, setEditorialChecked] = useState(false);
+  const [thumbnailUrl, setThumbnailUrl] = useState<string | null>(null);
+  const [coverError, setCoverError] = useState("");
+  const [loadingCover, setLoadingCover] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const fileReaderRef = useRef<FileReader | null>(null);
   const inFlight = useRef(false);
   const path = `/api/articles/moderation/${encodeURIComponent(id)}`;
 
@@ -267,6 +272,37 @@ function ReviewArticle({
     });
     return () => controller.abort();
   }, [path]);
+  useEffect(() => () => {
+    fileReaderRef.current?.abort();
+    fileReaderRef.current = null;
+  }, []);
+
+  function handleThumbnail(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file || fileReaderRef.current) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setCoverError("Gunakan gambar JPG, PNG, atau WebP.");
+      return;
+    }
+    if (file.size === 0 || file.size > 512 * 1024) {
+      setCoverError("Pilih file gambar yang tidak kosong dan maksimal 512 KB.");
+      return;
+    }
+
+    setCoverError("");
+    setLoadingCover(true);
+    const reader = new FileReader();
+    fileReaderRef.current = reader;
+    reader.onloadend = () => {
+      if (fileReaderRef.current !== reader) return;
+      fileReaderRef.current = null;
+      setLoadingCover(false);
+      if (typeof reader.result === "string") setThumbnailUrl(reader.result);
+      else setCoverError("Gambar tidak dapat dibaca. Silakan pilih ulang.");
+    };
+    reader.readAsDataURL(file);
+  }
 
   function startEdit() {
     if (!article) return;
@@ -276,12 +312,14 @@ function ReviewArticle({
     setExcerpt(article.excerpt);
     setContent(article.content);
     setTagsText(article.tags.map((tag) => tag.name).join(", "));
+    setThumbnailUrl(article.thumbnailUrl ?? null);
+    setCoverError("");
     setError("");
     setEditing(true);
   }
 
   async function saveEdit() {
-    if (!article || inFlight.current) return;
+    if (!article || inFlight.current || loadingCover) return;
     inFlight.current = true;
     setBusy(true);
     setError("");
@@ -296,7 +334,7 @@ function ReviewArticle({
           excerpt: excerpt.trim(),
           content: content.trim(),
           tags: tagsText.split(",").map((tag) => tag.trim()).filter(Boolean),
-          thumbnailUrl: article.thumbnailUrl ?? null,
+          thumbnailUrl,
         },
       });
       setEditing(false);
@@ -385,15 +423,37 @@ function ReviewArticle({
               onChange={(event) => setContent(event.target.value)} />
           </div>
           <div>
+            <p className="mb-1.5 text-sm font-medium">Gambar sampul (opsional)</p>
+            {thumbnailUrl && <ArticleThumbnail src={thumbnailUrl} className="mb-2 max-w-lg rounded-lg" />}
+            <div className="flex flex-wrap gap-2">
+              <Button type="button" variant="outline" disabled={busy || loadingCover} onClick={() => fileInputRef.current?.click()}>
+                {loadingCover ? "Memuat gambar…" : thumbnailUrl ? "Ganti Gambar" : "Pilih Gambar"}
+              </Button>
+              {thumbnailUrl && (
+                <Button type="button" variant="outline" disabled={busy || loadingCover} onClick={() => setThumbnailUrl(null)}>
+                  Hapus Gambar
+                </Button>
+              )}
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={handleThumbnail}
+                className="sr-only"
+                tabIndex={-1}
+                aria-label="Pilih gambar sampul JPG, PNG, atau WebP"
+              />
+            </div>
+            {coverError && <p role="alert" className="mt-1 text-sm text-destructive">{coverError}</p>}
+          </div>
+          <div>
             <label htmlFor={`edit-tags-${article.id}`} className="mb-1.5 block text-sm font-medium">Tag (pisahkan dengan koma, maks. 5)</label>
             <input id={`edit-tags-${article.id}`} className={inputClass} value={tagsText}
               onChange={(event) => setTagsText(event.target.value)} />
           </div>
-          <p className="text-xs text-muted-foreground">
-            Sampul yang ada dipertahankan. Isi artikel minimal 50 kata. Status artikel tidak berubah setelah diedit.
-          </p>
+          <p className="text-xs text-muted-foreground">Isi artikel minimal 50 kata. Status artikel tidak berubah setelah diedit.</p>
           <div className="flex flex-wrap gap-2">
-            <Button disabled={busy} onClick={saveEdit}>Simpan Perubahan</Button>
+            <Button disabled={busy || loadingCover} onClick={saveEdit}>Simpan Perubahan</Button>
             <Button variant="outline" disabled={busy} onClick={() => setEditing(false)}>Batal</Button>
             {busy && <p role="status" className="text-sm text-muted-foreground">Menyimpan perubahan…</p>}
           </div>

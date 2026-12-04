@@ -33,6 +33,7 @@ export function ArticleCard({ article, featured = false, compactMeta = false }: 
       <Card className={cn("h-full gap-0 py-0 transition-shadow group-hover:shadow-md", featured && "md:grid md:grid-cols-[2fr_3fr]")}>
         <ArticleThumbnail
           src={article.thumbnailUrl}
+          preload={featured}
           className={cn(
             hasEditorialCover && "aspect-[40/21] group-hover:[&>img]:scale-100!",
             featured && (hasEditorialCover ? "md:self-center" : "md:aspect-auto md:h-full md:min-h-48"),
