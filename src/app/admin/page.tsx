@@ -259,11 +259,6 @@ function ReviewArticle({
   const fileReaderRef = useRef<FileReader | null>(null);
   const [reason, setReason] = useState("");
   const [editorialChecked, setEditorialChecked] = useState(false);
-  const [thumbnailUrl, setThumbnailUrl] = useState<string | null>(null);
-  const [coverError, setCoverError] = useState("");
-  const [loadingCover, setLoadingCover] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const fileReaderRef = useRef<FileReader | null>(null);
   const inFlight = useRef(false);
   const path = `/api/articles/moderation/${encodeURIComponent(id)}`;
 
