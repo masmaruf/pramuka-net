@@ -52,7 +52,7 @@ export default function BacaanPage() {
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
         <div>
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Bacaan <span className="hl">Pramuka</span>
+            Bacaan & <span className="hl">Berita</span>
           </h1>
           <p className="mt-2 max-w-2xl text-muted-foreground">{description}</p>
         </div>

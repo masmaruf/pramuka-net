@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArticleCard } from "@/components/article/article-card";
@@ -30,7 +30,7 @@ type PageState = { revision: number; articles: Article[]; nextCursor: string | n
 type PageRequest = { cursor: string | null };
 const emptyArticles: Article[] = [];
 
-function useBacaanPages() {
+function useBacaanPages(kind: BacaanKind | undefined, topic: string | undefined, query: string) {
   const [revision, setRevision] = useState(0);
   const [request, setRequest] = useState<PageRequest>({ cursor: null });
   const [state, setState] = useState<PageState | null>(null);
@@ -39,9 +39,22 @@ function useBacaanPages() {
     setRevision((value) => value + 1);
   }, []);
 
+  // Ganti halaman saat filter berubah: kursor halaman lama tidak berlaku
+  // untuk hasil filter yang baru.
+  const filtersKey = `${kind ?? ""}|${topic ?? ""}|${query}`;
+  const prevFilters = useRef(filtersKey);
+  useEffect(() => {
+    if (prevFilters.current === filtersKey) return;
+    prevFilters.current = filtersKey;
+    reload();
+  }, [filtersKey, reload]);
+
   useEffect(() => {
     const controller = new AbortController();
     const params = new URLSearchParams({ kanal: "bacaan", limit: String(pageSize) });
+    if (kind) params.set("jenis", kind);
+    if (topic) params.set("kategori", topic);
+    if (query) params.set("q", query);
     if (request.cursor) params.set("cursor", request.cursor);
     api<{ articles: Article[]; nextCursor: string | null }>(`/api/articles?${params.toString()}`, { signal: controller.signal })
       .then((page) => setState((previous) => {
@@ -61,7 +74,7 @@ function useBacaanPages() {
           : { revision, articles: emptyArticles, nextCursor: null, error: message });
       })
     return () => controller.abort();
-  }, [request, revision]);
+  }, [request, revision, kind, topic, query]);
 
   const current = state?.revision === revision ? state : null;
   const isLoadingPage = !current || Boolean(
@@ -96,26 +109,7 @@ export function BacaanFeed() {
   const topic = categories.find(({ slug }) => slug === search.get("kategori"))?.slug;
   const query = normalizeBacaanQuery(search.get("q"));
   const searchInput = useRef<HTMLInputElement>(null);
-  const { articles, isLoading, isLoadingMore, hasMore, error, reload, loadMore } = useBacaanPages();
-  const sorted = articles;
-  const matching = useMemo(() => {
-    if (!kind && !topic && !query) return sorted;
-    const tokens = query.toLowerCase().split(" ").filter(Boolean);
-
-    return sorted.filter((article) => {
-      if ((kind && article.kind !== kind) || (topic && article.category.slug !== topic)) return false;
-      if (!tokens.length) return true;
-      const fields = [
-        article.title,
-        article.excerpt,
-        article.category.name,
-        ...article.tags.map(({ name }) => name),
-        article.content.replace(/<[^>]*>/g, " "),
-      ];
-      const text = fields.join(" ").toLowerCase();
-      return tokens.every((token) => text.includes(token));
-    });
-  }, [sorted, kind, topic, query]);
+  const { articles, isLoading, isLoadingMore, hasMore, error, reload, loadMore } = useBacaanPages(kind, topic, query);
 
 
   function applyQuery(value: string) {
@@ -170,7 +164,7 @@ export function BacaanFeed() {
           )}
         </div>
         <p id="bacaan-search-hint" className="text-sm text-muted-foreground">
-          Cari di judul, isi bacaan redaksi, ringkasan, topik, dan tag.
+          Cari di judul, isi bacaan, ringkasan, topik, dan tag.
         </p>
       </form>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b pb-3">
@@ -215,7 +209,7 @@ export function BacaanFeed() {
       )}
       <BacaanResults
         filterKey={bacaanHref(kind, topic, query)}
-        articles={matching}
+        articles={articles}
         showFeatured={!kind && !topic && !query}
         searching={!!query}
         isLoading={isLoading}
@@ -261,7 +255,7 @@ function BacaanResults({ articles, showFeatured, isLoading, isLoadingMore, hasMo
         {latest.length > 0 ? <BacaanGrid key={filterKey} articles={latest} /> : !isLoading && (!hasError || searching) && (
           <p className="rounded-2xl border border-dashed bg-card px-4 py-10 text-center text-muted-foreground">
             {searching
-              ? (hasError ? "Bacaan tidak dapat diperiksa saat ini." : hasMore ? "Belum ada kecocokan pada halaman yang dimuat." : "Tidak ada bacaan yang cocok dengan pencarian ini.")
+              ? (hasError ? "Bacaan tidak dapat diperiksa saat ini." : "Tidak ada bacaan yang cocok dengan pencarian ini.")
               : hasMore ? "Tidak ada bacaan yang cocok pada halaman yang dimuat." : "Belum ada bacaan terbaru untuk pilihan ini."}
           </p>
         )}

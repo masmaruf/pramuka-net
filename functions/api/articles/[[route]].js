@@ -73,6 +73,33 @@ async function list(db, request, where, values, viewerId = null) {
   }
   if (bacaan) where += " AND c.kind != 'materi'";
   if (channel === "materi") where += " AND c.kind = 'materi'";
+  // Filter server-side (jenis/kategori/q): sebelumnya feed hanya memfilter
+  // halaman yang sudah dimuat di client, jadi artikel di halaman berikut
+  // tidak pernah ketemu lewat pencarian/tab.
+  const kindParam = search.get("jenis");
+  if (kindParam !== null) {
+    if (!articleKinds[kindParam]) fail(400, "Jenis bacaan tidak valid.");
+    where += " AND c.kind = ?";
+    values.push(kindParam);
+  }
+  const topicSlug = search.get("kategori");
+  if (topicSlug !== null) {
+    const categoryId = [...categories].find(([, [, slug]]) => slug === topicSlug)?.[0];
+    if (!categoryId) fail(400, "Topik bacaan tidak valid.");
+    where += " AND c.category_id = ?";
+    values.push(categoryId);
+  }
+  const rawQuery = search.get("q");
+  if (rawQuery !== null) {
+    const query = rawQuery.slice(0, 100).trim().replace(/\s+/g, " ");
+    const tokens = query.split(" ").filter(Boolean).slice(0, 10);
+    const escapeLike = (token) => `%${token.replace(/\\/g, "\\\\").replace(/%/g, "\\%").replace(/_/g, "\\_")}%`;
+    for (const token of tokens) {
+      const pattern = escapeLike(token);
+      where += " AND (c.title LIKE ? ESCAPE '\\' OR c.excerpt LIKE ? ESCAPE '\\' OR c.content LIKE ? ESCAPE '\\' OR c.tags LIKE ? ESCAPE '\\')";
+      values.push(pattern, pattern, pattern, pattern);
+    }
+  }
   const cursor = search.get("cursor");
   let after = "";
   if (cursor !== null) {

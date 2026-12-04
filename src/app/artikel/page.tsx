@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useState, useMemo, useCallback, useEffect, useRef } from "react";
+import Link from "next/link";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { Input } from "@/components/ui/input";
@@ -210,10 +211,16 @@ export default function ArtikelPage() {
 
       <div className="mb-6 sm:mb-8">
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-          Materi <span className="hl">Pramuka</span>
+          Materi <span className="hl">Belajar</span>
         </h1>
         <p className="mt-2 text-muted-foreground">
-          Kumpulan pengetahuan dari kontributor Pramuka seluruh Indonesia
+          Panduan belajar inti: SKU, SKK, dan teknik kepramukaan.
+        </p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Mencari artikel dan berita terbaru dari komunitas?{" "}
+          <Link href="/bacaan" className="font-semibold text-primary underline underline-offset-4">
+            Buka Bacaan & Berita
+          </Link>
         </p>
       </div>
 

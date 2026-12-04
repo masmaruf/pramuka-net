@@ -295,7 +295,7 @@ function SubmissionForm({ article }: { article?: Submission }) {
                     disabled={loadingCover}
                     aria-label="Hapus gambar sampul"
                     onClick={() => { setThumbnailUrl(null); setCoverError(""); }}
-                    className="absolute right-2 top-2 rounded-full bg-black/60 p-1.5 text-white"
+                    className="absolute right-2 top-2 grid min-h-11 min-w-11 place-items-center rounded-full bg-black/60 p-0 text-white"
                   >
                     <Trash2 aria-hidden="true" className="h-4 w-4" />
                   </button>
@@ -335,7 +335,7 @@ function SubmissionForm({ article }: { article?: Submission }) {
                 className={inputClass}
               />
               <p id="content-description" className="mt-1 text-xs text-muted-foreground">
-                Gunakan teks biasa dan pisahkan paragraf dengan baris kosong. HTML tidak diolah.
+                Gunakan teks biasa dan pisahkan paragraf dengan baris kosong. Untuk membuat subjudul, tulis judul bagian dalam satu baris pendek sendiri, dipisah baris kosong. Daftar diawali &quot;• &quot;. HTML tidak diolah.
               </p>
               <p id="content-count" className="mt-1 text-xs text-muted-foreground">{wordCount} kata · Minimal 50 kata</p>
             </div>

@@ -16,8 +16,8 @@ import type { ReactNode } from "react";
 
 const navLinks = [
   { href: "/", label: "Beranda" },
-  { href: "/artikel", label: "Materi" },
-  { href: "/bacaan", label: "Bacaan" },
+  { href: "/artikel", label: "Materi Belajar" },
+  { href: "/bacaan", label: "Bacaan & Berita" },
   { href: "/event", label: "Event" },
   { href: "/leaderboard", label: "Peringkat" },
   { href: "/badge", label: "Lencana" },
@@ -80,7 +80,7 @@ export function Navbar() {
   const canModerate = user?.role === "admin" || user?.role === "moderator";
   const links = canModerate ? [...accountLinks, adminLink] : accountLinks;
   const searchClass = buttonVariants({ variant: "ghost", size: "icon", className: "size-11" });
-  const searchIcon = <Search aria-hidden="true" className="size-[1.125rem]" />;
+  const searchIcon = <Search aria-hidden="true" className="size-4.5" />;
 
   useEffect(() => {
     if (!mobileOpen && !accountOpen) return;

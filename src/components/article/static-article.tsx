@@ -8,6 +8,7 @@ import { ARTICLE_KIND_LABELS, bacaanHref, isBacaanKind } from "@/lib/article-kin
 import { estimateReadTime } from "@/lib/reading";
 import type { Article } from "@/lib/types";
 import { getInitials } from "@/lib/utils";
+import { extractPlainHeadings, isPlainHeading, plainHeadingId } from "@/lib/plain-headings";
 import { articleDetails, siteLogo, siteUrl } from "@/lib/article-meta";
 import { RelatedArticles } from "./related-articles";
 import type { ReactNode } from "react";
@@ -19,12 +20,14 @@ import { ReadingProgress } from "./reading-progress";
 /**
  * Konten kontributor disimpan sebagai teks biasa (paragraf dipisah baris
  * kosong, daftar diawali "• "). Render seperti pembaca /baca: tiap blok
- * jadi <p>, baris "• " yang berurutan jadi <ul>. Artikel redaksi (HTML)
- * tetap dirender seperti sebelumnya.
+ * jadi <p>, baris "• " yang berurutan jadi <ul>, dan blok satu baris
+ * pendek (bukan blok pertama) jadi <h2> ber-id agar daftar isi muncul.
+ * Artikel redaksi (HTML) tetap dirender seperti sebelumnya.
  */
 function PlainTextBody({ content }: { content: string }) {
   const blocks = content.split(/\n[^\S\n]*\n(?:[^\S\n]*\n)*/);
   const nodes: ReactNode[] = [];
+  const usedIds = new Set<string>();
   let list: string[] = [];
   const flushList = () => {
     if (list.length === 0) return;
@@ -38,17 +41,28 @@ function PlainTextBody({ content }: { content: string }) {
       </ul>,
     );
   };
+  let firstBlock = true;
   blocks.forEach((block, blockIndex) => {
     const lines = block
       .split("\n")
       .map((line) => line.trim())
       .filter(Boolean);
     if (lines.length === 0) return;
+    const isFirst = firstBlock;
+    firstBlock = false;
     if (lines.every((line) => line.startsWith("• "))) {
       list.push(...lines);
       return;
     }
     flushList();
+    if (lines.length === 1 && !isFirst && isPlainHeading(lines[0])) {
+      nodes.push(
+        <h2 key={`judul-${blockIndex}`} id={plainHeadingId(lines[0], usedIds)}>
+          {lines[0]}
+        </h2>,
+      );
+      return;
+    }
     nodes.push(
       <p key={`paragraf-${blockIndex}`} className="whitespace-pre-wrap">
         {block.trim()}
@@ -61,14 +75,18 @@ function PlainTextBody({ content }: { content: string }) {
 
 export function StaticArticle({ article }: { article: Article }) {
   const kind = isBacaanKind(article.kind) ? article.kind : undefined;
-  const channel = kind ? { label: "Bacaan", href: "/bacaan" } : { label: "Materi", href: "/artikel" };
+  const channel = kind ? { label: "Bacaan & Berita", href: "/bacaan" } : { label: "Materi Belajar", href: "/artikel" };
   const topicHref = kind
     ? bacaanHref(kind, article.category.slug)
     : `/artikel?${new URLSearchParams({ kategori: article.category.slug })}`;
   const readTime = estimateReadTime(article.content);
   const isPlainText = !article.content.includes("<");
-  // Match the authored section convention without reparsing or rewriting the body.
-  const sections = Array.from(article.content.matchAll(/<h2 id="([a-z0-9-]+)">([^<]+)<\/h2>/g));
+  // Daftar isi: artikel HTML memakai <h2 id> yang ditulis penulis;
+  // artikel teks biasa memakai judul bagian hasil deteksi (aturan yang
+  // sama dengan PlainTextBody di atas).
+  const sections = isPlainText
+    ? extractPlainHeadings(article.content)
+    : Array.from(article.content.matchAll(/<h2 id="([a-z0-9-]+)">([^<]+)<\/h2>/g)).map(([, id, title]) => ({ id, title }));
   const hasToc = sections.length >= 2;
   const { url, image, publishedAt } = articleDetails(article);
   const { thumbnailUrl, thumbnailAlt, thumbnailWidth, thumbnailHeight } = article;
@@ -203,9 +221,13 @@ export function StaticArticle({ article }: { article: Article }) {
               </summary>
               <nav aria-label="Daftar isi artikel" className="mt-3">
                 <ol className="list-decimal space-y-1 ps-5 marker:text-muted-foreground">
-                  {sections.map(([, id, title]) => (
+                  {sections.map(({ id, title }) => (
                     <li key={id}>
-                      <a href={`#${id}`} className="block rounded-sm py-1.5 leading-snug text-muted-foreground underline decoration-border underline-offset-4 hover:text-primary" dangerouslySetInnerHTML={{ __html: title }} />
+                      {isPlainText ? (
+                        <a href={`#${id}`} className="block rounded-sm py-1.5 leading-snug text-muted-foreground underline decoration-border underline-offset-4 hover:text-primary">{title}</a>
+                      ) : (
+                        <a href={`#${id}`} className="block rounded-sm py-1.5 leading-snug text-muted-foreground underline decoration-border underline-offset-4 hover:text-primary" dangerouslySetInnerHTML={{ __html: title }} />
+                      )}
                     </li>
                   ))}
                 </ol>

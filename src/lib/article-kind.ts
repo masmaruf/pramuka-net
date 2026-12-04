@@ -1,7 +1,7 @@
 import type { ArticleKind } from "./types";
 
 export const ARTICLE_KIND_LABELS = {
-  materi: "Materi",
+  materi: "Materi Belajar",
   berita: "Berita",
   artikel: "Artikel",
   "bacaan-ringan": "Bacaan Ringan",

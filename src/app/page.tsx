@@ -23,6 +23,7 @@ import { FadeIn } from "@/components/motion/motion-primitives";
 import { ArticleThumbnail } from "@/components/article/article-thumbnail";
 import { LatestBacaan } from "@/components/article/latest-bacaan";
 import { bacaanAwal, badges, categories, getMateri } from "@/lib/data";
+import { estimateReadTime } from "@/lib/reading";
 import { cn, getInitials } from "@/lib/utils";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
@@ -67,7 +68,7 @@ function SectionTitle({
         <Link
           href={more.href}
           className={cn(
-            "inline-flex min-h-9 items-center gap-2 rounded-sm text-sm font-semibold text-primary underline underline-offset-4 sm:shrink-0",
+            "inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-primary underline underline-offset-4 sm:shrink-0",
             linkFocus
           )}
         >
@@ -180,12 +181,9 @@ const starterSlugs = [
   "sku-dan-tku-pramuka",
 ];
 
+// Baca dulu, daftar belakangan: akun hanya untuk menyimpan progres dan
+// mengirim tulisan — bukan syarat untuk membaca.
 const steps = [
-  {
-    icon: Users,
-    title: "Buat Profil",
-    desc: "Lengkapi identitas Pramuka dan tampilkan jejak kontribusimu",
-  },
   {
     icon: BookOpen,
     title: "Pilih Materi",
@@ -197,9 +195,14 @@ const steps = [
     desc: "Praktikkan materinya, kumpulkan badge dan portofolio publik",
   },
   {
+    icon: Users,
+    title: "Buat Profil",
+    desc: "Daftar gratis untuk menyimpan progres dan badge-mu",
+  },
+  {
     icon: Award,
-    title: "Bangun Reputasi",
-    desc: "Karya dan pencapaianmu tampil sebagai profil Pramuka digital",
+    title: "Kirim Tulisanmu",
+    desc: "Bagikan pengalaman dan materimu ke komunitas Pramuka",
   },
 ];
 
@@ -213,9 +216,12 @@ export default function HomePage() {
   const latest = byDate[0];
   const latestList = byDate.slice(1, 5);
   const populer = byViews.slice(0, 3);
+  // Kartu hanya butuh judul/ringkasan/sampul + wordCount untuk waktu baca;
+  // isi lengkap tidak ikut ter-serialisasi ke payload RSC beranda.
   const starterBacaan = starterSlugs.flatMap((slug) => {
     const article = bacaanAwal.find((a) => a.permalinkSlug === slug);
-    return article ? [article] : [];
+    if (!article) return [];
+    return [{ ...article, wordCount: estimateReadTime(article.content) * 200, content: "" }];
   });
 
   const websiteLd = {
@@ -333,7 +339,7 @@ export default function HomePage() {
               </FadeIn>
               <FadeIn delay={0.4}>
                 <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t pt-4 text-sm text-muted-foreground sm:mt-8 sm:gap-x-6">
-                  <li><strong className="text-foreground">{materi.length}</strong> Materi</li>
+                  <li><strong className="text-foreground">{materi.length}</strong> Materi Belajar</li>
                   <li><strong className="text-foreground">{categories.length}</strong> Kategori</li>
                   <li><strong className="text-foreground">{programs.length}</strong> Program</li>
                 </ul>
@@ -348,7 +354,7 @@ export default function HomePage() {
             >
               <Card className="gap-0 rounded-3xl py-0 transition-shadow group-hover:shadow-lg">
                 <ArticleThumbnail src={featured.thumbnailUrl} preload>
-                  <span className="absolute left-4 top-4 rounded-full bg-[#FFEB4E] px-3 py-1 text-xs font-bold text-[#181B1E]">
+                  <span className="absolute left-4 top-4 rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">
                     Unggulan
                   </span>
                 </ArticleThumbnail>
@@ -357,9 +363,6 @@ export default function HomePage() {
                     <Badge variant="secondary" className="rounded-full">
                       {featured.category.name}
                     </Badge>
-                    <span className="rounded-full bg-[#FFEB4E] px-2.5 py-0.5 text-xs font-bold text-[#181B1E]">
-                      Mandiri
-                    </span>
                   </div>
                   <h2 className="text-xl font-bold leading-snug group-hover:text-primary">
                     {featured.title}
@@ -512,9 +515,9 @@ export default function HomePage() {
             <div className="min-w-0 lg:col-span-2">
               <FadeIn inView>
                 <SectionTitle
-                  first="Materi"
+                  first="Materi Belajar"
                   second="Terbaru"
-                  more={{ href: "/artikel", label: "Semua Materi" }}
+                  more={{ href: "/artikel", label: "Semua Materi Belajar" }}
                 />
               </FadeIn>
               <FadeIn inView className="min-w-0">
@@ -524,7 +527,7 @@ export default function HomePage() {
               >
                 <Card className="gap-0 rounded-3xl py-0 transition-shadow group-hover:shadow-lg">
                   <ArticleThumbnail src={latest.thumbnailUrl}>
-                    <span className="absolute left-4 top-4 rounded-full bg-[#FFEB4E] px-3 py-1 text-xs font-bold text-[#181B1E]">
+                    <span className="absolute left-4 top-4 rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">
                       Terbaru
                     </span>
                   </ArticleThumbnail>
@@ -533,9 +536,6 @@ export default function HomePage() {
                       <Badge variant="secondary" className="rounded-full">
                         {latest.category.name}
                       </Badge>
-                      <span className="rounded-full bg-[#FFEB4E] px-2.5 py-0.5 text-xs font-bold text-[#181B1E]">
-                        Mandiri
-                      </span>
                     </div>
                     <h3 className="text-xl font-bold leading-snug group-hover:text-primary">
                       {latest.title}
@@ -574,9 +574,6 @@ export default function HomePage() {
                         <Badge variant="secondary" className="h-auto max-w-full rounded-full whitespace-normal wrap-anywhere">
                           {a.category.name}
                         </Badge>
-                        <span className="rounded-full bg-[#FFEB4E] px-2 py-0.5 text-[11px] font-bold text-[#181B1E]">
-                          Mandiri
-                        </span>
                       </div>
                       <h3 className="font-bold wrap-anywhere group-hover:text-primary">
                         {a.title}
@@ -631,11 +628,11 @@ export default function HomePage() {
               <Link
                 href="/artikel"
                 className={cn(
-                  "mt-3 inline-flex min-h-9 items-center gap-2 rounded-sm text-sm font-semibold text-primary underline underline-offset-4",
+                  "mt-3 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-primary underline underline-offset-4",
                   linkFocus
                 )}
               >
-                Lihat Semua Materi
+                Lihat Semua Materi Belajar
                 <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
               </Link>
             </aside>
@@ -643,33 +640,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Materi Mandiri */}
-      <section className="border-y bg-muted/60 py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeIn inView>
-            <SectionTitle
-              first="Materi"
-              second="Mandiri"
-              desc="Belajar sendiri sesuai waktumu — semua materi gratis."
-              more={{ href: "/artikel", label: "Semua Materi" }}
-            />
-          </FadeIn>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {materi.map((article, i) => (
-              <FadeIn key={article.id} inView delay={Math.min(i, 5) * 0.06} className="min-w-0">
-                <ArticleCard article={article} />
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Populer */}
       <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeIn inView>
             <SectionTitle
-              first="Materi"
+              first="Materi Belajar"
               second="Populer"
               desc="Materi dengan jumlah tayangan terbanyak."
             />
@@ -713,10 +690,10 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeIn inView>
             <SectionTitle
-              first="Bacaan"
-              second="Pramuka"
+              first="Bacaan &"
+              second="Berita"
               desc="Berita kegiatan, artikel, dan bacaan ringan seputar Pramuka."
-              more={{ href: "/bacaan", label: "Semua Bacaan" }}
+              more={{ href: "/bacaan", label: "Semua Bacaan & Berita" }}
             />
           </FadeIn>
           <FadeIn inView>
