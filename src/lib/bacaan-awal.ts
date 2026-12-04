@@ -1511,6 +1511,8 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
       title: "UU Gerakan Pramuka: Asas, Fungsi, dan Tujuan",
       kind: "artikel",
       excerpt: "Pelajari ringkasan UU No. 12 Tahun 2010 tentang Gerakan Pramuka: asas Pancasila, fungsi pendidikan, dan tujuan pembentukan karakter.",
+      thumbnailUrl: "/images/bacaan/uu-gerakan-pramuka-ringkasan.jpg",
+      thumbnailAlt: "Buku peraturan terbuka dan pena di depan jalur perbukitan hijau.",
       publishedAt: "2026-12-04",
       content: `<p>UU No. 12 Tahun 2010 tentang Gerakan Pramuka adalah landasan hukum yang menjelaskan apa itu Gerakan Pramuka, nilai yang mendasarinya, fungsi pendidikan kepramukaan, dan tujuan yang hendak dicapai. Bagi orang tua, anggota, pembina, maupun masyarakat yang ingin memahami Pramuka lebih dari sekadar seragam dan perkemahan, membaca pokok-pokok undang-undang ini memberi konteks yang berguna. Artikel ini merangkum asas, fungsi, dan tujuan berdasarkan bunyi undang-undang, bukan menggantikan naskah resminya.</p>
 <aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> UU No. 12 Tahun 2010 menempatkan Gerakan Pramuka sebagai organisasi yang menyelenggarakan pendidikan kepramukaan untuk membentuk watak, akhlak, dan budi pekerti luhur. Asasnya Pancasila; fungsinya sebagai wadah pendidikan nonformal; tujuannya mendukung pembentukan pribadi yang beriman, berakhlak, berjiwa patriotik, taat hukum, disiplin, dan menjunjung nilai luhur bangsa.</p></aside>
@@ -1551,6 +1553,8 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
       title: "Pendidikan Kepramukaan: Kode, Metode, dan Jenjang",
       kind: "artikel",
       excerpt: "Panduan UU No. 12 Tahun 2010 tentang kode kehormatan, metode kepramukaan, Sistem Among, jenjang Siaga hingga Pandega, dan peserta didik.",
+      thumbnailUrl: "/images/bacaan/uu-pendidikan-kepramukaan.jpg",
+      thumbnailAlt: "Buku catatan dan kompas di samping empat pijakan pada jalur pembelajaran.",
       publishedAt: "2026-12-04",
       content: `<p>Apa yang membuat pendidikan kepramukaan berbeda dari sekadar kegiatan luar ruang? UU No. 12 Tahun 2010 menjawabnya melalui dasar nilai, metode pendidikan, Sistem Among, jenjang, peserta didik, dan tenaga pendidik. Memahami hubungan antarbagian ini membantu anggota, orang tua, serta pembina membaca kegiatan secara utuh. Perkemahan atau permainan dapat menjadi pengalaman belajar, tetapi pendidikan kepramukaan memiliki landasan dan arah yang disebut secara khusus dalam undang-undang.</p>
 <aside class="article-note" aria-label="Ringkasan"><p><strong>Ringkasan:</strong> pendidikan kepramukaan berlandaskan Satya dan Darma Pramuka. Metodenya interaktif dan progresif; Sistem Among mendukung peserta didik menjadi merdeka, disiplin, dan mandiri. Jenjangnya Siaga, Penggalang, Penegak, dan Pandega, sedangkan Pasal 13 menyebut warga negara Indonesia berusia 7–25 tahun berhak menjadi peserta didik.</p></aside>
@@ -1591,6 +1595,8 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
       title: "Kelembagaan Gerakan Pramuka dan Peran Pemerintah",
       kind: "artikel",
       excerpt: "Kenali susunan Gerakan Pramuka menurut UU No. 12 Tahun 2010: kwartir, gugus depan, satuan, serta tugas dan wewenang pemerintah.",
+      thumbnailUrl: "/images/bacaan/uu-kelembagaan-gerakan-pramuka.jpg",
+      thumbnailAlt: "Pondok pertemuan dan bangunan publik tersambung jalur dari tingkat lokal ke wilayah.",
       publishedAt: "2026-12-04",
       content: `<p>Gerakan Pramuka memiliki satuan pendidikan yang dekat dengan kegiatan anggota dan perangkat organisasi yang mengelola gerakan pada tingkat wilayah. UU No. 12 Tahun 2010 juga menjelaskan bahwa pemerintah dan pemerintah daerah mempunyai tugas serta wewenang tertentu. Memahami pembagian ini membantu anggota, orang tua, dan masyarakat mengetahui perbedaan gugus depan, kwartir, satuan karya, serta dukungan pemerintah tanpa mencampuradukkan fungsi masing-masing.</p>
 <aside class="article-note" aria-label="Ringkasan"><p><strong>Garis besarnya:</strong> gugus depan merupakan satuan pendidikan dan organisasi terdepan penyelenggara pendidikan kepramukaan; kwartir mengelola Gerakan Pramuka pada tingkat wilayah. Undang-undang menetapkan dukungan, tugas, dan wewenang pemerintah serta pemerintah daerah, tetapi Gerakan Pramuka tetap merupakan organisasi yang diatur tersendiri dalam UU No. 12 Tahun 2010.</p></aside>
