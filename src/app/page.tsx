@@ -19,6 +19,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArticleCard } from "@/components/article/article-card";
+import { FadeIn } from "@/components/motion/motion-primitives";
 import { ArticleThumbnail } from "@/components/article/article-thumbnail";
 import { LatestBacaan } from "@/components/article/latest-bacaan";
 import { bacaanAwal, badges, categories, getMateri } from "@/lib/data";
@@ -257,27 +258,36 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
             <div className="min-w-0">
-              <Badge variant="secondary" className="mb-4 h-auto max-w-full rounded-full whitespace-normal">
-                Platform Pembelajaran Pramuka
-              </Badge>
-              <h1 className="text-4xl leading-tight font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-                Belajar Pramuka, <span className="hl">gratis</span> — untuk
-                pelajar, pembina, dan orang tua.
-              </h1>
-              <p className="mt-4 max-w-xl text-base text-muted-foreground sm:mt-5 sm:text-lg">
-                Materi SKU, SKK, dan teknik kepramukaan, plus bacaan dasar dari
-                Dasa Darma sampai Tunas Kelapa. Pilih sesuai golonganmu, dari
-                Siaga sampai Pandega.
-              </p>
-              <div className="mt-6 grid grid-cols-1 gap-3 sm:mt-8 sm:flex sm:flex-wrap">
-                <Link href="/artikel" className={primaryAction}>
-                  Mulai Belajar Gratis
-                  <ArrowRight aria-hidden="true" className="size-4" />
-                </Link>
-                <a href="#program" className={secondaryAction}>
-                  Jelajahi Program
-                </a>
-              </div>
+              <FadeIn delay={0}>
+                <Badge variant="secondary" className="mb-4 h-auto max-w-full rounded-full whitespace-normal">
+                  Platform Pembelajaran Pramuka
+                </Badge>
+              </FadeIn>
+              <FadeIn delay={0.08}>
+                <h1 className="text-4xl leading-tight font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+                  Belajar Pramuka, <span className="hl">gratis</span> — untuk
+                  pelajar, pembina, dan orang tua.
+                </h1>
+              </FadeIn>
+              <FadeIn delay={0.16}>
+                <p className="mt-4 max-w-xl text-base text-muted-foreground sm:mt-5 sm:text-lg">
+                  Materi SKU, SKK, dan teknik kepramukaan, plus bacaan dasar dari
+                  Dasa Darma sampai Tunas Kelapa. Pilih sesuai golonganmu, dari
+                  Siaga sampai Pandega.
+                </p>
+              </FadeIn>
+              <FadeIn delay={0.24}>
+                <div className="mt-6 grid grid-cols-1 gap-3 sm:mt-8 sm:flex sm:flex-wrap">
+                  <Link href="/artikel" className={primaryAction}>
+                    Mulai Belajar Gratis
+                    <ArrowRight aria-hidden="true" className="size-4" />
+                  </Link>
+                  <a href="#program" className={secondaryAction}>
+                    Jelajahi Program
+                  </a>
+                </div>
+              </FadeIn>
+              <FadeIn delay={0.32}>
               <form
                 action="/bacaan"
                 method="get"
@@ -320,14 +330,18 @@ export default function HomePage() {
                   </Link>
                 </p>
               </form>
-              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t pt-4 text-sm text-muted-foreground sm:mt-8 sm:gap-x-6">
-                <li><strong className="text-foreground">{materi.length}</strong> Materi</li>
-                <li><strong className="text-foreground">{categories.length}</strong> Kategori</li>
-                <li><strong className="text-foreground">{programs.length}</strong> Program</li>
-              </ul>
+              </FadeIn>
+              <FadeIn delay={0.4}>
+                <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t pt-4 text-sm text-muted-foreground sm:mt-8 sm:gap-x-6">
+                  <li><strong className="text-foreground">{materi.length}</strong> Materi</li>
+                  <li><strong className="text-foreground">{categories.length}</strong> Kategori</li>
+                  <li><strong className="text-foreground">{programs.length}</strong> Program</li>
+                </ul>
+              </FadeIn>
             </div>
 
             {/* Kartu materi unggulan */}
+            <FadeIn delay={0.15} className="min-w-0">
             <Link
               href={`/artikel/${featured.slug}`}
               className={cn("group block min-w-0 rounded-3xl", linkFocus)}
@@ -367,6 +381,7 @@ export default function HomePage() {
                 </CardContent>
               </Card>
             </Link>
+            </FadeIn>
           </div>
         </div>
       </section>
@@ -377,19 +392,22 @@ export default function HomePage() {
         className="border-b bg-muted/60 py-12 sm:py-16"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionTitle
-            id="judul-pintu"
-            first="Masuk sebagai"
-            second="siapa?"
-            desc="Pramuka.net dipakai tiga kelompok — pilih jalurmu, langsung sampai ke bacaan yang relevan."
-          />
+          <FadeIn inView>
+            <SectionTitle
+              id="judul-pintu"
+              first="Masuk sebagai"
+              second="siapa?"
+              desc="Pramuka.net dipakai tiga kelompok — pilih jalurmu, langsung sampai ke bacaan yang relevan."
+            />
+          </FadeIn>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {pintuMasuk.map((p) => (
+            {pintuMasuk.map((p, i) => (
+              <FadeIn key={p.title} inView delay={i * 0.08} className="min-w-0">
               <Link
-                key={p.title}
+               
                 href={p.href}
                 className={cn(
-                  "group flex min-h-44 min-w-0 flex-col justify-between gap-4 rounded-3xl border bg-card p-5 transition-shadow hover:shadow-lg sm:p-6",
+                  "group flex h-full min-h-44 min-w-0 flex-col justify-between gap-4 rounded-3xl border bg-card p-5 transition-shadow hover:shadow-lg sm:p-6",
                   linkFocus
                 )}
               >
@@ -407,6 +425,7 @@ export default function HomePage() {
                   <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
                 </span>
               </Link>
+              </FadeIn>
             ))}
           </div>
         </div>
@@ -419,16 +438,20 @@ export default function HomePage() {
         className="py-12 sm:py-16"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionTitle
-            id="judul-mulai"
-            first="Mulai"
-            second="dari sini"
-            desc="Baru pertama kali di sini? Empat bacaan dasar ini pengantar paling singkat — lambang, janji, Dasa Darma, lalu SKU dan TKU."
-            more={{ href: "/bacaan?jenis=artikel", label: "Semua Artikel Dasar" }}
-          />
+          <FadeIn inView>
+            <SectionTitle
+              id="judul-mulai"
+              first="Mulai"
+              second="dari sini"
+              desc="Baru pertama kali di sini? Empat bacaan dasar ini pengantar paling singkat — lambang, janji, Dasa Darma, lalu SKU dan TKU."
+              more={{ href: "/bacaan?jenis=artikel", label: "Semua Artikel Dasar" }}
+            />
+          </FadeIn>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {starterBacaan.map((article) => (
-              <ArticleCard key={article.id} article={article} />
+            {starterBacaan.map((article, i) => (
+              <FadeIn key={article.id} inView delay={i * 0.07} className="min-w-0">
+                <ArticleCard article={article} />
+              </FadeIn>
             ))}
           </div>
         </div>
@@ -442,19 +465,22 @@ export default function HomePage() {
         className="border-y bg-muted/60 py-12 sm:py-16"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionTitle
-            id="judul-program"
-            first="Program"
-            second="Unggulan"
-            desc="Pelajari syarat kecakapan, kursus pembina, dan kegiatan perkemahan."
-          />
+          <FadeIn inView>
+            <SectionTitle
+              id="judul-program"
+              first="Program"
+              second="Unggulan"
+              desc="Pelajari syarat kecakapan, kursus pembina, dan kegiatan perkemahan."
+            />
+          </FadeIn>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {programs.map((p) => (
+            {programs.map((p, i) => (
+              <FadeIn key={p.slug} inView delay={i * 0.06} className="min-w-0">
               <Link
-                key={p.slug}
+               
                 href={`/program/${p.slug}`}
                 className={cn(
-                  "group relative flex min-h-52 min-w-0 flex-col justify-between gap-4 overflow-hidden rounded-3xl p-5 transition-shadow hover:shadow-lg sm:min-h-56",
+                  "group relative flex h-full min-h-52 min-w-0 flex-col justify-between gap-4 overflow-hidden rounded-3xl p-5 transition-shadow hover:shadow-lg sm:min-h-56",
                   linkFocus
                 )}
                 style={{ backgroundColor: p.bg, color: p.fg }}
@@ -473,6 +499,7 @@ export default function HomePage() {
                   <p className="mt-2 text-sm">{p.desc}</p>
                 </div>
               </Link>
+              </FadeIn>
             ))}
           </div>
         </div>
@@ -483,11 +510,14 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-10">
             <div className="min-w-0 lg:col-span-2">
-              <SectionTitle
-                first="Materi"
-                second="Terbaru"
-                more={{ href: "/artikel", label: "Semua Materi" }}
-              />
+              <FadeIn inView>
+                <SectionTitle
+                  first="Materi"
+                  second="Terbaru"
+                  more={{ href: "/artikel", label: "Semua Materi" }}
+                />
+              </FadeIn>
+              <FadeIn inView className="min-w-0">
               <Link
                 href={`/artikel/${latest.slug}`}
                 className={cn("group block min-w-0 rounded-3xl", linkFocus)}
@@ -526,10 +556,12 @@ export default function HomePage() {
                   </CardContent>
                 </Card>
               </Link>
+              </FadeIn>
               <div className="mt-6 space-y-4">
-                {latestList.map((a) => (
+                {latestList.map((a, i) => (
+                  <FadeIn key={a.id} inView delay={i * 0.05} className="min-w-0">
                   <Link
-                    key={a.id}
+                   
                     href={`/artikel/${a.slug}`}
                     className={cn(
                       "group flex min-w-0 gap-3 rounded-2xl border bg-card p-3 transition-shadow hover:shadow-md sm:gap-4",
@@ -555,6 +587,7 @@ export default function HomePage() {
                       </p>
                     </div>
                   </Link>
+                  </FadeIn>
                 ))}
               </div>
             </div>
@@ -613,15 +646,19 @@ export default function HomePage() {
       {/* Materi Mandiri */}
       <section className="border-y bg-muted/60 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionTitle
-            first="Materi"
-            second="Mandiri"
-            desc="Belajar sendiri sesuai waktumu — semua materi gratis."
-            more={{ href: "/artikel", label: "Semua Materi" }}
-          />
+          <FadeIn inView>
+            <SectionTitle
+              first="Materi"
+              second="Mandiri"
+              desc="Belajar sendiri sesuai waktumu — semua materi gratis."
+              more={{ href: "/artikel", label: "Semua Materi" }}
+            />
+          </FadeIn>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {materi.map((article) => (
-              <ArticleCard key={article.id} article={article} />
+            {materi.map((article, i) => (
+              <FadeIn key={article.id} inView delay={Math.min(i, 5) * 0.06} className="min-w-0">
+                <ArticleCard article={article} />
+              </FadeIn>
             ))}
           </div>
         </div>
@@ -630,15 +667,18 @@ export default function HomePage() {
       {/* Populer */}
       <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionTitle
-            first="Materi"
-            second="Populer"
-            desc="Materi dengan jumlah tayangan terbanyak."
-          />
+          <FadeIn inView>
+            <SectionTitle
+              first="Materi"
+              second="Populer"
+              desc="Materi dengan jumlah tayangan terbanyak."
+            />
+          </FadeIn>
           <div className="space-y-4">
             {populer.map((a, i) => (
+              <FadeIn key={a.id} inView delay={i * 0.06} className="min-w-0">
               <Link
-                key={a.id}
+               
                 href={`/artikel/${a.slug}`}
                 className={cn(
                   "group grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1 rounded-2xl border bg-card p-3 transition-shadow hover:shadow-md sm:flex sm:gap-5 sm:p-5",
@@ -662,6 +702,7 @@ export default function HomePage() {
                   {a.views.toLocaleString("id-ID")} <span className="sr-only">kali dibaca</span>
                 </span>
               </Link>
+              </FadeIn>
             ))}
           </div>
         </div>
@@ -670,28 +711,35 @@ export default function HomePage() {
       {/* Bacaan Pramuka */}
       <section className="border-y bg-muted/60 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionTitle
-            first="Bacaan"
-            second="Pramuka"
-            desc="Berita kegiatan, artikel, dan bacaan ringan seputar Pramuka."
-            more={{ href: "/bacaan", label: "Semua Bacaan" }}
-          />
-          <LatestBacaan />
+          <FadeIn inView>
+            <SectionTitle
+              first="Bacaan"
+              second="Pramuka"
+              desc="Berita kegiatan, artikel, dan bacaan ringan seputar Pramuka."
+              more={{ href: "/bacaan", label: "Semua Bacaan" }}
+            />
+          </FadeIn>
+          <FadeIn inView>
+            <LatestBacaan />
+          </FadeIn>
         </div>
       </section>
 
       {/* Reputasi / Badge */}
       <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionTitle
-            first="Reputasi Lintas"
-            second="Ekosistem"
-            desc="Badge, challenge, dan karya menjadi portofolio publik Pramuka-mu"
-            center
-          />
+          <FadeIn inView>
+            <SectionTitle
+              first="Reputasi Lintas"
+              second="Ekosistem"
+              desc="Badge, challenge, dan karya menjadi portofolio publik Pramuka-mu"
+              center
+            />
+          </FadeIn>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
-            {badges.map((badge) => (
-              <Card key={badge.id} className="min-w-0 rounded-3xl py-0 text-center">
+            {badges.map((badge, i) => (
+              <FadeIn key={badge.id} inView delay={i * 0.04} className="min-w-0">
+              <Card className="h-full min-w-0 rounded-3xl py-0 text-center">
                 <CardContent className="p-3 sm:p-4">
                   <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-primary/10 sm:size-14">
                     <Award aria-hidden="true" className="size-7 text-primary" />
@@ -702,6 +750,7 @@ export default function HomePage() {
                   </p>
                 </CardContent>
               </Card>
+              </FadeIn>
             ))}
           </div>
         </div>
@@ -710,15 +759,18 @@ export default function HomePage() {
       {/* Alur belajar */}
       <section className="bg-primary/5 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionTitle
-            first="Alur Belajar"
-            second="di Pramuka.net"
-            desc="Baca materinya, praktikkan di latihan, lalu tampilkan pencapaianmu di Pramuka.net."
-            center
-          />
+          <FadeIn inView>
+            <SectionTitle
+              first="Alur Belajar"
+              second="di Pramuka.net"
+              desc="Baca materinya, praktikkan di latihan, lalu tampilkan pencapaianmu di Pramuka.net."
+              center
+            />
+          </FadeIn>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, i) => (
-              <div key={step.title} className="relative text-center">
+              <FadeIn key={step.title} inView delay={i * 0.07} className="min-w-0">
+              <div className="relative text-center">
                 <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
                   <step.icon className="h-7 w-7" />
                 </div>
@@ -730,6 +782,7 @@ export default function HomePage() {
                   {step.desc}
                 </p>
               </div>
+              </FadeIn>
             ))}
           </div>
         </div>
@@ -737,7 +790,7 @@ export default function HomePage() {
 
       {/* CTA */}
       <section className="py-12 sm:py-16">
-        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+        <FadeIn inView className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <CheckCircle aria-hidden="true" className="mx-auto mb-4 size-12 text-primary" />
           <h2 className="text-2xl font-extrabold text-balance sm:text-3xl">
             Siap Mulai <span className="hl">Belajar Pramuka?</span>
@@ -755,7 +808,7 @@ export default function HomePage() {
               Buat Profil
             </Link>
           </div>
-        </div>
+        </FadeIn>
       </section>
     </>
   );

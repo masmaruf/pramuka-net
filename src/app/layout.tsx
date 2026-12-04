@@ -5,6 +5,7 @@ import { ArticleStoreProvider } from "@/lib/article-store";
 import { ActivityProvider } from "@/lib/activity-context";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { MotionConfigProvider } from "@/components/motion/motion-config";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { PwaRegister } from "@/components/layout/pwa-register";
 import "./globals.css";
@@ -102,6 +103,7 @@ export default function RootLayout({
           Lewati ke konten utama
         </a>
         <PwaRegister />
+        <MotionConfigProvider>
         <ThemeProvider>
           <AuthProvider>
             <ArticleStoreProvider>
@@ -113,6 +115,7 @@ export default function RootLayout({
             </ArticleStoreProvider>
           </AuthProvider>
         </ThemeProvider>
+        </MotionConfigProvider>
       </body>
     </html>
   );
