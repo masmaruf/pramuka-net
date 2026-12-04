@@ -34,9 +34,7 @@ function useBacaanPages() {
   const [revision, setRevision] = useState(0);
   const [request, setRequest] = useState<PageRequest>({ cursor: null });
   const [state, setState] = useState<PageState | null>(null);
-  const [isLoadingPage, setIsLoadingPage] = useState(false);
   const reload = useCallback(() => {
-    setIsLoadingPage(true);
     setRequest({ cursor: null });
     setRevision((value) => value + 1);
   }, []);
@@ -62,18 +60,17 @@ function useBacaanPages() {
           ? { ...previous, error: message }
           : { revision, articles: emptyArticles, nextCursor: null, error: message });
       })
-      .finally(() => {
-        if (!controller.signal.aborted) setIsLoadingPage(false);
-      });
     return () => controller.abort();
   }, [request, revision]);
 
   const current = state?.revision === revision ? state : null;
-  const loadMore = useCallback(() => {
+  const isLoadingPage = !current || Boolean(
+    request.cursor && current.nextCursor === request.cursor && !current.error,
+  );
+  function loadMore() {
     if (!current?.nextCursor || isLoadingPage) return;
-    setIsLoadingPage(true);
     setRequest({ cursor: current.nextCursor });
-  }, [current, isLoadingPage]);
+  }
 
   return {
     articles: current?.articles ?? emptyArticles,
