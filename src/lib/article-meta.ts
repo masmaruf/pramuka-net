@@ -24,6 +24,7 @@ export function articleDetails(article: Article) {
 export function staticArticleMetadata(article: Article): Metadata {
   const { url, image, publishedAt, hasWideImage } = articleDetails(article);
   return {
+    keywords: article.seoKeywords ?? article.tags.map((tag) => tag.name),
     title: article.title,
     description: article.excerpt,
     authors: [{ name: article.author.name }],
