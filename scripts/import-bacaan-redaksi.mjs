@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 /**
- * Impor satu kali 9 artikel Bacaan redaksi dari hardcode
- * (src/lib/bacaan-awal.ts) ke tabel D1 `contributions`, supaya bisa
- * dikelola lewat CMS admin (/admin) seperti artikel komunitas.
+ * Impor artikel Bacaan redaksi dari src/lib/bacaan-awal.ts ke D1 `contributions`,
+ * supaya bisa dikelola lewat CMS admin (/admin) seperti artikel komunitas.
+ * Gunakan --uu-articles untuk membatasi operasi pada tiga artikel UU Pramuka.
  *
  * Cara pakai:
  *   1. Terapkan dulu migrasinya:  npm run db:local        (lokal)
  *                                 npx wrangler d1 migrations apply DB --remote   (produksi, setelah disetujui)
  *   2. Hasilkan + jalankan impor: node scripts/import-bacaan-redaksi.mjs --execute --local
  *                                 node scripts/import-bacaan-redaksi.mjs --execute --remote
+ *   Tiga artikel UU saja: node scripts/import-bacaan-redaksi.mjs --uu-articles
  *   Tanpa --execute, skrip hanya menulis scripts/import-bacaan-redaksi.sql
  *   (ditinjau dulu, lalu dijalankan manual dengan wrangler d1 execute).
  *
@@ -32,7 +33,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sqlPath = join(root, "scripts", "import-bacaan-redaksi.sql");
-const publishedAt = "2026-12-01T00:00:00.000Z";
+const accountCreatedAt = "2026-12-01T00:00:00.000Z";
 
 // Sama persis dengan src/lib/data.ts (urutan menentukan categories[N]).
 const categories = [
@@ -50,6 +51,14 @@ const articleKinds = new Set(["materi", "berita", "artikel", "bacaan-ringan"]);
 
 function sqlString(value) {
   return `'${String(value).replace(/'/g, "''")}'`;
+}
+
+function articleWordCount(content) {
+  const text = content
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&(?:amp|lt|gt|quot|apos|#39);/gi, " ")
+    .replace(/&#(?:\d+|x[\da-f]+);/gi, " ");
+  return text.trim().split(/\s+/).filter(Boolean).length;
 }
 
 function uuidFrom(seed) {
@@ -92,10 +101,16 @@ function buildStatements(articles) {
       `${sqlString(hexFrom("redaksi-bacaan:password-salt"))}, ` +
       `${sqlString(hexFrom("redaksi-bacaan:password-hash"))}, ` +
       `${sqlString(hexFrom("redaksi-bacaan:recovery-code-hash"))}, ` +
-      `${sqlString(publishedAt)}, NULL, NULL, 'aktif'\n` +
+      `${sqlString(accountCreatedAt)}, NULL, NULL, 'aktif'\n` +
       `WHERE NOT EXISTS (SELECT 1 FROM users WHERE id = 'redaksi');`,
   );
   for (const article of articles) {
+    const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+    if (!datePattern.test(article.createdAt) || !datePattern.test(article.publishedAt)) {
+      throw new Error(`Tanggal artikel tidak valid: ${article.permalinkSlug}`);
+    }
+    const articleCreatedAt = `${article.createdAt}T00:00:00.000Z`;
+    const articlePublishedAt = `${article.publishedAt}T00:00:00.000Z`;
     // Validasi yang sama dengan articleInput di functions/api/articles/[[route]].js.
     if (typeof article.title !== "string" || article.title.length < 1 || article.title.length > 120) {
       throw new Error(`Judul tidak valid: ${article.permalinkSlug}`);
@@ -110,7 +125,7 @@ function buildStatements(articles) {
     if (!Array.isArray(article.tags) || article.tags.length > 5) {
       throw new Error(`Tag tidak valid: ${article.permalinkSlug}`);
     }
-    const wordCount = article.content.split(/\s+/).length;
+    const wordCount = articleWordCount(article.content);
     if (wordCount < 50) throw new Error(`Artikel kurang dari 50 kata: ${article.permalinkSlug}`);
     const coverPath = join(root, "public", article.thumbnailUrl.replace(/^\//, ""));
     const coverBytes = readFileSync(coverPath);
@@ -126,7 +141,7 @@ function buildStatements(articles) {
       `${sqlString(article.title)}, ${sqlString(article.category.id)}, ${sqlString(article.excerpt)}, ` +
       `${sqlString(article.content)}, ${wordCount}, ${sqlString(coverData)}, ${sqlString(tags)}, ` +
       `${sqlString(article.kind)}, 'diterima', ${article.isEditorPick ? 1 : 0}, 1, ` +
-      `${sqlString(publishedAt)}, ${sqlString(publishedAt)}, NULL\n` +
+      `${sqlString(articleCreatedAt)}, ${sqlString(articlePublishedAt)}, NULL\n` +
       `WHERE NOT EXISTS (SELECT 1 FROM contributions WHERE permalink_slug = ${sqlString(article.permalinkSlug)});`;
     if (statement.length > 150000) {
       throw new Error(`Pernyataan SQL terlalu besar (>150 KB): ${article.permalinkSlug}`);
@@ -140,10 +155,21 @@ const args = new Set(process.argv.slice(2));
 const execute = args.has("--execute");
 const remote = args.has("--remote");
 
-const articles = loadBacaanAwal();
+const uuArticleSlugs = new Set([
+  "uu-gerakan-pramuka-ringkasan",
+  "uu-pendidikan-kepramukaan-kode-metode-jenjang",
+  "uu-kelembagaan-gerakan-pramuka-peran-pemerintah",
+]);
+const allArticles = loadBacaanAwal();
+const articles = args.has("--uu-articles")
+  ? allArticles.filter((article) => uuArticleSlugs.has(article.permalinkSlug))
+  : allArticles;
+if (args.has("--uu-articles") && new Set(articles.map((article) => article.permalinkSlug)).size !== uuArticleSlugs.size) {
+  throw new Error("Impor --uu-articles harus menemukan tepat tiga artikel UU yang diminta.");
+}
 const statements = buildStatements(articles);
 const sql =
-  `-- Impor 9 artikel Bacaan redaksi dari src/lib/bacaan-awal.ts ke contributions.\n` +
+  `-- Impor ${articles.length} artikel Bacaan redaksi dari src/lib/bacaan-awal.ts ke contributions.\n` +
   `-- Dibangkitkan oleh scripts/import-bacaan-redaksi.mjs — jangan edit manual.\n` +
   `-- Idempotent: jalankan ulang tidak membuat duplikat dan tidak menimpa edit admin.\n\n` +
   `${statements.join("\n\n")}\n`;
@@ -151,7 +177,7 @@ writeFileSync(sqlPath, sql);
 
 console.log(`${articles.length} artikel Bacaan redaksi -> ${sqlPath}`);
 for (const article of articles) {
-  const words = article.content.split(/\s+/).length;
+  const words = articleWordCount(article.content);
   console.log(`  ${article.permalinkSlug} | ${article.category.id} | ${article.kind} | ${words} kata`);
 }
 
