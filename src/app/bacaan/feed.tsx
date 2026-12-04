@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArticleCard } from "@/components/article/article-card";
@@ -54,15 +54,18 @@ export function BacaanFeed() {
     return sorted.filter((article) => {
       if ((kind && article.kind !== kind) || (topic && article.category.slug !== topic)) return false;
       if (!tokens.length) return true;
-      const fields = [article.title, article.excerpt, article.category.name, ...article.tags.map(({ name }) => name)];
+      const fields = [
+        article.title,
+        article.excerpt,
+        article.category.name,
+        ...article.tags.map(({ name }) => name),
+        article.content.replace(/<[^>]*>/g, " "),
+      ];
       const text = fields.join(" ").toLowerCase();
       return tokens.every((token) => text.includes(token));
     });
   }, [sorted, kind, topic, query]);
 
-  useEffect(() => {
-    if (searchInput.current) searchInput.current.value = query;
-  }, [query]);
 
   function applyQuery(value: string) {
     const nextQuery = normalizeBacaanQuery(value);
@@ -88,6 +91,7 @@ export function BacaanFeed() {
         <label htmlFor="bacaan-q" className="text-sm font-semibold">Cari bacaan</label>
         <div className="flex flex-wrap items-center gap-2">
           <Input
+            key={query}
             ref={searchInput}
             type="search"
             id="bacaan-q"
@@ -114,7 +118,7 @@ export function BacaanFeed() {
           )}
         </div>
         <p id="bacaan-search-hint" className="text-sm text-muted-foreground">
-          Cari di judul, ringkasan, topik, dan tag.
+          Cari di judul, isi bacaan redaksi, ringkasan, topik, dan tag.
         </p>
       </form>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b pb-3">
