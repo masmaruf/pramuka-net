@@ -9,6 +9,8 @@ import {
   Compass,
   Medal,
   GraduationCap,
+  HeartHandshake,
+  Search,
   Tent,
   Eye,
   Calendar,
@@ -19,7 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { ArticleCard } from "@/components/article/article-card";
 import { ArticleThumbnail } from "@/components/article/article-thumbnail";
 import { LatestBacaan } from "@/components/article/latest-bacaan";
-import { badges, categories, getMateri } from "@/lib/data";
+import { bacaanAwal, badges, categories, getMateri } from "@/lib/data";
 import { cn, getInitials } from "@/lib/utils";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
@@ -142,6 +144,41 @@ const jalur = [
   },
 ];
 
+// Tiga pintu masuk untuk pengunjung baru — memakai rute & filter yang
+// sudah ada (tanpa sistem kategori baru).
+const pintuMasuk = [
+  {
+    icon: GraduationCap,
+    title: "Pelajar",
+    desc: "Materi belajar dan bacaan dasar sesuai golonganmu, dari Siaga sampai Pandega.",
+    href: "/artikel",
+    cta: "Lihat materi belajar",
+  },
+  {
+    icon: Users,
+    title: "Pembina",
+    desc: "Jenjang kursus pembina dan bacaan untuk membina regu, ambalan, dan gugus depan.",
+    href: "/program/kursus-pembina",
+    cta: "Lihat Kursus Pembina",
+  },
+  {
+    icon: HeartHandshake,
+    title: "Orang Tua",
+    desc: "Kenali Pramuka: Dasa Darma, lambang, janji, dan kegiatan anak di gugus depan.",
+    href: "/bacaan?jenis=artikel",
+    cta: "Baca pengantar Pramuka",
+  },
+];
+
+// Bacaan dasar paling cocok untuk pengunjung baru — dipilih dari artikel
+// live (permalink kanonis /bacaan/<slug>), urutan belajar yang disarankan.
+const starterSlugs = [
+  "makna-lambang-tunas-kelapa",
+  "tri-satya-dan-dwi-satya-pramuka",
+  "dasa-darma-pramuka",
+  "sku-dan-tku-pramuka",
+];
+
 const steps = [
   {
     icon: Users,
@@ -175,6 +212,10 @@ export default function HomePage() {
   const latest = byDate[0];
   const latestList = byDate.slice(1, 5);
   const populer = byViews.slice(0, 3);
+  const starterBacaan = starterSlugs.flatMap((slug) => {
+    const article = bacaanAwal.find((a) => a.permalinkSlug === slug);
+    return article ? [article] : [];
+  });
 
   const websiteLd = {
     "@context": "https://schema.org",
@@ -220,12 +261,13 @@ export default function HomePage() {
                 Platform Pembelajaran Pramuka
               </Badge>
               <h1 className="text-4xl leading-tight font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-                Belajar Pramuka, <span className="hl">Kapan Saja</span> di Mana
-                Saja
+                Belajar Pramuka, <span className="hl">gratis</span> — untuk
+                pelajar, pembina, dan orang tua.
               </h1>
               <p className="mt-4 max-w-xl text-base text-muted-foreground sm:mt-5 sm:text-lg">
-                Pelajari SKU, SKK, dan teknik kepramukaan secara mandiri. Pilih
-                materi gratis sesuai golonganmu, dari Siaga sampai Pandega.
+                Materi SKU, SKK, dan teknik kepramukaan, plus bacaan dasar dari
+                Dasa Darma sampai Tunas Kelapa. Pilih sesuai golonganmu, dari
+                Siaga sampai Pandega.
               </p>
               <div className="mt-6 grid grid-cols-1 gap-3 sm:mt-8 sm:flex sm:flex-wrap">
                 <Link href="/artikel" className={primaryAction}>
@@ -236,6 +278,48 @@ export default function HomePage() {
                   Jelajahi Program
                 </a>
               </div>
+              <form
+                action="/bacaan"
+                method="get"
+                role="search"
+                aria-label="Cari bacaan"
+                className="mt-6 max-w-xl sm:mt-8"
+              >
+                <label htmlFor="cari-beranda" className="sr-only">
+                  Cari bacaan
+                </label>
+                <div className="flex gap-2">
+                  <div className="relative min-w-0 flex-1">
+                    <Search
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                    />
+                    <input
+                      id="cari-beranda"
+                      name="q"
+                      type="search"
+                      maxLength={100}
+                      placeholder="Cari bacaan, mis. Dasa Darma atau SKU"
+                      className="h-12 w-full rounded-full border bg-background pl-10 pr-4 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className={cn(buttonVariants({ size: "lg" }), "h-12 shrink-0 rounded-full px-5")}
+                  >
+                    Cari
+                  </button>
+                </div>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Mencari materi belajar?{" "}
+                  <Link
+                    href="/artikel#cari"
+                    className="font-semibold text-primary underline underline-offset-4"
+                  >
+                    Cari di katalog materi
+                  </Link>
+                </p>
+              </form>
               <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t pt-4 text-sm text-muted-foreground sm:mt-8 sm:gap-x-6">
                 <li><strong className="text-foreground">{materi.length}</strong> Materi</li>
                 <li><strong className="text-foreground">{categories.length}</strong> Kategori</li>
@@ -283,6 +367,69 @@ export default function HomePage() {
                 </CardContent>
               </Card>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Pintu masuk — Pelajar / Pembina / Orang Tua */}
+      <section
+        aria-labelledby="judul-pintu"
+        className="border-b bg-muted/60 py-12 sm:py-16"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionTitle
+            id="judul-pintu"
+            first="Masuk sebagai"
+            second="siapa?"
+            desc="Pramuka.net dipakai tiga kelompok — pilih jalurmu, langsung sampai ke bacaan yang relevan."
+          />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {pintuMasuk.map((p) => (
+              <Link
+                key={p.title}
+                href={p.href}
+                className={cn(
+                  "group flex min-h-44 min-w-0 flex-col justify-between gap-4 rounded-3xl border bg-card p-5 transition-shadow hover:shadow-lg sm:p-6",
+                  linkFocus
+                )}
+              >
+                <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/10">
+                  <p.icon aria-hidden="true" className="size-6 text-primary" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-xl font-extrabold group-hover:text-primary">
+                    {p.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-muted-foreground">{p.desc}</p>
+                </div>
+                <span className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                  {p.cta}
+                  <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Mulai dari sini — bacaan dasar untuk pengunjung baru */}
+      <section
+        id="mulai-dari-sini"
+        aria-labelledby="judul-mulai"
+        className="py-12 sm:py-16"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionTitle
+            id="judul-mulai"
+            first="Mulai"
+            second="dari sini"
+            desc="Baru pertama kali di sini? Empat bacaan dasar ini pengantar paling singkat — lambang, janji, Dasa Darma, lalu SKU dan TKU."
+            more={{ href: "/bacaan?jenis=artikel", label: "Semua Artikel Dasar" }}
+          />
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {starterBacaan.map((article) => (
+              <ArticleCard key={article.id} article={article} />
+            ))}
           </div>
         </div>
       </section>
