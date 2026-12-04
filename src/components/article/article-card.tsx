@@ -1,6 +1,7 @@
 "use client";
 
 import { Eye, Calendar, Star, Clock, CheckCircle2, Users } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -16,6 +17,7 @@ import { ArticleThumbnail } from "./article-thumbnail";
 export function ArticleCard({ article, featured = false, compactMeta = false }: { article: Article & { wordCount?: number }; featured?: boolean; compactMeta?: boolean }) {
   const { user } = useAuth();
   const { completed } = useActivity();
+  const reduceMotion = useReducedMotion();
   const done = !!user && completed.includes(article.slug);
   const hasEditorialCover = article.thumbnailWidth === 1200 && article.thumbnailHeight === 630;
   // Level: golongan bila ada (mis. Penggalang, Penegak); bila tidak ada,
@@ -36,7 +38,14 @@ export function ArticleCard({ article, featured = false, compactMeta = false }: 
     timeZone: "Asia/Jakarta",
   });
   return (
-    <a href={articleHref(article)} className="group block min-w-0 rounded-xl">
+    // Hover: naik sedikit (transform saja, tanpa layout ulang). Mati bila
+    // pengguna mengatur prefers-reduced-motion.
+    <motion.a
+      href={articleHref(article)}
+      className="group block h-full min-w-0 rounded-xl"
+      whileHover={reduceMotion ? undefined : { y: -4 }}
+      transition={{ duration: 0.2, ease: "easeOut" }}
+    >
       <Card className={cn("h-full gap-0 py-0 transition-shadow group-hover:shadow-md", featured && "md:grid md:grid-cols-[2fr_3fr]")}>
         <ArticleThumbnail
           src={article.thumbnailUrl}
@@ -115,6 +124,6 @@ export function ArticleCard({ article, featured = false, compactMeta = false }: 
           )}
         </CardContent>
       </Card>
-    </a>
+    </motion.a>
   );
 }
