@@ -419,7 +419,7 @@ export default function ProfilPage() {
                         <div className="flex items-center justify-between">
                           <div className="min-w-0 flex-1">
                             {article.status === "diterima" ? (
-                              <Link href={articleHref(article)} className="text-sm font-medium hover:underline">{article.title}</Link>
+                              <a href={articleHref(article)} className="text-sm font-medium hover:underline">{article.title}</a>
                             ) : (
                               <h3 className="text-sm font-medium">{article.title}</h3>
                             )}
@@ -527,7 +527,7 @@ export default function ProfilPage() {
                     const article = resolveArticle(slug);
                     if (!article) return null;
                     return (
-                      <Link
+                      <a
                         key={slug}
                         href={articleHref(article)}
                         className="flex items-center gap-3 rounded-lg border p-3 transition-colors hover:bg-muted/50"
@@ -539,7 +539,7 @@ export default function ProfilPage() {
                             {article.category.name}
                           </p>
                         </div>
-                      </Link>
+                      </a>
                     );
                   })}
                 </div>
@@ -581,7 +581,7 @@ export default function ProfilPage() {
                 return (
                   <div className="space-y-3">
                     {saved.map((article) => (
-                      <Link
+                      <a
                         key={article.id}
                         href={articleHref(article)}
                         className="block rounded-lg border p-3 transition-colors hover:bg-muted/50"
@@ -590,7 +590,7 @@ export default function ProfilPage() {
                         <p className="mt-1 text-xs text-muted-foreground">
                           {article.category.name} · {article.author.name}
                         </p>
-                      </Link>
+                      </a>
                     ))}
                   </div>
                 );

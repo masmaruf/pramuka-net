@@ -258,6 +258,8 @@ function ReviewArticle({
   const [loadingCover, setLoadingCover] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const fileReaderRef = useRef<FileReader | null>(null);
+  const [reason, setReason] = useState("");
+  const [editorialChecked, setEditorialChecked] = useState(false);
   const inFlight = useRef(false);
   const path = `/api/articles/moderation/${encodeURIComponent(id)}`;
 
@@ -351,13 +353,18 @@ function ReviewArticle({
     if (decision === "delete" && !window.confirm("Hapus artikel ini secara permanen dari situs?")) return;
     if (decision !== "delete" && "status" in decision && decision.status === "ditolak" &&
       article.status === "diterima" && !window.confirm("Tarik artikel ini dari publikasi?")) return;
+    const statusChange = typeof decision === "object" && "status" in decision;
     inFlight.current = true;
     setBusy(true);
     setError("");
     try {
       await api(path, {
         method: decision === "delete" ? "DELETE" : "PATCH",
-        data: { version: article.version, ...(decision === "delete" ? {} : decision) },
+        data: {
+          version: article.version,
+          ...(decision === "delete" ? {} : decision),
+          ...(statusChange ? { reason, editorialChecked } : {}),
+        },
       });
       onChanged(article, decision);
     } catch (error) {
@@ -460,24 +467,37 @@ function ReviewArticle({
           <div className="max-h-[60vh] overflow-auto whitespace-pre-wrap break-words rounded-lg bg-muted/50 p-4 text-sm">
             {article.content}
           </div>
+          {article.decisionReason && <p className="text-sm">Alasan keputusan sebelumnya: {article.decisionReason}</p>}
+          {article.status !== "diterima" && (
+            <label className="flex items-start gap-2 text-sm">
+              <input type="checkbox" checked={editorialChecked} onChange={(event) => setEditorialChecked(event.target.checked)} />
+              Saya telah memeriksa sumber, izin media, dan bahwa naskah tidak menampilkan data pribadi anak.
+            </label>
+          )}
+          {article.status !== "ditolak" && (
+            <label className="block space-y-1 text-sm">
+              <span>Alasan penolakan atau penarikan (10–400 karakter; hanya untuk penulis dan moderator)</span>
+              <textarea className={inputClass} maxLength={400} rows={2} value={reason} onChange={(event) => setReason(event.target.value)} />
+            </label>
+          )}
           <div className="flex flex-wrap items-center gap-2">
             {article.status !== "diterima" && (
-              <Button disabled={busy || stale} onClick={() => apply({ status: "diterima" })}>
+              <Button disabled={busy || stale || !editorialChecked} onClick={() => apply({ status: "diterima" })}>
                 <CheckCircle aria-hidden="true" /> {article.status === "ditolak" ? "Terima Ulang" : "Terima & Terbitkan"}
               </Button>
             )}
             {article.status !== "ditolak" && (
-              <Button variant="destructive" disabled={busy || stale} onClick={() => apply({ status: "ditolak" })}>
+              <Button variant="destructive" disabled={busy || stale || reason.trim().length < 10} onClick={() => apply({ status: "ditolak" })}>
                 <XCircle aria-hidden="true" /> Tolak
               </Button>
             )}
             {article.status === "diterima" && (
               <>
-                <Link href={articleHref(article)} className="mr-2 text-sm text-primary underline">Buka Artikel Publik</Link>
+                <a href={articleHref(article)} className="mr-2 text-sm text-primary underline">Buka Artikel Publik</a>
                 <Button variant="outline" disabled={busy || stale} onClick={() => apply({ isEditorPick: !article.isEditorPick })}>
                   <Star aria-hidden="true" /> {article.isEditorPick ? "Hapus Editor Pick" : "Jadikan Editor Pick"}
                 </Button>
-                <Button variant="outline" disabled={busy || stale} onClick={() => apply({ status: "menunggu" })}>
+                <Button variant="outline" disabled={busy || stale || reason.trim().length < 10} onClick={() => apply({ status: "menunggu" })}>
                   <XCircle aria-hidden="true" /> Batal Terbit
                 </Button>
               </>

@@ -3,7 +3,10 @@
   "include": [
     "/api/*",
     "/rss.xml",
-    "/baca"
+    "/sitemap.xml",
+    "/baca",
+    "/bacaan",
+    "/bacaan/*"
   ],
   "exclude": []
 }

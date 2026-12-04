@@ -80,7 +80,7 @@ function loadBacaanAwal() {
   if (!Array.isArray(articles) || articles.length === 0) {
     throw new Error("bacaan-awal.ts tidak menghasilkan artikel.");
   }
-  return articles;
+  return articles.filter((article) => article.author.username === "redaksi" && article.thumbnailUrl?.startsWith("/images/bacaan/"));
 }
 
 function buildStatements(articles) {
@@ -149,7 +149,7 @@ const sql =
   `${statements.join("\n\n")}\n`;
 writeFileSync(sqlPath, sql);
 
-console.log(`9 artikel Bacaan redaksi -> ${sqlPath}`);
+console.log(`${articles.length} artikel Bacaan redaksi -> ${sqlPath}`);
 for (const article of articles) {
   const words = article.content.split(/\s+/).length;
   console.log(`  ${article.permalinkSlug} | ${article.category.id} | ${article.kind} | ${words} kata`);

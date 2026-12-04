@@ -1,5 +1,6 @@
 import { body, endpoint, fail, json, requiredString } from "../../_shared/http.js";
 import { requireSession } from "../../_shared/session.js";
+import { published, validPublicSlug } from "../../_shared/published.js";
 
 // Fixed category IDs shared with the static catalog (src/lib/data.ts).
 const categories = new Map([
@@ -15,7 +16,6 @@ const categories = new Map([
 const prefix = "kontribusi-";
 const uuidPattern = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
 const idPattern = new RegExp(`^${prefix}${uuidPattern}$`);
-const slugPattern = new RegExp(`^${prefix}(?:[a-z0-9-]{1,48}-)?${uuidPattern}$`);
 const cursorPattern = new RegExp(`^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z)~(${prefix}${uuidPattern})$`);
 const coverPattern = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$/;
 const MAX_COVER_BYTES = 512 * 1024;
@@ -27,7 +27,7 @@ const fields = `c.id, c.slug, c.permalink_slug, c.author_id, c.title, c.category
   c.kind, c.status, c.editor_pick, c.version, c.word_count, c.created_at, c.published_at,
   c.cover_data IS NOT NULL AS has_cover, u.name AS author_name, u.username AS author_username`;
 const from = "FROM contributions c JOIN users u ON u.id = c.author_id";
-const publicWhere = "c.status = 'diterima'";
+const publicWhere = published;
 
 function serialize(row, { detail = false, publicRead = false } = {}) {
   const [name, slug] = categories.get(row.category_id);
@@ -53,6 +53,7 @@ function serialize(row, { detail = false, publicRead = false } = {}) {
     publishedAt: row.published_at ?? undefined,
     wordCount: row.word_count,
     version: publicRead ? undefined : row.version,
+    decisionReason: publicRead ? undefined : row.decision_reason ?? undefined,
   };
 }
 
@@ -62,7 +63,14 @@ async function list(db, request, where, values, viewerId = null) {
   const bacaan = channel === "bacaan";
   const column = bacaan ? "published_at" : "created_at";
   const brief = bacaan && search.get("ringkas") === "1";
-  const limit = brief ? 3 : PAGE_SIZE;
+  let limit = brief ? 3 : PAGE_SIZE;
+  const requestedLimit = search.get("limit");
+  if (bacaan && !brief && requestedLimit !== null) {
+    if (!/^[1-9]\d?$/.test(requestedLimit) || Number(requestedLimit) > PAGE_SIZE) {
+      fail(400, "Ukuran halaman Bacaan tidak valid.");
+    }
+    limit = Number(requestedLimit);
+  }
   if (bacaan) where += " AND c.kind != 'materi'";
   if (channel === "materi") where += " AND c.kind = 'materi'";
   const cursor = search.get("cursor");
@@ -85,25 +93,19 @@ async function list(db, request, where, values, viewerId = null) {
   });
 }
 
-async function detail(db, where, values, publicRead = false) {
-  const includeCover = publicRead ? "" : ", c.cover_data";
-  const row = await db.prepare(`SELECT ${fields}, c.content ${includeCover} ${from}
+async function detail(db, where, values) {
+  const row = await db.prepare(`SELECT ${fields}, c.content, c.cover_data, c.decision_reason ${from}
     WHERE c.deleted_at IS NULL AND (${where})`).bind(...values).first();
   if (!row) fail(404, "Artikel tidak ditemukan.");
-  return json({ article: serialize(row, { detail: true, publicRead }) });
+  return json({ article: serialize(row, { detail: true }) });
 }
 
-async function publicDetail(db, slug) {
-  // Artikel redaksi dicari lewat slug internal ATAU permalink kanonisnya.
-  const row = await db.prepare(`SELECT ${fields}, c.content ${from}
-    WHERE c.deleted_at IS NULL AND (c.slug = ? OR c.permalink_slug = ?) AND ${publicWhere}`).bind(slug, slug).first();
-  if (!row) {
-    const exists = await db.prepare(`SELECT 1 FROM contributions
-      WHERE deleted_at IS NULL AND (slug = ? OR permalink_slug = ?)`).bind(slug, slug).first();
-    if (exists) fail(404, "Artikel tidak ditemukan.", { withdrawn: true });
-    fail(404, "Artikel tidak ditemukan.");
-  }
-  return json({ article: serialize(row, { detail: true, publicRead: true }) });
+async function publicDetail(db, slug, summary) {
+  const row = await db.prepare(`SELECT ${fields} ${summary ? "" : ", c.content"} ${from}
+    WHERE ${publicWhere} AND (c.slug = ? OR c.permalink_slug = ?)
+    ORDER BY (c.permalink_slug = ?) DESC LIMIT 1`).bind(slug, slug, slug).first();
+  if (!row) fail(404, "Artikel tidak ditemukan.");
+  return json({ article: serialize(row, { detail: !summary, publicRead: true }) });
 }
 
 function validCover(value) {
@@ -131,7 +133,7 @@ function validCover(value) {
 
 async function getCover(db, slug) {
   const row = await db.prepare(`SELECT cover_data FROM contributions c
-    WHERE (c.slug = ? OR c.permalink_slug = ?) AND c.deleted_at IS NULL AND ${publicWhere} AND c.cover_data IS NOT NULL`).bind(slug, slug).first();
+    WHERE (c.slug = ? OR c.permalink_slug = ?) AND ${publicWhere} AND c.cover_data IS NOT NULL`).bind(slug, slug).first();
   if (!row) fail(404, "Gambar tidak ditemukan.");
   const match = coverPattern.exec(row.cover_data);
   if (!match) fail(404, "Gambar tidak ditemukan.");
@@ -207,7 +209,7 @@ async function edit(db, request, user, id) {
   const input = await body(request, MAX_ARTICLE_BODY);
   const version = versionOf(input);
   const result = await db.prepare(`UPDATE contributions SET title = ?, category_id = ?, excerpt = ?, content = ?,
-    word_count = ?, cover_data = ?, tags = ?, kind = ?, status = 'menunggu', version = version + 1
+    word_count = ?, cover_data = ?, tags = ?, kind = ?, status = 'menunggu', decision_reason = NULL, version = version + 1
     WHERE id = ? AND author_id = ? AND version = ? AND deleted_at IS NULL AND status != 'diterima'`)
     .bind(...articleInput(input), id, user.id, version).run();
   await requireOwnChange(db, result, id, user.id);
@@ -223,7 +225,7 @@ async function remove(db, request, id, user) {
   // sudah terbit gagal dengan 500 (CHECK constraint failed).
   const guard = user ? "AND author_id = ? AND status != 'diterima'" : "";
   const result = await db.prepare(`UPDATE contributions SET status = 'ditolak', version = version + 1,
-    editor_pick = 0, deleted_at = ?, published_at = NULL, title = '', excerpt = '', content = '', tags = '[]', cover_data = NULL
+    editor_pick = 0, deleted_at = ?, published_at = NULL, title = '', excerpt = '', content = '', tags = '[]', cover_data = NULL, decision_reason = NULL
     WHERE id = ? AND version = ? AND deleted_at IS NULL ${guard}`)
     .bind(new Date().toISOString(), id, version, ...(user ? [user.id] : [])).run();
   if (user) await requireOwnChange(db, result, id, user.id);
@@ -252,13 +254,17 @@ async function moderate(db, request, id) {
   } else if (input.isEditorPick === undefined &&
       (input.status === "diterima" || input.status === "ditolak" || input.status === "menunggu")) {
     const accepted = input.status === "diterima";
+    if (accepted && input.editorialChecked !== true) fail(400, "Konfirmasi pemeriksaan data pribadi, sumber, dan izin media.");
+    const reason = accepted ? null : plainText(input.reason, 10, 400, "Alasan keputusan", true);
     const unpublishing = input.status === "menunggu";
     const fromStates = accepted ? "status IN ('menunggu', 'ditolak')"
       : unpublishing ? "status = 'diterima'"
       : "status IN ('menunggu', 'diterima')";
-    requireChange(await db.prepare(`UPDATE contributions SET status = ?, version = version + 1, editor_pick = 0, published_at = ?
+    requireChange(await db.prepare(`UPDATE contributions SET status = ?, version = version + 1, editor_pick = 0, published_at = ?, decision_reason = ?,
+      permalink_slug = CASE WHEN ? AND kind != 'materi' AND permalink_slug IS NULL
+        THEN substr(slug, length('kontribusi-') + 1) ELSE permalink_slug END
       WHERE id = ? AND version = ? AND deleted_at IS NULL AND ${fromStates}`)
-      .bind(input.status, accepted ? new Date().toISOString() : null, id, version).run());
+      .bind(input.status, accepted ? new Date().toISOString() : null, reason, Number(accepted), id, version).run());
   } else {
     fail(400, "Keputusan moderasi tidak valid.");
   }
@@ -295,12 +301,11 @@ export const onRequest = endpoint(async ({ env, request, params }) => {
     fail(405, "Metode tidak diizinkan.");
   }
 
-  // Slug kontribusi (kontribusi-<uuid>) atau slug publik artikel redaksi
-  // (slug internal / permalink kanonis).
-  const publicSlugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-  if ((slugPattern.test(path) || publicSlugPattern.test(path)) && (parts.length === 1 || (parts.length === 2 && segment === "cover"))) {
+  if (validPublicSlug(path) && (parts.length === 1 || (parts.length === 2 && segment === "cover"))) {
     if (!isGet) fail(405, "Metode tidak diizinkan.");
-    return parts.length === 1 ? publicDetail(db, path) : getCover(db, path);
+    return parts.length === 1
+      ? publicDetail(db, path, new URL(request.url).searchParams.get("ringkas") === "1")
+      : getCover(db, path);
   }
 
   fail(404, "Artikel tidak ditemukan.");

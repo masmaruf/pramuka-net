@@ -1,8 +1,17 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Shield } from "lucide-react";
 
+const url = "/kebijakan";
+const title = "Kebijakan Moderasi";
+const description = "Kriteria peninjauan artikel di Pramuka.net serta cara melaporkan konten dan mengajukan keberatan atas keputusan moderasi.";
+
 export const metadata: Metadata = {
-  title: "Kebijakan Moderasi",
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: { url, title, description },
+  twitter: { card: "summary", title, description },
 };
 
 export default function KebijakanPage() {
@@ -34,16 +43,12 @@ export default function KebijakanPage() {
             Proses Review
           </h2>
           <ul className="ml-6 list-disc space-y-2">
-            <li>Setiap artikel yang dikirim akan masuk antrian moderasi</li>
-            <li>Tim moderator akan meninjau dalam 1-3 hari kerja</li>
+            <li>Setiap artikel yang dikirim masuk antrean moderasi</li>
             <li>
               Artikel dievaluasi berdasarkan akurasi, kualitas penulisan,
               relevansi, dan kesesuaian dengan nilai-nilai Pramuka
             </li>
-            <li>
-              Kontributor akan mendapat notifikasi hasil moderasi beserta
-              feedback jika diperlukan
-            </li>
+            <li>Kontributor dapat melihat status artikel di halaman Profil</li>
           </ul>
         </section>
 
@@ -66,7 +71,7 @@ export default function KebijakanPage() {
             Alasan Penolakan
           </h2>
           <ul className="ml-6 list-disc space-y-2">
-            <li>Artikel terlalu pendek (kurang dari 200 kata)</li>
+            <li>Isi artikel terlalu pendek (kurang dari 50 kata)</li>
             <li>Informasi tidak akurat atau menyesatkan</li>
             <li>Duplikasi konten yang sudah ada di platform</li>
             <li>Tidak relevan dengan kepanduan</li>
@@ -79,11 +84,24 @@ export default function KebijakanPage() {
             Hak Kontributor
           </h2>
           <ul className="ml-6 list-disc space-y-2">
-            <li>Mendapat feedback konstruktif atas setiap artikel yang ditolak</li>
             <li>Mengajukan revisi dan mengirim ulang artikel</li>
-            <li>Menghubungi tim moderasi untuk klarifikasi keputusan</li>
+            <li>
+              Meminta klarifikasi atau peninjauan ulang melalui{" "}
+              <Link href="/hubungi#keberatan-moderasi" className="text-primary hover:underline">Keberatan Moderasi</Link>.
+              Sertakan judul atau tautan artikel, keputusan yang dipersoalkan, dan alasan keberatan.
+            </li>
             <li>Hak cipta konten tetap milik penulis</li>
           </ul>
+        </section>
+
+        <section>
+          <h2 className="mb-3 text-xl font-bold text-foreground">Laporan dan Koreksi</h2>
+          <p>
+            Pembaca dapat melaporkan pelanggaran, meminta koreksi, atau meminta penarikan
+            konten melalui{" "}
+            <Link href="/hubungi#lapor-konten" className="text-primary hover:underline">Laporan atau Koreksi Konten</Link>.
+            Sertakan tautan, bagian yang bermasalah, serta alasan atau sumber pendukung.
+          </p>
         </section>
 
         <section>

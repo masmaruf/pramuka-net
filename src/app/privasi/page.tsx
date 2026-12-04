@@ -1,7 +1,16 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+
+const url = "/privasi";
+const title = "Kebijakan Privasi";
+const description = "Pelajari data akun dan aktivitas yang disimpan Pramuka.net, informasi yang tampil publik, dan cara meminta penghapusan.";
 
 export const metadata: Metadata = {
-  title: "Kebijakan Privasi",
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: { url, title, description },
+  twitter: { card: "summary", title, description },
 };
 
 export default function PrivasiPage() {
@@ -21,7 +30,7 @@ export default function PrivasiPage() {
             Kami mengumpulkan informasi yang Anda berikan secara langsung saat:
           </p>
           <ul className="ml-6 list-disc space-y-2">
-            <li>Mendaftar akun (nama tampilan, nama pengguna, golongan, kata sandi, dan gudep jika diisi).</li>
+            <li>Mendaftar akun (nama tampilan, nama pengguna, golongan, kata sandi, dan gudep jika diisi). Pendaftar baru menyatakan telah berusia 18 tahun ke atas; kami tidak meminta tanggal lahir.</li>
             <li>Mengirim artikel (konten, kategori, dan tag).</li>
             <li>Menggunakan fitur belajar dan interaksi (progres, artikel tersimpan, suka, komentar, dan notifikasi).</li>
           </ul>
@@ -69,6 +78,9 @@ export default function PrivasiPage() {
           <p>
             Cookie sesi menjaga akun tetap masuk sampai maksimal tujuh hari dan tidak dapat dibaca oleh skrip halaman. Pilihan tema tetap disimpan di perangkat.
           </p>
+          <p>
+            Saat ini Pramuka.net belum memasang Google Analytics atau Meta Pixel. Jika pengukuran pihak ketiga diaktifkan kelak, kebijakan ini dan pilihan persetujuan akan diperbarui sebelum skrip tersebut berjalan.
+          </p>
         </section>
 
         <section>
@@ -82,6 +94,15 @@ export default function PrivasiPage() {
             <li>Meminta penghapusan akun dan data Anda</li>
             <li>Menarik persetujuan penggunaan data kapan saja</li>
           </ul>
+          <p className="mt-3">
+            Gunakan jalur{" "}
+            <Link href="/hubungi#hapus-data" className="text-primary hover:underline">Penghapusan Akun atau Data</Link>{" "}
+            untuk meminta penghapusan akun, data tertentu seperti profil atau riwayat belajar,
+            atau penarikan data pribadi yang tampil pada artikel dan komentar. Sertakan nama
+            pengguna dan sebutkan data atau tautan yang dimaksud. Kami dapat meminta konfirmasi
+            kepemilikan akun sebelum menindaklanjuti. Permintaan ditinjau melalui email, bukan
+            penghapusan otomatis, dan hanya mencakup data yang dikelola Pramuka.net.
+          </p>
         </section>
 
         <section>

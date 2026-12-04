@@ -15,8 +15,8 @@ export function articleDetails(article: Article) {
     url: new URL(articleHref(article), siteUrl).href,
     publishedAt: article.publishedAt ?? article.createdAt,
     image: thumbnailUrl
-      ? { url: new URL(thumbnailUrl, siteUrl).href, alt: thumbnailAlt, width: thumbnailWidth, height: thumbnailHeight }
-      : siteLogo,
+      ? { url: new URL(thumbnailUrl, siteUrl).href, alt: thumbnailAlt?.trim() || article.title, width: thumbnailWidth, height: thumbnailHeight }
+      : { ...siteLogo, alt: article.title },
     hasWideImage: !!thumbnailUrl && (!thumbnailWidth || !thumbnailHeight || thumbnailWidth >= thumbnailHeight * 1.5),
   };
 }

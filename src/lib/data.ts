@@ -1,4 +1,3 @@
-import { getBacaanAwal } from "./bacaan-awal";
 import { isBacaanKind } from "./article-kind";
 import type { Article, Badge, Category, Golongan } from "./types";
 
@@ -12,8 +11,6 @@ export const categories: Category[] = [
   { id: "c7", name: "Umum", slug: "umum" },
   { id: "c8", name: "Internasional", slug: "internasional" },
 ];
-
-export const bacaanAwal = getBacaanAwal(categories);
 
 export const badges: Badge[] = [
   {
@@ -569,13 +566,10 @@ export const articles: Article[] = [
     createdAt: "2024-12-12",
     publishedAt: "2024-12-14",
   },
-  ...bacaanAwal,
 ];
 
 /**
- * Gabungkan artikel statis dan artikel dari DB: bila slug sama (artikel
- * redaksi yang sudah dimigrasikan), versi DB menang supaya edit admin
- * langsung terlihat di feed dan artikel terkait.
+ * Gabungkan materi statis dengan kontribusi terbit dari D1.
  */
 export function mergeArticles(staticList: Article[], dbList: Article[]): Article[] {
   const bySlug = new Map<string, Article>();

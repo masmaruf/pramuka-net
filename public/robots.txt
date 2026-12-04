@@ -1,9 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /profil
-Disallow: /login
-Disallow: /register
-Disallow: /kirim-artikel
 
 Sitemap: https://www.pramuka.net/sitemap.xml

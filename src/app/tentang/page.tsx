@@ -4,8 +4,16 @@ import { Card, CardContent } from "@/components/ui/card";
 import { categories, getMateri } from "@/lib/data";
 import { GOLONGAN_LIST } from "@/lib/constants";
 
+const url = "/tentang";
+const title = "Tentang Kami";
+const description = "Kenali Pramuka.net, komunitas belajar kepanduan Indonesia yang menyediakan materi publik dan ruang berbagi bagi kontributor.";
+
 export const metadata: Metadata = {
-  title: "Tentang Kami",
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: { url, title, description },
+  twitter: { card: "summary", title, description },
 };
 
 const values = [
@@ -42,11 +50,10 @@ export default function TentangPage() {
             Apa Itu Pramuka.net?
           </h2>
           <p>
-            Pramuka.net adalah platform digital yang didedikasikan untuk
-            komunitas kepanduan Indonesia. Kami menyediakan ruang bagi anggota
-            Pramuka — dari Siaga hingga Pandega, pembina, dan pecinta
-            kepanduan — untuk berbagi ilmu, pengalaman, dan semangat Pramuka
-            melalui artikel berkualitas.
+            Pramuka.net adalah platform belajar untuk anggota Pramuka, pembina,
+            dan siapa saja yang tertarik pada kepanduan. Materi publik dapat
+            dibaca tanpa akun. Kontributor yang memiliki akun dapat berbagi
+            pengetahuan dan pengalaman lewat artikel.
           </p>
         </section>
 

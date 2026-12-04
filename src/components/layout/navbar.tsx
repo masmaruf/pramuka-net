@@ -17,7 +17,6 @@ import type { ReactNode } from "react";
 const navLinks = [
   { href: "/", label: "Beranda" },
   { href: "/artikel", label: "Materi" },
-  { href: "/#program", label: "Program" },
   { href: "/bacaan", label: "Bacaan" },
   { href: "/event", label: "Event" },
   { href: "/leaderboard", label: "Peringkat" },
@@ -35,17 +34,11 @@ const accountItem = "flex min-h-10 cursor-pointer items-center gap-3 rounded-lg 
 function NavLinks({ pathname, onNavigate }: { pathname: string; onNavigate?: () => void }) {
   return navLinks.map(({ href, label }) => {
     const current = pathname === href;
-    const inSection = href === "/#program"
-      ? pathname.startsWith("/program/")
-      : href !== "/" && pathname.startsWith(`${href}/`);
+    const inSection = href !== "/" && pathname.startsWith(`${href}/`);
     const className = cn(
       "flex min-h-11 items-center rounded-lg px-3 text-sm font-medium whitespace-nowrap transition-colors",
       current || inSection ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground",
     );
-
-    if (href === "/#program" && pathname === "/") {
-      return <a key={href} href="#program" onClick={onNavigate} className={className}>{label}</a>;
-    }
 
     return (
       <Link

@@ -24,6 +24,7 @@ interface RegisterData {
   password: string;
   golongan: KategoriAnggota;
   gudep?: string;
+  ageConfirmed: boolean;
 }
 
 type ProfileUpdates = Partial<Pick<User, "name" | "gudep" | "bio">> & { golongan?: KategoriAnggota | "" };

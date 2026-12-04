@@ -7,8 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/lib/auth-context";
-import { KategoriAnggotaOptions } from "@/components/account/kategori-anggota-options";
-import { AuthDivider, GoogleSignInButton } from "@/components/account/google-sign-in-button";
+import { GOLONGAN_LIST, KATEGORI_TAMBAHAN } from "@/lib/constants";
 import type { KategoriAnggota } from "@/lib/types";
 
 export default function RegisterPage() {
@@ -34,6 +33,11 @@ export default function RegisterPage() {
       setError("Konfirmasi kata sandi tidak sama");
       return;
     }
+    const ageConfirmed = form.get("ageConfirmed") === "yes";
+    if (!ageConfirmed) {
+      setError("Konfirmasi bahwa kamu berusia 18 tahun atau lebih");
+      return;
+    }
     setLoading(true);
     try {
       setRecoveryCode(await register({
@@ -42,6 +46,7 @@ export default function RegisterPage() {
         password,
         golongan: form.get("golongan") as KategoriAnggota,
         gudep: String(form.get("gudep") ?? ""),
+        ageConfirmed,
       }));
     } catch (error) {
       setError(error instanceof Error ? error.message : "Pendaftaran gagal");
@@ -77,13 +82,27 @@ export default function RegisterPage() {
               <div className="mb-6 text-center">
                 <h1 className="text-2xl font-bold">Daftar akun Pramuka.net</h1>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Daftar gratis. Gunakan nama tampilan yang boleh muncul pada artikel terbit.
+                  Pendaftaran akun baru gratis dan sementara hanya untuk usia 18 tahun ke atas.
+                  Gunakan nama tampilan yang boleh muncul pada artikel terbit.
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Artikel publik tetap bisa dibaca tanpa akun. Butuh bantuan?{" "}
+                  <Link href="/hubungi" className="underline hover:text-foreground">Hubungi kami</Link>.
                 </p>
               </div>
-              <GoogleSignInButton />
-              <AuthDivider />
               <form method="post" onSubmit={handleSubmit}>
                 <fieldset className="space-y-4" disabled={loading}>
+                  <label htmlFor="age-confirmed" className="flex items-start gap-2 text-sm font-medium">
+                    <input
+                      id="age-confirmed"
+                      name="ageConfirmed"
+                      type="checkbox"
+                      value="yes"
+                      className="mt-0.5 size-4 shrink-0 accent-primary"
+                      required
+                    />
+                    Saya menyatakan bahwa saya berusia 18 tahun atau lebih.
+                  </label>
                   <div>
                     <label htmlFor="name" className="mb-1.5 block text-sm font-medium">Nama tampilan</label>
                     <Input
@@ -124,7 +143,16 @@ export default function RegisterPage() {
                       className="min-h-11 w-full rounded-lg border bg-background px-3 py-2 text-base ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <option value="" disabled>Pilih golongan atau kategori</option>
-                      <KategoriAnggotaOptions />
+                      <optgroup label="Golongan peserta didik">
+                        {GOLONGAN_LIST.filter(({ name }) => name !== "Siaga" && name !== "Penggalang").map(({ name, age }) => (
+                          <option key={name} value={name}>{name} · {name === "Penegak" ? "18–20 tahun untuk pendaftaran" : age}</option>
+                        ))}
+                      </optgroup>
+                      <optgroup label="Kategori lainnya">
+                        {KATEGORI_TAMBAHAN.map((name) => (
+                          <option key={name} value={name}>{name}</option>
+                        ))}
+                      </optgroup>
                     </select>
                     <p className="mt-1 text-xs text-muted-foreground">
                       Jika kamu bukan peserta didik, pilih Pembina, Pelatih, Anggota Dewasa, atau Umum.

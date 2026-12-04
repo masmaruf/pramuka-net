@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArticleCard } from "@/components/article/article-card";
@@ -15,8 +15,8 @@ import {
   normalizeBacaanQuery,
   type BacaanKind,
 } from "@/lib/article-kind";
-import { usePublicArticles } from "@/lib/article-store";
-import { bacaanAwal, categories, mergeArticles } from "@/lib/data";
+import { api } from "@/lib/api-client";
+import { categories } from "@/lib/data";
 import type { Article } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -26,14 +26,69 @@ const tabs: { kind?: BacaanKind; label: string }[] = [
   ...BACAAN_KINDS.map((kind) => ({ kind, label: ARTICLE_KIND_LABELS[kind] })),
 ];
 
+type PageState = { revision: number; articles: Article[]; nextCursor: string | null; error: string | null };
+type PageRequest = { cursor: string | null };
+const emptyArticles: Article[] = [];
+
+function useBacaanPages() {
+  const [revision, setRevision] = useState(0);
+  const [request, setRequest] = useState<PageRequest>({ cursor: null });
+  const [state, setState] = useState<PageState | null>(null);
+  const [isLoadingPage, setIsLoadingPage] = useState(false);
+  const reload = useCallback(() => {
+    setRequest({ cursor: null });
+    setRevision((value) => value + 1);
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setIsLoadingPage(true);
+    const params = new URLSearchParams({ kanal: "bacaan", limit: String(pageSize) });
+    if (request.cursor) params.set("cursor", request.cursor);
+    api<{ articles: Article[]; nextCursor: string | null }>(`/api/articles?${params.toString()}`, { signal: controller.signal })
+      .then((page) => setState((previous) => {
+        const append = request.cursor !== null && previous?.revision === revision;
+        return {
+          revision,
+          articles: append && previous ? [...previous.articles, ...page.articles] : page.articles,
+          nextCursor: page.nextCursor,
+          error: null,
+        };
+      }))
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) return;
+        const message = error instanceof Error ? error.message : "Bacaan tidak dapat dimuat.";
+        setState((previous) => request.cursor !== null && previous?.revision === revision
+          ? { ...previous, error: message }
+          : { revision, articles: emptyArticles, nextCursor: null, error: message });
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setIsLoadingPage(false);
+      });
+    return () => controller.abort();
+  }, [request, revision]);
+
+  const current = state?.revision === revision ? state : null;
+  const loadMore = useCallback(() => {
+    if (!current?.nextCursor || isLoadingPage) return;
+    setRequest({ cursor: current.nextCursor });
+  }, [current?.nextCursor, isLoadingPage]);
+
+  return {
+    articles: current?.articles ?? emptyArticles,
+    isLoading: !current,
+    isLoadingMore: Boolean(current && isLoadingPage),
+    hasMore: Boolean(current?.nextCursor),
+    error: current?.error ?? null,
+    reload,
+    loadMore,
+  };
+}
+
 function changeFilters(href: string) {
   if (href !== window.location.pathname + window.location.search) {
     window.history.pushState(null, "", href);
   }
-}
-
-export function BacaanArchive() {
-  return <BacaanResults articles={bacaanAwal} showFeatured />;
 }
 
 export function BacaanFeed() {
@@ -43,10 +98,8 @@ export function BacaanFeed() {
   const topic = categories.find(({ slug }) => slug === search.get("kategori"))?.slug;
   const query = normalizeBacaanQuery(search.get("q"));
   const searchInput = useRef<HTMLInputElement>(null);
-  const { articles, isLoading, error, reload } = usePublicArticles("bacaan");
-  const sorted = useMemo(() => mergeArticles(bacaanAwal, articles).sort((a, b) =>
-    Date.parse(b.publishedAt ?? b.createdAt) - Date.parse(a.publishedAt ?? a.createdAt)
-  ), [articles]);
+  const { articles, isLoading, isLoadingMore, hasMore, error, reload, loadMore } = useBacaanPages();
+  const sorted = articles;
   const matching = useMemo(() => {
     if (!kind && !topic && !query) return sorted;
     const tokens = query.toLowerCase().split(" ").filter(Boolean);
@@ -157,8 +210,8 @@ export function BacaanFeed() {
       </div>
       {error && (
         <div role="alert" className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border p-3 text-sm">
-          <p>Bacaan terbaru dari komunitas belum dapat dimuat.</p>
-          <Button type="button" size="sm" variant="outline" onClick={reload}>Coba Lagi</Button>
+          <p>{articles.length ? "Bacaan berikutnya belum dapat dimuat." : "Bacaan terbaru dari komunitas belum dapat dimuat."}</p>
+          <Button type="button" size="sm" variant="outline" onClick={articles.length && hasMore ? loadMore : reload}>Coba Lagi</Button>
         </div>
       )}
       <BacaanResults
@@ -167,16 +220,22 @@ export function BacaanFeed() {
         showFeatured={!kind && !topic && !query}
         searching={!!query}
         isLoading={isLoading}
+        isLoadingMore={isLoadingMore}
+        hasMore={hasMore}
+        onLoadMore={loadMore}
         hasError={!!error}
       />
     </>
   );
 }
 
-function BacaanResults({ articles, showFeatured, isLoading, hasError, searching, filterKey }: {
+function BacaanResults({ articles, showFeatured, isLoading, isLoadingMore, hasMore, onLoadMore, hasError, searching, filterKey }: {
   articles: Article[];
   showFeatured: boolean;
   isLoading?: boolean;
+  isLoadingMore?: boolean;
+  hasMore?: boolean;
+  onLoadMore?: () => void;
   hasError?: boolean;
   searching?: boolean;
   filterKey?: string;
@@ -188,24 +247,32 @@ function BacaanResults({ articles, showFeatured, isLoading, hasError, searching,
     <>
       {featured && (
         <section aria-labelledby="bacaan-pilihan" className="mb-8">
-          <h2 id="bacaan-pilihan" className="mb-3 text-xl font-bold">Pilihan Redaksi</h2>
-          <ArticleCard article={featured} featured />
+          <h2 id="bacaan-pilihan" className="mb-3 text-2xl font-bold sm:text-3xl">Pilihan Redaksi</h2>
+          <ArticleCard article={featured} featured compactMeta />
         </section>
       )}
       <section aria-labelledby="bacaan-terbaru">
-        <h2 id="bacaan-terbaru" className="mb-3 text-xl font-bold">{searching ? "Hasil pencarian" : "Terbaru"}</h2>
+        <h2 id="bacaan-terbaru" className="mb-3 text-2xl font-bold sm:text-3xl">{searching ? "Hasil pencarian" : "Terbaru"}</h2>
         {searching !== undefined && (
           <p role="status" className={searching ? "mb-4 text-sm text-muted-foreground" : "sr-only"}>
-            {searching ? `${articles.length} bacaan ditemukan${isLoading || hasError ? " sejauh ini" : ""}.` : ""}
+            {searching ? `${articles.length} bacaan ditemukan${isLoading || hasError || hasMore ? " sejauh ini" : ""}.` : ""}
           </p>
         )}
         {isLoading && <p role="status" className="mb-4 text-sm text-muted-foreground">Memuat bacaan komunitas…</p>}
         {latest.length > 0 ? <BacaanGrid key={filterKey} articles={latest} /> : !isLoading && (!hasError || searching) && (
           <p className="rounded-2xl border border-dashed bg-card px-4 py-10 text-center text-muted-foreground">
             {searching
-              ? (hasError ? "Tidak ada bacaan yang cocok di arsip redaksi." : "Tidak ada bacaan yang cocok dengan pencarian ini.")
-              : "Belum ada bacaan terbaru untuk pilihan ini."}
+              ? (hasError ? "Bacaan tidak dapat diperiksa saat ini." : hasMore ? "Belum ada kecocokan pada halaman yang dimuat." : "Tidak ada bacaan yang cocok dengan pencarian ini.")
+              : hasMore ? "Tidak ada bacaan yang cocok pada halaman yang dimuat." : "Belum ada bacaan terbaru untuk pilihan ini."}
           </p>
+        )}
+        {isLoadingMore && <p role="status" className="mt-4 text-sm text-muted-foreground">Memuat halaman berikutnya…</p>}
+        {hasMore && (
+          <div className="mt-8 text-center">
+            <Button type="button" variant="outline" className="min-h-11" onClick={onLoadMore} disabled={isLoadingMore}>
+              {isLoadingMore ? "Memuat bacaan…" : `Muat ${pageSize} bacaan lagi`}
+            </Button>
+          </div>
         )}
       </section>
     </>
@@ -213,19 +280,9 @@ function BacaanResults({ articles, showFeatured, isLoading, hasError, searching,
 }
 
 function BacaanGrid({ articles }: { articles: Article[] }) {
-  const [limit, setLimit] = useState(pageSize);
   return (
-    <>
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {articles.slice(0, limit).map((article) => <ArticleCard key={article.id} article={article} />)}
-      </div>
-      {articles.length > limit && (
-        <div className="mt-8 text-center">
-          <Button type="button" variant="outline" className="min-h-11" onClick={() => setLimit(limit + pageSize)}>
-            Muat lebih banyak
-          </Button>
-        </div>
-      )}
-    </>
+    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {articles.map((article) => <ArticleCard key={article.id} article={article} compactMeta />)}
+    </div>
   );
 }

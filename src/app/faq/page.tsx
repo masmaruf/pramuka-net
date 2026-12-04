@@ -3,10 +3,16 @@ import Link from "next/link";
 import { HelpCircle } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
+const url = "/faq";
+const title = "Pertanyaan Umum";
+const description = "Jawaban atas pertanyaan tentang akun, belajar, poin, badge, dan pengiriman artikel di Pramuka.net.";
+
 export const metadata: Metadata = {
-  title: "Pertanyaan Umum",
-  description:
-    "Jawaban atas pertanyaan yang sering ditanyakan tentang akun, belajar, poin, badge, dan pengiriman artikel di Pramuka.net.",
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: { url, title, description },
+  twitter: { card: "summary", title, description },
 };
 
 const groups: { title: string; items: { q: string; a: React.ReactNode }[] }[] = [
@@ -21,13 +27,15 @@ const groups: { title: string; items: { q: string; a: React.ReactNode }[] }[] = 
         q: "Bagaimana cara mendaftar?",
         a: (
           <>
-            Pendaftaran terbuka tanpa kode undangan. Buka halaman{" "}
+            Untuk sementara, pendaftaran mandiri hanya untuk usia 18 tahun ke atas
+            hingga ada proses persetujuan orang tua atau wali. Jika memenuhi syarat, buka halaman{" "}
             <Link href="/register" className="text-primary hover:underline">
               Daftar
             </Link>{" "}
-            lalu isi nama tampilan, nama pengguna, golongan, dan kata sandi —
-            atau masuk langsung dengan akun Google. Materi publik tetap bisa
-            dibaca tanpa akun.
+            dan buat akun tanpa kode undangan. Anda cukup menyatakan bahwa usia Anda
+            18 tahun ke atas tanpa memberikan tanggal lahir. Gunakan nama pengguna dan
+            kata sandi untuk masuk; masuk dengan Google belum tersedia.
+            Ketentuan ini tidak mengubah akun yang sudah ada, dan materi publik tetap bisa dibaca tanpa akun.
           </>
         ),
       },
@@ -37,7 +45,13 @@ const groups: { title: string; items: { q: string; a: React.ReactNode }[] }[] = 
       },
       {
         q: "Bagaimana jika saya lupa kata sandi?",
-        a: "Gunakan kode pemulihan yang Anda simpan saat membuat akun untuk mengatur ulang kata sandi. Jika kode pemulihan hilang, hubungi kami melalui halaman Hubungi Kami.",
+        a: (
+          <>
+            Gunakan kode pemulihan yang Anda simpan saat membuat akun untuk mengatur
+            ulang kata sandi. Jika kode itu hilang, gunakan{" "}
+            <Link href="/hubungi#bantuan-akun" className="text-primary hover:underline">Bantuan Akun</Link>.
+          </>
+        ),
       },
       {
         q: "Bisakah saya menghapus akun saya?",
@@ -48,8 +62,8 @@ const groups: { title: string; items: { q: string; a: React.ReactNode }[] }[] = 
               Kebijakan Privasi
             </Link>
             . Sampaikan permintaan melalui halaman{" "}
-            <Link href="/hubungi" className="text-primary hover:underline">
-              Hubungi Kami
+            <Link href="/hubungi#hapus-data" className="text-primary hover:underline">
+              Penghapusan Akun atau Data
             </Link>
             .
           </>
@@ -112,11 +126,11 @@ const groups: { title: string; items: { q: string; a: React.ReactNode }[] }[] = 
       },
       {
         q: "Berapa lama artikel saya ditinjau?",
-        a: "Tim moderator meninjau artikel dalam 1–3 hari kerja. Anda akan mendapat notifikasi berisi hasil peninjauan beserta masukan bila ada.",
+        a: "Tidak ada tenggat peninjauan yang dijanjikan. Lihat status artikel Anda di halaman Profil.",
       },
       {
         q: "Apa syarat artikel bisa diterbitkan?",
-        a: "Artikel minimal 200 kata, orisinal, akurat dan bisa diverifikasi, relevan dengan kepanduan, memakai Bahasa Indonesia yang baik, dan tidak mengandung SARA, kekerasan, konten dewasa, atau promosi komersial.",
+        a: "Isi artikel minimal 50 kata, orisinal, akurat dan bisa diverifikasi, relevan dengan kepanduan, memakai bahasa Indonesia yang baik, dan tidak mengandung SARA, kekerasan, konten dewasa, atau promosi komersial.",
       },
       {
         q: "Berapa banyak artikel yang boleh saya kirim?",
@@ -124,11 +138,22 @@ const groups: { title: string; items: { q: string; a: React.ReactNode }[] }[] = 
       },
       {
         q: "Artikel saya ditolak. Apakah bisa dikirim ulang?",
-        a: "Bisa. Perbaiki artikel sesuai masukan moderator lalu kirim ulang. Hak cipta artikel tetap milik Anda sebagai penulis.",
+        a: (
+          <>
+            Bisa. Sunting artikel yang ditolak dari halaman Profil dan kirim ulang untuk
+            ditinjau. Untuk meminta penjelasan atau peninjauan ulang keputusan, gunakan{" "}
+            <Link href="/hubungi#keberatan-moderasi" className="text-primary hover:underline">Keberatan Moderasi</Link>.
+          </>
+        ),
       },
       {
         q: "Apakah artikel saya bisa dihapus setelah terbit?",
-        a: "Hubungi tim moderator melalui halaman Hubungi Kami bila ada artikel terbit yang perlu dihapus atau diperbaiki.",
+        a: (
+          <>
+            Untuk meminta penarikan atau koreksi artikel yang sudah terbit, gunakan{" "}
+            <Link href="/hubungi#lapor-konten" className="text-primary hover:underline">Laporan atau Koreksi Konten</Link>.
+          </>
+        ),
       },
     ],
   },
@@ -141,7 +166,7 @@ const groups: { title: string; items: { q: string; a: React.ReactNode }[] }[] = 
       },
       {
         q: "Apakah saya harus menjadi anggota Pramuka untuk memakai Pramuka.net?",
-        a: "Tidak. Siapa pun boleh membaca materi dan membuat akun. Saat mendaftar Anda memilih golongan — dari Siaga hingga Pandega — atau pembina, sesuai jenjang Anda.",
+        a: "Tidak. Siapa pun boleh membaca materi publik tanpa akun. Jika berusia 18 tahun ke atas, Anda dapat mendaftar tanpa harus menjadi anggota Pramuka.",
       },
       {
         q: "Di mana saya bisa melaporkan masalah atau memberi masukan?",
@@ -151,8 +176,7 @@ const groups: { title: string; items: { q: string; a: React.ReactNode }[] }[] = 
             <Link href="/hubungi" className="text-primary hover:underline">
               Hubungi Kami
             </Link>{" "}
-            atau email ke redaksi@pramuka.net. Kami membalas dalam 1–2 hari
-            kerja.
+            atau email ke redaksi@pramuka.net.
           </>
         ),
       },

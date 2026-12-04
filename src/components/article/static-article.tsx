@@ -1,4 +1,3 @@
-"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -81,6 +80,8 @@ export function StaticArticle({ article }: { article: Article }) {
     description: article.excerpt,
     inLanguage: "id-ID",
     articleSection: article.category.name,
+    keywords: article.tags.map((tag) => tag.name),
+    isAccessibleForFree: true,
     image: thumbnailUrl ? [{ "@type": "ImageObject", url: image.url, width: image.width, height: image.height }] : undefined,
     author: { "@type": article.author.id === "redaksi" ? "Organization" : "Person", name: article.author.name },
     datePublished: publishedAt,
@@ -186,16 +187,21 @@ export function StaticArticle({ article }: { article: Article }) {
 
         <div className={hasToc ? "article-layout article-layout-with-toc" : "article-layout"}>
           {hasToc && (
-            <nav className="article-toc rounded-xl border bg-card p-4 text-sm text-card-foreground" aria-labelledby="article-toc-title">
-              <p id="article-toc-title" className="mb-2 font-heading font-bold">Dalam tulisan ini</p>
-              <ol className="list-decimal space-y-1 ps-5 marker:text-muted-foreground">
-                {sections.map(([, id, title]) => (
-                  <li key={id}>
-                    <a href={`#${id}`} className="block rounded-sm py-1.5 leading-snug text-muted-foreground underline decoration-border underline-offset-4 hover:text-primary" dangerouslySetInnerHTML={{ __html: title }} />
-                  </li>
-                ))}
-              </ol>
-            </nav>
+            <details className="article-toc rounded-xl border bg-card p-4 text-sm text-card-foreground">
+              <summary className="font-heading font-bold">
+                <span>Daftar isi artikel</span>
+                <span className="ms-2 text-xs font-normal text-muted-foreground">{sections.length} bagian</span>
+              </summary>
+              <nav aria-label="Daftar isi artikel" className="mt-3">
+                <ol className="list-decimal space-y-1 ps-5 marker:text-muted-foreground">
+                  {sections.map(([, id, title]) => (
+                    <li key={id}>
+                      <a href={`#${id}`} className="block rounded-sm py-1.5 leading-snug text-muted-foreground underline decoration-border underline-offset-4 hover:text-primary" dangerouslySetInnerHTML={{ __html: title }} />
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            </details>
           )}
           <div className="min-w-0">
             {isPlainText ? (

@@ -7,6 +7,12 @@ import { EventFeed } from "./feed";
 
 const description = "Jadwal kegiatan Pramuka se-Indonesia dari mitra dan penyelenggara komunitas: jambore, kursus, lomba, dan pertemuan.";
 const url = "https://www.pramuka.net/event";
+const image = {
+  url: "/images/covers/cover-api-unggun.jpg",
+  width: 1920,
+  height: 1280,
+  alt: "Ilustrasi kegiatan Pramuka di sekitar api unggun",
+};
 
 export const metadata: Metadata = {
   title: "Event Pramuka",
@@ -19,8 +25,9 @@ export const metadata: Metadata = {
     url,
     siteName: "Pramuka.net",
     locale: "id_ID",
+    images: [image],
   },
-  twitter: { card: "summary", title: "Event Pramuka", description },
+  twitter: { card: "summary_large_image", title: "Event Pramuka", description, images: [image] },
   robots: { index: true, follow: true, googleBot: { "max-image-preview": "large" } },
 };
 

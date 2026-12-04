@@ -16,7 +16,7 @@ export function ContactForm() {
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
-  const [sent, setSent] = useState(false);
+  const [draftRequested, setDraftRequested] = useState(false);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -24,7 +24,7 @@ export function ContactForm() {
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
       subject || "Pesan dari Pramuka.net",
     )}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    setDraftRequested(true);
   }
 
   return (
@@ -98,20 +98,13 @@ export function ContactForm() {
       </div>
 
       <Button className="w-full" type="submit">
-        Kirim Pesan
+        Buka Draf Email
       </Button>
-      {sent ? (
-        <p className="text-sm text-muted-foreground">
-          Aplikasi email Anda telah dibuka dengan pesan yang sudah terisi —
-          tekan kirim di sana untuk menyelesaikan pengiriman ke{" "}
-          {CONTACT_EMAIL}.
-        </p>
-      ) : (
-        <p className="text-sm text-muted-foreground">
-          Formulir ini membuka aplikasi email Anda dan mengirim pesan ke{" "}
-          {CONTACT_EMAIL}.
-        </p>
-      )}
+      <p role="status" className="text-sm text-muted-foreground">
+        {draftRequested
+          ? `Jika draf terbuka, kirim pesan dari aplikasi email Anda. Jika tidak, salin pesan dan kirim langsung ke ${CONTACT_EMAIL}.`
+          : `Formulir ini menyiapkan draf ke ${CONTACT_EMAIL}. Pesan tidak dikirim otomatis.`}
+      </p>
     </form>
   );
 }

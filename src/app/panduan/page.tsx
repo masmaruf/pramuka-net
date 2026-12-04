@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { BookOpen, CheckCircle } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
+const url = "/panduan";
+const title = "Panduan Kontribusi";
+const description = "Cara mengirim artikel kepanduan ke Pramuka.net: pilihan topik, syarat penulisan, dan alur moderasi.";
+
 export const metadata: Metadata = {
-  title: "Panduan Kontribusi",
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: { url, title, description },
+  twitter: { card: "summary", title, description },
 };
 
 const guidelines = [
@@ -23,7 +32,7 @@ const guidelines = [
     items: [
       "Judul yang jelas dan deskriptif",
       "Ringkasan singkat (2-3 kalimat) di awal artikel",
-      "Konten minimal 200 kata",
+      "Isi artikel minimal 50 kata",
       "Gunakan paragraf, subjudul, dan list untuk keterbacaan",
       "Sertakan sumber jika mengutip data atau fakta",
     ],
@@ -36,7 +45,7 @@ const guidelines = [
       "Hindari konten promosi, iklan, atau afiliasi",
       "Tidak mengandung SARA, kekerasan, atau konten dewasa",
       "Konten harus orisinal, bukan hasil plagiarisme",
-      "Satu akun dapat mengirim maksimal 3 artikel per minggu",
+      "Maksimal 3 artikel baru dalam 7 hari untuk setiap akun",
     ],
   },
 ];
@@ -50,12 +59,12 @@ const steps = [
   {
     step: "2",
     title: "Kirim untuk Moderasi",
-    desc: "Setelah selesai, kirim artikelmu. Tim moderator akan meninjau dalam 1-3 hari kerja.",
+    desc: "Masuk dengan nama pengguna dan kata sandi, lalu kirim artikelmu untuk ditinjau oleh moderator.",
   },
   {
     step: "3",
-    title: "Review & Feedback",
-    desc: "Kamu akan mendapat notifikasi apakah artikel diterima atau ada masukan untuk perbaikan.",
+    title: "Cek Status Artikel",
+    desc: "Lihat status kiriman di Profil. Jika artikel ditolak, kamu bisa menyunting dan mengirimkannya kembali.",
   },
   {
     step: "4",
@@ -109,6 +118,13 @@ export default function PanduanPage() {
           </ul>
         </section>
       ))}
+      <p className="text-sm text-muted-foreground">
+        Ingin meminta penjelasan atau peninjauan ulang keputusan? Gunakan{" "}
+        <Link href="/hubungi#keberatan-moderasi" className="text-primary hover:underline">
+          Keberatan Moderasi
+        </Link>
+        .
+      </p>
     </div>
   );
 }
