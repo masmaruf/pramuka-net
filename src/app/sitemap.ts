@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { articles, bacaanAwal, mergeArticles, programs } from "@/lib/data";
+import { categories, articles, mergeArticles, programs } from "@/lib/data";
+import { getBacaanAwal } from "@/lib/bacaan-awal";
 import { articleHref } from "@/lib/article-url";
 import { siteUrl } from "@/lib/article-meta";
 
@@ -27,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...programs.map(({ slug }) => ({ url: new URL(`/program/${slug}`, siteUrl).href })),
   ];
   const content = new Map<string, MetadataRoute.Sitemap[number]>();
-  for (const article of mergeArticles(bacaanAwal, articles)) {
+  for (const article of mergeArticles(getBacaanAwal(categories), articles)) {
     const url = new URL(articleHref(article), siteUrl).href;
     content.set(url, {
       url,

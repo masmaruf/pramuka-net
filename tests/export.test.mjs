@@ -20,7 +20,7 @@ async function sitemap() {
   return { pages, images };
 }
 
-test("static sitemap URLs and images serve exported files; Bacaan details are not exported", async () => {
+test("sitemap covers exported and Pages Function URLs; images serve exported files", async () => {
   const { pages, images } = await sitemap();
   await assert.rejects(html("/bacaan/peran-anggota-regu"), { code: "ENOENT" });
   const { include } = JSON.parse(await readFile(new URL("_routes.json", output), "utf8"));
@@ -33,6 +33,7 @@ test("static sitemap URLs and images serve exported files; Bacaan details are no
   await Promise.all(pages.map(async (url) => {
     assert.equal(url.origin, origin);
     assert.equal(url.search + url.hash, "", url.href);
+    if (url.pathname.startsWith("/bacaan/")) return;
     const page = await html(url.pathname);
     if (url.pathname === "/bacaan") {
       assert.ok(page.includes(`rel="canonical" href="${url.href}"`), url.href);
