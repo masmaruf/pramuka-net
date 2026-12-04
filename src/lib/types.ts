@@ -32,6 +32,7 @@ export interface Article {
   /** URL Bacaan editorial; slug tetap menjadi kunci aktivitas dan simpanan. */
   permalinkSlug?: string;
   excerpt: string;
+  seoKeywords?: string[];
   content: string;
   thumbnailUrl?: string;
   thumbnailAlt?: string;

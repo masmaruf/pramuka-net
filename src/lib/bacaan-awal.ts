@@ -1,5 +1,6 @@
 import type { BacaanKind } from "./article-kind";
 import type { Article, Category } from "./types";
+import { getUUArticles } from "./uu-lanjutan";
 
 const editorial = {
   author: { id: "redaksi", name: "Redaksi Pramuka.net", username: "redaksi" },
@@ -1633,5 +1634,6 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
       tags: [{ id: "kelembagaan-pramuka", name: "kelembagaan Gerakan Pramuka" }, { id: "pemerintah-pramuka", name: "peran pemerintah" }, { id: "kwartir-pramuka", name: "kwartir Pramuka" }, { id: "gugus-depan", name: "gugus depan" }],
       isEditorPick: false,
     },
+    ...getUUArticles(categories),
   ];
 }
