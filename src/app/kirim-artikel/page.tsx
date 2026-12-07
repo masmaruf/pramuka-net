@@ -245,6 +245,12 @@ function SubmissionForm({ article }: { article?: Submission }) {
         </div>
       </div>
 
+      {article?.decisionReason && (
+        <p className="mb-6 whitespace-pre-wrap break-words rounded-lg border bg-muted/50 p-4 text-sm">
+          <span className="font-medium">Catatan moderator:</span> {article.decisionReason}
+        </p>
+      )}
+
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         <form onSubmit={handleSubmit} className="lg:col-span-2">
           <fieldset disabled={saving} className="min-w-0 space-y-6">

@@ -480,6 +480,11 @@ export default function ProfilPage() {
                           {article.category.name} ·{" "}
                           {new Date(article.createdAt).toLocaleDateString("id-ID")}
                         </p>
+                        {article.status !== "diterima" && article.decisionReason && (
+                          <p className="mt-2 whitespace-pre-wrap break-words text-sm">
+                            <span className="font-medium">Catatan moderator:</span> {article.decisionReason}
+                          </p>
+                        )}
                       </div>
                     );
                   })}
