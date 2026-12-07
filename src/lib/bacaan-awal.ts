@@ -2459,6 +2459,221 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
       tags: [{ id: "pramuka-garuda", name: "Pramuka Garuda" }, { id: "siaga-garuda", name: "Siaga Garuda" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "tanda-kecakapan", name: "tanda kecakapan" }, { id: "kwarnas", name: "Kwarnas" }],
       isEditorPick: false,
     },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-sku-siaga-bantu",
+      slug: "sku-siaga-bantu-butir-syarat-lima-area-pengembangan",
+      permalinkSlug: "sku-siaga-bantu",
+      title: "SKU Siaga Bantu: Butir Syarat dari Lima Area Pengembangan",
+      kind: "artikel",
+      excerpt: "Butir SKU Siaga Bantu menurut Panduan Kwarnas (SK 199/2011): tabungan 8 minggu, 8 kali latihan, 8 arah mata angin, senam Pramuka, simpul, dan butir lain per area.",
+      thumbnailUrl: "/images/bacaan/sku-siaga-bantu.jpg",
+      thumbnailAlt: "Tiga anak tangga berlambang segi enam, anak tangga kedua bertanda dua titik dan paling terang.",
+      content: `<p>Siaga Bantu adalah tingkat kedua Pramuka Siaga: anak yang sudah dapat membantu pekerjaan tertentu. Setelah Siaga Mula, SKU-nya menuntut kebiasaan yang lebih teratur, misalnya menabung dan berlatih rutin. Artikel ini merangkum butir SKU Siaga Bantu dari Panduan Penyelesaian SKU Siaga, lampiran Keputusan Kwartir Nasional Nomor 199 Tahun 2011. Panduan itu berumur 2011, jadi periksa ke kwartir setempat bila ada pembaruan. Untuk tingkat sebelumnya baca <a href="/bacaan/sku-siaga-mula-bantu-tata">SKU Siaga Mula</a>.</p>
+<figure><img src="/images/bacaan/sku-siaga-bantu.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Tiga anak tangga berlambang segi enam, anak tangga kedua bertanda dua titik dan paling terang."><figcaption>Siaga Bantu: tingkat kedua dari tiga.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Kompetensi dasar Siaga Bantu per area adalah memahami aturan agama dan Dwisatya-Dwidarma, mengenal lingkungan dan aturan sosialnya, melaksanakan pengetahuan dan keterampilan kepramukaan, serta memahami fungsi tubuh dan olahraga. Butirnya diuji satu per satu oleh pembina.</p></aside>
+<h2 id="spiritual">Area spiritual</h2>
+<p>Butir keagamaan disusun terpisah untuk tiap agama, dan panduan mengusulkan pengisiannya dilakukan oleh pemimpin umat agama masing-masing. Contohnya, untuk Islam antara lain tayamum, shalat wajib dan berjamaah, nama rasul, adzan dan iqamah, serta hafal sedikitnya enam doa harian. Untuk Hindu antara lain tempat suci, sembahyang dengan Gayatri Mantram, nama pura di sekitar, dan Tri Kaya Parisudha. Untuk Buddha antara lain mengucapkan Buddha, Dharma, Sangha dan melakukan sikap karuna (kasih sayang). Untuk agama lain, lihat panduan asli.</p>
+<h2 id="emosional">Area emosional</h2>
+<ul>
+<li><strong>Melaksanakan Dwisatya dan Dwidarma:</strong> menyebutkan perbuatan yang sesuai, mencatat perbuatan yang tidak sesuai, dan melakukan perbuatan baik sesuai keduanya.</li>
+<li><strong>Salam Pramuka dengan benar:</strong> mencatat jenis salam Pramuka, menguraikannya, dan mencontohkan penggunaannya.</li>
+<li>Menabung teratur dalam buku tabungan sedikitnya 8 minggu sejak menjadi Siaga Mula, dengan uang yang diperoleh dari usaha sendiri.</li>
+<li>Setia membayar iuran gugus depan, sebagian dari uang hasil usaha sendiri.</li>
+<li>Menyebutkan arti lambang Gerakan Pramuka: menggambar dan menguraikan kiasannya, menguraikan manfaat pohon kelapa, dan mencatat nama pencipta lambang.</li>
+<li>Menyebutkan sedikitnya lima macam seni budaya Indonesia, mencatat salah satu seni budaya daerahnya, dan melakukan salah satunya.</li>
+</ul>
+<p>Catatan: panduan memuat butir emosional lain pada tingkat ini yang teksnya tidak terbaca utuh pada berkas yang saya baca, sehingga tidak diringkas di sini. Lihat panduan asli untuk daftar lengkap.</p>
+<h2 id="sosial">Area sosial</h2>
+<ul>
+<li>Mengikuti latihan perindukan sebagai Siaga Mula sedikitnya delapan kali.</li>
+<li>Memperlihatkan sikap saat lagu kebangsaan diperdengarkan atau dinyanyikan pada upacara.</li>
+<li>Memperlihatkan cara mengibarkan dan menyimpan bendera Merah Putih pada upacara pembukaan dan penutupan latihan.</li>
+<li>Menyebutkan sedikitnya enam hari besar nasional dan lima nama pahlawan nasional.</li>
+<li>Mengikuti acara adat atau budaya di lingkungan tempat tinggal, dan menyebutkan tiga peraturan di lingkungannya.</li>
+<li>Menjadi contoh yang baik bagi temannya.</li>
+<li>Menyebutkan nama kota atau kabupaten, ibu kota provinsi dan kepala daerahnya, negara, ibu kota negara, serta kepala negara dan wakilnya.</li>
+</ul>
+<h2 id="intelektual">Area intelektual</h2>
+<ul>
+<li>Menyebutkan sila-sila Pancasila sesuai lambangnya.</li>
+<li>Mengumpulkan keterangan untuk pertolongan pertama pada kecelakaan dan menyampaikannya kepada petugas puskesmas, rumah sakit, atau polisi. Lihat <a href="/bacaan/siaga-menghadapi-kecelakaan">Siaga dan Kecelakaan</a>.</li>
+<li>Menyebutkan perbedaan jam digital dan analog, dan memperkirakan waktu tanpa alat.</li>
+<li>Menunjukkan delapan arah mata angin.</li>
+<li>Menyampaikan berita secara lisan dengan bahasa Indonesia.</li>
+<li>Menggunakan alat komunikasi tradisional dan modern.</li>
+</ul>
+<h2 id="fisik">Area fisik</h2>
+<ul>
+<li>Menyebutkan fungsi organ tubuh dan cara merawatnya.</li>
+<li>Melakukan gerakan dasar olahraga (lima gerakan), juga sambil berlomba.</li>
+<li>Mencuci, menjemur, melipat, dan menyimpan pakaiannya dengan rapi; memelihara kebersihan seragam Pramuka dan memasang atribut sesuai tempatnya.</li>
+<li>Memelihara kebersihan salah satu ruangan di rumah, sekolah, atau tempat ibadah.</li>
+<li>Melakukan senam Pramuka bersama teman sebarung.</li>
+<li>Menunjukkan bahan makanan bergizi, termasuk sumber karbohidrat dan protein nabati.</li>
+<li>Memelihara sedikitnya satu tanaman berguna atau satu jenis hewan ternak selama sekitar dua bulan.</li>
+<li>Membuat satu hasta karya dari barang bekas (misalnya gelas plastik atau koran bekas).</li>
+<li>Membuat dan menggunakan simpul mati, simpul hidup, simpul anyam, simpul pangkal, dan simpul jangkar, serta menyebutkan fungsinya sehari-hari.</li>
+</ul>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi panduan.</p>
+<ul>
+<li>Beri anak lembar kemajuan satu halaman dengan kotak centang untuk tiap butir, dan tempel di buku tabungan atau kartu iuran agar orang tua ikut memantau.</li>
+<li>Ujikan satu atau dua butir per pertemuan, dengan permainan: mencari arah mata angin dengan kompas, lomba melipat pakaian, atau membuat hasta karya dari barang bekas.</li>
+<li>Untuk butir menabung dan berusaha sendiri, pastikan ada pendampingan orang tua dan tidak ada tekanan menjual kepada orang yang tidak dikenal.</li>
+<li>Setelah Bantu, lanjut ke <a href="/bacaan/sku-siaga-tata">SKU Siaga Tata</a>. Cara ujian dan pelantikan ada di <a href="/bacaan/ujian-sku-dan-pelantikan-siaga">Ujian SKU dan Pelantikan Siaga</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/SK-119-2011-Panduan%20Penyelesaian-SKU-Siaga.pdf">Panduan Penyelesaian Syarat Kecakapan Umum Pramuka Golongan Siaga</a>, Lampiran I Keputusan Kwartir Nasional Gerakan Pramuka Nomor 199 Tahun 2011, tabel Siaga Bantu.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "sku-siaga", name: "SKU Siaga" }, { id: "siaga-bantu", name: "Siaga Bantu" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "tanda-kecakapan", name: "tanda kecakapan" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-sku-siaga-tata",
+      slug: "sku-siaga-tata-butir-syarat-tingkat-tertinggi-siaga",
+      permalinkSlug: "sku-siaga-tata",
+      title: "SKU Siaga Tata: Butir Syarat Tingkat Tertinggi Siaga",
+      kind: "artikel",
+      excerpt: "Butir SKU Siaga Tata menurut Panduan Kwarnas (SK 199/2011): tabungan 12 minggu, lima TKK, 12 kali latihan, kepedulian sosial, sejarah lagu dan bendera, olahraga tim, dan penyakit menular.",
+      thumbnailUrl: "/images/bacaan/sku-siaga-tata.jpg",
+      thumbnailAlt: "Tiga anak tangga berlambang segi enam, anak tangga ketiga bertanda tiga titik dengan bendera di sampingnya.",
+      content: `<p>Siaga Tata adalah tingkat tertinggi SKU Pramuka Siaga: anak yang sudah ikut menata karya kesiagaan, yaitu menyusun dan mengatur pekerjaan dengan rapi dan bersih. Menyelesaikannya juga menjadi syarat awal menjadi <a href="/bacaan/pramuka-siaga-garuda">Pramuka Siaga Garuda</a>. Artikel ini merangkum butir SKU Siaga Tata dari Panduan Penyelesaian SKU Siaga, lampiran Keputusan Kwartir Nasional Nomor 199 Tahun 2011. Panduan itu berumur 2011; periksa ke kwartir setempat bila ada pembaruan.</p>
+<figure><img src="/images/bacaan/sku-siaga-tata.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Tiga anak tangga berlambang segi enam, anak tangga ketiga bertanda tiga titik dengan bendera di sampingnya."><figcaption>Siaga Tata: tingkat tertinggi dari tiga.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Kompetensi dasar Siaga Tata per area adalah melaksanakan aturan agama dan mengamalkan Dwisatya-Dwidarma, menaati aturan sosial dan bertanggung jawab, menceritakan pengetahuan dan keterampilan di barung, serta membiasakan hidup bersih dan sehat.</p></aside>
+<h2 id="spiritual">Area spiritual</h2>
+<p>Butir keagamaan tiap agama disusun terpisah dan diusulkan diisi oleh pemimpin umat agama masing-masing. Contoh untuk Islam: membaca Al-Qur&rsquo;an dan mengetahui tanda bacanya, menyebutkan Asmaul Husna dan artinya, menceritakan kisah seorang rasul, serta menyebutkan 10 nama malaikat dan tugasnya. Untuk Hindu antara lain menghafal bait Puja Tri Sandya dan menyebutkan hari suci. Untuk Buddha antara lain melafalkan Paritta. Untuk agama lain, lihat panduan asli.</p>
+<h2 id="emosional">Area emosional</h2>
+<ul>
+<li><strong>Dwisatya dan Dwidarma:</strong> mengajak teman mengamalkannya, mencatat perbuatan yang sesuai, dan mencatat teman (minimal dua orang) yang akan diajak berbuat baik.</li>
+<li><strong>Salam Pramuka:</strong> menjelaskannya kepada teman sebarung lewat gerakan, informasi tertulis, dan informasi lisan.</li>
+<li>Menabung teratur sedikitnya 12 minggu sejak menjadi Siaga Bantu, seluruh atau sebagian dari usaha sendiri, dan setia membayar iuran gugus depan dari usaha sendiri.</li>
+<li>Membuat lambang Gerakan Pramuka dari bahan yang ada (misalnya tempurung dan kayu) dan menguraikan kiasannya; panduan juga memuat hasta karya dari bagian pohon kelapa seperti janur.</li>
+<li>Memperagakan satu kegiatan seni budaya asal daerahnya.</li>
+<li>Memiliki sedikitnya lima Tanda Kecakapan Khusus. Siaga diminta mengenal jenis TKK menurut warna bidangnya. Lihat <a href="/bacaan/tanda-kecakapan-khusus-tkk-pramuka">TKK Pramuka</a>.</li>
+<li>Mengkritisi suatu masalah dengan baik, misalnya mencatat informasi dari media tentang kekerasan pada anak dan pekerja anak serta mengemukakan pendapatnya.</li>
+<li>Menolong seseorang dan peduli lingkungan: mencatat penderitaan di sekitarnya, mengumpulkan barang atau makanan untuk disumbangkan, dan menyalurkannya.</li>
+</ul>
+<h2 id="sosial">Area sosial</h2>
+<ul>
+<li>Mengikuti latihan perindukan sebagai Siaga Bantu sedikitnya 12 kali.</li>
+<li>Menceritakan sejarah lagu kebangsaan Indonesia Raya dan sejarah bendera kebangsaan, mengetahui sikap saat bendera dikibarkan atau diturunkan, serta memelihara bendera.</li>
+<li>Menyebutkan sedikitnya tujuh hari besar nasional, empat hari besar dunia, dan sepuluh nama pahlawan nasional.</li>
+<li>Menyebutkan akibat melanggar peraturan di keluarga, barung, perindukan, dan sekolah, serta akibat melanggar adat atau budaya.</li>
+<li>Mengajak temannya berbuat baik dan berkata benar.</li>
+<li>Menyebutkan negara-negara ASEAN dan menunjukkan benderanya.</li>
+</ul>
+<h2 id="intelektual">Area intelektual</h2>
+<ul>
+<li>Menyebutkan perbuatan baik sesuai sila-sila Pancasila.</li>
+<li>Mengumpulkan keterangan untuk pertolongan pertama pada kecelakaan dan menyampaikannya kepada dokter, rumah sakit, polisi, dan keluarga korban.</li>
+<li>Menceritakan dasar perbedaan waktu di wilayah Indonesia.</li>
+<li>Menunjukkan delapan arah mata angin dengan kompas.</li>
+<li>Menulis surat kepada teman atau saudara dengan bahasa Indonesia.</li>
+<li>Merawat peralatan elektronik, listrik, dan komunikasi di rumahnya.</li>
+</ul>
+<h2 id="fisik">Area fisik</h2>
+<ul>
+<li>Memelihara organ tubuh dan menyebutkan cara menjaganya.</li>
+<li>Melakukan olahraga secara tim, yaitu bermain sepak bola dan kasti serta menyebutkan aturan mainnya.</li>
+<li>Mencuci peralatan dapur, misalnya mencuci piring setelah makan, dan menyebutkan perlengkapan memasak.</li>
+<li>Memelihara kebersihan halaman di rumah, sekolah, atau tempat ibadah.</li>
+<li>Melakukan salah satu cabang atletik atau salah satu gaya renang.</li>
+<li>Menyebutkan lima macam penyakit menular dan cara mencegah penularannya.</li>
+<li>Memelihara sedikitnya dua macam tanaman berguna atau satu jenis hewan ternak selama sekitar empat bulan.</li>
+<li>Membuat dua hasta karya dengan bahan berbeda.</li>
+<li>Membuat sedikitnya dua macam ikatan dan menyebutkan fungsinya.</li>
+</ul>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi panduan.</p>
+<ul>
+<li>Butir tentang kekerasan pada anak dan pekerja anak sensitif. Bahas di dalam kelompok dengan bahasa sederhana, tanpa menggali pengalaman pribadi anak, dan arahkan anak yang bercerita tentang pengalaman buruk kepada orang dewasa tepercaya.</li>
+<li>Butir olahraga renang perlu pengawasan dan penjaga keselamatan yang memadai. Pilih kolam yang aman dan pastikan ada orang dewasa yang bisa menolong.</li>
+<li>Butir menyumbang bisa memakai kegiatan <a href="/bacaan/bakti-sosial-tepat-sasaran-menentukan-penerima">bakti sosial tepat sasaran</a> yang disesuaikan untuk anak usia Siaga.</li>
+<li>Setelah Tata, anak dapat mengejar TKK dan Garuda: baca <a href="/bacaan/pramuka-siaga-garuda">Pramuka Siaga Garuda</a>, <a href="/bacaan/skk-berkemah-pramuka">SKK Berkemah</a>, dan <a href="/bacaan/skk-pembaca-pramuka">SKK Pembaca</a>. Tingkat sebelumnya ada di <a href="/bacaan/sku-siaga-bantu">SKU Siaga Bantu</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/SK-119-2011-Panduan%20Penyelesaian-SKU-Siaga.pdf">Panduan Penyelesaian Syarat Kecakapan Umum Pramuka Golongan Siaga</a>, Lampiran I Keputusan Kwartir Nasional Gerakan Pramuka Nomor 199 Tahun 2011, tabel Siaga Tata.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "sku-siaga", name: "SKU Siaga" }, { id: "siaga-tata", name: "Siaga Tata" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "tanda-kecakapan", name: "tanda kecakapan" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-ujian-sku-pelantikan-siaga",
+      slug: "ujian-sku-dan-pelantikan-siaga-kenaikan-tingkat-dan-pindah-golongan",
+      permalinkSlug: "ujian-sku-dan-pelantikan-siaga",
+      title: "Ujian SKU dan Pelantikan Siaga: Kenaikan Tingkat sampai Pindah ke Penggalang",
+      kind: "artikel",
+      excerpt: "Cara menguji SKU Siaga, siapa pengujinya, di mana TKU dipasang, urutan upacara pelantikan dan kenaikan tingkat, serta aturan pindah ke Penggalang pada usia 11 tahun, menurut Panduan Kwarnas 2011.",
+      thumbnailUrl: "/images/bacaan/pelantikan-siaga.jpg",
+      thumbnailAlt: "Bendera Merah Putih di tiang dan lencana segi enam di atas bantal merah.",
+      content: `<p>Setelah anak menyelesaikan butir-butir SKU, ada dua hal yang sering membingungkan orang tua dan pembina baru: bagaimana ujiannya dan bagaimana pelantikannya. Panduan Penyelesaian SKU Siaga (lampiran Keputusan Kwartir Nasional Nomor 199 Tahun 2011) menjelaskan keduanya pada bab V dan VI. Artikel ini merangkumnya. Dokumen berumur 2011; periksa ke kwartir setempat bila ada pembaruan.</p>
+<figure><img src="/images/bacaan/pelantikan-siaga.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Bendera Merah Putih di tiang dan lencana segi enam di atas bantal merah."><figcaption>Tanda kecakapan diberikan dalam upacara, setelah ujian.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Ujian SKU bersifat informal, per butir, dan per anak, oleh pembina atau pembantu pembina. Tanda Kecakapan Umum disematkan di lengan kiri dalam upacara pelantikan. Siaga yang berusia 11 tahun dan ingin melanjutkan wajib pindah ke Penggalang.</p></aside>
+<h2 id="ujian">Cara menguji SKU</h2>
+<ul>
+<li>Ujian bertujuan menilai kecakapan Siaga agar benar-benar dapat dipertanggungjawabkan, sekaligus membantu pembina memastikan hasil pendidikan dan usaha anak.</li>
+<li>Ujian dilakukan secara <strong>informal</strong> oleh pembina atau pembantu pembina yang langsung membina anak. Pembina boleh meminta orang lain di luar anggota Gerakan Pramuka, misalnya orang tua atau wali.</li>
+<li>Materi diujikan <strong>butir demi butir</strong> sesuai kesiapan anak, secara <strong>individual</strong>, pada waktu yang disepakati bersama anak. Ujian individual dimaksudkan agar pembina memperhatikan batas kemampuan mental, fisik, intelektual, emosional, dan sosial anak.</li>
+<li>Penguji berusaha agar ujian terasa sebagai proses pendidikan yang menyenangkan, dan memperhatikan usaha, ketekunan, dan kesungguhan anak.</li>
+<li>Butir yang berkaitan dengan mental, moral, dan kepribadian, termasuk Dwisatya dan Dwidarma, diuji oleh pembina atau pembantu pembina. Butir agama, teknologi, dan keterampilan boleh dibantu orang lain yang kompeten.</li>
+<li>Penguji membubuhkan paraf pada kolom SKU milik anak setelah butir dinyatakan lulus.</li>
+</ul>
+<h2 id="tku">Tanda Kecakapan Umum</h2>
+<p>TKU adalah tanda penghargaan setelah SKU diselesaikan lewat ujian. Pada Siaga, TKU disematkan di lengan baju sebelah kiri, di bawah tanda barung, dalam upacara pelantikan kenaikan tingkat. Panduan menekankan TKU sebagai alat pendidikan: tanda yang sudah dipasang dapat dilepas bila ternyata tidak dapat dipertanggungjawabkan karena tidak didukung kemampuan pemiliknya.</p>
+<h2 id="upacara">Macam upacara pelantikan</h2>
+<ul>
+<li>Upacara Penerimaan Anggota;</li>
+<li>Upacara Kenaikan Tingkat;</li>
+<li>Upacara Pindah Golongan;</li>
+<li>Upacara Penyematan TKK;</li>
+<li>Upacara Pemberian Penghargaan.</li>
+</ul>
+<p>Pelantikan dapat dilakukan pada upacara pembukaan atau penutupan latihan. Kenaikan tingkat terjadi dari calon Siaga ke Siaga Mula, dari Mula ke Bantu, dan dari Bantu ke Tata. Persiapannya meliputi persiapan mental, yaitu menyiapkan anak agar sukarela mengucapkan Dwisatya, dan persiapan fisik, yaitu bendera Merah Putih, standar bendera, tanda pelantikan, dan alat pendukung.</p>
+<h3 id="penerimaan">Urutan penerimaan anggota (calon sudah menyelesaikan SKU Siaga Mula)</h3>
+<ol>
+<li>Calon diantar pemimpin barungnya menghadap pembina.</li>
+<li>Siaga yang sudah dilantik (Mula, Bantu, dan Tata) maju satu langkah.</li>
+<li>Yanda atau Bunda menanyakan SKU yang telah diselesaikan calon.</li>
+<li>Calon mengucapkan Dwisatya dituntun Yanda atau Bunda, dengan tangan di dada kiri.</li>
+<li>Pembina menyematkan TKU Siaga Mula sambil memberi nasihat seperlunya.</li>
+<li>Sulung memberi ucapan selamat, diikuti anggota perindukan, lalu pembina memimpin doa.</li>
+<li>Pemimpin barung membawa anak yang baru dilantik bergabung ke barungnya.</li>
+</ol>
+<p>Pada kenaikan tingkat, prosesnya pada dasarnya sama; bedanya, tanda lama dilepas dulu oleh Yanda atau Bunda sebelum tanda baru disematkan, dan anak mengulang janji Dwisatya.</p>
+<h2 id="pindah-golongan">Pindah ke Penggalang</h2>
+<p>Menurut panduan, Pramuka Siaga yang telah berusia 11 tahun dan ingin melanjutkan kegiatan sebagai Penggalang diwajibkan pindah golongan. Prosesnya dua bagian, di perindukan Siaga dan di pasukan Penggalang: anak berpamitan dengan saudara di perindukan, pembina menjelaskan bahwa kepindahan semata-mata karena usia, Yanda atau Bunda memberi pesan dan mengantar anak ke pasukan Penggalang. Di pasukan, upacara pembukaan latihan memuat penyerahan dari Yanda atau Bunda ke pembina Penggalang, penerimaan oleh pembina Penggalang, perkenalan kepada anggota pasukan, penyerahan ke regu, dan ucapan selamat.</p>
+<h2 id="saran">Saran redaksi untuk orang tua dan pembina</h2>
+<p>Bagian ini pendapat redaksi, bukan isi panduan.</p>
+<ul>
+<li>Orang tua yang menjadi penguji perlu tahu tujuan butirnya. Minta pembina menjelaskan butir yang akan diuji dan apa yang dianggap lulus.</li>
+<li>Jangan menjadikan ujian ajang membandingkan anak. Panduan sendiri menekankan penilaian per anak dan usaha anak.</li>
+<li>Dokumentasikan upacara dengan izin orang tua dan perhatikan <a href="/bacaan/cek-foto-kegiatan-pramuka">tiga cek sebelum mengunggah foto</a>.</li>
+<li>Butir tiap tingkat: <a href="/bacaan/sku-siaga-mula-bantu-tata">Mula</a>, <a href="/bacaan/sku-siaga-bantu">Bantu</a>, dan <a href="/bacaan/sku-siaga-tata">Tata</a>. Tentang struktur satuan, lihat <a href="/bacaan/barung-perindukan-siaga">Barung dan Perindukan</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/SK-119-2011-Panduan%20Penyelesaian-SKU-Siaga.pdf">Panduan Penyelesaian Syarat Kecakapan Umum Pramuka Golongan Siaga</a>, Lampiran I Keputusan Kwartir Nasional Gerakan Pramuka Nomor 199 Tahun 2011, Bab V (Proses Penyelesaian SKU) dan Bab VI (Pelantikan).</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "ujian-sku", name: "ujian SKU" }, { id: "pelantikan", name: "pelantikan" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "kenaikan-tingkat", name: "kenaikan tingkat" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
     ...getUUArticles(categories),
   ];
 }

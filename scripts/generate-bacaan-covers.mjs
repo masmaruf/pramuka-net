@@ -383,6 +383,32 @@ const covers = {
       + path('M0 -60L-130 -10Q-60 -30 0 -4Q60 -30 130 -10Z', ochre) + path('M0 -4L-110 40Q-50 20 0 20Q50 20 110 40Z', sand)
       + dot(0, 4, 34, sand) + dot(0, 4, 18, clay) + path('M-14 30L0 74 14 30Z', ochre))
     + sprig(180, 600, 1.2, mint) + sprig(1030, 606, 1.15, mint),
+
+  // SKU Siaga Bantu, Tata, dan ujian/pelantikan (Desember 2026).
+  'sku-siaga-bantu': rect(0, 0, 1200, 630, '#d6a779')
+    + dot(930, 120, 70, paper) + hills(mint, leaf) + ground(forest)
+    + [[190, 150, clay], [480, 240, ochre], [770, 330, rust]].map(([x, h, color], i) => fade(i === 1 ? 1 : .35, rect(x, 560 - h, 240, h, color, 12)
+      + rect(x, 560 - h, 240, 22, paper, 10)
+      + at(x + 120, 560 - h - 78, path('M0 -66L58 -33V33L0 66L-58 33V-33Z', pine) + path('M0 -54L47 -27V27L0 54L-47 27V-27Z', sand)
+        + repeat(i + 1, (k) => dot((k - i / 2) * 26, 0, 9, clay))))).join('')
+    + sprig(90, 606, 1.1, mint) + sprig(1110, 606, 1.0, mint),
+
+  'sku-siaga-tata': rect(0, 0, 1200, 630, '#d6a779')
+    + dot(300, 120, 70, paper) + hills(mint, leaf) + ground(forest)
+    + [[190, 150, clay], [480, 240, ochre], [770, 330, rust]].map(([x, h, color], i) => fade(i === 2 ? 1 : .35, rect(x, 560 - h, 240, h, color, 12)
+      + rect(x, 560 - h, 240, 22, paper, 10)
+      + at(x + 120, 560 - h - 78, path('M0 -66L58 -33V33L0 66L-58 33V-33Z', pine) + path('M0 -54L47 -27V27L0 54L-47 27V-27Z', sand)
+        + repeat(i + 1, (k) => dot((k - i / 2) * 26, 0, 9, clay))))).join('')
+    + at(1010, 230, line('M0 0v-150', ink, 6) + rect(0, -150, 100, 36, clay) + rect(0, -114, 100, 36, paper))
+    + sprig(90, 606, 1.1, mint) + sprig(1110, 606, 1.0, mint),
+
+  'pelantikan-siaga': rect(0, 0, 1200, 630, '#c4bf95')
+    + dot(930, 120, 72, paper) + hills(mint, leaf) + trees(forest) + ground('#75927b')
+    + path('M0 571Q248 491 474 504T870 493Q1031 457 1200 514V630H0Z', forest)
+    + at(300, 500, line('M0 0v-300', ink, 7) + rect(0, -300, 170, 56, clay) + rect(0, -244, 170, 56, paper))
+    + at(700, 500, rect(-170, -30, 340, 60, rust, 16) + rect(-170, -30, 340, 14, ochre, 8)
+      + at(0, -80, path('M0 -66L58 -33V33L0 66L-58 33V-33Z', pine) + path('M0 -54L47 -27V27L0 54L-47 27V-27Z', sand) + dot(0, 0, 18, clay)))
+    + sprig(100, 606, 1.0, pine) + sprig(1110, 606, .95, pine),
 };
 
 // Sparse, seeded marks keep the matte flat colors tactile without noisy JPEGs.
