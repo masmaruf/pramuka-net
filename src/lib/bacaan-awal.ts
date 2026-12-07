@@ -3723,6 +3723,290 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
       tags: [{ id: "skk", name: "SKK" }, { id: "peternak", name: "peternak" }, { id: "memelihara-hewan", name: "memelihara hewan" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "kwarnas", name: "Kwarnas" }],
       isEditorPick: false,
     },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-dirgantara",
+      slug: "skk-pencinta-dirgantara-pembuat-pesawat-model-dan-pengenal-pesawat-terbang",
+      permalinkSlug: "skk-dirgantara-siaga-penggalang",
+      title: "SKK Dirgantara: Pencinta Dirgantara, Pembuat Pesawat Model, dan Pengenal Pesawat Terbang",
+      kind: "artikel",
+      excerpt: "Tiga SKK dirgantara menurut SK Kwarnas 132/1979: Siaga membuat pesawat kertas dan glider lempar, mengenal bagian pesawat, lalu syarat Purwa untuk Penggalang, dengan catatan keselamatan.",
+      thumbnailUrl: "/images/bacaan/skk-dirgantara.jpg",
+      thumbnailAlt: "Pesawat terbang besar, pesawat kertas, dan glider kecil di atas perbukitan.",
+      content: `<p>Pesawat terbang selalu menarik bagi anak. Tiga SKK ini ada di bidang keterampilan dan teknik pembangunan (tanda hijau) dalam Keputusan Kwartir Nasional Nomor 132 Tahun 1979: Pencinta Dirgantara, Pembuat Pesawat Model, dan Pengenal Pesawat Terbang. Dokumen berumur 1979, termasuk nama pejabat dan perusahaan penerbangan yang dirujuk. Tanyakan ke kwartir setempat bila ada pembaruan. Artikel ini merangkum tingkat Siaga dan Purwa.</p>
+<figure><img src="/images/bacaan/skk-dirgantara.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Pesawat terbang besar, pesawat kertas, dan glider kecil di atas perbukitan."><figcaption>Dari pesawat kertas sampai pengenalan pesawat sungguhan.</figcaption></figure>
+<aside class="article-note" aria-label="Keselamatan"><p><strong>Terbangkan model di tempat yang aman.</strong> Jauhi bandara, jalan raya, kabel listrik, pohon tinggi, dan kerumunan. Motor pesawat model dan bahan bakarnya hanya boleh dipegang orang dewasa atau ahli. Kunjungan ke lapangan terbang harus dengan izin dan pendamping, dan peraturan keamanan setempat diikuti.</p></aside>
+<h2 id="siaga">Syarat untuk Siaga</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-dirgantara" tabindex="0">
+<table>
+<caption id="tabel-dirgantara">Syarat tiga SKK dirgantara untuk Siaga.</caption>
+<thead><tr><th scope="col">SKK</th><th scope="col">Syarat Siaga</th></tr></thead>
+<tbody>
+<tr><th scope="row">Pencinta Dirgantara</th><td>Tahu nama bagian pokok pesawat. Mengenal tipe sedikitnya 3 pesawat. Pernah mengunjungi lapangan terbang di Indonesia dan membuat catatan. Membuat sedikitnya 2 model pesawat kertas yang terbang baik.</td></tr>
+<tr><th scope="row">Pembuat Pesawat Model</th><td>Membuat sedikitnya 5 macam pesawat kertas yang terbang baik. Menyebut bagian pokok pesawat. Membuat pesawat luncur lempar (chuck glider) yang terbang sedikitnya 10 detik. Menyebut bidang kemudi pesawat model.</td></tr>
+<tr><th scope="row">Pengenal Pesawat Terbang</th><td>Menyebut jumlah motor pesawat dari gambar atau pesawatnya. Menyebut bagian pokok pesawat. Membedakan motor piston dan motor jet. Menjelaskan huruf pengenal pesawat dari sedikitnya 5 negara.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="purwa">Gambaran tingkat Purwa (Penggalang)</h2>
+<ul>
+<li><strong>Pencinta Dirgantara:</strong> mengetahui nama perusahaan penerbangan dalam dan luar negeri (masing-masing sedikitnya 5), tokoh pimpinan kedirgantaraan, 5 pahlawan perintis dirgantara Indonesia, 5 lapangan terbang, bagian pokok pesawat beserta kegunaannya, dan macam motor pesawat model.</li>
+<li><strong>Pembuat Pesawat Model:</strong> membuat pesawat berskala, pesawat luncur yang terbang sedikitnya 30 detik (dan pernah ikut lomba), serta glider model yang terbang sedikitnya 60 detik; menyebut jenis pengendalian dan bahan pesawat model; menjelaskan prinsip kerjanya.</li>
+<li><strong>Pengenal Pesawat Terbang:</strong> membuat catatan lima pesawat yang pernah dilihat, menyebut lima perusahaan penerbangan, lima pesawat transportasi komersial, dan 10 pesawat bersayap sweep back.</li>
+<li>Tingkat Madya dan Utama masuk ke teknik penerbangan (atmosfer, instrumen, jenis mesin, aerodinamika). Rinciannya ada di dokumen asli.</li>
+</ul>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Kompetisi pesawat kertas di lapangan sekolah cocok untuk Siaga. Ukur waktu terbang dengan jam tangan, catat hasil, dan ubah lipatan untuk memperpanjang waktu.</li>
+<li>Bila kunjungan ke lapangan terbang sulit, minta penjelasan dari museum dirgantara, klub model, atau pangkalan yang terbuka untuk umum, dengan surat resmi dari gugus depan.</li>
+<li>Perbarui contoh nama perusahaan dan pejabat dengan sumber resmi terkini.</li>
+<li>Lihat juga <a href="/bacaan/skk-juru-peta-pengenal-cuaca">SKK Juru Peta dan Pengenal Cuaca</a> dan <a href="/bacaan/juknis-kecakapan-khusus-tkk">aturan dasar SKK</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang IV butir 31, 32, dan 39.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[4],
+      tags: [{ id: "skk", name: "SKK" }, { id: "dirgantara", name: "dirgantara" }, { id: "pesawat-model", name: "pesawat model" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-komunikasi",
+      slug: "skk-komunikasi-untuk-penggalang-fonetik-telepon-dan-morse",
+      permalinkSlug: "skk-komunikasi-penggalang",
+      title: "SKK Komunikasi untuk Penggalang: Alfabet Fonetik, Telepon, dan Morse",
+      kind: "artikel",
+      excerpt: "SKK Komunikasi menurut SK Kwarnas 132/1979: Penggalang hafal alfabet fonetik, tahu alat telekomunikasi, menyampaikan berita lewat telepon, lalu Morse dan memanggil dokter pada tingkat lanjut.",
+      thumbnailUrl: "/images/bacaan/skk-komunikasi.jpg",
+      thumbnailAlt: "Gagang telepon, titik dan garis Morse, serta menara antena.",
+      content: `<p>SKK Komunikasi mengajarkan cara menyampaikan berita dengan jelas dan cepat, dari alfabet fonetik sampai kode Morse. SKK ini ada di bidang keterampilan dan teknik pembangunan (tanda hijau) dalam Keputusan Kwartir Nasional Nomor 132 Tahun 1979, dan dokumen menyatakan SKK ini tidak ada untuk golongan Siaga. Dokumen berumur 1979, ketika telegraf dan teleks masih umum. Tanyakan ke kwartir setempat bila ada pembaruan.</p>
+<figure><img src="/images/bacaan/skk-komunikasi.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Gagang telepon, titik dan garis Morse, serta menara antena."><figcaption>Berita yang disampaikan jelas dan tepat.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Purwa menghafal alfabet fonetik dan Morse serta mengirim berita lewat lisan dan telepon. Madya menambah pemahaman elektromagnetik dan memanggil dokter lewat telepon. Utama mengirim telegram Morse.</p></aside>
+<h2 id="tingkat">Syarat tiap tingkat</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-komunikasi" tabindex="0">
+<table>
+<caption id="tabel-komunikasi">Tiga tingkat SKK Komunikasi untuk Penggalang, Penegak, dan Pandega.</caption>
+<thead><tr><th scope="col">Tingkat</th><th scope="col">Syarat utama</th></tr></thead>
+<tbody>
+<tr><th scope="row">Purwa</th><td>Hafal alfabet fonetik (A = alpha, B = bravo, C = charlie, dan seterusnya) dan menjelaskan mengapa dipakai. Tahu arti telegraf, telepon, teleks, faksimile, dan televisi. Tahu abjad Morse dan penciptanya, Samuel Finley Morse. Menyampaikan berita lisan cepat dan tepat. Mengirim berita lewat telepon.</td></tr>
+<tr><th scope="row">Madya</th><td>Telah memenuhi Purwa. Tahu kegunaan elektromagnetik pada radio, telepon, dan bel listrik. Tahu istilah komunikasi penerbangan dan kode laporan cuaca. Mengirim dan menerima semboyan Morse dengan peluit. Memberi keterangan dan memanggil dokter dengan jelas lewat telepon.</td></tr>
+<tr><th scope="row">Utama</th><td>Telah memenuhi Madya. Mengirim dan menerima telegram dengan kode Morse. Mengirim dan menerima berita Morse sedikitnya 5 kata per menit selama 5 menit, tiap kata sedikitnya 5 huruf. Membuat atau mengetik surat telegram atau teleks.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Penegak dan Pandega ditambah syarat melatih Pramuka lain, dan di tingkat Purwa membuat surat undangan dan melaksanakan pengangkutan, di Madya mengetahui syarat operator radio yang baik, dan di Utama menjadi anggota radio amatir atau membuat alat telekomunikasi sederhana.</p>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Latihan memanggil dokter lewat telepon bisa dibuat sebagai simulasi: sebut nama, alamat, apa yang terjadi, dan nomor yang dapat dihubungi. Ajarkan juga nomor darurat yang berlaku di daerah Anda, dan tegaskan bahwa latihan ini tidak dilakukan dengan menelepon nomor darurat sungguhan.</li>
+<li>Alfabet fonetik berguna untuk mengeja nama dan kode lewat radio, telepon, atau pesan suara. Latih lewat kuis ejaan nama regu.</li>
+<li>Sambungkan dengan <a href="/bacaan/skk-juru-semboyan-penggalang">SKK Juru Semboyan</a> dan <a href="/bacaan/latihan-semaphore-dan-sandi-pramuka-permainan-regu-90-menit">latihan semaphore dan sandi</a>.</li>
+<li>Aturan dasar SKK ada di <a href="/bacaan/juknis-kecakapan-khusus-tkk">Petunjuk Penyelenggaraan Kecakapan Khusus</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang IV butir 34.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[4],
+      tags: [{ id: "skk", name: "SKK" }, { id: "komunikasi", name: "komunikasi" }, { id: "morse", name: "Morse" }, { id: "alfabet-fonetik", name: "alfabet fonetik" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-penyelidik",
+      slug: "skk-penyelidik-untuk-siaga-dan-penggalang-menyamar-dan-mengamati",
+      permalinkSlug: "skk-penyelidik-siaga-penggalang",
+      title: "SKK Penyelidik: Menyamar, Merunduk, dan Mengamati dengan Aman",
+      kind: "artikel",
+      excerpt: "SKK Penyelidik menurut SK Kwarnas 132/1979: Siaga menyamar sederhana, mengenal tanaman, dan mendekati pembina diam-diam, dengan catatan keselamatan agar tidak membuntuti orang asing.",
+      thumbnailUrl: "/images/bacaan/skk-penyelidik.jpg",
+      thumbnailAlt: "Semak dengan dua mata mengintip dan kaca pembesar di tepi hutan.",
+      content: `<p>SKK Penyelidik melatih Pramuka bersembunyi, menyamar, dan mengamati tanpa diketahui. Ini adalah permainan kesiagaan, dan bukan kegiatan mengikuti orang tak dikenal. SKK ini ada di bidang ketangkasan dan kesehatan (tanda putih) dalam Keputusan Kwartir Nasional Nomor 132 Tahun 1979. Dokumen berumur 1979; tanyakan ke kwartir setempat bila ada pembaruan.</p>
+<figure><img src="/images/bacaan/skk-penyelidik.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Semak dengan dua mata mengintip dan kaca pembesar di tepi hutan."><figcaption>Bersembunyi dan mengamati sebagai permainan.</figcaption></figure>
+<aside class="article-note" aria-label="Keselamatan"><p><strong>Hanya dengan teman atau pembina yang tahu.</strong> Butir menyamar di tempat ramai dan membayangi seseorang hanya dilakukan terhadap teman atau pembina yang sudah diberi tahu, bukan orang asing. Pilih area aman dan siang hari, jauh dari jalan raya, sungai, dan jurang. Jamur liar tidak boleh dimakan.</p></aside>
+<h2 id="siaga">Syarat untuk Siaga</h2>
+<ol>
+<li>Dapat menyembunyikan diri atau menyamar secara sederhana agar tidak mudah dikenal.</li>
+<li>Memiliki catatan atau bukti bahwa ia mengenal sedikitnya dua macam tumbuhan (nama, cara tumbuh), baik yang berguna maupun yang merusak atau beracun.</li>
+<li>Salah satu: (a) mengenali dua teman atau pembina yang menyamar di tengah orang banyak, atau (b) berjalan, menunduk, atau merayap mendekati teman atau pembina dari jarak sekitar 50 meter tanpa terlihat atau terdengar.</li>
+</ol>
+<h2 id="tingkat">Penggalang, Penegak, dan Pandega</h2>
+<ul>
+<li><strong>Purwa:</strong> menyamar sederhana (kamuflase); membuat catatan satu hewan, atau dua tumbuhan, atau dua jamur yang dapat dimakan atau beracun (termasuk bahaya, pencegahan, dan pengobatan keracunan); mengenali dua teman yang menyamar dan melaporkan kegiatan mereka selama sekitar 10 menit; mendekati penguji secara diam-diam sejauh sekitar 300 meter.</li>
+<li><strong>Madya:</strong> menyamar sesuai tempat; mendekati atau membayangi penguji dari sekitar 500 meter pada siang hari dengan berbagai cara; membuat catatan empat tanaman (termasuk herbarium, sketsa, atau foto) atau empat hewan.</li>
+<li><strong>Utama:</strong> menyamar dengan memperhatikan angin, air, cahaya, dan bayangan; membekukan diri 2 menit; mengulang pendekatan Madya pada malam hari; membuat catatan dua tanaman atau hewan liar. Untuk keselamatan, butir malam hari memerlukan pendamping dan keadaan tempat yang terkendali.</li>
+</ul>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Jadikan permainan kelompok: satu anak bersembunyi dan yang lain mencari, dengan batas area dan peluit tanda selesai.</li>
+<li>Periksa area sebelum merunduk atau merayap: duri, pecahan kaca, sarang serangga, semut, dan ular. Anak memakai baju lengan panjang dan sepatu tertutup.</li>
+<li>Butir menyamar di pasar atau tempat ramai sebaiknya diganti dengan kegiatan di halaman sekolah atau lapangan latihan. Siaga tidak perlu berada di tempat umum dalam keadaan menyamar.</li>
+<li>Mengenal tanaman dan jamur beracun cukup dari gambar atau kebun yang dipandu ahli. Lihat <a href="/bacaan/skk-gerak-jalan-pengamat-pramuka">SKK Gerak Jalan dan Pengamat</a> dan <a href="/bacaan/skk-penjelajah-pencari-jejak">SKK Penjelajah dan Pencari Jejak</a>. Aturan dasar SKK: <a href="/bacaan/juknis-kecakapan-khusus-tkk">Petunjuk Penyelenggaraan Kecakapan Khusus</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang III butir 3.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[2],
+      tags: [{ id: "skk", name: "SKK" }, { id: "penyelidik", name: "penyelidik" }, { id: "kamuflase", name: "kamuflase" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-penenun-ulat-sutera",
+      slug: "skk-penenun-dan-peternak-ulat-sutera-untuk-siaga-dan-penggalang",
+      permalinkSlug: "skk-penenun-ulat-sutera",
+      title: "SKK Penenun dan Peternak Ulat Sutera: Dari Daun Murbei sampai Kain",
+      kind: "artikel",
+      excerpt: "Dua SKK tekstil menurut SK Kwarnas 132/1979: Siaga menanam murbei dan memberi makan 100 ulat sutera, menenun kain dua meter dengan ATBM, dan tingkat lanjut Penggalang.",
+      thumbnailUrl: "/images/bacaan/skk-tenun-sutera.jpg",
+      thumbnailAlt: "Alat tenun kayu dengan benang berwarna, kokon ulat sutera, dan daun murbei.",
+      content: `<p>Dari daun murbei sampai kain tenun, dua SKK ini mengikuti perjalanan serat. SKK Peternak Ulat Sutera dan SKK Penenun ada di bidang keterampilan dan teknik pembangunan (tanda hijau) dalam Keputusan Kwartir Nasional Nomor 132 Tahun 1979. Keduanya butuh sarana yang tidak selalu ada, jadi tanyakan ke kwartir setempat dan sesuaikan dengan kondisi daerah. Dokumen berumur 1979.</p>
+<figure><img src="/images/bacaan/skk-tenun-sutera.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Alat tenun kayu dengan benang berwarna, kokon ulat sutera, dan daun murbei."><figcaption>Dari daun murbei sampai kain.</figcaption></figure>
+<aside class="article-note" aria-label="Keselamatan"><p><strong>Pewarna kimia, air panas, dan alat tenun butuh pendamping.</strong> Pencelupan benang (tingkat Madya) memakai pewarna dan air panas yang hanya boleh ditangani orang dewasa. Ulat sutera perlu diberi makan teratur tiap hari; pastikan ada orang dewasa yang menjaga bila anak berhalangan.</p></aside>
+<h2 id="ulat-sutera">SKK Peternak Ulat Sutera</h2>
+<p><strong>Siaga</strong> harus:</p>
+<ol>
+<li>Menanam sedikitnya 5 batang pohon murbei dari stek sampai umur 2 bulan.</li>
+<li>Memberi makan sedikitnya 100 ulat sutera sejak menetas sampai membuat kokon.</li>
+</ol>
+<ul>
+<li><strong>Purwa:</strong> membuat dan menanam 10 stek sampai pohon berumur 3 bulan; memelihara sedikitnya 200 ulat sampai membuat kokon dan menjadi kepompong; menyeleksi dan mengawetkan kokon agar tahan disimpan lama.</li>
+<li><strong>Madya:</strong> memangkas pohon murbei; menjaga kebersihan dan kesehatan peternakan; memintal kokon dengan alat pintal tangan menjadi streng benang sutera.</li>
+<li><strong>Utama:</strong> memelihara kepompong sampai kupu-kupu, kawin, bertelur, dan menetas lagi; membuat alat pemeliharaan; menyelenggarakan usaha peternakan dengan pembukuan.</li>
+</ul>
+<h2 id="penenun">SKK Penenun</h2>
+<p><strong>Siaga</strong> harus:</p>
+<ol>
+<li>Pernah melihat beberapa alat tenun dan tahu kegunaannya.</li>
+<li>Dapat menjalankan ATBM (alat tenun bukan mesin) dan menghasilkan sedikitnya 2 meter kain blaco.</li>
+</ol>
+<ul>
+<li><strong>Purwa:</strong> mengkelos dan mempalet; menenun dengan ATBM benang berwarna-warni.</li>
+<li><strong>Madya:</strong> mencucuk; mencelup benang dengan berbagai warna; menenun kain bercorak sedikitnya 6 meter.</li>
+<li><strong>Utama:</strong> memetani dan mem-boom; menenun kain dengan dobi (kruisweiving) 6 meter; mencelup kain blaco; memiliki ATBM dan memperbaikinya; menyelenggarakan usaha tenun tangan dengan pembukuan.</li>
+</ul>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Kunjungi sentra tenun atau sutera terdekat bersama pembina. Anak-anak dapat belajar dari pengrajin langsung, dan pengrajin dapat menjadi penguji ahli (sesuai aturan dasar SKK).</li>
+<li>Bila ATBM atau ulat sutera tidak tersedia, bicarakan dengan pembina agar anak mulai dari anyaman kertas atau tenun sederhana (kain tenun bingkai) untuk berlatih konsep silang benang.</li>
+<li>Pohon murbei membutuhkan tempat dan air. Tanam di pot besar atau kebun sekolah, dan tanyakan jenis yang cocok ke penyuluh pertanian.</li>
+<li>Lihat juga <a href="/bacaan/skk-menjahit-anyam-penjilid-buku">SKK Menjahit, Juru Anyam, dan Penjilid Buku</a> dan <a href="/bacaan/juknis-kecakapan-khusus-tkk">aturan dasar SKK</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang IV butir 1 dan 5.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "skk", name: "SKK" }, { id: "penenun", name: "penenun" }, { id: "ulat-sutera", name: "ulat sutera" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-petani-padi",
+      slug: "skk-petani-padi-untuk-siaga-dan-penggalang-syarat-dan-keselamatan",
+      permalinkSlug: "skk-petani-padi-siaga-penggalang",
+      title: "SKK Petani Padi: Syarat Siaga dan Purwa, dan Catatan Keselamatan di Sawah",
+      kind: "artikel",
+      excerpt: "SKK Petani Padi menurut SK Kwarnas 132/1979: Siaga mengenal jenis padi, pupuk, hama, dan alat, serta membantu bercocok tanam dua kali; Purwa menanam dan menyiangi, dengan catatan keselamatan pestisida.",
+      thumbnailUrl: "/images/bacaan/skk-padi.jpg",
+      thumbnailAlt: "Hamparan sawah berundak dengan tangkai padi menguning di depannya.",
+      content: `<p>Padi adalah makanan pokok banyak keluarga Indonesia, dan SKK Petani Padi mengajak Pramuka mengenal prosesnya. SKK ini ada di bidang keterampilan dan teknik pembangunan (tanda hijau) dalam Keputusan Kwartir Nasional Nomor 132 Tahun 1979. Dokumen berumur 1979; tanyakan ke kwartir setempat bila ada pembaruan.</p>
+<figure><img src="/images/bacaan/skk-padi.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Hamparan sawah berundak dengan tangkai padi menguning di depannya."><figcaption>Mengenal padi dari pesemaian sampai panen.</figcaption></figure>
+<aside class="article-note" aria-label="Keselamatan"><p><strong>Sawah punya risiko tersendiri.</strong> Pematang licin, lumpur dalam, air irigasi, lintah, ular, dan matahari terik. Anak hanya turun ke sawah bersama pemilik sawah atau petani dan orang dewasa, dengan sepatu bot dan topi. Pestisida dan obat pemberantas hama tidak boleh dicampur atau disemprot oleh anak.</p></aside>
+<h2 id="siaga">Syarat untuk Siaga</h2>
+<ol>
+<li>Tahu dan mengerti cara bercocok tanam padi secara sederhana.</li>
+<li>Mengenal sedikitnya dua jenis padi (lokal atau unggul), dua macam pupuk (buatan atau alam), dua jenis hama atau penyakit padi, dan dua jenis alat pengolah tanah.</li>
+<li>Pernah (sedikitnya dua kali) membantu bercocok tanam padi.</li>
+</ol>
+<h2 id="purwa">Tingkat Purwa (Penggalang)</h2>
+<ul>
+<li>Telah memenuhi SKK Petani Padi untuk Siaga.</li>
+<li>Memilih dan memisahkan benih padi yang baik; memilih bibit sehat di pesemaian; menanam teratur (tandur jajar); menyiangi dengan tangan atau alat; melakukan penanaman dengan baik.</li>
+<li>Dokumen menyebut juga mencampur dosis dan memakai sedikitnya satu macam obat atau alat pemberantas hama. Lihat catatan keselamatan di atas dan bagian saran.</li>
+</ul>
+<p>Tingkat Madya dan Utama di dokumen tertulis untuk Pramuka Penegak dan Pandega (fase pertumbuhan, pengaturan air, panen, pengolahan tanah, dan pemasaran).</p>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Untuk butir pestisida, minta penyuluh pertanian atau petani memperagakan dan menjelaskan, dan anak cukup mengamati serta mencatat. Pelajari juga pengendalian hama alami dan alat pelindung.</li>
+<li>Jadwalkan kunjungan pada musim tanam atau panen, dan bawa air minum, tabir surya, serta kotak P3K.</li>
+<li>Bila tidak ada sawah dekat, lakukan kegiatan dengan media tanam pot untuk melihat benih dan tunas, lalu kunjungi sawah sekali bersama petani.</li>
+<li>Hubungkan dengan <a href="/bacaan/skk-juru-kebun-pengumpul-siaga">SKK Juru Kebun</a> dan <a href="/bacaan/kebun-regu-pramuka-pot-lahan-kecil">kebun regu</a>. Aturan dasar SKK: <a href="/bacaan/juknis-kecakapan-khusus-tkk">Petunjuk Penyelenggaraan Kecakapan Khusus</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang IV butir 40.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[3],
+      tags: [{ id: "skk", name: "SKK" }, { id: "petani-padi", name: "petani padi" }, { id: "pertanian", name: "pertanian" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-juru-gambar",
+      slug: "skk-juru-gambar-untuk-penggalang-alat-proyeksi-dan-gambar-teknik",
+      permalinkSlug: "skk-juru-gambar-penggalang",
+      title: "SKK Juru Gambar untuk Penggalang: Alat, Proyeksi, dan Gambar Teknik",
+      kind: "artikel",
+      excerpt: "SKK Juru Gambar menurut SK Kwarnas 132/1979: Penggalang memakai alat gambar, pensil dan kuas, lalu proyeksi ortogonal dan penampang pada tingkat Madya dan Utama.",
+      thumbnailUrl: "/images/bacaan/skk-juru-gambar.jpg",
+      thumbnailAlt: "Kertas milimeter berisi gambar kotak tiga dimensi dengan penggaris dan pensil.",
+      content: `<p>Juru Gambar adalah gambar teknik: garis yang bersih dan ukuran yang tepat, berbeda dengan SKK Pelukis yang bebas. SKK ini ada di bidang patriotisme dan seni budaya (tanda merah) dalam Keputusan Kwartir Nasional Nomor 132 Tahun 1979, dan dokumen menyatakan SKK ini tidak diadakan untuk golongan Siaga. Dokumen berumur 1979; tanyakan ke kwartir setempat bila ada pembaruan.</p>
+<figure><img src="/images/bacaan/skk-juru-gambar.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Kertas milimeter berisi gambar kotak tiga dimensi dengan penggaris dan pensil."><figcaption>Gambar teknik yang rapi dan terukur.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Purwa memakai alat gambar dasar dan membuat dua gambar benda. Madya masuk ke proyeksi tegak lurus dan penampang. Utama memakai mal gambar dan proyeksi simetris.</p></aside>
+<h2 id="tingkat">Syarat tiap tingkat</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-gambar" tabindex="0">
+<table>
+<caption id="tabel-gambar">Tiga tingkat SKK Juru Gambar untuk Penggalang, Penegak, dan Pandega.</caption>
+<thead><tr><th scope="col">Tingkat</th><th scope="col">Syarat utama</th></tr></thead>
+<tbody>
+<tr><th scope="row">Purwa</th><td>Menggunakan dengan baik alat gambar seperti pensil, penghapus, mistar, jangka, dan busur derajat. Menggambar benda dua atau tiga dimensi, sedikitnya dua gambar, diwarnai cat air atau diarsir dengan garis sejajar. Mengerti tanda dan memilih pensil (H, 2H, HB, 2B) dan kuas.</td></tr>
+<tr><th scope="row">Madya</th><td>Telah memenuhi Purwa. Menggunakan pena gambar (rapido atau trekpen), papan gambar, mistar panjang, dan mistar segitiga. Menggambar benda dengan proyeksi ortogonal (tegak lurus). Menggambar rebahan dan penampang datar atau tegak pada irisan tertentu.</td></tr>
+<tr><th scope="row">Utama</th><td>Telah memenuhi Madya. Memakai mal gambar untuk elips, oval, atau garis lengkung. Menggambar benda dengan proyeksi simetris dan perbandingan ukuran tertentu. Menggambar proyeksi irisan bidang miring dan luas sebenarnya, atau cara membuka kulit benda.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Penegak dan Pandega ditambah syarat melatih Pramuka lain, mengerti kode ukuran kertas (A0, A1, dan seterusnya), menggambar perspektif dengan titik mata dan garis cakrawala, serta mengerti proses gambar cetak biru.</p>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Mulai dari benda sehari-hari di meja: kotak, gelas, buku. Gambar dari tiga arah (depan, samping, atas) sebelum memadukannya menjadi gambar tiga dimensi.</li>
+<li>Jangka dan penggaris logam bisa melukai. Ajarkan menyimpan jangka di kotak dengan ujung tertutup dan membawa dengan ujung ke bawah.</li>
+<li>Kertas milimeter dan penggaris segitiga cukup untuk Purwa dan Madya. Perangkat lunak gambar digital dapat menjadi pelengkap bila ada.</li>
+<li>Hubungkan dengan <a href="/bacaan/skk-pelukis-mengarang-pramuka">SKK Pelukis dan Mengarang</a> serta <a href="/bacaan/juknis-kecakapan-khusus-tkk">aturan dasar SKK</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang II butir 7.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[0],
+      tags: [{ id: "skk", name: "SKK" }, { id: "juru-gambar", name: "juru gambar" }, { id: "gambar-teknik", name: "gambar teknik" }, { id: "pramuka-penggalang", name: "Pramuka Penggalang" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
     ...getUUArticles(categories),
   ];
 }
