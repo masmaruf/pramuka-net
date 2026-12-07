@@ -282,6 +282,32 @@ test("migrations build an empty database and the editorial import fits into it",
   assert.equal(total, 22);
 });
 
+test("official agenda migration publishes dated events the Event API can serve", async () => {
+  const database = new DatabaseSync(":memory:");
+  const migrations = new URL("../migrations/", import.meta.url);
+  for (const name of (await readdir(migrations)).sort()) {
+    database.exec(await readFile(new URL(name, migrations), "utf8"));
+  }
+  const rows = database.prepare(`SELECT slug, title, event_date, description, contact_value, social_links
+    FROM events WHERE status = 'diterima' AND deleted_at IS NULL ORDER BY event_date, id`).all();
+  assert.deepEqual(rows.map((row) => row.event_date), ["2027-07-30", "2027-08-14", "2027-10-15"]);
+  for (const row of rows) {
+    assert.match(row.slug, /^event-(?:[a-z0-9-]{1,48}-)?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/, row.slug);
+    assert.ok(row.title.length <= 120 && row.description.length <= 2000 && row.contact_value.length <= 120, row.slug);
+    const links = JSON.parse(row.social_links);
+    assert.ok(links.length >= 1 && links.length <= 5, row.slug);
+    for (const link of links) {
+      assert.ok(link.label.length <= 40 && /^https?:\/\/\S{1,200}$/.test(link.url), `${row.slug}: ${link.label}`);
+    }
+  }
+  // Migrating twice must not duplicate or overwrite moderator edits.
+  database.exec("UPDATE events SET title = 'Disunting moderator' WHERE slug = (SELECT slug FROM events LIMIT 1)");
+  database.exec(await readFile(new URL("0016_agenda_resmi.sql", migrations), "utf8"));
+  const { total } = database.prepare("SELECT COUNT(*) AS total FROM events").get();
+  assert.equal(total, 3);
+  assert.equal(database.prepare("SELECT COUNT(*) AS total FROM events WHERE title = 'Disunting moderator'").get().total, 1);
+});
+
 test("route prefetch files are exported under the dotted names the router requests", async () => {
   for (const name of ["artikel/__next.artikel.__PAGE__.txt", "bacaan/__next.bacaan.__PAGE__.txt", "program/sku/__next.program.$d$slug.__PAGE__.txt"]) {
     await access(new URL(name, output));
