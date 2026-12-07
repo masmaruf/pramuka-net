@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
+import { spawnSync } from "node:child_process";
+import { access, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { publishedHref } from "../functions/_shared/published.js";
 import { publishedSeriesMarkup } from "../functions/_shared/content-series.js";
 import { onRequest as articlesEndpoint } from "../functions/api/articles/[[route]].js";
@@ -256,4 +259,25 @@ test("static assets and Pages Functions send the same security headers", async (
   for (const name of ["Strict-Transport-Security", "X-Frame-Options"]) {
     assert.ok(rules.includes(`${name}: ${response.headers.get(name)}`), name);
   }
+});
+
+test("migrations build an empty database and the editorial import fits into it", async () => {
+  const database = new DatabaseSync(":memory:");
+  const migrations = new URL("../migrations/", import.meta.url);
+  for (const name of (await readdir(migrations)).sort()) {
+    database.exec(await readFile(new URL(name, migrations), "utf8"));
+  }
+  const script = new URL("../scripts/import-bacaan-redaksi.mjs", import.meta.url);
+  const sql = new URL("../scripts/import-bacaan-redaksi.sql", import.meta.url);
+  const previous = await readFile(sql, "utf8").catch(() => null);
+  try {
+    const run = spawnSync(process.execPath, [fileURLToPath(script)], { encoding: "utf8" });
+    assert.equal(run.status, 0, run.stderr);
+    database.exec(await readFile(sql, "utf8"));
+  } finally {
+    if (previous === null) await rm(sql, { force: true });
+    else await writeFile(sql, previous);
+  }
+  const { total } = database.prepare("SELECT COUNT(*) AS total FROM contributions WHERE author_id = 'redaksi'").get();
+  assert.equal(total, 12);
 });

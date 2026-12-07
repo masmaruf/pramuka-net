@@ -1,6 +1,17 @@
 -- 0013_evergreen_p1.sql: 10 artikel evergreen P1 (kontribusi kakmaruf).
 -- Diterbitkan 2026-12-02. Tanpa sampul (cover_data NULL) — sampul menyusul.
 -- permalink_slug = slug SEO; slug internal tetap kontribusi-<judul>-<uuid>.
+
+-- Database baru (lokal/preview) tidak punya akun penulis ini, sehingga INSERT
+-- di bawah melanggar foreign key. Buat akun pengganti yang tidak bisa login;
+-- di database yang sudah punya akunnya, pernyataan ini tidak melakukan apa pun.
+INSERT INTO users (id, username, name, password_salt, password_hash, recovery_code_hash, created_at)
+SELECT '25bd39ec-4fde-4db9-9e0b-0232f797223c', 'penulis_awal', 'Penulis Awal',
+  '00000000000000000000000000000000',
+  '0000000000000000000000000000000000000000000000000000000000000000',
+  '0000000000000000000000000000000000000000000000000000000000000000',
+  '2026-12-02T00:00:00.000Z'
+WHERE NOT EXISTS (SELECT 1 FROM users WHERE id = '25bd39ec-4fde-4db9-9e0b-0232f797223c');
 INSERT INTO contributions (id, slug, author_id, title, category_id, excerpt, content, word_count, cover_data, tags, kind, status, editor_pick, version, created_at, published_at, permalink_slug) VALUES ('kontribusi-0204a877-1a62-4cc6-b851-4b4cfd2c12ef', 'kontribusi-teks-sumpah-pemuda-1928-naskah-asli-dan-ejaan-se-0204a877-1a62-4cc6-b851-4b4cfd2c12ef', '25bd39ec-4fde-4db9-9e0b-0232f797223c', 'Teks Sumpah Pemuda 1928: Naskah Asli dan Ejaan Sekarang', 'c1', 'Teks Sumpah Pemuda 1928 lengkap: naskah asli ejaan Van Ophuijsen dan versi ejaan sekarang, plus sejarah Kongres Pemuda II dan cara memakainya di latihan Pramuka.', 'Setiap menjelang akhir Oktober, satu teks selalu dicari pembina dan anggota Pramuka: teks Sumpah Pemuda 1928. Naskah ini hampir selalu dibacakan dalam upacara peringatan Hari Sumpah Pemuda dan dipakai sebagai bahan renungan di latihan. Masalahnya, teks yang beredar di internet tidak selalu sama: ada yang memakai ejaan lama, ada yang memakai ejaan baru, dan ada pula yang tercampur. Artikel ini menyajikan keduanya secara berdampingan, supaya pembina bisa menyalin dengan tenang dan anggota bisa memahami isinya.
 
 Naskah asli Sumpah Pemuda 1928 dalam ejaan Van Ophuijsen, ejaan yang berlaku pada masa itu, berbunyi sebagai berikut.

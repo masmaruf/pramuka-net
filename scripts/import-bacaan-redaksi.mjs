@@ -30,6 +30,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import ts from "typescript";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sqlPath = join(root, "scripts", "import-bacaan-redaksi.sql");
@@ -73,19 +74,19 @@ function hexFrom(seed) {
   return createHash("sha256").update(seed).digest("hex");
 }
 
+// Muat modul src/lib beserta import relatifnya; import tipe dibuang TypeScript.
+function loadLib(path) {
+  const source = readFileSync(join(root, "src/lib", `${path}.ts`), "utf8");
+  const { outputText } = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  });
+  const exports = {};
+  new Function("exports", "require", outputText)(exports, loadLib);
+  return exports;
+}
+
 function loadBacaanAwal() {
-  const source = readFileSync(join(root, "src/lib/bacaan-awal.ts"), "utf8")
-    .split("\n")
-    .filter((line) => !line.startsWith("import type"))
-    .join("\n")
-    .replace(/ as const/g, "")
-    .replace("export function getBacaanAwal", "function getBacaanAwal")
-    .replace(
-      "function getBacaanAwal(categories: Category[]): (Article & { kind: BacaanKind; permalinkSlug: string })[] {",
-      "function getBacaanAwal(categories) {",
-    );
-  const run = new Function("categories", `${source}\nreturn getBacaanAwal(categories);`);
-  const articles = run(categories);
+  const articles = loadLib("./bacaan-awal").getBacaanAwal(categories);
   if (!Array.isArray(articles) || articles.length === 0) {
     throw new Error("bacaan-awal.ts tidak menghasilkan artikel.");
   }
@@ -144,8 +145,8 @@ function buildStatements(articles) {
       `${sqlString(articleCreatedAt)}, ${sqlString(articlePublishedAt)}, NULL\n` +
       `WHERE NOT EXISTS (SELECT 1 FROM contributions WHERE permalink_slug = ${sqlString(article.permalinkSlug)});`;
     const statementBytes = Buffer.byteLength(statement, "utf8");
-    if (statementBytes > 90000) {
-      throw new Error(`Pernyataan SQL terlalu besar (${statementBytes} byte; batas aman 90 KB): ${article.permalinkSlug}`);
+    if (statementBytes > 95000) {
+      throw new Error(`Pernyataan SQL terlalu besar (${statementBytes} byte; batas aman 95 KB, D1 menolak di atas 100 KB): ${article.permalinkSlug}`);
     }
     statements.push(statement);
   }
