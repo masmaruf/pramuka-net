@@ -35,7 +35,7 @@ const groups: { title: string; items: { q: string; a: React.ReactNode }[] }[] = 
             </Link>{" "}
             dan buat akun tanpa kode undangan. Anda cukup menyatakan bahwa usia Anda
             18 tahun ke atas tanpa memberikan tanggal lahir. Gunakan nama pengguna dan
-            kata sandi untuk masuk; masuk dengan Google belum tersedia.
+            kata sandi untuk masuk. Bila tombol Google tampil di halaman masuk, akun yang sudah ada dapat menautkannya dari halaman Profil; pendaftaran baru tetap lewat formulir.
             Ketentuan ini tidak mengubah akun yang sudah ada, dan materi publik tetap bisa dibaca tanpa akun.
           </>
         ),

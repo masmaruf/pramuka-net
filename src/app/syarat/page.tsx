@@ -43,7 +43,7 @@ export default function SyaratPage() {
             <li>Anda bertanggung jawab atas keamanan akun Anda</li>
             <li>Gunakan nama tampilan yang aman untuk dipublikasikan. Jangan cantumkan data pribadi dalam komentar, nama pengguna, atau artikel.</li>
             <li>Untuk sementara, pendaftaran mandiri hanya bagi pengguna berusia 18 tahun ke atas sampai tersedia proses persetujuan orang tua atau wali. Pendaftar menyatakan telah memenuhi batas usia, tanpa memasukkan tanggal lahir atau kode undangan.</li>
-            <li>Aturan usia ini tidak mengubah akun yang sudah ada. Masuk menggunakan nama pengguna dan kata sandi. Masuk dengan Google belum tersedia.</li>
+            <li>Aturan usia ini tidak mengubah akun yang sudah ada. Masuk menggunakan nama pengguna dan kata sandi. Bila tombol Google tersedia, akun yang sudah ada dapat menautkannya dari halaman Profil; Google tidak dipakai untuk mendaftar.</li>
             <li>Materi publik tetap dapat dibaca tanpa akun.</li>
           </ul>
         </section>

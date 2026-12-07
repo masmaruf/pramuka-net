@@ -56,7 +56,7 @@
 ### Checklist implementasi kesiapan
 
 - [x] Daftar dengan username dan kata sandi untuk usia 18+ berdasarkan konfirmasi pengguna, tanpa menyimpan tanggal lahir. Akun lama dan akses baca publik tetap tersedia.
-- [x] Tombol dan endpoint Google ditunda; panduan akun, privasi, dan syarat diselaraskan.
+- [x] Google sign-in lengkap: tautkan dan lepas dari Profil, masuk hanya ke akun tertaut, tombol muncul hanya bila `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` terpasang. Hanya `sub` yang disimpan; tidak ada pendaftaran lewat Google. Belum aktif di produksi sampai secret dan redirect URI dipasang. Tinjau persetujuan wali sebelum membukanya untuk akun anak.
 - [x] Moderator wajib memeriksa sumber, izin media, serta data anak sebelum terbit. Penolakan dan penarikan artikel meminta alasan untuk notifikasi privat. Panduan dan formulir memakai minimum 50 kata.
 - [x] Satu status D1 mengendalikan URL Bacaan, sampul publik, katalog, sitemap, dan RSS. Naskah dapat dibaca tanpa JavaScript; permalink dan kunci progres tetap saat edit.
 - [x] Halaman informasi memiliki canonical masing-masing; halaman akun dan kiriman memakai `noindex`. Halaman Event memiliki gambar cadangan untuk kartu berbagi.

@@ -34,6 +34,7 @@ export default function PrivasiPage() {
             <li>Mendaftar akun (nama tampilan, nama pengguna, golongan, kata sandi, dan gudep jika diisi). Pendaftar baru menyatakan telah berusia 18 tahun ke atas; kami tidak meminta tanggal lahir.</li>
             <li>Mengirim artikel (konten, kategori, dan tag).</li>
             <li>Menggunakan fitur belajar dan interaksi (progres, artikel tersimpan, suka, komentar, dan notifikasi).</li>
+            <li>Menautkan akun Google dari halaman Profil, bila fitur itu tersedia: kami hanya menyimpan pengenal akun Google (sub), bukan email, nama, atau foto dari Google. Tautan dapat dilepas kapan saja di halaman Profil.</li>
           </ul>
         </section>
 

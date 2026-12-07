@@ -42,7 +42,7 @@ Materi bawaan tetap berasal dari [`src/lib/data.ts`](src/lib/data.ts). [`functio
 
 Pendaftaran baru memakai username dan kata sandi, tanpa undangan atau email. Pendaftar harus menyatakan usia minimal 18 tahun; tanggal lahir tidak dikumpulkan. Siaga dan Penggalang tidak tersedia pada pendaftaran baru. Akun yang sudah ada tidak diubah. Kategori profil tetap tidak mengubah hak akses. Setelah daftar, simpan kode pemulihan; reset kata sandi membatalkan seluruh sesi lama. Sesi memakai cookie `HttpOnly`, `Secure` pada HTTPS, dan kedaluwarsa setelah tujuh hari.
 
-**Google OAuth ditunda.** Tidak ada tombol masuk dengan Google. Endpoint awal dan callback menjawab `503` sekalipun secret OAuth terpasang. Jangan siapkan secret sampai konfigurasi dan kebijakan penautan akun ditinjau.
+**Google sign-in** hanya masuk ke akun yang sudah ditautkan dan hanya aktif bila `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET` terpasang di Cloudflare Pages. Pendaftaran baru tetap lewat formulir (konfirmasi 18+). Setelah masuk dengan kata sandi, pengguna menautkan Google dari Profil (`GET /api/auth/google?mode=link`) dan dapat melepasnya (`POST /api/auth/google/unlink`); hanya `sub` Google yang disimpan di `users.google_sub`. `GET /api/auth/google/status` melaporkan `available` dan `linked`, dan tombolnya hanya tampil bila `available`. Tanpa secret, awal dan callback menjawab `503`. Tambahkan `https://www.pramuka.net/api/auth/google/callback` sebagai Authorized redirect URI di Google Cloud (OAuth client tipe Web) dan `http://localhost:8788/api/auth/google/callback` untuk uji lokal.
 
 Setelah operator mendaftar, promosikan username yang sudah diverifikasi melalui akses DBA ke lingkungan **yang dimaksud**. Jangan menyalin akun dari preview ke produksi. Contoh untuk preview:
 

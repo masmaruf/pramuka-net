@@ -1,7 +1,9 @@
 // Google Sign-In (OAuth 2.0 Authorization Code flow, scope openid email profile).
 // Kredensial dibaca dari env Pages: GOOGLE_CLIENT_ID dan GOOGLE_CLIENT_SECRET.
-// Tanpa keduanya, alur Google nonaktif dan endpoint menjawab 503 yang jelas;
-// alur email + kata sandi tetap jalan penuh.
+// Tanpa keduanya, alur Google nonaktif: endpoint awal dan callback menjawab 503 yang jelas,
+// /api/auth/google/status melaporkan available=false, dan tombolnya tidak ditampilkan.
+// Alur username + kata sandi tetap jalan penuh. Google hanya dipakai untuk masuk ke akun
+// yang sudah ditautkan dari halaman Profil; hanya `sub` Google yang disimpan (bukan email atau nama).
 
 const GOOGLE_AUTH_URL = 'https://accounts.google.com/o/oauth2/v2/auth';
 const GOOGLE_TOKEN_URL = 'https://oauth2.googleapis.com/token';
@@ -81,13 +83,13 @@ export async function fetchGoogleProfile(accessToken) {
 // pengguna yang mengeklik tombol Google atau diarahkan kembali dari Google
 // melihat pesan yang jelas. Dipakai juga saat Google belum dikonfigurasi
 // (status 503) — bukan JSON mentah.
-export function oauthErrorPage(message, status = 400) {
-  const safe = message.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+export function oauthErrorPage(message, status = 400, { title = 'Masuk dengan Google gagal', backHref = '/login', backLabel = 'Kembali ke halaman masuk' } = {}) {
+  const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   return new Response(
     `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">` +
-    `<title>Masuk dengan Google gagal — Pramuka.net</title></head><body style="font-family:system-ui,sans-serif;max-width:32rem;margin:4rem auto;padding:0 1rem;line-height:1.6">` +
-    `<h1>Masuk dengan Google gagal</h1><p>${safe}</p>` +
-    `<p><a href="/login">Kembali ke halaman masuk</a> atau coba daftar/masuk dengan email dan kata sandi.</p>` +
+    `<title>${escape(title)} — Pramuka.net</title></head><body style="font-family:system-ui,sans-serif;max-width:32rem;margin:4rem auto;padding:0 1rem;line-height:1.6">` +
+    `<h1>${escape(title)}</h1><p>${escape(message)}</p>` +
+    `<p><a href="${escape(backHref)}">${escape(backLabel)}</a></p>` +
     `</body></html>`,
     { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-store' } },
   );

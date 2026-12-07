@@ -7,10 +7,13 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/lib/auth-context";
+import { useGoogleAccount } from "@/lib/google-account";
+import { AuthDivider, GoogleSignInButton } from "@/components/account/google-sign-in-button";
 
 export default function LoginPage() {
   const router = useRouter();
   const { login, resetPassword, refreshUser, user, isLoading, error: sessionError } = useAuth();
+  const google = useGoogleAccount();
   const [username, setUsername] = useState("");
   const [resetting, setResetting] = useState(false);
   const [recoveryCode, setRecoveryCode] = useState("");
@@ -166,6 +169,15 @@ export default function LoginPage() {
                   {resetting ? "Kembali ke halaman masuk" : "Lupa kata sandi?"}
                 </button>
               </div>
+              {!resetting && google.available && (
+                <>
+                  <AuthDivider />
+                  <GoogleSignInButton />
+                  <p className="mt-2 text-center text-xs text-muted-foreground">
+                    Hanya untuk akun yang sudah ditautkan. Setelah masuk dengan kata sandi, tautkan Google dari halaman Profil.
+                  </p>
+                </>
+              )}
               {!resetting && (
                 <p className="mt-6 text-center text-sm text-muted-foreground">
                   Belum punya akun?{" "}

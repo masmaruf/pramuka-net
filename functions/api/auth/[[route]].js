@@ -4,21 +4,11 @@ import { GOLONGAN_LIST, KATEGORI_TAMBAHAN } from '../../../src/lib/constants';
 import { body, endpoint, fail, json, requiredString } from '../../_shared/http.js';
 import { getSession, issueSession, requireSession, revokeSession } from '../../_shared/session.js';
 import { accountStats } from '../../_shared/stats.js';
-import {
-  exchangeGoogleCode,
-  fetchGoogleProfile,
-  googleAuthUrl,
-  googleConfig,
-  makeStateCookie,
-  oauthErrorPage,
-  readStateCookie,
-} from '../../_shared/google.js';
+import { googleRoute } from '../../_shared/google-flow.js';
 
 const encoder = new TextEncoder();
 const golonganValues = new Set(GOLONGAN_LIST.map(({ name }) => name));
 const kategoriValues = new Set(KATEGORI_TAMBAHAN);
-// Google login is deferred even when OAuth credentials are present.
-const googleSignInEnabled = false;
 const credentialsError = 'Informasi akun tidak cocok';
 const userColumns = 'id, username, name, role, COALESCE(golongan, kategori_lain) AS golongan, gudep, bio, created_at';
 const reservedUsernames = new Set(['admin', 'administrator', 'moderator', 'pramuka', 'pramukanet', ...articles.map(({ author }) => author.username.toLowerCase())]);
@@ -218,61 +208,6 @@ async function resetPassword(db, request) {
   return json({ recoveryCode });
 }
 
-function googleIp(request) {
-  return request.headers.get('CF-Connecting-IP') || 'unknown';
-}
-
-async function googleStart(db, request, env) {
-  const config = googleConfig(env);
-  if (!config) return oauthErrorPage('Masuk dengan Google belum dikonfigurasi. Silakan masuk dengan username dan kata sandi.', 503);
-  await incrementLimit(db, 'google', 'ip', googleIp(request));
-  const state = hex(crypto.getRandomValues(new Uint8Array(16)));
-  return new Response(null, {
-    status: 302,
-    headers: {
-      Location: googleAuthUrl(request, config.clientId, state),
-      'Set-Cookie': makeStateCookie(request, state, 600),
-      'Cache-Control': 'private, no-store',
-    },
-  });
-}
-
-async function googleCallback(db, request, env) {
-  const config = googleConfig(env);
-  if (!config) return oauthErrorPage('Masuk dengan Google belum dikonfigurasi. Silakan masuk dengan username dan kata sandi.', 503);
-  await incrementLimit(db, 'google', 'ip', googleIp(request));
-  const url = new URL(request.url);
-  const code = url.searchParams.get('code') ?? '';
-  const state = url.searchParams.get('state') ?? '';
-  const expectedState = readStateCookie(request);
-  const clearState = makeStateCookie(request, '', 0);
-  const failPage = (message) => {
-    const page = oauthErrorPage(message);
-    page.headers.set('Set-Cookie', clearState);
-    return page;
-  };
-  if (!code || !state || !expectedState || state.length !== expectedState.length
-    || !timingSafeEqual(encoder.encode(state), encoder.encode(expectedState))) {
-    return failPage('Tautan masuk tidak valid atau sudah kedaluwarsa. Silakan coba lagi dari halaman masuk.');
-  }
-  const accessToken = await exchangeGoogleCode(request, config, code);
-  if (!accessToken) return failPage('Google menolak penukaran kode masuk. Silakan coba lagi.');
-  const profile = await fetchGoogleProfile(accessToken);
-  if (!profile) return failPage('Profil Google tidak dapat dibaca. Silakan coba lagi.');
-  const existing = await db.prepare('SELECT id, status, password_hash FROM users WHERE google_sub = ?')
-    .bind(profile.sub).first();
-  // OAuth can only sign in to an already linked account; enrollment requires age affirmation.
-  if (!existing) return failPage('Akun Google ini belum tertaut. Silakan daftar dengan username dan kata sandi.');
-  if (existing.status === 'nonaktif') return failPage('Akun ini dinonaktifkan. Hubungi admin untuk mengaktifkan kembali.');
-  const cookie = await issueSession(db, existing.id, request, existing.password_hash);
-  if (!cookie) return failPage('Sesi tidak dapat dibuat. Silakan coba lagi.');
-  // Set-Cookie tidak boleh digabung dalam satu header: kirim dua header terpisah.
-  const headers = new Headers({ Location: '/profil', 'Cache-Control': 'private, no-store' });
-  headers.append('Set-Cookie', cookie);
-  headers.append('Set-Cookie', clearState);
-  return new Response(null, { status: 302, headers });
-}
-
 async function updateProfile(db, request, env) {
   const session = await requireSession(request, env);
   const data = await body(request);
@@ -302,15 +237,7 @@ export const onRequest = endpoint(async ({ request, env, params }) => {
   const db = env.DB;
   const [route, ...rest] = Array.isArray(params.route) ? params.route : [params.route];
   if (!route) fail(404, 'Rute akun tidak ditemukan');
-  if (route === 'google') {
-    if (request.method !== 'GET') fail(405, 'Metode tidak diizinkan');
-    const isCallback = rest.length === 1 && rest[0] === 'callback';
-    if (rest.length && !isCallback) fail(404, 'Rute akun tidak ditemukan');
-    if (!googleSignInEnabled) {
-      return oauthErrorPage('Masuk dengan Google untuk sementara tidak tersedia. Silakan masuk dengan username dan kata sandi.', 503);
-    }
-    return isCallback ? googleCallback(db, request, env) : googleStart(db, request, env);
-  }
+  if (route === 'google') return googleRoute({ request, env, db, rest, incrementLimit });
   if (rest.length) fail(404, 'Rute akun tidak ditemukan');
   switch (route) {
     case 'session': {

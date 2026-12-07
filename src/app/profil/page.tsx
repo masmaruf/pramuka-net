@@ -31,6 +31,7 @@ import { useActivity } from "@/lib/activity-context";
 import { articleHref } from "@/lib/article-url";
 import { KategoriAnggotaOptions } from "@/components/account/kategori-anggota-options";
 import { GOLONGAN_LIST, ROLE_LABELS } from "@/lib/constants";
+import { GoogleAccountCard } from "@/components/account/google-account-card";
 import type { KategoriAnggota } from "@/lib/types";
 import { badgeIconMap } from "@/lib/icon-map";
 import { getInitials } from "@/lib/utils";
@@ -254,6 +255,8 @@ export default function ProfilPage() {
           </CardContent>
         </Card>
       )}
+
+      <GoogleAccountCard />
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         {/* Statistik */}
