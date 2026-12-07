@@ -4,11 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/flatten-prefetch.mjs",
     "check": "npm run build && node --test tests/export.test.mjs",
     "start": "npx --yes wrangler@4.103.0 pages dev out --ip 127.0.0.1",
     "lint": "eslint",
-    "pages:build": "next build",
+    "pages:build": "npm run build",
     "db:local": "npx --yes wrangler@4.103.0 d1 migrations apply DB --local",
     "db:preview": "npx --yes wrangler@4.103.0 d1 migrations apply DB --remote --env preview",
     "account:invite": "node scripts/account-invite.mjs"
