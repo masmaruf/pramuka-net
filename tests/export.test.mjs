@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { access, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { access, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -279,7 +279,7 @@ test("migrations build an empty database and the editorial import fits into it",
     else await writeFile(sql, previous);
   }
   const { total } = database.prepare("SELECT COUNT(*) AS total FROM contributions WHERE author_id = 'redaksi'").get();
-  assert.equal(total, 17);
+  assert.equal(total, 22);
 });
 
 test("route prefetch files are exported under the dotted names the router requests", async () => {
@@ -326,4 +326,12 @@ test("public topic counts expose only published non-Materi Bacaan per topic slug
     params: { route: ["kategori"] },
   });
   assert.equal(post.status, 405);
+});
+
+test("Materi cover images stay under 200 KB", async () => {
+  const covers = new URL("../public/images/covers/", import.meta.url);
+  for (const name of await readdir(covers)) {
+    const { size } = await stat(new URL(name, covers));
+    assert.ok(size <= 200 * 1024, `${name} is ${Math.round(size / 1024)} KB`);
+  }
 });

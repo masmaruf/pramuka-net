@@ -295,6 +295,52 @@ const covers = {
     + line('M620 218h196M560 296h-196M620 374h160', paper, 4)
     + compass(270, 520, .82) + at(930, 500, bottle(0, 0, ochre, .8), 8)
     + sprig(110, 608, 1.1, pine) + sprig(1100, 610, 1.0, pine),
+
+  // Seri Siaga, P3K, dan SKK (Desember 2026).
+  'sku-siaga': rect(0, 0, 1200, 630, '#d6a779')
+    + dot(930, 120, 70, paper) + hills(mint, leaf) + ground(forest)
+    + [[190, 150, clay], [480, 240, ochre], [770, 330, rust]].map(([x, h, color], i) => rect(x, 560 - h, 240, h, color, 12)
+      + rect(x, 560 - h, 240, 22, paper, 10)
+      + at(x + 120, 560 - h - 78, path('M0 -66L58 -33V33L0 66L-58 33V-33Z', pine) + path('M0 -54L47 -27V27L0 54L-47 27V-27Z', sand)
+        + repeat(i + 1, (k) => dot((k - i / 2) * 26, 0, 9, clay)))).join('')
+    + sprig(90, 606, 1.1, mint) + sprig(1110, 606, 1.0, mint),
+
+  'barung-perindukan': rect(0, 0, 1200, 630, '#c4bf95')
+    + dot(600, 118, 78, paper) + hills(mint, leaf) + trees(forest) + ground('#75927b')
+    + path('M0 571Q248 491 474 504T870 493Q1031 457 1200 514V630H0Z', forest)
+    + tent(80, 440, .72) + tent(430, 455, .88, rust) + tent(800, 440, .72)
+    + at(640, 520, line('M0 0v-190', ink, 5) + rect(0, -190, 100, 38, clay) + rect(0, -152, 100, 38, paper))
+    + repeat(6, (i) => dot(250 + i * 62, 585 - (i % 2) * 8, 15, [clay, ochre, sand, mint, paper, rust][i]))
+    + sprig(120, 608, 1.0, pine) + sprig(1090, 608, .95, pine),
+
+  'siaga-kecelakaan': rect(0, 0, 1200, 630, pine)
+    + path('M0 420L1200 120V630H0Z', forest)
+    + fade(.3, repeat(14, (i) => line(`M0 ${430 + i * 28}L1200 ${130 + i * 28}`, leaf, 2)))
+    + at(380, 340, line('M-70 -128V-158Q-70 -178 -48 -178H48Q70 -178 70 -158V-128', sand, 16)
+      + rect(-180, -128, 360, 256, rust, 26) + rect(-180, -128, 360, 238, clay, 26)
+      + rect(-24, -78, 48, 150, paper, 8) + rect(-75, -27, 150, 48, paper, 8), -4)
+    + phone(860, 330, 6,
+      rect(-84, -151, 168, 302, paper)
+      + rect(-62, -120, 124, 26, mint, 10)
+      + dot(0, 10, 54, forest) + dot(0, 10, 42, leaf)
+      + line('M-24 -4Q0 -30 24 -4M-38 -22Q0 -60 38 -22', paper, 6) + dot(0, 22, 9, paper)
+      + rect(-62, 92, 124, 28, sand, 10))
+    + sprig(170, 606, 1.2, mint) + sprig(1050, 608, 1.1, mint),
+
+  'luka-bakar-p3k': rect(0, 0, 1200, 630, dusk)
+    + fade(.35, hills('#91aaa2', '#71958d')) + ground(pine)
+    + rect(160, 110, 420, 62, sand, 28) + rect(500, 110, 74, 180, sand, 22) + rect(470, 280, 134, 34, ochre, 12)
+    + fade(.8, repeat(8, (i) => line(`M${492 + i * 14} 326v${150 + (i % 3) * 34}`, '#dcefee', 6)))
+    + fade(.8, repeat(6, (i) => dot(488 + i * 20, 520 + (i % 2) * 22, 7, '#dcefee')))
+    + at(850, 430, dot(0, 0, 96, paper) + dot(0, 0, 70, sand) + dot(0, 0, 44, paper) + dot(0, 0, 18, sand) + line('M-96 20H-150', paper, 22))
+    + at(230, 575, path('M0 0Q-70 -60 -26 -140Q0 -96 22 -160Q86 -84 44 -22Q22 10 0 0Z', clay) + path('M0 -4Q-34 -38 -8 -84Q8 -58 20 -96Q50 -52 26 -14Q12 2 0 -4Z', ochre))
+    + sprig(1080, 606, 1.1, mint),
+
+  'skk-penghijauan': rect(0, 0, 1200, 630, '#a8b6a1')
+    + dot(930, 125, 76, paper) + hills('#88a691', leaf) + ground(forest)
+    + [[330, .8], [600, 1.1], [870, 1.5]].map(([x, s]) => sprig(x, 480, s, pine)
+      + at(x, 480, path('M-60 0H60L46 90H-46Z', clay) + rect(-68, -14, 136, 24, rust, 6))).join('')
+    + sprig(110, 606, 1.0, mint) + sprig(1100, 606, .9, mint),
 };
 
 // Sparse, seeded marks keep the matte flat colors tactile without noisy JPEGs.

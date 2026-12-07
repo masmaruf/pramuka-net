@@ -1907,6 +1907,277 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
       tags: [{ id: "keterampilan-hidup", name: "keterampilan hidup" }, { id: "pendidikan-nonformal", name: "pendidikan nonformal" }, { id: "wosm", name: "wosm" }, { id: "pelajar", name: "pelajar" }, { id: "kepemimpinan-muda", name: "kepemimpinan muda" }],
       isEditorPick: false,
     },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-sku-siaga",
+      slug: "sku-siaga-mula-bantu-tata-panduan-kwarnas",
+      permalinkSlug: "sku-siaga-mula-bantu-tata",
+      title: "SKU Siaga: Mula, Bantu, dan Tata menurut Panduan Kwarnas",
+      kind: "artikel",
+      excerpt: "Tiga tingkat SKU Pramuka Siaga, lima area pengembangannya, dan contoh butir SKU Siaga Mula, dirangkum dari Panduan Penyelesaian SKU Siaga Kwarnas (SK 199/2011).",
+      thumbnailUrl: "/images/bacaan/sku-siaga.jpg",
+      thumbnailAlt: "Tiga anak tangga berlambang segi enam bertanda satu, dua, dan tiga titik.",
+      content: `<p>Pramuka Siaga, anak usia 7 sampai 10 tahun, naik tingkat lewat Syarat Kecakapan Umum (SKU): Siaga Mula, Siaga Bantu, lalu Siaga Tata. Orang tua dan pembina sering bertanya apa isi tiap tingkat. Artikel ini merangkum Panduan Penyelesaian SKU Siaga yang ditetapkan Kwartir Nasional lewat Keputusan Nomor 199 Tahun 2011, lampiran I. Dokumen itu dibuat tahun 2011, jadi periksa ke kwartir setempat bila ada pembaruan.</p>
+<figure><img src="/images/bacaan/sku-siaga.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Tiga anak tangga berlambang segi enam bertanda satu, dua, dan tiga titik."><figcaption>Tiga tingkat: Mula, Bantu, Tata.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Tanda kecakapan bukan tujuan, melainkan alat pendidikan. Siaga memperolehnya setelah syarat diuji pembinanya. Butir SKU dikelompokkan ke lima area: spiritual, emosional, sosial, intelektual, dan fisik.</p></aside>
+<h2 id="arti-tingkat">Arti nama tiga tingkat</h2>
+<p>Panduan menjelaskan tiap nama sebagai kiasan:</p>
+<ul>
+<li><strong>Siaga Mula</strong> mengkiaskan kecakapan mula-mula atau awal.</li>
+<li><strong>Siaga Bantu</strong> mengkiaskan Siaga yang sudah dapat membantu pekerjaan tertentu.</li>
+<li><strong>Siaga Tata</strong> mengkiaskan Siaga yang sudah diikutsertakan untuk menata karya kesiagaan, yaitu menyusun dan mengatur pekerjaan dengan rapi dan bersih.</li>
+</ul>
+<p>Setiap tingkat punya SKU dan Tanda Kecakapan Umum (TKU) sendiri. Selain SKU yang wajib, ada Syarat Kecakapan Khusus (SKK) sesuai minat dan bakat. Untuk gambaran sistem tanda kecakapan secara keseluruhan, baca <a href="/bacaan/sistem-tanda-kecakapan-pramuka">Sistem Tanda Kecakapan Pramuka</a> dan <a href="/bacaan/sku-dan-tku-pramuka">SKU dan TKU Pramuka</a>.</p>
+<h2 id="lima-area">Lima area, tiga langkah</h2>
+<p>Panduan menetapkan kompetensi dasar tiap area yang meningkat dari Mula ke Tata:</p>
+<div class="article-table" role="region" aria-labelledby="tabel-area" tabindex="0">
+<table>
+<caption id="tabel-area">Kompetensi dasar per area dan tingkat, ringkasan dari panduan.</caption>
+<thead><tr><th scope="col">Area</th><th scope="col">Siaga Mula</th><th scope="col">Siaga Bantu</th><th scope="col">Siaga Tata</th></tr></thead>
+<tbody>
+<tr><th scope="row">Spiritual</th><td>Mengenal aturan agama yang dianut serta agama dan budaya lain</td><td>Memahami aturan agamanya dan toleran pada penganut agama dan budaya lain</td><td>Melaksanakan aturan agamanya dan menghormati penganut agama dan budaya lain</td></tr>
+<tr><th scope="row">Emosional</th><td>Mengenal Dwisatya dan Dwidarma</td><td>Memahami Dwisatya dan Dwidarma</td><td>Mengamalkan Dwisatya dan Dwidarma</td></tr>
+<tr><th scope="row">Sosial</th><td>Mengenal anggota keluarga, teman satu barung, dan teman satu perindukan</td><td>Mengenal lingkungan dan aturan sosialnya</td><td>Menaati aturan sosial, melaksanakan tugas dengan tanggung jawab, dan mengetahui wawasan kebangsaan</td></tr>
+<tr><th scope="row">Intelektual</th><td>Mengenal pengetahuan, teknologi, dan keterampilan kepramukaan</td><td>Melaksanakannya dan memanfaatkannya</td><td>Menceritakan pengetahuan dan keterampilan yang dimiliki di barung dan perindukan</td></tr>
+<tr><th scope="row">Fisik</th><td>Mengenal organ tubuh, gerakan dasar olahraga, kebersihan, dan kesehatan</td><td>Memahami fungsi organ tubuh, gerakan dasar olahraga, kebersihan, dan kesehatan</td><td>Membiasakan hidup bersih dan sehat, berolahraga teratur, minum cukup, dan makan bergizi seimbang</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="contoh-mula">Contoh butir SKU Siaga Mula</h2>
+<p>Tabel materi SKU dalam panduan memuat butir seperti berikut untuk Siaga Mula:</p>
+<ul>
+<li>Menyebutkan nama dan alamat Ketua RT, Ketua RW, lurah, dan camat di sekitar tempat tinggal.</li>
+<li>Menyebutkan sila-sila Pancasila dan menunjukkan empat arah mata angin.</li>
+<li>Membaca jam digital dan jam analog.</li>
+<li>Mengumpulkan keterangan untuk pertolongan pertama pada kecelakaan dan menginformasikannya kepada orang dewasa di sekitar. Lihat <a href="/bacaan/siaga-menghadapi-kecelakaan">Siaga dan Kecelakaan</a>.</li>
+<li>Membuat simpul mati, simpul hidup, simpul anyam, simpul pangkal, dan simpul jangkar.</li>
+<li>Melipat selimut dan merapikan tempat tidur sendiri, serta berpakaian rapi dan menjaga kebersihan pribadi.</li>
+<li>Melempar dan menerima bola dengan tangan kanan dan kiri sedikitnya lima kali tangkapan, serta menjalani latihan keseimbangan.</li>
+<li>Memelihara sedikitnya satu tanaman berguna atau satu hewan ternak selama kira-kira satu bulan.</li>
+<li>Menyebutkan lambang Gerakan Pramuka dan penciptanya, menyebutkan tiga peraturan di lingkungannya, dan menyisihkan uang saku untuk ditabung.</li>
+</ul>
+<p>Perhatikan bahwa butir-butir ini menuntut praktik di rumah, sekolah, dan lingkungan, bukan hafalan di kelas saja. Panduan juga menyebut pembina harus menjamin kecakapan yang diakui cukup dapat dipertanggungjawabkan lewat pengujian.</p>
+<h2 id="saran">Saran redaksi untuk orang tua dan pembina</h2>
+<p>Bagian ini pendapat redaksi, bukan isi panduan.</p>
+<ul>
+<li>Pilih satu atau dua butir per pertemuan dan kaitkan dengan permainan, cerita, atau nyanyian, karena panduan menyebut bermain sebagai alat utama pembinaan Siaga.</li>
+<li>Libatkan orang tua pada butir yang dilakukan di rumah, misalnya merapikan tempat tidur atau memelihara tanaman. Beri tahu orang tua apa yang diuji.</li>
+<li>Catat kemajuan tiap anak. Jangan mengejar tanda kecakapan sebelum anak mampu melakukannya sendiri.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/SK-119-2011-Panduan%20Penyelesaian-SKU-Siaga.pdf">Panduan Penyelesaian Syarat Kecakapan Umum Pramuka Golongan Siaga</a>, Lampiran I Keputusan Kwartir Nasional Gerakan Pramuka Nomor 199 Tahun 2011.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "sku-siaga", name: "SKU Siaga" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "siaga-mula", name: "Siaga Mula" }, { id: "tanda-kecakapan", name: "tanda kecakapan" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-barung-perindukan",
+      slug: "barung-dan-perindukan-cara-siaga-berlatih-seperti-keluarga",
+      permalinkSlug: "barung-perindukan-siaga",
+      title: "Barung dan Perindukan: Cara Siaga Berlatih seperti Keluarga",
+      kind: "artikel",
+      excerpt: "Mengapa Siaga berlatih di barung dan perindukan, siapa Yanda, Bunda, Pakcik, Bucik, Sulung, dan apa itu Dewan Siaga? Rangkuman dari Panduan SKU Siaga Kwarnas.",
+      thumbnailUrl: "/images/bacaan/barung-perindukan.jpg",
+      thumbnailAlt: "Tiga tenda kecil di padang dengan bendera merah putih dan enam titik warna-warni di depannya.",
+      content: `<p>Pramuka Siaga tidak berlatih dalam regu seperti Penggalang. Mereka berkumpul dalam barung, dan beberapa barung membentuk perindukan. Istilah-istilah ini berasal dari kiasan dasar yang dijelaskan dalam Panduan Penyelesaian SKU Siaga (Keputusan Kwartir Nasional Nomor 199 Tahun 2011). Artikel ini merangkum isi panduan itu agar orang tua dan pembina baru lebih mudah memahami cara kerja satuan Siaga.</p>
+<figure><img src="/images/bacaan/barung-perindukan.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Tiga tenda kecil di padang dengan bendera merah putih dan enam titik warna-warni di depannya."><figcaption>Barung dan perindukan: kelompok kecil dalam satu keluarga besar.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Barung beranggotakan 6 sampai 8 anak. Perindukan terdiri dari 3 sampai 4 barung. Suasananya dikiaskan sebagai keluarga bahagia yang dipandu Yanda, Bunda, Pakcik, dan Bucik, dengan bermain sebagai alat utama pembinaan.</p></aside>
+<h2 id="kiasan">Kiasan dasar: keluarga bahagia</h2>
+<p>Menurut panduan, kegiatan anak usia 7 sampai 10 tahun masih berkisar di sekitar keluarga. Karena itu pembinaan Siaga dikiaskan sebagai kehidupan keluarga bahagia yang harmonis, rukun, dan saling menolong. Di tempat latihan ada &ldquo;ayah&rdquo; yang dipanggil Yanda, &ldquo;ibu&rdquo; yang dipanggil Bunda, &ldquo;bibi&rdquo; yang dipanggil Bucik, dan &ldquo;paman&rdquo; yang dipanggil Pakcik. Wadah pembinaannya disebut perindukan, sesuai kiasan bahwa Siaga masih &ldquo;menginduk&rdquo; pada keluarganya.</p>
+<p>Panduan juga menjelaskan asal nama Siaga. Nama itu diambil dari kiasan dasar tentang masa &ldquo;mensiagakan&rdquo; rakyat dalam perjuangan meraih kemerdekaan, yang disebut dimulai pada 20 Mei 1908.</p>
+<h2 id="barung">Barung dan perindukan</h2>
+<ul>
+<li><strong>Barung</strong> berarti tempat penjaga ramuan bangunan. Ini mengkiaskan kelompok kecil Siaga beranggotakan 6 sampai 8 anak.</li>
+<li><strong>Perindukan</strong> berarti tempat anak cucu berkumpul. Ini mengkiaskan kelompok Siaga yang terdiri dari 3 sampai 4 barung.</li>
+</ul>
+<h2 id="kepemimpinan">Siapa memimpin siapa</h2>
+<ul>
+<li>Pemimpin barung dipilih oleh dan dari anggota barung dengan bantuan pembina dan pembantu pembina. Ia menunjuk wakil pemimpin barung, dan kepemimpinan barung dapat bergilir.</li>
+<li>Para pemimpin barung memilih satu di antara mereka sebagai pemimpin barung utama di tingkat perindukan. Ia dipanggil Sulung.</li>
+<li>Perindukan dipimpin oleh Bunda (pembina putri) atau Yanda (pembina putra), dibantu Bucik atau Pakcik. Panduan menyebut Siaga putri dibina oleh pembina putri, sedangkan Siaga putra dibina oleh pembina putra atau putri.</li>
+</ul>
+<h2 id="dewan-siaga">Dewan Siaga</h2>
+<p>Untuk melatih kepemimpinan, dibentuk Dewan Siaga yang beranggotakan seluruh anggota perindukan dan diketuai Sulung. Panduan menyebut dewan bertemu sekurang-kurangnya tiga bulan sekali atau sesuai kebutuhan program. Acaranya memilih kegiatan yang diusulkan pembina, mengurus kegiatan perindukan, menjalankan keputusan dewan, dan memberi penghargaan. Pertemuannya bersifat formal.</p>
+<h2 id="bermain">Bermain sebagai alat pendidikan</h2>
+<p>Panduan menggambarkan Siaga sebagai anak yang senang bermain, bergerak, bernyanyi, mendengar cerita, bertanya, dan ingin mencoba. Di sisi lain, mereka mudah labil, manja, atau malu-malu. Karena itu pembina mengemas latihan dalam bentuk permainan penuh gerak, cerita, dongeng, nyanyian, dan tari. Pembinaan berlandaskan sistem among: <em>ing ngarsa sung tulada</em> (di depan memberi teladan), <em>ing madya mangun karsa</em> (di tengah membangun kemauan), dan <em>tut wuri handayani</em> (dari belakang memberi dorongan).</p>
+<p>Perindukan juga memiliki bendera Merah Putih yang disebut Pusaka Perindukan dan dikibarkan saat latihan.</p>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi panduan.</p>
+<ul>
+<li>Orang tua dapat mengenalkan istilah barung, perindukan, dan Sulung di rumah agar anak merasa bangga dan paham perannya.</li>
+<li>Pembina baru dapat mulai dari satu pertemuan dengan satu cerita, satu permainan, dan satu lagu, lalu meminta barung memilih pemimpin secara bergilir.</li>
+<li>Pelajari juga <a href="/bacaan/pra-siaga-kelompok-usia-4-6-tahun">Pra Siaga</a> dan <a href="/bacaan/golongan-pramuka-siaga-penggalang-penegak-pandega">golongan Pramuka</a> untuk melihat urutan jenjangnya, serta <a href="/bacaan/sku-siaga-mula-bantu-tata">SKU Siaga</a> untuk isi syarat tiap tingkat.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/SK-119-2011-Panduan%20Penyelesaian-SKU-Siaga.pdf">Panduan Penyelesaian Syarat Kecakapan Umum Pramuka Golongan Siaga</a>, Lampiran I Keputusan Kwartir Nasional Gerakan Pramuka Nomor 199 Tahun 2011, Bab II dan III.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Dokumen berasal dari 2011; periksa ketentuan terbaru ke kwartir setempat.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "barung", name: "barung" }, { id: "perindukan", name: "perindukan" }, { id: "dewan-siaga", name: "Dewan Siaga" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-siaga-kecelakaan",
+      slug: "siaga-dan-kecelakaan-tenang-jangan-berkerumun-panggil-orang-dewasa",
+      permalinkSlug: "siaga-menghadapi-kecelakaan",
+      title: "Siaga dan Kecelakaan: Tenang, Jangan Berkerumun, Panggil Orang Dewasa",
+      kind: "artikel",
+      excerpt: "Apa peran Pramuka Siaga saat melihat kecelakaan? Panduan SKU Siaga Kwarnas menekankan tenang, tidak berkerumun, dan memberi tahu orang dewasa. Saran latihan untuk pembina.",
+      thumbnailUrl: "/images/bacaan/siaga-kecelakaan.jpg",
+      thumbnailAlt: "Kotak P3K berlambang palang dan ponsel dengan tombol panggilan.",
+      content: `<p>Anak usia Siaga belum diminta merawat luka orang lain. Panduan Penyelesaian SKU Siaga yang ditetapkan Kwartir Nasional (Keputusan Nomor 199 Tahun 2011) justru menuntut hal yang lebih sederhana dan lebih penting: tetap tenang, memberi tahu orang dewasa, dan tidak menghalangi penolong. Artikel ini merangkum pesan itu untuk pembina dan orang tua.</p>
+<figure><img src="/images/bacaan/siaga-kecelakaan.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Kotak P3K berlambang palang dan ponsel dengan tombol panggilan."><figcaption>Peran Siaga: mencari bantuan, bukan memberi perawatan.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Siaga dibiasakan tidak gugup saat melihat kecelakaan, tidak ikut berkerumun atau mendekati korban, memeriksa apakah sudah ada orang dewasa yang berwenang, dan bila belum, memberi tahu orang dewasa di sekitar.</p></aside>
+<h2 id="butir-sku">Butir SKU yang terkait</h2>
+<p>Salah satu butir SKU Siaga Mula berbunyi: dapat mengumpulkan keterangan untuk memperoleh pertolongan pertama pada kecelakaan dan dapat menginformasikannya kepada orang dewasa di sekitarnya. Perhatikan kata kerjanya: mengumpulkan keterangan dan menginformasikan, bukan mengobati.</p>
+<h2 id="isi-panduan">Apa kata panduan</h2>
+<ul>
+<li>Siaga dibiasakan tidak gugup saat melihat kecelakaan. Ia bersikap tenang, tidak ikut berkerumun, dan tidak mendekati korban.</li>
+<li>Ia melihat apakah di sekitar sudah ada orang dewasa yang berwenang mengurus korban. Jika belum, ia memberi tahu orang dewasa di sekitarnya agar menindaklanjuti.</li>
+<li>Bila tidak ada petugas yang berwenang, ia dapat melaporkan kejadian itu kepada polisi atau petugas puskesmas atau rumah sakit di sekitar lokasi agar korban cepat mendapat bantuan.</li>
+<li>Siaga juga boleh mendengarkan keterangan orang dewasa atau petugas, misalnya apakah korban luka parah atau pingsan, lalu menyampaikannya kepada dokter, rumah sakit, polisi, atau keluarga korban.</li>
+</ul>
+<p>Panduan menambahkan bahwa sikap peduli menolong orang lain menyenangkan penerimanya dan memberi kepuasan pada penolong. Pembina diminta menumbuhkannya terus-menerus sampai menjadi bagian dari kehidupan anak.</p>
+<h2 id="saran">Saran redaksi: latihan di perindukan</h2>
+<p>Bagian ini pendapat redaksi, bukan isi panduan.</p>
+<ul>
+<li><strong>Permainan peran.</strong> Satu anak berperan sebagai orang yang terjatuh, anak lain mencari orang dewasa. Ulang dengan peran bergantian. Tidak ada kontak fisik dan tidak ada praktik perawatan.</li>
+<li><strong>Tiga kalimat laporan.</strong> Latih anak menyebut siapa yang butuh bantuan, di mana tempatnya, dan apa yang terjadi. Tempel kartu ejaan nama sekolah atau alamat gudep.</li>
+<li><strong>Nomor darurat.</strong> Kenalkan nomor darurat nasional 112 dan nomor kontak orang tua. Pastikan dulu nomor yang berlaku di daerah Anda.</li>
+<li><strong>Jangan berkerumun.</strong> Latih &ldquo;mundur dua langkah, cari orang dewasa&rdquo; sebagai kebiasaan.</li>
+<li><strong>Untuk golongan di atasnya.</strong> Keterampilan merawat luka dilatih bertahap pada golongan yang lebih tinggi, misalnya <a href="/bacaan/contoh-latihan-p3k-pramuka-penegak-untuk-sku">latihan P3K Penegak</a> dan <a href="/bacaan/luka-bakar-p3k-pramuka">pertolongan pertama luka bakar</a>, yang sebaiknya dipandu pembina terlatih.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/SK-119-2011-Panduan%20Penyelesaian-SKU-Siaga.pdf">Panduan Penyelesaian Syarat Kecakapan Umum Pramuka Golongan Siaga</a>, Lampiran I Keputusan Kwartir Nasional Gerakan Pramuka Nomor 199 Tahun 2011, bagian materi SKU pengembangan intelektual dan tabel SKU Siaga Mula.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Artikel ini bukan pelatihan pertolongan pertama dan tidak menggantikan pembina atau tenaga kesehatan yang kompeten.</em></p>`,
+      category: categories[5],
+      tags: [{ id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "p3k", name: "P3K" }, { id: "keselamatan-anak", name: "keselamatan anak" }, { id: "sku-siaga", name: "SKU Siaga" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-luka-bakar-p3k",
+      slug: "luka-bakar-di-kegiatan-pramuka-pertolongan-pertama-yang-benar",
+      permalinkSlug: "luka-bakar-p3k-pramuka",
+      title: "Luka Bakar di Kegiatan Pramuka: Pertolongan Pertama yang Benar",
+      kind: "artikel",
+      excerpt: "Dinginkan dengan air mengalir, jangan pakai es, pasta gigi, atau mentega, dan kenali kapan harus ke fasilitas kesehatan. Panduan pertolongan pertama luka bakar untuk pembina dan Penegak.",
+      thumbnailUrl: "/images/bacaan/luka-bakar-p3k.jpg",
+      thumbnailAlt: "Keran meneteskan air mengalir di samping gulungan kasa dan api kecil.",
+      content: `<p>Api unggun, kompor lapangan, dan air panas adalah bagian dari kemah. Luka bakar juga bisa terjadi di dapur rumah. Artikel ini merangkum langkah pertolongan pertama dari lembar fakta Organisasi Kesehatan Dunia (WHO) tentang luka bakar dan ulasan RS Akademik Universitas Gadjah Mada yang merujuk panduan American Burn Association dan lembaga lain. Ini bukan pengganti pelatihan P3K atau penanganan tenaga medis.</p>
+<figure><img src="/images/bacaan/luka-bakar-p3k.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Keran meneteskan air mengalir di samping gulungan kasa dan api kecil."><figcaption>Air mengalir yang sejuk adalah langkah awal yang paling penting.</figcaption></figure>
+<aside class="article-note" aria-label="Peringatan"><p><strong>Segera cari bantuan medis</strong> untuk luka bakar yang dalam atau luas, luka akibat listrik atau bahan kimia, luka di wajah, tangan, kaki, atau kelamin, dan bila ada dugaan menghirup asap atau gas panas. Jangan menunda.</p></aside>
+<h2 id="langkah">Langkah pertolongan pertama</h2>
+<ol>
+<li><strong>Utamakan keselamatan penolong, hentikan sumber panas.</strong> Jauhkan korban dari sumber panas bila aman. Jika pakaian terbakar, bantu korban berhenti, menjatuhkan tubuh, menutup wajah, dan berguling. Lepaskan cincin, jam tangan, dan benda ketat lain sebelum bengkak.</li>
+<li><strong>Dinginkan dengan air mengalir yang sejuk.</strong> Untuk luka bakar termal, WHO menyebut sekitar 20 menit lazim dianjurkan untuk luka lebih kecil bila dapat dilakukan dengan aman. Jaga tubuh korban yang lain tetap hangat, terutama anak dan luka yang luas, agar tidak kedinginan.</li>
+<li><strong>Tutup longgar.</strong> Setelah didinginkan, tutup luka dengan kain bersih atau kasa tidak lengket. Lepaskan pakaian yang tidak menempel pada luka.</li>
+<li><strong>Biarkan tenaga kesehatan menilai lepuhan.</strong> Jangan memecahkan lepuhan.</li>
+</ol>
+<h2 id="jangan">Jangan lakukan</h2>
+<ul>
+<li>Jangan menempelkan es langsung pada luka. Pendinginan berlebihan dapat memperburuk cedera dan memicu hipotermia.</li>
+<li>Jangan mengoleskan pasta gigi, minyak, mentega, ramuan tradisional, atau bahan rumah tangga lain. Bahan itu bukan pengganti air mengalir dan menyulitkan penilaian luka.</li>
+<li>Jangan menarik pakaian yang menempel pada luka.</li>
+<li>Jangan menilai berat ringannya luka dari rasa nyeri. Pada luka bakar sangat dalam, saraf ikut rusak sehingga nyeri justru berkurang.</li>
+</ul>
+<h2 id="rujuk">Kapan harus ke fasilitas kesehatan</h2>
+<p>Rujukan sebaiknya dipertimbangkan, antara lain, untuk luka bakar yang tampak putih, pucat, cokelat, atau kehitaman dan kering (dugaan ketebalan penuh), luka yang luas, luka dalam di wajah, tangan, kaki, kelamin, atau di atas sendi, dugaan cedera menghirup asap, luka bakar kimia, cedera listrik, dan luka yang disertai cedera lain atau nyeri yang sulit dikendalikan. Pada luka bakar kimia, hindari kontak langsung dengan zat itu, lepaskan pakaian yang terkontaminasi dengan aman, dan bilas dengan air dalam jumlah banyak kecuali ada petunjuk keselamatan bahan yang berbeda. Kriteria ini panduan bagi tenaga kesehatan, bukan alat diagnosis mandiri.</p>
+<h2 id="kegiatan">Saran redaksi untuk kegiatan Pramuka</h2>
+<p>Bagian ini pendapat redaksi, bukan keterangan WHO atau RSA UGM.</p>
+<ul>
+<li>Pastikan ada akses air bersih dan kotak P3K dengan kasa tidak lengket sebelum kegiatan yang memakai api. Cek isi kotak sebelum berangkat.</li>
+<li>Tetapkan jarak aman dari api unggun dan siapa yang memegang air panas. Anak-anak tidak membawa panci panas.</li>
+<li>Masukkan risiko api dan air panas ke penilaian risiko kegiatan. Lihat <a href="/bacaan/enam-langkah-penerapan-manajemen-risiko-alam-terbuka">enam langkah manajemen risiko</a> dan <a href="/bacaan/sembilan-sisi-penilaian-risiko-kegiatan-pramuka">sembilan sisi penilaian risiko</a>.</li>
+<li>Latih P3K bersama instruktur kompeten, misalnya dari PMI atau fasilitas kesehatan setempat. Untuk Siaga, cukup latih cara memanggil orang dewasa, lihat <a href="/bacaan/siaga-menghadapi-kecelakaan">Siaga dan Kecelakaan</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://www.who.int/news-room/fact-sheets/detail/burns">Burns</a>, lembar fakta WHO, 21 Oktober 2026, bagian First aid.</li>
+<li><a href="https://rsa.ugm.ac.id/pertolongan-pertama-luka-bakar">Pertolongan Pertama Luka Bakar: Langkah yang Tepat</a>, RS Akademik UGM, 30 November 2026.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk sumber asli dan tenaga kesehatan untuk keputusan perawatan.</em></p>`,
+      category: categories[5],
+      tags: [{ id: "p3k", name: "P3K" }, { id: "luka-bakar", name: "luka bakar" }, { id: "keselamatan-kemah", name: "keselamatan kemah" }, { id: "who", name: "WHO" }, { id: "pembina", name: "pembina" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-penghijauan",
+      slug: "skk-penghijauan-pramuka-syarat-siaga-sampai-pandega",
+      permalinkSlug: "skk-penghijauan-siaga-sampai-pandega",
+      title: "SKK Penghijauan Pramuka: Syarat dari Siaga sampai Pandega",
+      kind: "artikel",
+      excerpt: "Isi SKK Penghijauan menurut SK Kwarnas 130/1980: tiga syarat Siaga, tiga tingkat Purwa, Madya, dan Utama untuk Penggalang sampai Pandega, serta tambahan melatih dan bakti nyata.",
+      thumbnailUrl: "/images/bacaan/skk-penghijauan.jpg",
+      thumbnailAlt: "Tiga pot dengan tanaman yang makin tinggi dari kiri ke kanan.",
+      content: `<p>Syarat Kecakapan Khusus (SKK) memberi Pramuka jalan mendalami satu bidang sesuai minat. Salah satu yang paling mudah dimulai tanpa biaya besar adalah SKK Penghijauan: menanam, merawat, dan mengajak orang lain peduli lingkungan. Syaratnya ditetapkan dalam Keputusan Kwartir Nasional Nomor 130 Tahun 1980. Artikel ini merangkum isi dokumen itu. Karena terbit tahun 1980, tanyakan ke kwartir setempat apakah masih dipakai atau sudah ada pembaruan.</p>
+<figure><img src="/images/bacaan/skk-penghijauan.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Tiga pot dengan tanaman yang makin tinggi dari kiri ke kanan."><figcaption>Dari satu tanaman di pot sampai bibit untuk lingkungan.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Siaga cukup menanam satu tanaman dan merawatnya sebulan. Penggalang, Penegak, dan Pandega menempuh tiga tingkat: Purwa, Madya, Utama. Penegak dan Pandega juga wajib melatih Pramuka lain.</p></aside>
+<h2 id="bidang">Bidang dan dasar keputusan</h2>
+<p>Keputusan itu menyatakan SKK Penghijauan masuk bidang sosial, peri kemanusiaan, gotong royong, ketertiban masyarakat, perdamaian dunia, dan lingkungan hidup. Dasarnya antara lain Keputusan Kwarnas Nomor 134 Tahun 1976 tentang Petunjuk Penyelenggaraan Kecakapan Khusus. Untuk memahami hubungan SKK dengan Tanda Kecakapan Khusus, baca <a href="/bacaan/tanda-kecakapan-khusus-tkk-pramuka">TKK Pramuka</a> dan <a href="/bacaan/sistem-tanda-kecakapan-pramuka">Sistem Tanda Kecakapan Pramuka</a>.</p>
+<h2 id="siaga">Untuk Siaga</h2>
+<p>Seorang Pramuka Siaga harus:</p>
+<ol>
+<li>mengerti pentingnya penghijauan halaman rumah dan lingkungan bagi kehidupan manusia, dari segi kesehatan, keindahan, dan perlindungan;</li>
+<li>menanam sedikitnya satu batang tanaman hias atau tanaman lain di pot atau halaman rumah atau sekolah, dan merawatnya sedikitnya satu bulan;</li>
+<li>membantu membersihkan halaman rumah, sekolah, atau bangunan lain selama sedikitnya satu bulan.</li>
+</ol>
+<h2 id="tiga-tingkat">Untuk Penggalang, Penegak, dan Pandega</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-skk" tabindex="0">
+<table>
+<caption id="tabel-skk">Ringkasan tiga tingkat SKK Penghijauan.</caption>
+<thead><tr><th scope="col">Tingkat</th><th scope="col">Syarat utama</th></tr></thead>
+<tbody>
+<tr><th scope="row">Purwa</th><td>Mengerti pentingnya penghijauan (kesehatan, keindahan, pencegahan erosi, iklim, perlindungan, peneduh). Mengenal jenis tanaman penghijauan seperti penutup tanah, pagar, pelindung angin, peneduh, dan tanaman hias. Menanam sedikitnya lima batang pohon berguna di pot atau halaman selama sedikitnya dua bulan. Ikut memelihara halaman atau lingkungan RT/RW atau desa selama sedikitnya satu bulan.</td></tr>
+<tr><th scope="row">Madya</th><td>Telah memenuhi tingkat Purwa. Dapat membuat perencanaan tata halaman rumah, sekolah, atau tempat ibadah dengan mempertimbangkan keindahan dan kesehatan. Mencoba penghijauan di lingkungan, misalnya tepi jalan atau taman, dan merawatnya sampai tumbuh baik. Mengerti pentingnya penyiangan, penyiraman, pemangkasan, pemberantasan hama dan penyakit, serta pemupukan.</td></tr>
+<tr><th scope="row">Utama</th><td>Telah memenuhi tingkat Madya. Dapat menjelaskan pentingnya pemeliharaan lingkungan dan perlindungan alam kepada orang lain dengan alat bantu seperti foto, gambar, slide, poster, atau papan demonstrasi erosi tanah. Mengerti macam pupuk dan cara memakainya. Membuat bibit tanaman penghijauan sedikitnya 20 batang yang dipelihara sampai tumbuh baik.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="tambahan">Tambahan untuk Penegak dan Pandega</h3>
+<ul>
+<li>Purwa: melatih sedikitnya seorang Pramuka Siaga sampai mencapai TKK Penghijauan.</li>
+<li>Madya: melatih sedikitnya seorang Pramuka sampai mencapai TKK Penghijauan tingkat Purwa.</li>
+<li>Utama: merencanakan dan menyelenggarakan kegiatan Bakti Nyata Pramuka dalam bentuk penghijauan, dan melatih sedikitnya seorang Pramuka sampai mencapai tingkat Madya.</li>
+</ul>
+<h2 id="saran">Saran redaksi: cara memulai</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Mulai dari pot dan lahan kecil. Panduan <a href="/bacaan/kebun-regu-pramuka-pot-lahan-kecil">kebun regu</a> cocok untuk syarat menanam dan merawat.</li>
+<li>Catat tanggal tanam, foto kemajuan, dan siapa yang menyiram, karena syarat menyebut durasi pemeliharaan satu hingga dua bulan.</li>
+<li>Gabungkan dengan proyek <a href="/bacaan/aksi-lingkungan-pramuka">aksi lingkungan</a> agar syarat Madya dan Utama punya dampak nyata di lingkungan.</li>
+<li>Penegak dan Pandega dapat melatih adik Siaga di gudep sebagai bagian dari syarat. Lihat juga SKU Siaga di <a href="/bacaan/sku-siaga-mula-bantu-tata">artikel ini</a>.</li>
+<li>Pilih tanaman yang cocok iklim dan lahan setempat, dan mintalah izin pemilik lahan atau pengelola sekolah sebelum menanam di ruang bersama.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Salinan-SK-130-1980-SKK-dan-TKK-Penghijauan.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 130 Tahun 1980 tentang Syarat-syarat dan Gambar Tanda Kecakapan Khusus Penghijauan</a>, ditetapkan 20 Desember 1980.</li>
+<li><a href="https://pramuka.or.id/files/document/SK-119-2011-Panduan%20Penyelesaian-SKU-Siaga.pdf">Panduan Penyelesaian SKU Siaga</a>, Kwarnas, 2011, bagian sistem tanda kecakapan.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[3],
+      tags: [{ id: "skk", name: "SKK" }, { id: "tkk-penghijauan", name: "TKK Penghijauan" }, { id: "penghijauan", name: "penghijauan" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "lingkungan-hidup", name: "lingkungan hidup" }],
+      isEditorPick: false,
+    },
     ...getUUArticles(categories),
   ];
 }

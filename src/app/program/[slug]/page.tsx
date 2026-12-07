@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { socialImage } from "@/lib/social-image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -51,14 +52,7 @@ export async function generateMetadata({
       url,
       type: "website",
       siteName: "Pramuka.net",
-      images: [
-        {
-          url: "https://www.pramuka.net/images/covers/cover-api-unggun.jpg",
-          width: 1200,
-          height: 630,
-          alt: `${program.title} — Pramuka.net`,
-        },
-      ],
+      images: [{ ...socialImage, alt: `${program.title} — Pramuka.net` }],
     },
   };
 }
