@@ -22,9 +22,10 @@ export function getBacaanAwal(categories: Category[]): (Article & { kind: Bacaan
       title: "Membagi Peran agar Semua Anggota Regu Ikut Belajar",
       kind: "artikel",
       excerpt: "Coba rotasi tugas dalam dua putaran latihan, supaya anggota yang baru atau pendiam juga punya kesempatan mengambil keputusan.",
-      thumbnailUrl: "/images/bacaan/peran-regu.jpg",
-      thumbnailAlt: "Empat anggota Pramuka bekerja sama menyusun menara kertas.",
+      thumbnailUrl: "/images/bacaan/peran-regu-ai.jpg",
+      thumbnailAlt: "Empat anggota Pramuka berdiskusi sambil menyusun menara dari kertas.",
       content: `<p>Empat anggota berdiri di sekitar meja, tetapi orang yang sama memegang alat, memberi arahan, dan menjawab pertanyaan pembina. Regu mungkin menyelesaikan tugas dengan cepat. Namun, saat orang itu absen, belum tentu anggota lain tahu cara memulai. Pembagian peran yang baik mengejar dua hal sekaligus: tugas selesai dan setiap anggota mendapat kesempatan belajar.</p>
+<figure><img src="/images/bacaan/peran-regu-ai.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Empat anggota Pramuka berbagi tugas saat menyusun menara kertas bersama."><figcaption>Setiap anggota dapat bergiliran mengusulkan, merakit, mengamati, dan berbagi pelajaran.</figcaption></figure>
 <h2 id="bagi-peran">Bagi keputusan, bukan hanya pekerjaan</h2>
 <p>Untuk permainan menyusun menara dari kertas bekas, satu anggota memandu diskusi, satu merakit sesuai kesepakatan, satu menjaga waktu, dan satu mengamati bagian yang paling mudah goyah. Pengamat bukan penonton: sebelum putaran berakhir, ia menyampaikan satu usulan yang akan dicoba regu. Jika jumlah anggota berbeda, sesuaikan perannya dengan kebutuhan latihan, bukan sebaliknya.</p>
 <h2 id="tukar-peran">Tukar peran setelah putaran pertama</h2>
@@ -57,9 +58,10 @@ export function getBacaanAwal(categories: Category[]): (Article & { kind: Bacaan
       title: "Tiga Cek Sebelum Mengunggah Foto Kegiatan Pramuka",
       kind: "bacaan-ringan",
       excerpt: "Sebelum menekan tombol unggah, cek izin, detail yang terlihat, dan siapa yang dapat melihat foto.",
-      thumbnailUrl: "/images/bacaan/cek-foto.jpg",
-      thumbnailAlt: "Ponsel menampilkan foto kegiatan Pramuka yang sedang ditinjau.",
+      thumbnailUrl: "/images/bacaan/cek-foto-ai.jpg",
+      thumbnailAlt: "Dua anggota Pramuka meninjau foto kegiatan di ponsel tanpa memperlihatkan wajah.",
       content: `<p>Foto regu bisa jadi kenangan yang baik tanpa harus membuka identitas atau lokasi setiap pesertanya. Luangkan waktu untuk tiga cek ini sebelum mengunggah.</p>
+<figure><img src="/images/bacaan/cek-foto-ai.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Tangan anggota Pramuka meninjau foto kegiatan yang diburamkan pada ponsel."><figcaption>Periksa izin dan detail yang tertangkap kamera sebelum memilih foto untuk dibagikan.</figcaption></figure>
 <h2 id="cek-sebelum-unggah">Cek izin, latar, dan penonton</h2>
 <ol>
 <li><strong>Cek izin.</strong> Tanyakan apakah orang dalam foto nyaman jika fotonya dibagikan. Jika melibatkan anak, pastikan juga orang tua atau walinya mengizinkan publikasi.</li>
@@ -81,8 +83,8 @@ export function getBacaanAwal(categories: Category[]): (Article & { kind: Bacaan
       title: "Apa Bedanya Gugus Depan dan Kwartir?",
       kind: "artikel",
       excerpt: "Gugus depan menyelenggarakan pendidikan kepramukaan. Kwartir mengelola Gerakan Pramuka pada tingkat wilayahnya.",
-      thumbnailUrl: "/images/bacaan/gugus-depan-kwartir.jpg",
-      thumbnailAlt: "Pangkalan Pramuka dan penanda wilayah menggambarkan perbedaan gugus depan dan kwartir.",
+      thumbnailUrl: "/images/bacaan/gudep-kwartir-ai.jpg",
+      thumbnailAlt: "Anggota Pramuka berbincang dengan pembina di tempat latihan gugus depan.",
       content: `<p>Seorang anggota baru ingin tahu jadwal latihan. Temannya sedang membaca pengumuman kegiatan yang melibatkan beberapa gugus depan. Keduanya mencari informasi tentang Pramuka, tetapi tempat bertanya bisa berbeda. Perbedaan itu lebih mudah dipahami jika kita memisahkan tempat anggota berlatih dari organisasi yang mengelola Gerakan Pramuka di suatu wilayah.</p>
 <aside class="article-note" aria-label="Ringkasan"><p><strong>Singkatnya:</strong> urusan latihan rutin dimulai dari gugus depan. Untuk kegiatan lintas gugus depan, cek dulu siapa penyelenggaranya dan pada tingkat wilayah mana kegiatan itu diadakan.</p></aside>
 <h2 id="gugus-depan">Gugus depan: tempat kegiatan belajar berlangsung</h2>
@@ -95,6 +97,7 @@ export function getBacaanAwal(categories: Category[]): (Article & { kind: Bacaan
 </figure>
 <h2 id="membaca-pengumuman">Contoh saat membaca pengumuman</h2>
 <p>Jika sebuah kegiatan diumumkan oleh kwartir cabang, periksa ketentuan dari penyelenggara, terutama siapa yang boleh ikut dan bagaimana pendaftarannya. Tanyakan juga kepada pembina apakah gugus depan akan mengirim peserta. Jangan menganggap semua kegiatan menerima pendaftaran langsung dari perorangan.</p>
+<p>Dalam latihan rutin, pembagian kesempatan belajar juga penting. Lihat <a href="/bacaan/peran-anggota-regu">contoh rotasi peran agar setiap anggota regu ikut belajar</a>.</p>
 <p><strong>Sumber:</strong> <a href="https://peraturan.bpk.go.id/Details/38554/uu-no-12-tahun-2010">UU No. 12 Tahun 2010 tentang Gerakan Pramuka, JDIH BPK RI</a>, khususnya Pasal 1, 20–23, dan 28–31.</p>`,
       category: categories[1],
       tags: [{ id: "gugus-depan", name: "gugus depan" }, { id: "kwartir", name: "kwartir" }],
@@ -108,15 +111,17 @@ export function getBacaanAwal(categories: Category[]): (Article & { kind: Bacaan
       title: "Hujan di Teras",
       kind: "bacaan-ringan",
       excerpt: "Cerita pendek: ketika hujan membatalkan permainan di lapangan, Lani menemukan cara lain untuk mendengarkan regunya.",
-      thumbnailUrl: "/images/bacaan/hujan-di-teras.jpg",
-      thumbnailAlt: "Peta yang digambar saat latihan Pramuka di teras sekolah ketika hujan.",
+      thumbnailUrl: "/images/bacaan/hujan-di-teras-ai.jpg",
+      thumbnailAlt: "Anggota Pramuka berbagi gagasan di teras sekolah saat hujan.",
       content: `<p><em>Cerita fiksi.</em> Lani sudah menggambar lintasan permainan di buku tulisnya. Ketika hujan turun, pembina mengajak semua masuk ke ruang kelas. Dari jendela, Lani melihat genangan menutupi tanda kapur yang tadi ia buat.</p>
+<figure><img src="/images/bacaan/hujan-di-teras-ai.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Tiga anggota Pramuka menggambar peta bersama di teras sekolah saat hujan."><figcaption>Adegan ilustratif dari cerita fiksi: regu tetap bertukar gagasan di teras sekolah.</figcaption></figure>
 <p>“Kita mulai dari peta saja,” kata Dita. Ia membalik kertas lintasan dan menggambar kotak-kotak. Tiap orang diminta menambah satu tempat di sekolah yang biasanya luput diperhatikan. Ada rak dengan buku pinjaman, bangku tempat penjaga beristirahat, dan lapangan kecil yang jarang dipakai.</p>
 <p>Tak semua orang memilih tempat yang sama. Ketika sebuah bangku digambar dua kali, Dita membiarkannya. “Yang satu buat berteduh,” katanya, “yang satu buat ngobrol.” Lani menyadari bahwa ia sudah hafal denah sekolah, tetapi belum tentu tahu bagaimana teman-temannya menggunakan tempat yang sama.</p>
 <p>Lani ingin segera membuat aturan permainan baru. Namun, ia menunggu sampai Ari selesai menggambar. Di sudut petanya ada teras yang tidak pernah ia pikirkan.</p>
 <blockquote><p>“Di sini enak buat menunggu adikku pulang,” kata Ari.</p></blockquote>
 <p>Lani menoleh ke pintu kelas. Dari sana, teras itu tampak biasa saja: tiang, ubin, dan satu bangku. Bagi Ari, yang penting justru tempat mereka bisa menunggu bersama.</p>
-<p>Minggu berikutnya, lintasan lama dipakai lagi. Lani menambahkan satu pertanyaan di pos terakhir: “Tempat mana yang paling ingin kamu tunjukkan pada teman baru?” Kali ini, ia membawa kertas kosong lebih banyak.</p>`,
+<p>Minggu berikutnya, lintasan lama dipakai lagi. Lani menambahkan satu pertanyaan di pos terakhir: “Tempat mana yang paling ingin kamu tunjukkan pada teman baru?” Kali ini, ia membawa kertas kosong lebih banyak.</p>
+<p>Untuk belajar menyusun liputan dari pengalaman nyata, baca <a href="/bacaan/menulis-cerita-latihan">panduan menulis cerita latihan tanpa sekadar membuat daftar kegiatan</a>.</p>`,
       category: categories[6],
       tags: [{ id: "cerita-regu", name: "cerita regu" }],
       isEditorPick: false,
@@ -129,9 +134,10 @@ export function getBacaanAwal(categories: Category[]): (Article & { kind: Bacaan
       title: "Merancang Aksi Lingkungan dari Masalah di Sekitar",
       kind: "artikel",
       excerpt: "Mulai dari satu temuan yang bisa diamati, coba satu perubahan, lalu cek hasilnya pada latihan berikutnya.",
-      thumbnailUrl: "/images/bacaan/aksi-lingkungan.jpg",
-      thumbnailAlt: "Botol pakai ulang di titik isi ulang air saat kegiatan Pramuka.",
+      thumbnailUrl: "/images/bacaan/aksi-lingkungan-ai.jpg",
+      thumbnailAlt: "Anggota Pramuka mengamati titik isi ulang air dan mencatat penggunaan botol pakai ulang.",
       content: `<p>Selesai latihan, regu melihat gelas sekali pakai tertinggal di meja tempat minum. Mengumpulkannya memang perlu, tetapi masalah yang sama mungkin muncul minggu depan. Aksi lingkungan bisa dimulai dengan mencari tahu mengapa sampah itu muncul, lalu mencoba perubahan kecil yang bisa dilakukan berulang.</p>
+<figure><img src="/images/bacaan/aksi-lingkungan-ai.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Anggota Pramuka mengamati titik isi ulang air dan mencatat penggunaan botol pakai ulang."><figcaption>Amati kebiasaan di satu titik sebelum menentukan percobaan lingkungan yang sesuai.</figcaption></figure>
 <h2 id="amati-masalah">Amati satu tempat sebelum menawarkan solusi</h2>
 <p>Ajak anggota memperhatikan satu titik setelah latihan, misalnya meja tempat minum. Catat jumlah benda yang tampak tertinggal, tanpa mengorek wadah sampah. Tanyakan kepada pengelola tempat dan peserta apa yang mereka lihat. Mungkin minuman sudah disajikan dalam gelas sekali pakai, atau tempat pengumpulan gelas tidak terlihat dari meja.</p>
 <h2 id="sepakati-percobaan">Sepakati percobaan yang bisa dijalankan</h2>
@@ -148,7 +154,7 @@ export function getBacaanAwal(categories: Category[]): (Article & { kind: Bacaan
 </tbody>
 </table>
 </div>
-<p>Angka itu bukan vonis; tanyakan apakah tempat isi ulangnya sulit ditemukan atau pesan pengingatnya terlewat. Perbaiki satu hal lalu amati sekali lagi. Ukuran keberhasilan bukan foto kegiatan, melainkan kebiasaan yang dapat diteruskan regu.</p>`,
+<p>Angka itu bukan vonis; tanyakan apakah tempat isi ulangnya sulit ditemukan atau pesan pengingatnya terlewat. Perbaiki satu hal lalu amati sekali lagi. Ukuran keberhasilan bukan foto kegiatan, melainkan kebiasaan yang dapat diteruskan regu. Catat keputusan dan langkah berikutnya dalam <a href="/bacaan/buku-saku-regu">buku saku regu</a>.</p>`,
       category: categories[3],
       tags: [{ id: "sampah", name: "sampah" }, { id: "lingkungan", name: "lingkungan" }],
       isEditorPick: false,
@@ -161,9 +167,10 @@ export function getBacaanAwal(categories: Category[]): (Article & { kind: Bacaan
       title: "Tiga Catatan untuk Buku Saku Regu",
       kind: "bacaan-ringan",
       excerpt: "Buku saku regu tak perlu panjang. Tulis keputusan, pelajaran, dan langkah berikutnya agar latihan tidak mulai dari nol.",
-      thumbnailUrl: "/images/bacaan/buku-saku-regu.jpg",
-      thumbnailAlt: "Buku saku regu terbuka dengan pensil dan catatan singkat.",
+      thumbnailUrl: "/images/bacaan/buku-saku-regu-ai.jpg",
+      thumbnailAlt: "Anggota regu Pramuka bersama-sama mencatat hasil latihan di buku saku.",
       content: `<p>Sebelum bubar, buka satu halaman baru di buku saku regu. Tiga baris ini cukup untuk membantu kalian melanjutkan latihan minggu depan.</p>
+<figure><img src="/images/bacaan/buku-saku-regu-ai.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Seorang anggota menulis di buku saku sementara dua teman menyampaikan gagasan."><figcaption>Catat keputusan, pelajaran, dan langkah berikutnya agar regu dapat melanjutkan latihan.</figcaption></figure>
 <ol>
 <li><strong>Keputusan:</strong> “Sabtu depan kita membagi tugas sebelum permainan dimulai.”</li>
 <li><strong>Pelajaran:</strong> “Arahan lebih mudah diikuti saat disampaikan satu per satu.”</li>
@@ -191,9 +198,11 @@ export function getBacaanAwal(categories: Category[]): (Article & { kind: Bacaan
       title: "Kenalkan, Kanal Bacaan Pramuka",
       kind: "berita",
       excerpt: "Pramuka.net membuka ruang untuk kabar kegiatan, artikel, dan bacaan ringan dari komunitas Pramuka.",
-      thumbnailUrl: "/images/bacaan/kenalkan-bacaan.jpg",
-      thumbnailAlt: "Bacaan terbuka dengan kompas dan ilustrasi tenda Pramuka.",
+      thumbnailUrl: "/images/bacaan/kanal-bacaan-ai.jpg",
+      thumbnailAlt: "Anggota Pramuka membaca dan membahas buku bersama di teras sekolah.",
       content: `<p>Kanal Bacaan Pramuka memberi ruang untuk tulisan yang lebih luas daripada panduan keterampilan. Liputan merekam apa yang terjadi, artikel membantu pembaca memahami sebuah topik, dan bacaan ringan memberi ruang untuk cerita atau tip singkat. Panduan keterampilan dan bahan belajar tetap ada di <a href="/artikel">menu Materi</a>.</p>
+<figure><img src="/images/bacaan/kanal-bacaan-ai.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Anggota Pramuka membaca buku bersama dan membahas isinya."><figcaption>Membaca bersama membuka ruang untuk berbagi pengalaman dan gagasan.</figcaption></figure>
+<p>Jika ingin mengirim pengalaman kegiatan sebagai tulisan, mulai dari <a href="/bacaan/menulis-cerita-latihan">memilih satu momen dan menjelaskan pelajaran dari latihan</a>.</p>
 <h2 id="pilih-bacaan">Pilih jenis bacaan</h2>
 <ul>
 <li><a href="/bacaan?jenis=berita">Berita</a> untuk liputan kegiatan, prestasi, dan pengumuman.</li>
@@ -214,8 +223,8 @@ export function getBacaanAwal(categories: Category[]): (Article & { kind: Bacaan
       title: "Menulis Cerita Latihan yang Tidak Sekadar Daftar Kegiatan",
       kind: "artikel",
       excerpt: "Mulai dari satu momen kecil, lalu tunjukkan apa yang berubah bagi regu setelah latihan.",
-      thumbnailUrl: "/images/bacaan/cerita-latihan.jpg",
-      thumbnailAlt: "Anggota Pramuka mencatat proses pendirian tenda untuk cerita latihan.",
+      thumbnailUrl: "/images/bacaan/cerita-latihan-ai.jpg",
+      thumbnailAlt: "Anggota Pramuka membahas pengalaman latihan di dekat tenda sambil mencatat.",
       content: `<p>Catatan latihan kerap dimulai dengan daftar kegiatan: apel, permainan, lalu penutupan. Daftar itu berguna untuk arsip. Untuk pembaca yang tidak hadir, pilih satu momen yang memperlihatkan bagaimana regu belajar atau bekerja sama.</p>
 <h2 id="pilih-momen">Pilih momen yang layak diceritakan</h2>
 <p>Misalnya, saat latihan tenda, dua orang menarik tali ke arah berbeda sehingga tenda miring. Jangan berhenti pada kalimat “regu mengalami kesulitan”. Ceritakan apa yang mereka lihat, siapa yang mengusulkan perubahan, dan bagaimana mereka tahu percobaan berikutnya lebih baik. Tandai contoh sebagai ilustrasi jika bukan kejadian nyata.</p>
@@ -226,7 +235,7 @@ export function getBacaanAwal(categories: Category[]): (Article & { kind: Bacaan
 <h2 id="susun-kerangka">Susun kerangka sebelum menulis</h2>
 <p>Sebelum menulis, buat tiga catatan: “Tenda miring ketika tali ditarik bersamaan”, “Regu menyepakati urutan menarik tali”, dan “Berhenti sejenak untuk memberi aba-aba membantu regu bekerja serempak.” Inilah kerangka cerita, bukan tiga kutipan peserta. Jika ingin memakai kutipan langsung, cek kembali kata-kata yang benar-benar diucapkan.</p>
 <h2 id="cek-kutipan">Cek kutipan dan tutup dengan pelajaran</h2>
-<p>Setelah latihan, ajukan satu pertanyaan kepada peserta: “Apa yang akan kamu lakukan berbeda lain kali?” Dengarkan jawabannya sebelum menyimpulkan sendiri. Mintalah izin sebelum mengutip. Akhiri tulisan dengan satu pelajaran yang bisa dicoba regu lain pada pertemuan berikutnya.</p>`,
+<p>Setelah latihan, ajukan satu pertanyaan kepada peserta: “Apa yang akan kamu lakukan berbeda lain kali?” Dengarkan jawabannya sebelum menyimpulkan sendiri. Mintalah izin sebelum mengutip. Akhiri tulisan dengan satu pelajaran yang bisa dicoba regu lain pada pertemuan berikutnya. Untuk contoh cerita fiksi yang berangkat dari satu momen, baca <a href="/bacaan/hujan-di-teras">“Hujan di Teras”</a>; bedakan jelas fiksi dari liputan kejadian nyata.</p>`,
       category: categories[6],
       tags: [{ id: "komunitas", name: "komunitas" }, { id: "menulis", name: "menulis" }],
       isEditorPick: true,
@@ -240,14 +249,16 @@ export function getBacaanAwal(categories: Category[]): (Article & { kind: Bacaan
       kind: "bacaan-ringan",
       excerpt: "Tenda yang pulang dalam keadaan baik membuat regu berikutnya bisa langsung berangkat dengan tenang.",
       content: `<p>Selesai berkemah bukan berarti tenda langsung siap disimpan. Luangkan satu sesi singkat sebelum tas masuk gudang.</p>
+<figure><img src="/images/bacaan/rawat-tenda-ai.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Anggota Pramuka memeriksa dan membersihkan kain tenda bersama setelah kemah."><figcaption>Periksa kondisi perlengkapan, lalu pastikan tenda benar-benar kering sebelum dilipat dan disimpan.</figcaption></figure>
 <ol>
 <li><strong>Keringkan sebelum menyimpan.</strong> Jika tenda dilipat saat basah, buka kembali sesampainya di rumah. Angin-anginkan sampai kain dan lipatannya kering.</li>
 <li><strong>Hitung komponen saat membereskan.</strong> Cocokkan jumlah pasak, tali, dan tiang dengan daftar perlengkapan regu. Lap kotoran, lalu laporkan bagian yang hilang atau rusak.</li>
 <li><strong>Catat kondisi di tas tenda.</strong> Tulis tanggal pemeriksaan dan pekerjaan yang belum selesai. Regu berikutnya tidak harus menebak apakah tenda siap dipakai.</li>
 </ol>
-<aside class="article-note" aria-label="Contoh catatan regu"><p><strong>Contoh catatan:</strong> “Tenda sudah kering. Kurang satu pasak. Rani mengecek pasak cadangan sebelum latihan Sabtu.” Simpan catatan di tempat yang mudah ditemukan saat perlengkapan dipinjam.</p></aside>`,
-      thumbnailUrl: "/images/bacaan/rawat-tenda.jpg",
-      thumbnailAlt: "Tenda diangin-anginkan dengan pasak dan tali ditata terpisah.",
+<aside class="article-note" aria-label="Contoh catatan regu"><p><strong>Contoh catatan:</strong> “Tenda sudah kering. Kurang satu pasak. Rani mengecek pasak cadangan sebelum latihan Sabtu.” Simpan catatan di tempat yang mudah ditemukan saat perlengkapan dipinjam.</p></aside>
+<p>Catatan pemeriksaan bisa dibuat ringkas seperti format <a href="/bacaan/buku-saku-regu">buku saku regu</a>, supaya kondisi tenda diketahui sebelum latihan berikutnya.</p>`,
+      thumbnailUrl: "/images/bacaan/rawat-tenda-ai.jpg",
+      thumbnailAlt: "Anggota Pramuka bekerja sama membersihkan dan merawat tenda setelah kemah.",
       category: categories[2],
       tags: [{ id: "tenda", name: "tenda" }],
       isEditorPick: false,

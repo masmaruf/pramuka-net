@@ -1,9 +1,13 @@
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
+import { spawnSync } from "node:child_process";
+import { access, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { publishedHref } from "../functions/_shared/published.js";
 import { publishedSeriesMarkup } from "../functions/_shared/content-series.js";
 import { onRequest as articlesEndpoint } from "../functions/api/articles/[[route]].js";
+import { onRequest as securityHeaders } from "../functions/_middleware.js";
 
 const output = new URL("../out/", import.meta.url);
 const origin = "https://www.pramuka.net";
@@ -198,4 +202,88 @@ test("public Bacaan endpoint returns bounded cursor pages", async () => {
     params: { route: [] },
   });
   assert.equal(invalid.status, 400);
+});
+
+function recordingDb(rows, user) {
+  const queries = [];
+  return {
+    queries,
+    prepare(sql) {
+      return {
+        bind(...values) {
+          queries.push({ sql, values });
+          return { all: async () => ({ results: rows }), first: async () => user };
+        },
+      };
+    },
+  };
+}
+
+test("article search never builds a LIKE pattern, which D1 caps at 50 bytes", async () => {
+  const word = "a".repeat(90);
+  const db = recordingDb([]);
+  const response = await articlesEndpoint({
+    request: new Request(`${origin}/api/articles?kanal=bacaan&q=${word}`),
+    env: { DB: db },
+    params: { route: [] },
+  });
+  assert.equal(response.status, 200);
+  assert.doesNotMatch(db.queries[0].sql, /\bLIKE\b/i);
+  assert.equal(db.queries[0].values.filter((value) => value === word).length, 4);
+});
+
+test("moderation reason reaches the author but never the public listing", async () => {
+  const row = {
+    id: "kontribusi-00000000-0000-4000-8000-000000000001", slug: "kontribusi-contoh", category_id: "c1",
+    tags: "[]", status: "ditolak", decision_reason: "Sumber foto belum dicantumkan.",
+    author_id: "penulis", author_username: "penulis",
+  };
+  async function listing(route, headers) {
+    const response = await articlesEndpoint({
+      request: new Request(`${origin}/api/articles${route.map((part) => `/${part}`).join("")}`, { headers }),
+      env: { DB: recordingDb([row], { id: "penulis", role: "member" }) },
+      params: { route },
+    });
+    return (await response.json()).articles[0];
+  }
+  const own = await listing(["mine"], { Cookie: `__Host-pramuka_session=${"a".repeat(64)}` });
+  assert.equal(own.decisionReason, row.decision_reason);
+  assert.equal((await listing([])).decisionReason, undefined);
+});
+
+test("static assets and Pages Functions send the same security headers", async () => {
+  const response = await securityHeaders({ next: async () => new Response("ok", { status: 201 }) });
+  assert.equal(response.status, 201);
+  assert.equal(await response.text(), "ok");
+  const rules = await readFile(new URL("_headers", output), "utf8");
+  for (const name of ["Strict-Transport-Security", "X-Frame-Options"]) {
+    assert.ok(rules.includes(`${name}: ${response.headers.get(name)}`), name);
+  }
+});
+
+test("migrations build an empty database and the editorial import fits into it", async () => {
+  const database = new DatabaseSync(":memory:");
+  const migrations = new URL("../migrations/", import.meta.url);
+  for (const name of (await readdir(migrations)).sort()) {
+    database.exec(await readFile(new URL(name, migrations), "utf8"));
+  }
+  const script = new URL("../scripts/import-bacaan-redaksi.mjs", import.meta.url);
+  const sql = new URL("../scripts/import-bacaan-redaksi.sql", import.meta.url);
+  const previous = await readFile(sql, "utf8").catch(() => null);
+  try {
+    const run = spawnSync(process.execPath, [fileURLToPath(script)], { encoding: "utf8" });
+    assert.equal(run.status, 0, run.stderr);
+    database.exec(await readFile(sql, "utf8"));
+  } finally {
+    if (previous === null) await rm(sql, { force: true });
+    else await writeFile(sql, previous);
+  }
+  const { total } = database.prepare("SELECT COUNT(*) AS total FROM contributions WHERE author_id = 'redaksi'").get();
+  assert.equal(total, 12);
+});
+
+test("route prefetch files are exported under the dotted names the router requests", async () => {
+  for (const name of ["artikel/__next.artikel.__PAGE__.txt", "bacaan/__next.bacaan.__PAGE__.txt", "program/sku/__next.program.$d$slug.__PAGE__.txt"]) {
+    await access(new URL(name, output));
+  }
 });

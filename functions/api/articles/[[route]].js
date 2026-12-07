@@ -25,7 +25,7 @@ const articleKinds = { materi: true, berita: true, artikel: true, "bacaan-ringan
 const WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 const fields = `c.id, c.slug, c.permalink_slug, c.author_id, c.title, c.category_id, c.excerpt, c.tags,
   c.kind, c.status, c.editor_pick, c.version, c.word_count, c.created_at, c.published_at,
-  c.cover_data IS NOT NULL AS has_cover, u.name AS author_name, u.username AS author_username`;
+  c.cover_data IS NOT NULL AS has_cover, c.decision_reason, u.name AS author_name, u.username AS author_username`;
 const from = "FROM contributions c JOIN users u ON u.id = c.author_id";
 const publicWhere = published;
 
@@ -93,11 +93,11 @@ async function list(db, request, where, values, viewerId = null) {
   if (rawQuery !== null) {
     const query = rawQuery.slice(0, 100).trim().replace(/\s+/g, " ");
     const tokens = query.split(" ").filter(Boolean).slice(0, 10);
-    const escapeLike = (token) => `%${token.replace(/\\/g, "\\\\").replace(/%/g, "\\%").replace(/_/g, "\\_")}%`;
+    // instr, bukan LIKE: D1 menolak pola LIKE di atas 50 byte (galat 500).
+    // lower() SQLite hanya melipat huruf ASCII, sama seperti LIKE.
     for (const token of tokens) {
-      const pattern = escapeLike(token);
-      where += " AND (c.title LIKE ? ESCAPE '\\' OR c.excerpt LIKE ? ESCAPE '\\' OR c.content LIKE ? ESCAPE '\\' OR c.tags LIKE ? ESCAPE '\\')";
-      values.push(pattern, pattern, pattern, pattern);
+      where += " AND (instr(lower(c.title), lower(?)) OR instr(lower(c.excerpt), lower(?)) OR instr(lower(c.content), lower(?)) OR instr(lower(c.tags), lower(?)))";
+      values.push(token, token, token, token);
     }
   }
   const cursor = search.get("cursor");
@@ -121,7 +121,7 @@ async function list(db, request, where, values, viewerId = null) {
 }
 
 async function detail(db, where, values) {
-  const row = await db.prepare(`SELECT ${fields}, c.content, c.cover_data, c.decision_reason ${from}
+  const row = await db.prepare(`SELECT ${fields}, c.content, c.cover_data ${from}
     WHERE c.deleted_at IS NULL AND (${where})`).bind(...values).first();
   if (!row) fail(404, "Artikel tidak ditemukan.");
   return json({ article: serialize(row, { detail: true }) });
