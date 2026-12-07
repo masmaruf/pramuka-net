@@ -9,10 +9,10 @@ const description = "Artikel, berita, dan bacaan ringan tentang Pramuka—dari k
 const url = "https://www.pramuka.net/bacaan";
 const rssUrl = "/rss.xml";
 const image = {
-  url: "/images/bacaan/kenalkan-bacaan.jpg",
+  url: "/images/bacaan/kanal-bacaan-ai.jpg",
   width: 1200,
   height: 630,
-  alt: "Bacaan terbuka dengan kompas dan ilustrasi tenda Pramuka.",
+  alt: "Anggota Pramuka membaca dan membahas buku bersama di teras sekolah.",
 };
 
 const collectionSchema = {
