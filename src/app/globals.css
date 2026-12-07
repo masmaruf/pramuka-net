@@ -194,7 +194,9 @@
     column-gap: 2.5rem;
   }
 
-  .article-toc {
+  /* Hanya saat daftar isi punya kolom sendiri; di tata letak satu kolom
+     (artikel Bacaan) posisi sticky membuatnya menindih teks. */
+  .article-layout-with-toc > .article-toc {
     position: sticky;
     top: calc(var(--site-header-height) + 1.5rem);
     align-self: start;
