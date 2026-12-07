@@ -2485,7 +2485,7 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
 <li>Menyebutkan arti lambang Gerakan Pramuka: menggambar dan menguraikan kiasannya, menguraikan manfaat pohon kelapa, dan mencatat nama pencipta lambang.</li>
 <li>Menyebutkan sedikitnya lima macam seni budaya Indonesia, mencatat salah satu seni budaya daerahnya, dan melakukan salah satunya.</li>
 </ul>
-<p>Catatan: panduan memuat butir emosional lain pada tingkat ini yang teksnya tidak terbaca utuh pada berkas yang saya baca, sehingga tidak diringkas di sini. Lihat panduan asli untuk daftar lengkap.</p>
+<p>Catatan: panduan memuat butir emosional lain pada tingkat ini yang teksnya tidak terbaca utuh pada berkas sumber, sehingga tidak diringkas di sini. Lihat panduan asli untuk daftar lengkap.</p>
 <h2 id="sosial">Area sosial</h2>
 <ul>
 <li>Mengikuti latihan perindukan sebagai Siaga Mula sedikitnya delapan kali.</li>
@@ -4005,6 +4005,330 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
 <p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
       category: categories[0],
       tags: [{ id: "skk", name: "SKK" }, { id: "juru-gambar", name: "juru gambar" }, { id: "gambar-teknik", name: "gambar teknik" }, { id: "pramuka-penggalang", name: "Pramuka Penggalang" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-agama",
+      slug: "skk-bidang-agama-sholat-khotib-qori-dan-muadzin",
+      permalinkSlug: "skk-agama-sholat-khotib-qori-muadzin",
+      title: "SKK Bidang Agama: Sholat, Khotib, Qori, dan Muadzin",
+      kind: "artikel",
+      excerpt: "Empat SKK bidang agama yang berkaitan dengan ibadah Islam menurut SK Kwarnas 132/1979: syarat Siaga dan gambaran tingkat Purwa, Madya, dan Utama, serta catatan penguji dan kebebasan beragama.",
+      thumbnailUrl: "/images/bacaan/skk-agama.jpg",
+      thumbnailAlt: "Masjid berkubah dengan bulan sabit dan buku terbuka di atas rehal.",
+      content: `<p>Bidang agama, mental, moral, spiritual, pembentukan pribadi, dan watak (tanda kuning) dalam Keputusan Kwartir Nasional Nomor 132 Tahun 1979 memuat lima SKK. Empat di antaranya berkaitan dengan ibadah umat Islam: Sholat, Khotib, Qori, dan Muadzin. Yang kelima, <a href="/bacaan/skk-penabung-pramuka">SKK Penabung</a>, sudah dibahas sendiri. Artikel ini merangkum syaratnya secara ringkas dan hormat. Dokumen berumur 1979, dan kompilasi Kwarnas ini tidak memuat SKK serupa untuk agama lain. Untuk Pramuka beragama lain, tanyakan ke kwartir setempat.</p>
+<figure><img src="/images/bacaan/skk-agama.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Masjid berkubah dengan bulan sabit dan buku terbuka di atas rehal."><figcaption>Belajar ibadah dengan tertib dan sopan.</figcaption></figure>
+<aside class="article-note" aria-label="Catatan"><p><strong>Pilihan, bukan kewajiban.</strong> SKK adalah kecakapan yang dipilih anak sendiri sesuai minat. Anak tidak boleh ditekan untuk mengambilnya, dan Pramuka yang menganut agama lain tidak boleh dikurangi haknya. Penguji sebaiknya guru agama atau tokoh agama setempat yang dipercaya.</p></aside>
+<h2 id="siaga">Syarat untuk Siaga</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-agama" tabindex="0">
+<table>
+<caption id="tabel-agama">Syarat empat SKK bidang agama untuk Siaga.</caption>
+<thead><tr><th scope="col">SKK</th><th scope="col">Syarat Siaga</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sholat</th><td>Mengetahui cara dan dapat berwudhu. Dapat membaca dua kalimat syahadat. Dapat beristinjak dan membersihkan najis. Melaksanakan sholat dengan tertib dan cukup rukunnya selama dua bulan terus-menerus.</td></tr>
+<tr><th scope="row">Khotib</th><td>Mengetahui syarat dan rukun khotib. Dapat membaca Al-Fatihah dan beberapa ayat Al-Qur&rsquo;an dengan makhraj dan tajwid yang baik.</td></tr>
+<tr><th scope="row">Qori</th><td>Menjalankan adab membaca Al-Qur&rsquo;an (pakaian, sikap, kebersihan). Dapat membaca muqaddam Al-Qur&rsquo;an dan menghafal dua surat dari juz &lsquo;Amma. Dapat membaca Al-Fatihah dengan baik.</td></tr>
+<tr><th scope="row">Muadzin</th><td>Menjalankan adab menyerukan adzan (pakaian, sikap, kebersihan). Dapat menyerukan adzan dengan suara keras dan merdu.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="tingkat">Gambaran tingkat lanjutan (Penggalang, Penegak, Pandega)</h2>
+<ul>
+<li><strong>Sholat:</strong> Purwa menambah tayamum dan mandi serta syarat, rukun, dan pembatal sholat. Madya memahami surat dan bacaan sunnah dalam sholat. Utama mengerjakan sholat Jumat, sholat dalam perjalanan, sholat jenazah, sholat sunnah, Idul Fitri dan Idul Adha, serta menyelenggarakan zikir dan doa.</li>
+<li><strong>Khotib:</strong> Purwa melaksanakan syarat dan rukun khotib dan berkhotbah dengan sopan dan bahasa mudah dimengerti. Madya pernah menjadi khotib sedikitnya 4 kali. Utama berkhotbah di hadapan sedikitnya 40 orang sedikitnya 4 kali dan memahami sunnah dan sejarah khotbah.</li>
+<li><strong>Qori:</strong> Purwa membaca Al-Qur&rsquo;an juz 1 sampai 10 dan memahami tajwid dan makhraj. Madya sampai juz 20 dan memahami bacaan dengan tafsir bahasa Indonesia. Utama tamat 30 juz dan memahami sejarah Al-Qur&rsquo;an.</li>
+<li><strong>Muadzin:</strong> Purwa memahami arti lafal adzan. Madya menyerukan adzan dengan dua macam lagu dan menjadi muadzin di tempat tinggalnya sedikitnya satu bulan. Utama memahami keutamaan dan hukum adzan dan menjadi muadzin sedikitnya tiga bulan.</li>
+<li>Penegak dan Pandega ditambah syarat melatih Pramuka lain.</li>
+</ul>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Libatkan orang tua dan guru agama dalam penilaian. Butir yang berlangsung berbulan-bulan (misalnya sholat dua bulan) paling mudah dicatat oleh keluarga.</li>
+<li>Butir menjadi muadzin atau khotib di tempat umum memerlukan izin pengurus masjid dan persetujuan orang tua. Latihan dapat dimulai dalam kelompok kecil.</li>
+<li>Beri apresiasi pada kemajuan, bukan perbandingan antaranak. Prinsip dasar SKK: tidak boleh dipersulit hingga anak putus asa. Lihat <a href="/bacaan/juknis-kecakapan-khusus-tkk">Petunjuk Penyelenggaraan Kecakapan Khusus</a>.</li>
+<li>Kaitannya dengan kesehatan mental: <a href="/bacaan/kesehatan-mental-remaja-lewat-kepramukaan">kesehatan mental remaja lewat kepramukaan</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang I butir 1 sampai 4.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "skk", name: "SKK" }, { id: "skk-agama", name: "SKK agama" }, { id: "ibadah", name: "ibadah" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-juru-isyarat",
+      slug: "skk-juru-isyarat-bendera-optik-dan-listrik",
+      permalinkSlug: "skk-juru-isyarat-bendera-optik-listrik",
+      title: "SKK Juru Isyarat: Bendera, Optik, dan Listrik",
+      kind: "artikel",
+      excerpt: "Tiga SKK isyarat menurut SK Kwarnas 132/1979: Siaga mengirim 10 huruf Morse atau Semaphore dengan bendera, lalu isyarat optik dan listrik untuk Penggalang dengan catatan keselamatan.",
+      thumbnailUrl: "/images/bacaan/skk-isyarat.jpg",
+      thumbnailAlt: "Bendera isyarat di tiang dan lampu isyarat dengan berkas cahaya di tepi hutan.",
+      content: `<p>Isyarat adalah cara menyampaikan berita di jarak jauh tanpa suara: dengan bendera, cahaya, atau listrik. Tiga SKK ini ada di bidang keterampilan dan teknik pembangunan (tanda hijau) dalam Keputusan Kwartir Nasional Nomor 132 Tahun 1979. Siaga hanya memiliki Juru Isyarat Bendera; Isyarat Optik dan Listrik tidak diadakan untuk Siaga. Dokumen berumur 1979; tanyakan ke kwartir setempat bila ada pembaruan.</p>
+<figure><img src="/images/bacaan/skk-isyarat.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Bendera isyarat di tiang dan lampu isyarat dengan berkas cahaya di tepi hutan."><figcaption>Isyarat dengan bendera dan cahaya.</figcaption></figure>
+<aside class="article-note" aria-label="Keselamatan"><p><strong>Cahaya dan listrik perlu hati-hati.</strong> Lampu atau senter isyarat tidak boleh diarahkan ke mata orang atau kendaraan. Latihan membuat pemancar atau penerima (tingkat Madya listrik) hanya dengan tegangan rendah dan pendampingan orang dewasa yang paham kelistrikan.</p></aside>
+<h2 id="bendera">SKK Juru Isyarat Bendera</h2>
+<p><strong>Siaga</strong> harus:</p>
+<ol>
+<li>Mengenal benar isyarat Morse dan Semaphore.</li>
+<li>Mengirim sedikitnya 10 huruf isyarat Morse atau Semaphore.</li>
+<li>Menerima isyarat dengan bendera untuk huruf yang telah diketahui.</li>
+</ol>
+<ul>
+<li><strong>Purwa:</strong> memahami abjad Semaphore dan Morse; membuat menara isyarat sederhana; memahami isyarat peluit laut; menerima isyarat bendera.</li>
+<li><strong>Madya:</strong> mengirim dan menerima isyarat bendera; membuat peralatan isyarat bendera.</li>
+<li><strong>Utama:</strong> mengetahui hubungan komunikasi nasional dan internasional; memahami isyarat bendera internasional.</li>
+</ul>
+<h2 id="optik-listrik">SKK Juru Isyarat Optik dan Listrik (Penggalang ke atas)</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-isyarat" tabindex="0">
+<table>
+<caption id="tabel-isyarat">Ringkasan SKK Juru Isyarat Optik dan Listrik.</caption>
+<thead><tr><th scope="col">Tingkat</th><th scope="col">Isyarat optik</th><th scope="col">Isyarat listrik</th></tr></thead>
+<tbody>
+<tr><th scope="row">Purwa</th><td>Memahami abjad Morse dan isyarat peluit pelaut; menerima isyarat optik.</td><td>Memahami abjad Morse, etiket penyiaran radio komunikasi, dan isyarat peluit laut; menerima isyarat listrik.</td></tr>
+<tr><th scope="row">Madya</th><td>Mengirim dan menerima isyarat optik; membuat alat optik sederhana.</td><td>Mengirim dan menerima isyarat listrik; memahami perbaikan pemancar dan penerima; membuat alat pemancar atau penerima sederhana.</td></tr>
+<tr><th scope="row">Utama</th><td>Memahami jalur hubungan komunikasi, peralatan komunikasi dan cara memakainya, serta isyarat internasional.</td><td>Mengetahui perawatan pemancar dan penerima; memahami rencana komunikasi; memahami isyarat internasional.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Penegak dan Pandega ditambah syarat melatih Pramuka lain.</p>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Siaga cukup berlatih 10 huruf lewat permainan: kartu huruf, saling kirim pesan satu kata antar barung. Gunakan <a href="/bacaan/latihan-semaphore-dan-sandi-pramuka-permainan-regu-90-menit">latihan semaphore dan sandi</a>.</li>
+<li>Isyarat optik dapat dilatih dengan senter di ruangan gelap atau malam hari di lapangan tertutup, dengan jarak aman dan tanpa menyorot wajah.</li>
+<li>Untuk isyarat listrik, mulai dari rangkaian baterai kecil dengan lampu dan saklar. Tidak memakai listrik rumah.</li>
+<li>Sambungkan dengan <a href="/bacaan/skk-juru-semboyan-penggalang">SKK Juru Semboyan</a> dan <a href="/bacaan/skk-komunikasi-penggalang">SKK Komunikasi</a>. Aturan dasar SKK: <a href="/bacaan/juknis-kecakapan-khusus-tkk">Petunjuk Penyelenggaraan Kecakapan Khusus</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang IV butir 43, 45, dan 46.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[4],
+      tags: [{ id: "skk", name: "SKK" }, { id: "juru-isyarat", name: "juru isyarat" }, { id: "semaphore", name: "semaphore" }, { id: "morse", name: "Morse" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-juru-kayu-bambu",
+      slug: "skk-juru-kayu-dan-juru-bambu-untuk-siaga-dan-penggalang",
+      permalinkSlug: "skk-juru-kayu-juru-bambu",
+      title: "SKK Juru Kayu dan Juru Bambu: Syarat dan Catatan Keselamatan Alat",
+      kind: "artikel",
+      excerpt: "SKK Juru Kayu dan Juru Bambu menurut SK Kwarnas 132/1979: Siaga membuat barang sederhana dari kayu bekas dan bambu, lalu sambungan dan alat perkemahan untuk Penggalang, dengan catatan keselamatan alat.",
+      thumbnailUrl: "/images/bacaan/skk-kayu-bambu.jpg",
+      thumbnailAlt: "Ikatan bambu, kotak kayu sederhana, dan palu di atas meja kerja.",
+      content: `<p>Membuat barang dari kayu dan bambu melatih ketelitian, ukuran, dan ketekunan. Dua SKK ini ada di bidang keterampilan dan teknik pembangunan (tanda hijau) dalam Keputusan Kwartir Nasional Nomor 132 Tahun 1979. Dokumen berumur 1979; tanyakan ke kwartir setempat bila ada pembaruan.</p>
+<figure><img src="/images/bacaan/skk-kayu-bambu.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Ikatan bambu, kotak kayu sederhana, dan palu di atas meja kerja."><figcaption>Kayu dan bambu untuk barang sederhana.</figcaption></figure>
+<aside class="article-note" aria-label="Keselamatan"><p><strong>Gergaji, pahat, palu, paku, dan golok butuh pengawasan satu lawan satu.</strong> Syarat Siaga menyebut menggunakan gergaji, palu, dan pahat. Latih hanya dengan alat berukuran sesuai anak, kayu bekas tanpa paku berkarat, meja kerja yang stabil, kacamata pelindung, dan sarung tangan. Bambu mudah menyerpih tajam. Penebangan dan pemotongan dilakukan orang dewasa terampil. Pelitur dan vernis memakai pelarut sehingga hanya dikerjakan orang dewasa di tempat berventilasi.</p></aside>
+<h2 id="kayu">SKK Juru Kayu</h2>
+<p><strong>Siaga</strong> harus:</p>
+<ol>
+<li>Tahu dan dapat menggunakan gergaji, palu, dan pahat.</li>
+<li>Membuat barang dari kayu (bekas peti, dan sebagainya), misalnya kotak kapur, tempat sikat gigi, tempat surat kabar, atau kandang merpati.</li>
+<li>Mengenal berbagai jenis kayu di sekitarnya.</li>
+</ol>
+<ul>
+<li><strong>Purwa:</strong> memakai alat tukang kayu (gergaji, palu, catut, paku, sekrup, bor, pahat, ketam); membuat alat rumah tangga sederhana dari kayu lunak seperti rak handuk, dingklik, bingkai gambar, atau kotak surat; memasang paku atau sekrup tanpa merusak kayu; mengenal macam dan sifat kayu di daerahnya.</li>
+<li><strong>Madya:</strong> memelihara dan mengasah alat; membuat sambungan papan dan sambungan kayu; memakai dempul, cat, dan lem kayu; membaca gambar rencana kerja.</li>
+<li><strong>Utama:</strong> membuat lekuk pemasangan panel atau kaca; membuat sketsa rencana kerja; membuat barang atau bagian bangunan dengan sambungan kayu; memakai vernis dan pelitur.</li>
+</ul>
+<h2 id="bambu">SKK Juru Bambu</h2>
+<p><strong>Siaga</strong> harus:</p>
+<ol>
+<li>Membuat sedikitnya dua hasta karya sederhana, misalnya tabung pensil atau vas bunga.</li>
+<li>Mengenal macam bambu di sekitarnya dan gunanya (misalnya bambu betung, apus, gendani untuk pagar hidup).</li>
+<li>Dapat mengikat dengan tali tutus dari bambu.</li>
+</ol>
+<ul>
+<li><strong>Purwa:</strong> mengenal tiga macam bambu, sifat, dan pemakaiannya; mengasah, memelihara, dan memakai alat untuk menebang, membersihkan, dan mengerjakan bambu; membuat pelupuh, saluran air, tali bambu, dan hasta karya sederhana.</li>
+<li><strong>Madya:</strong> mengenal lima macam bambu; membuat sambungan memanjang, bersilang, dan huruf T dengan pasak; membuat dinding, pintu, timba sumur, pagar, serta alat perkemahan seperti rak, dapur, dan menara semboyan.</li>
+<li><strong>Utama:</strong> membuat sambungan sudut miring, tiga batang, dan kait; tahu cara memasang bambu agar tidak patah; membuat bilik, kursi bambu, hiasan, gapura, meja perkemahan, dan gubuk jaga.</li>
+</ul>
+<p>Penegak dan Pandega ditambah syarat melatih Pramuka lain.</p>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Untuk Siaga, mulai dari pekerjaan yang tidak butuh alat tajam: mengamplas, mengecat dengan cat air, dan merakit dari potongan yang sudah dibuat orang dewasa. Tambahkan alat ketika anak sudah matang dan pengawas siap.</li>
+<li>Bambu pengikat tali tutus dan menara dapat dilatih bersama <a href="/bacaan/skk-berkemah-pramuka">SKK Berkemah</a>. Untuk konstruksi perkemahan, ikuti <a href="/bacaan/enam-langkah-penerapan-manajemen-risiko-alam-terbuka">enam langkah manajemen risiko</a>.</li>
+<li>Siapkan kotak P3K dan pelajari penanganan luka: <a href="/bacaan/siaga-menghadapi-kecelakaan">Siaga menghadapi kecelakaan</a>.</li>
+<li>Aturan dasar SKK: <a href="/bacaan/juknis-kecakapan-khusus-tkk">Petunjuk Penyelenggaraan Kecakapan Khusus</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang IV butir 6 dan 8.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "skk", name: "SKK" }, { id: "juru-kayu", name: "juru kayu" }, { id: "juru-bambu", name: "juru bambu" }, { id: "keselamatan-alat", name: "keselamatan alat" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-logam-kulit-batu",
+      slug: "skk-juru-logam-juru-kulit-dan-juru-batu-syarat-siaga-dan-purwa",
+      permalinkSlug: "skk-juru-logam-juru-kulit-juru-batu",
+      title: "SKK Juru Logam, Juru Kulit, dan Juru Batu: Syarat Siaga dan Purwa",
+      kind: "artikel",
+      excerpt: "Tiga SKK keterampilan bahan menurut SK Kwarnas 132/1979: Siaga merawat logam dan kulit serta memakai kaleng bekas, dan Penggalang menyusun bata dan membuat adukan, dengan catatan keselamatan.",
+      thumbnailUrl: "/images/bacaan/skk-logam-kulit-batu.jpg",
+      thumbnailAlt: "Ember kaleng, tas kulit, dan tumpukan bata merah.",
+      content: `<p>Logam, kulit, dan batu adalah bahan tradisional yang masih dipakai sehari-hari. Tiga SKK ini ada di bidang keterampilan dan teknik pembangunan (tanda hijau) dalam Keputusan Kwartir Nasional Nomor 132 Tahun 1979. Dokumen menyatakan SKK Juru Batu tidak diadakan untuk Siaga. Artikel ini merangkum tingkat Siaga dan Purwa. Dokumen berumur 1979; tanyakan ke kwartir setempat bila ada pembaruan.</p>
+<figure><img src="/images/bacaan/skk-logam-kulit-batu.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Ember kaleng, tas kulit, dan tumpukan bata merah."><figcaption>Logam, kulit, dan bata.</figcaption></figure>
+<aside class="article-note" aria-label="Keselamatan"><p><strong>Tepi kaleng, solder, semen, dan alat tajam butuh pengawasan.</strong> Tepi kaleng bekas sangat tajam: dilipat atau diamplas orang dewasa. Solder dan alat panas hanya dipegang orang dewasa. Semen dan mortel bersifat basa dan menyakiti kulit dan mata, sehingga pakai sarung tangan, sepatu, dan kacamata. Tingkat Madya dan Utama memuat pekerjaan berisiko (menempa, mencairkan logam, menguliti dan menyamak kulit, dan sebagainya) yang tidak dirangkum di sini dan hanya layak diajarkan ahli.</p></aside>
+<h2 id="logam">SKK Juru Logam</h2>
+<p><strong>Siaga</strong> harus:</p>
+<ol>
+<li>Memelihara alat dari logam agar tidak mudah berkarat atau bocor.</li>
+<li>Membersihkan perlengkapan logam seperti kuningan, aluminium, dan tembaga.</li>
+<li>Memanfaatkan barang bekas kaleng untuk mainan atau keperluan rumah tangga, misalnya ember kecil atau gayung dari kaleng susu atau mentega.</li>
+</ol>
+<p><strong>Purwa:</strong> membersihkan dan memelihara barang logam; memperbaiki kerusakan kecil pada barang kaleng; memelihara dan memakai alat ringan (gunting seng, palu, tang, solder); membuat mainan atau peralatan rumah tangga dari logam bekas, misalnya lampu minyak, pigura, atau cermin.</p>
+<h2 id="kulit">SKK Juru Kulit</h2>
+<p><strong>Siaga</strong> harus:</p>
+<ol>
+<li>Memelihara barang dari kulit (tas, sepatu) dengan bahan pemeliharaan yang tepat.</li>
+<li>Mengenal jenis, tanda, mutu, dan penggunaan berbagai macam kulit.</li>
+<li>Melakukan pekerjaan ringan tukang kulit, misalnya menggambar pola di kulit, merekat, dan membuat lubang tali (mata itik).</li>
+</ol>
+<p><strong>Purwa:</strong> mengenal kulit dan memelihara barangnya; pekerjaan ringan seperti menggunting kulit menurut pola, membuat lubang, tali, dan merekat; atau membuat barang sederhana (pici, dompet, tas) dari kulit; memelihara dan memakai beberapa alat tukang kulit.</p>
+<h2 id="batu">SKK Juru Batu (Penggalang ke atas)</h2>
+<ul>
+<li><strong>Purwa:</strong> menyusun lapisan bata merah untuk tembok setengah dan satu bata di ujung, sudut siku, pertemuan T, dan silang; mengetahui perbandingan bahan dan membuat adukan mortel; memakai alat tukang batu (mistar, penyiku, unting-unting, waterpas, sendok tukang); membaca gambar rencana bangunan.</li>
+<li><strong>Madya:</strong> menyusun bata untuk tembok melengkung; memasang pondasi rumah dan kusen; membuat lantai plester semen.</li>
+<li><strong>Utama:</strong> menyusun tembok satu setengah bata atau lebih, membuat sketsa pondasi, dan memasang tegel atau batu hias.</li>
+</ul>
+<p>Penegak dan Pandega ditambah syarat melatih Pramuka lain.</p>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Untuk Siaga, perawatan alat logam cukup membersihkan sendok, gayung, atau ember dengan bahan yang aman dan tidak memakai bahan kimia keras.</li>
+<li>Kulit hewan: gunakan kulit sintetis atau sisa kulit dari pengrajin untuk berlatih, dan ajak pengrajin menjadi penguji ahli.</li>
+<li>Batu bata untuk Penggalang cukup disusun tanpa mortel pada percobaan awal. Pembuatan adukan dilakukan bersama tukang berpengalaman.</li>
+<li>Aturan dasar SKK: <a href="/bacaan/juknis-kecakapan-khusus-tkk">Petunjuk Penyelenggaraan Kecakapan Khusus</a>. Kerajinan lain: <a href="/bacaan/skk-menjahit-anyam-penjilid-buku">SKK Menjahit, Juru Anyam, dan Penjilid Buku</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang IV butir 9, 10, dan 11.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "skk", name: "SKK" }, { id: "juru-logam", name: "juru logam" }, { id: "juru-kulit", name: "juru kulit" }, { id: "juru-batu", name: "juru batu" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-dirgantara-lanjut",
+      slug: "skk-dirgantara-lanjutan-konstruksi-pesawat-juru-motor-dan-navigasi-udara",
+      permalinkSlug: "skk-dirgantara-lanjutan-konstruksi-motor-navigasi",
+      title: "SKK Dirgantara Lanjutan: Konstruksi Pesawat, Juru Motor, dan Navigasi Udara",
+      kind: "artikel",
+      excerpt: "Tiga SKK dirgantara lanjutan menurut SK Kwarnas 132/1979: Siaga mengenal bagian, kemudi, dan mesin pesawat, dan Penggalang mempelajari gambar tiga pandangan, prinsip mesin, dan dasar navigasi.",
+      thumbnailUrl: "/images/bacaan/skk-dirgantara-lanjut.jpg",
+      thumbnailAlt: "Gambar teknik pesawat dari tiga pandangan di atas kertas kisi biru.",
+      content: `<p>Setelah mengenal pesawat lewat <a href="/bacaan/skk-dirgantara-siaga-penggalang">tiga SKK dirgantara pertama</a>, ada tiga SKK lanjutan: Konstruksi Pesawat Udara, Juru Motor Pesawat Terbang, dan Navigasi Udara. Ketiganya di bidang keterampilan dan teknik pembangunan (tanda hijau) dalam Keputusan Kwartir Nasional Nomor 132 Tahun 1979, dan bersifat pengetahuan, bukan praktik penerbangan. Dokumen berumur 1979; tanyakan ke kwartir setempat bila ada pembaruan. Artikel ini merangkum tingkat Siaga dan Purwa.</p>
+<figure><img src="/images/bacaan/skk-dirgantara-lanjut.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Gambar teknik pesawat dari tiga pandangan di atas kertas kisi biru."><figcaption>Pesawat dalam tiga pandangan.</figcaption></figure>
+<aside class="article-note" aria-label="Keselamatan"><p><strong>Teori dan simulasi saja.</strong> Tidak ada bagian syarat Siaga atau Purwa yang meminta anak mengoperasikan mesin atau pesawat. Mesin model dan bahan bakarnya hanya dipegang orang dewasa. Kunjungan ke bengkel atau bandara hanya dengan izin dan pendamping.</p></aside>
+<h2 id="konstruksi">SKK Konstruksi Pesawat Udara</h2>
+<p><strong>Siaga</strong> harus:</p>
+<ol>
+<li>Menyebut bagian pokok pesawat terbang dan kegunaannya.</li>
+<li>Menyebut bidang kemudi pesawat dan kegunaannya.</li>
+<li>Menggambar pesawat terbang secara sederhana.</li>
+</ol>
+<p><strong>Purwa:</strong> menggambar pesawat dari tiga pandangan; mengetahui bahan rangka pesawat; memahami prinsip membuat pesawat; menerangkan bentuk badan pesawat monokok dan rangka (frame work). Madya menambah buku catatan, membuat model pesawat padat, dan mengetahui alat reparasi pesawat. Utama menjelaskan bagian pesawat secara keseluruhan, lampu pesawat, dan alat penggerak kemudi.</p>
+<h2 id="motor">SKK Juru Motor Pesawat Terbang</h2>
+<p><strong>Siaga</strong> harus:</p>
+<ol>
+<li>Membedakan pesawat bermesin jet dan mesin piston.</li>
+<li>Menghitung jumlah mesin pada satu pesawat dari gambar atau pesawatnya.</li>
+<li>Menyebut tipe pesawat yang mesinnya dipasang di badan dan di sayap (sedikitnya dua pesawat).</li>
+<li>Menyebut sedikitnya 5 pesawat bermesin jet dan piston.</li>
+</ol>
+<p><strong>Purwa:</strong> mengetahui prinsip mesin dua langkah dan empat langkah; mengerti cara kerja mesin pesawat model; mengerti kegunaan mesin pada pesawat; menjelaskan instrumen mesin dan sistem mesin mobil maupun pesawat. Madya dan Utama masuk ke mesin piston, jet, roket, pendingin, penyalaan, dan bahan bakar. Rinciannya ada di dokumen asli.</p>
+<h2 id="navigasi">SKK Navigasi Udara (Penggalang ke atas)</h2>
+<p>Dokumen menyatakan SKK ini tidak ada untuk Siaga.</p>
+<ul>
+<li><strong>Purwa:</strong> tahu tiga cara bernavigasi; tahu true north dan compass north; mengerti arah angin di tanah dari tanda yang ditunjukkan; membaca peta jalan; tahu alat penunjuk arah angin di tanah.</li>
+<li><strong>Madya:</strong> tahu 16 arah mata angin dan menunjukkan arah dengan derajat; memakai kompas; tahu istilah dasar navigasi udara seperti true course dan ground speed; tahu tanda peta udara; pernah cross country dengan kompas.</li>
+<li><strong>Utama:</strong> mengerti istilah navigasi lanjutan; membaca peta topografi dan peta air; membuat peta pangkalan atau lapangan sebagai landasan darurat; memberi lima macam tanda di tanah untuk menunjukkan arah angin kepada pilot.</li>
+</ul>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Untuk Siaga, buat kartu gambar pesawat jet dan baling-baling dan latih membedakannya lewat permainan tebak. Ajak menggambar pesawat dari depan, samping, dan atas dengan penggaris.</li>
+<li>Untuk Navigasi Udara, latih kompas dan arah angin dengan jalur di lapangan sekolah. Sambungkan dengan <a href="/bacaan/skk-juru-peta-pengenal-cuaca">SKK Juru Peta dan Pengenal Cuaca</a>.</li>
+<li>Istilah asing di dokumen asli (true course, ground speed, dan seterusnya) cukup diajarkan sebagai kosakata dasar, dengan contoh bergambar.</li>
+<li>Aturan dasar SKK: <a href="/bacaan/juknis-kecakapan-khusus-tkk">Petunjuk Penyelenggaraan Kecakapan Khusus</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang IV butir 35, 36, dan 37.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[4],
+      tags: [{ id: "skk", name: "SKK" }, { id: "dirgantara", name: "dirgantara" }, { id: "navigasi-udara", name: "navigasi udara" }, { id: "konstruksi-pesawat", name: "konstruksi pesawat" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-peternak-lebah",
+      slug: "skk-peternak-lebah-mengenal-lebah-madu-dengan-aman",
+      permalinkSlug: "skk-peternak-lebah",
+      title: "SKK Peternak Lebah: Mengenal Lebah Madu dengan Aman",
+      kind: "artikel",
+      excerpt: "SKK Peternak Lebah menurut SK Kwarnas 132/1979: Siaga mengenal keluarga lebah madu, tanaman pakan, dan manfaatnya; Purwa membuat kotak lebah, dengan catatan alergi sengatan dan pendampingan peternak.",
+      thumbnailUrl: "/images/bacaan/skk-lebah.jpg",
+      thumbnailAlt: "Kotak sarang lebah dengan beberapa lebah terbang di dekat bunga.",
+      content: `<p>Lebah madu menyerbuki tanaman dan menghasilkan madu, jadi SKK Peternak Lebah mengajarkan anak untuk menghargai serangga. SKK ini ada di bidang keterampilan dan teknik pembangunan (tanda hijau) dalam Keputusan Kwartir Nasional Nomor 132 Tahun 1979. Dokumen berumur 1979; tanyakan ke kwartir setempat bila ada pembaruan.</p>
+<figure><img src="/images/bacaan/skk-lebah.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Kotak sarang lebah dengan beberapa lebah terbang di dekat bunga."><figcaption>Mengenal lebah madu.</figcaption></figure>
+<aside class="article-note" aria-label="Keselamatan"><p><strong>Tanyakan alergi sengatan lebih dulu.</strong> Anak yang pernah bengkak berat, sesak, atau pingsan setelah sengatan serangga tidak boleh ikut. Kegiatan hanya bersama peternak berpengalaman dengan pakaian pelindung, dan tidak menyentuh atau mengusik sarang liar. Jika ada tanda reaksi berat (sesak, bengkak di wajah, pusing), segera cari bantuan medis. Lihat <a href="/bacaan/siaga-menghadapi-kecelakaan">Siaga menghadapi kecelakaan</a>.</p></aside>
+<h2 id="siaga">Syarat untuk Siaga</h2>
+<ol>
+<li>Mengenal tiga anggota keluarga lebah madu.</li>
+<li>Mengenal tanaman pangan lebah madu.</li>
+<li>Mengenal manfaat hasil lebah madu.</li>
+<li>Membantu memelihara satu keluarga lebah madu sedikitnya dua bulan.</li>
+</ol>
+<h2 id="tingkat">Penggalang, Penegak, dan Pandega</h2>
+<ul>
+<li><strong>Purwa:</strong> mengenal isi sarang dan tata cara kehidupan lebah madu; membuat kotak lebah madu; memindahkan keluarga lebah dari tempat lain ke kotak (hanya oleh peternak berpengalaman); mengenal manfaat lebah bagi pertanian.</li>
+<li><strong>Madya:</strong> membersihkan kotak lebah; memakai alat peternakan lebah; mengambil madu dari sarang; memelihara satu keluarga lebah sedikitnya 6 bulan; menjelaskan faktor yang memengaruhi hasil madu.</li>
+<li><strong>Utama:</strong> mengirim paket lebah dan ratu lebah; menternakkan ratu lebah; menyelenggarakan usaha peternakan dengan pembukuan.</li>
+<li>Penegak dan Pandega ditambah syarat melatih Pramuka lain.</li>
+</ul>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Untuk Siaga, kunjungi peternakan lebah bersama pembina dan peternak, mengamati dari jarak aman. Anak dapat membantu menanam bunga pakan lebah di kebun sekolah.</li>
+<li>Butir Siaga &ldquo;membantu memelihara&rdquo; sebaiknya dibatasi pada mencatat, menyiapkan air gula, atau menyiapkan tanaman pakan, dan bukan membuka kotak lebah. Pembukaan, pemindahan, dan pemanenan dilakukan orang dewasa.</li>
+<li>Pastikan akses cepat ke fasilitas kesehatan dan kotak P3K selama kegiatan.</li>
+<li>Hubungkan dengan <a href="/bacaan/skk-juru-kebun-pengumpul-siaga">SKK Juru Kebun</a> dan <a href="/bacaan/aksi-lingkungan-pramuka">aksi lingkungan Pramuka</a>. Aturan dasar SKK: <a href="/bacaan/juknis-kecakapan-khusus-tkk">Petunjuk Penyelenggaraan Kecakapan Khusus</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang IV butir 3.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[3],
+      tags: [{ id: "skk", name: "SKK" }, { id: "peternak-lebah", name: "peternak lebah" }, { id: "lebah-madu", name: "lebah madu" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "kwarnas", name: "Kwarnas" }],
       isEditorPick: false,
     },
     ...getUUArticles(categories),
