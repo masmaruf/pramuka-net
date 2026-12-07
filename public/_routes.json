@@ -6,7 +6,8 @@
     "/sitemap.xml",
     "/baca",
     "/bacaan",
-    "/bacaan/*"
+    "/bacaan/*",
+    "/event/*"
   ],
   "exclude": []
 }

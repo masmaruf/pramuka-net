@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useEffect, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -23,11 +23,46 @@ export default function EventDetailPage() {
   );
 }
 
-function EventDetailContent() {
-  const slug = useSearchParams().get("event");
-  const { event, isLoading, error } = useEventDetail(slug);
+const prettyPath = /^\/event\/(event-[a-z0-9-]+)\/?$/;
+const subscribeNothing = () => () => {};
+const genericMetadata = [
+  'link[rel="canonical"]', 'meta[name="description"]', 'meta[name="robots"]',
+  'meta[name^="twitter:"]', 'meta[property^="og:"]',
+].map((selector) => `${selector}:not([data-event-meta])`).join(", ");
 
-  if (isLoading) {
+function EventDetailContent() {
+  // /event/<slug> is served by Pages with the same shell as /event/detail?event=<slug>.
+  const pathname = useSyncExternalStore(subscribeNothing, () => window.location.pathname, () => "");
+  const slug = useSearchParams().get("event") ?? prettyPath.exec(pathname)?.[1] ?? null;
+  const { event, isLoading, error } = useEventDetail(slug);
+  const settled = pathname !== "" && !isLoading;
+
+  // Drop the server-rendered preview once the live record (or its absence) is known.
+  useEffect(() => {
+    if (settled) document.getElementById("event-preview")?.replaceChildren();
+  }, [settled]);
+
+  // Next hydrates the generic shell's metadata (noindex, "Detail Event"); keep the head Pages sent for this event.
+  useEffect(() => {
+    if (!document.head.querySelector("[data-event-meta]")) return;
+    const title = document.querySelector("#event-preview h1")?.textContent;
+    if (!title) return;
+    const path = window.location.pathname;
+    const fullTitle = `${title} | Pramuka.net`;
+    function restoreEventMetadata() {
+      if (window.location.pathname !== path) return;
+      if (document.title !== fullTitle) document.title = fullTitle;
+      for (const element of document.head.querySelectorAll(genericMetadata)) {
+        element.removeAttribute(element.tagName === "LINK" ? "rel" : element.hasAttribute("name") ? "name" : "property");
+      }
+    }
+    restoreEventMetadata();
+    const observer = new MutationObserver(restoreEventMetadata);
+    observer.observe(document.head, { subtree: true, childList: true, characterData: true });
+    return () => observer.disconnect();
+  }, []);
+
+  if (pathname === "" || isLoading) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
         <p role="status" className="text-muted-foreground">Memuat event…</p>
