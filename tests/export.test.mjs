@@ -8,6 +8,9 @@ import { publishedHref } from "../functions/_shared/published.js";
 import { publishedSeriesMarkup } from "../functions/_shared/content-series.js";
 import { onRequest as articlesEndpoint } from "../functions/api/articles/[[route]].js";
 import { onRequest as securityHeaders } from "../functions/_middleware.js";
+import { onRequest as sitemapEndpoint } from "../functions/sitemap.xml.js";
+import { onRequest as eventRoute } from "../functions/event/[slug].js";
+import { eventHtml, eventMetadata, eventPath, validEventSlug } from "../functions/_shared/event-page.js";
 
 const output = new URL("../out/", import.meta.url);
 const origin = "https://www.pramuka.net";
@@ -360,4 +363,91 @@ test("Materi cover images stay under 200 KB", async () => {
     const { size } = await stat(new URL(name, covers));
     assert.ok(size <= 200 * 1024, `${name} is ${Math.round(size / 1024)} KB`);
   }
+});
+
+const eventRow = {
+  slug: "event-26th-world-scout-jamboree-polandia-2027-654fefea-8c8c-5dc1-b073-8240671dbb16",
+  title: "Jambore <Dunia> & \"Polandia\"",
+  organizer: "WOSM",
+  event_date: "2027-07-30",
+  event_time: null,
+  location: "Gdańsk, Polandia",
+  description: "Baris satu.\n\nBaris dua <script>alert(1)</script>",
+  contact_name: "Kwarnas",
+  contact_value: "https://pramuka.or.id",
+  social_links: JSON.stringify([{ label: "Situs resmi", url: "https://www.jamboree2027.org/" }, { label: "Bahaya", url: "javascript:alert(1)" }]),
+  published_at: "2026-12-07T00:00:00.000Z",
+  has_poster: 0,
+};
+
+test("published events are listed in the dynamic sitemap under their indexable /event/<slug> URL", async () => {
+  const sqls = [];
+  const db = {
+    prepare(sql) {
+      sqls.push(sql);
+      return {
+        all: async () => ({ results: sql.includes("FROM events") ? [{ slug: eventRow.slug, published_at: eventRow.published_at }] : [] }),
+      };
+    },
+  };
+  const env = {
+    DB: db,
+    ASSETS: { fetch: async () => new Response('<?xml version="1.0"?><urlset>\n</urlset>') },
+  };
+  const response = await sitemapEndpoint({ request: new Request(`${origin}/sitemap.xml`), env });
+  assert.equal(response.status, 200);
+  const xml = await response.text();
+  assert.ok(xml.includes(`<loc>${origin}/event/${eventRow.slug}</loc><lastmod>2026-12-07</lastmod>`), xml);
+  assert.ok(sqls.some((sql) => /FROM events e\s+WHERE e\.status = 'diterima' AND e\.deleted_at IS NULL/.test(sql)));
+});
+
+test("event pages are indexable, carry Event schema, and escape stored text", () => {
+  assert.equal(eventPath(eventRow.slug), `/event/${eventRow.slug}`);
+  const head = eventMetadata(eventRow);
+  assert.match(head, new RegExp(`<link data-event-meta="" rel="canonical" href="${origin}/event/${eventRow.slug}">`));
+  assert.match(head, /<meta data-event-meta="" name="robots" content="index, follow/);
+  assert.doesNotMatch(head, /noindex/);
+  const schema = JSON.parse(head.match(/<script type="application\/ld\+json">(\{"@context":"https:\/\/schema\.org","@type":"Event".*?)<\/script>/s)[1]);
+  assert.equal(schema.startDate, "2027-07-30");
+  assert.equal(schema.name, eventRow.title);
+  assert.equal(schema.location.name, "Gdańsk, Polandia");
+  assert.ok(!head.includes("<Dunia>"), "title must be escaped in meta tags");
+
+  const body = eventHtml(eventRow);
+  assert.ok(!body.includes("<script>alert(1)</script>") && !body.includes("<Dunia>"));
+  assert.ok(body.includes("https://www.jamboree2027.org/"));
+  assert.ok(!body.includes("javascript:"), "non-http links are dropped");
+  assert.match(eventHtml({ ...eventRow, event_time: "09:30" }), /09:30 WIB/);
+});
+
+test("only real event slugs reach the SSR handler; exported event pages fall through to assets", async () => {
+  assert.ok(validEventSlug(eventRow.slug));
+  for (const bad of ["kirim", "detail", "event-x", "../etc", `${eventRow.slug}x`]) assert.ok(!validEventSlug(bad), bad);
+  for (const name of ["kirim", "detail"]) {
+    const next = async () => new Response("static");
+    const response = await eventRoute({ params: { slug: name }, next, request: new Request(`${origin}/event/${name}`), env: {} });
+    assert.equal(await response.text(), "static");
+  }
+  const missing = await eventRoute({
+    params: { slug: eventRow.slug }, next: async () => new Response("static"),
+    request: new Request(`${origin}/event/${eventRow.slug}`),
+    env: { DB: { prepare: () => ({ bind: () => ({ first: async () => null }) }) } },
+  });
+  assert.equal(missing.status, 404);
+  assert.equal(missing.headers.get("X-Robots-Tag"), "noindex");
+  const { include } = JSON.parse(await readFile(new URL("_routes.json", output), "utf8"));
+  assert.ok(include.includes("/event/*"), "Pages Functions must be routed for /event/*");
+});
+
+test("Google verification tag ships, and analytics load only after consent", async () => {
+  for (const path of ["/", "/bacaan", "/privasi", "/event"]) {
+    const page = await html(path);
+    assert.match(page, /<meta name="google-site-verification" content="0ZVZ2T0WO0Ec4Wgdzp40rP3sVGKPNBmZ0WIiAX8pddo"/, path);
+    assert.doesNotMatch(page, /googletagmanager\.com|G-R3T3QKR3VR/, `${path} must not load analytics before consent`);
+    assert.match(page, /Pengaturan analitik/, `${path} footer lets visitors reopen the choice`);
+  }
+  const privacy = await html("/privasi");
+  assert.match(privacy, /id="analitik"/);
+  assert.match(privacy, /Google Analytics 4/);
+  assert.doesNotMatch(privacy, /belum memasang Google Analytics/);
 });

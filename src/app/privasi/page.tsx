@@ -69,6 +69,7 @@ export default function PrivasiPage() {
             <li>Nama tampilan penulis dicantumkan pada artikel terbit; nama pengguna ditampilkan pada komentar dan papan peringkat bersama poin dan jumlah kontribusi.</li>
             <li>Jika diwajibkan oleh hukum yang berlaku</li>
             <li>Dengan Cloudflare sebagai penyedia hosting dan penyimpanan.</li>
+            <li>Dengan Google, hanya jika kamu mengizinkan analitik (lihat bagian 6).</li>
           </ul>
         </section>
 
@@ -80,13 +81,29 @@ export default function PrivasiPage() {
             Cookie sesi menjaga akun tetap masuk sampai maksimal tujuh hari dan tidak dapat dibaca oleh skrip halaman. Pilihan tema tetap disimpan di perangkat.
           </p>
           <p>
-            Saat ini Pramuka.net belum memasang Google Analytics atau Meta Pixel. Jika pengukuran pihak ketiga diaktifkan kelak, kebijakan ini dan pilihan persetujuan akan diperbarui sebelum skrip tersebut berjalan.
+            Dengan persetujuanmu, Pramuka.net memakai Google Analytics 4; lihat bagian 6. Meta Pixel dan pelacak iklan tidak dipasang.
           </p>
+        </section>
+
+        <section id="analitik">
+          <h2 className="mb-3 text-xl font-bold text-foreground">
+            6. Analitik (Google Analytics 4)
+          </h2>
+          <p>
+            Analitik hanya berjalan setelah kamu menekan &ldquo;Izinkan&rdquo; pada banner analitik. Sebelum itu tidak ada skrip Google yang dimuat. Menolak tidak mengurangi akses ke konten apa pun.
+          </p>
+          <ul className="ml-6 mt-2 list-disc space-y-2">
+            <li>Yang diukur: halaman yang dibuka (termasuk alamat halaman, yang dapat memuat kata pencarian), sumber kunjungan, jenis perangkat dan browser, serta perkiraan lokasi tingkat kota atau negara. Google memasang cookie <code>_ga</code> berisi pengenal acak, dan data dapat diproses di luar Indonesia oleh Google.</li>
+            <li>Yang tidak dikirim: nama pengguna, email, atau isi akun. Sinyal Google dan personalisasi iklan dimatikan, dan data tidak dipakai untuk iklan.</li>
+            <li>Halaman masuk, daftar, profil, admin, serta formulir kirim artikel dan event tidak diukur.</li>
+            <li>Pilihanmu disimpan di perangkat. Ubah atau tarik kapan saja lewat tautan &ldquo;Pengaturan analitik&rdquo; di bagian bawah halaman; menolak menghentikan pengukuran dan menghapus cookie <code>_ga</code> yang dapat dihapus dari domain ini.</li>
+            <li>Pengunjung di bawah 18 tahun sebaiknya meminta izin orang tua atau wali sebelum mengizinkan analitik.</li>
+          </ul>
         </section>
 
         <section>
           <h2 className="mb-3 text-xl font-bold text-foreground">
-            6. Hak Pengguna
+            7. Hak Pengguna
           </h2>
           <p>Anda berhak untuk:</p>
           <ul className="ml-6 mt-2 list-disc space-y-2">
@@ -108,7 +125,7 @@ export default function PrivasiPage() {
 
         <section>
           <h2 className="mb-3 text-xl font-bold text-foreground">
-            7. Keamanan
+            8. Keamanan
           </h2>
           <p>
             Kami menerapkan langkah keamanan teknis dan organisasi untuk
@@ -120,7 +137,7 @@ export default function PrivasiPage() {
 
         <section>
           <h2 className="mb-3 text-xl font-bold text-foreground">
-            8. Kontak
+            9. Kontak
           </h2>
           <p>
             Untuk pertanyaan tentang kebijakan privasi ini, hubungi kami di{" "}

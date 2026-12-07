@@ -396,3 +396,8 @@
     margin: 0;
   }
 }
+
+/* Server-rendered event preview (functions/_shared/event-page.js) stands in for the client shell until it takes over. */
+#event-preview:not(:empty) + #event-app {
+  display: none;
+}

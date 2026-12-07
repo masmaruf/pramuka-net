@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AnalyticsSettingsButton } from "@/components/layout/analytics-consent";
 
 // Footer minimal untuk web app: hanya tautan esensial yang tidak ada di
 // navigasi utama. Peringkat dan Lencana sengaja tidak ada di menu utama —
@@ -37,6 +38,9 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <AnalyticsSettingsButton />
+              </li>
             </ul>
           </nav>
         </div>

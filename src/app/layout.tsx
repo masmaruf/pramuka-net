@@ -9,6 +9,7 @@ import { Footer } from "@/components/layout/footer";
 import { MotionConfigProvider } from "@/components/motion/motion-config";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { PwaRegister } from "@/components/layout/pwa-register";
+import { AnalyticsConsent } from "@/components/layout/analytics-consent";
 import "./globals.css";
 
 const inter = Inter({
@@ -34,9 +35,8 @@ export const metadata: Metadata = {
     "Web pembelajaran dan materi Pramuka Indonesia: SKU, SKK, teknik kepramukaan, dan jalur belajar Siaga sampai Pandega. Belajar mandiri, gratis.",
   metadataBase: new URL(siteUrl),
   alternates: { canonical: siteUrl },
-  ...(process.env.GOOGLE_SITE_VERIFICATION
-    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
-    : {}),
+  // Token verifikasi Google Search Console (tag HTML). Nilainya publik di HTML; GOOGLE_SITE_VERIFICATION menimpanya bila perlu.
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION ?? "0ZVZ2T0WO0Ec4Wgdzp40rP3sVGKPNBmZ0WIiAX8pddo" },
   keywords: [
     "pramuka",
     "kepanduan",
@@ -105,6 +105,7 @@ export default function RootLayout({
                 <Navbar />
                 <main id="main-content" tabIndex={-1} className="min-w-0 flex-1">{children}</main>
                 <Footer />
+                <AnalyticsConsent />
               </ActivityProvider>
             </ArticleStoreProvider>
           </AuthProvider>
