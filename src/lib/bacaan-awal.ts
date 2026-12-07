@@ -2178,6 +2178,287 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
       tags: [{ id: "skk", name: "SKK" }, { id: "tkk-penghijauan", name: "TKK Penghijauan" }, { id: "penghijauan", name: "penghijauan" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "lingkungan-hidup", name: "lingkungan hidup" }],
       isEditorPick: false,
     },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-pembaca",
+      slug: "skk-pembaca-pramuka-syarat-siaga-sampai-pandega",
+      permalinkSlug: "skk-pembaca-pramuka",
+      title: "SKK Pembaca: Syarat Membaca Buku dari Siaga sampai Pandega",
+      kind: "artikel",
+      excerpt: "Isi SKK Pembaca menurut SK Kwarnas 016/1980: Siaga membaca lima buku dalam 10 bulan, lalu tiga tingkat Purwa, Madya, dan Utama untuk Penggalang sampai Pandega.",
+      thumbnailUrl: "/images/bacaan/skk-pembaca.jpg",
+      thumbnailAlt: "Tumpukan buku dan buku terbuka dengan pensil di atas meja.",
+      content: `<p>Syarat Kecakapan Khusus (SKK) Pembaca mengajak Pramuka membiasakan membaca buku, surat kabar, dan majalah, lalu membicarakan isinya dengan penguji. Syaratnya ditetapkan dalam Keputusan Kwartir Nasional Nomor 016 Tahun 1980 (24 Januari 1980), di bagian bidang Patriotisme dan Seni Budaya. Karena dokumen ini sudah lama, tanyakan ke kwartir setempat apakah masih dipakai dan bagaimana penguji menilai bacaan digital.</p>
+<figure><img src="/images/bacaan/skk-pembaca.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Tumpukan buku dan buku terbuka dengan pensil di atas meja."><figcaption>Membaca, mencatat, lalu membicarakan isinya dengan penguji.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Siaga cukup membaca lima buku dalam 10 bulan dan membiasakan membaca surat kabar atau majalah. Mulai Purwa, Pramuka membuat catatan ringkasan; jumlah buku naik menjadi 10, 12, lalu 15.</p></aside>
+<h2 id="siaga">Syarat untuk Siaga</h2>
+<p>Seorang Pramuka Siaga harus:</p>
+<ol>
+<li>membaca sedikitnya lima buku bacaan selama 10 bulan dan membicarakan isinya dengan penguji;</li>
+<li>tahu cara dan dapat memberi sampul buku tulis dan buku cetakan, serta tahu cara menyimpan buku dengan baik;</li>
+<li>membiasakan membaca surat kabar atau majalah secara teratur selama sedikitnya tiga bulan berturut-turut;</li>
+<li>tahu beberapa nama majalah atau surat kabar yang terbit atau beredar di daerah tempat tinggalnya.</li>
+</ol>
+<h2 id="tingkat">Penggalang, Penegak, dan Pandega: tiga tingkat</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-pembaca" tabindex="0">
+<table>
+<caption id="tabel-pembaca">Ringkasan tiga tingkat SKK Pembaca.</caption>
+<thead><tr><th scope="col">Tingkat</th><th scope="col">Syarat utama</th></tr></thead>
+<tbody>
+<tr><th scope="row">Purwa</th><td>Membaca sedikitnya 10 buku selama 10 bulan, dengan catatan ringkasan, dan membicarakannya dengan penguji. Memberi sampul, mengatur, dan memelihara buku. Membaca surat kabar atau majalah teratur selama minimal tiga bulan. Tahu tiga pengarang ternama Indonesia dan dapat menceritakan riwayat hidup atau karyanya. Tahu majalah atau surat kabar di daerahnya.</td></tr>
+<tr><th scope="row">Madya</th><td>Telah memenuhi Purwa. Membaca 12 buku tertentu dalam setahun (agama, sastra, pengetahuan umum, atau Pramuka), dengan catatan ringkasan dan alasan memilihnya. Tahu pengarang Indonesia dari masa Balai Pustaka, Pujangga Baru, Angkatan 45, dan angkatan setelah 1960. Tahu jenis dan sifat karangan. Dapat menjelaskan urutan kebaikan isi buku yang dibacanya dengan alasan.</td></tr>
+<tr><th scope="row">Utama</th><td>Telah memenuhi Madya. Membaca 15 buku dalam setahun dengan catatan ringkasan. Dapat mengemukakan pendapat tentang sebuah buku yang diberikan penguji, atau menceritakan isi salah satu buku kepada teman. Tahu riwayat hidup, pandangan, dan ciri karangan pengarang ternama Indonesia, serta beberapa pengarang terkenal dunia. Tahu penanggung jawab dan ciri majalah atau surat kabar di Indonesia.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Pramuka Penegak dan Pandega mendapat syarat tambahan: melatih sedikitnya seorang Pramuka sampai mencapai TKK Pembaca. Pada Purwa, yang dilatih adalah Pramuka Siaga; pada Madya, Pramuka yang mengejar tingkat Purwa.</p>
+<h2 id="saran">Saran redaksi: cara memulai</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Buat daftar bacaan dengan tanggal mulai dan selesai, serta satu kalimat tentang isi tiap buku. Itu memudahkan percakapan dengan penguji.</li>
+<li>Untuk Siaga, mulai dari buku cerita bergambar dan minta anak menceritakannya dengan kata sendiri. Cerita bukan hafalan.</li>
+<li>Tanyakan ke penguji apakah media daring boleh menggantikan surat kabar atau majalah cetak, dan bagaimana pembuktiannya.</li>
+<li>Ajak regu atau barung membahas satu buku bersama. Kanal <a href="/bacaan">Bacaan Pramuka.net</a> juga bisa jadi bahan diskusi.</li>
+<li>Untuk sistem tanda kecakapan secara umum, baca <a href="/bacaan/tanda-kecakapan-khusus-tkk-pramuka">TKK Pramuka</a>, <a href="/bacaan/sistem-tanda-kecakapan-pramuka">Sistem Tanda Kecakapan</a>, dan <a href="/bacaan/skk-penghijauan-siaga-sampai-pandega">SKK Penghijauan</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramukadiy.or.id/files/document/SK-016-1980-Tambahan%20Syarat-syarat-Dan-Gambar-Gambar-TKK.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 016 Tahun 1980 tentang Tambahan Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus</a>, Lampiran I bagian 1, ditetapkan 24 Januari 1980.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "skk", name: "SKK" }, { id: "skk-pembaca", name: "SKK Pembaca" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "literasi", name: "literasi" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-berkemah",
+      slug: "skk-berkemah-pramuka-dari-persari-sampai-tingkat-utama",
+      permalinkSlug: "skk-berkemah-pramuka",
+      title: "SKK Berkemah: Dari Persari Siaga sampai Tingkat Utama",
+      kind: "artikel",
+      excerpt: "Syarat SKK Berkemah menurut SK Kwarnas 016/1980: tiga Persari untuk Siaga, lalu Purwa, Madya, dan Utama, termasuk tenda, sanitasi, izin lokasi, dan menyusun acara.",
+      thumbnailUrl: "/images/bacaan/skk-berkemah.jpg",
+      thumbnailAlt: "Tenda merah dengan ransel dan bendera kecil di tepi hutan pinus.",
+      content: `<p>Berkemah adalah inti kegiatan Pramuka, dan SKK Berkemah mengubahnya menjadi tangga kecakapan: dari ikut Perkemahan Sehari (Persari) untuk Siaga sampai merencanakan dan mengatur perkemahan untuk satu pasukan atau ambalan. Syaratnya ada di Keputusan Kwartir Nasional Nomor 016 Tahun 1980, bidang Keterampilan dan Teknik Pembangunan. Dokumen ini berusia 1980; periksa ke kwartir setempat apakah ada ketentuan yang lebih baru.</p>
+<figure><img src="/images/bacaan/skk-berkemah.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Tenda merah dengan ransel dan bendera kecil di tepi hutan pinus."><figcaption>Dari mengatur barang di tenda sampai memilih lokasi perkemahan.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Siaga: tiga kali Persari, mengatur barang di tenda, menjaga kebersihan perkemahan barung. Purwa: Persami dan mendirikan tenda regu. Madya: menata perkemahan regu. Utama: memilih lokasi, sanitasi, air minum, dan izin.</p></aside>
+<h2 id="siaga">Syarat untuk Siaga</h2>
+<ol>
+<li>Sedikitnya tiga kali mengikuti Perkemahan Sehari (Persari, disebut juga Dagkamp).</li>
+<li>Dapat mengatur barang di dalam tendanya.</li>
+<li>Mengerti dan dapat menjaga kebersihan perkemahan barungnya.</li>
+</ol>
+<h2 id="tiga-tingkat">Penggalang, Penegak, dan Pandega</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-berkemah" tabindex="0">
+<table>
+<caption id="tabel-berkemah">Ringkasan tiga tingkat SKK Berkemah.</caption>
+<thead><tr><th scope="col">Tingkat</th><th scope="col">Syarat utama</th></tr></thead>
+<tbody>
+<tr><th scope="row">Purwa</th><td>Tiga kali perkemahan sehari semalam (misalnya Persami) dan satu perkemahan lebih dari dua malam. Menyusun isi ransel dengan rapi. Mendirikan tenda regu untuk 6–10 orang, termasuk simpul dan parit. Mengatur dan menjaga kebersihan perkemahan regu, termasuk tempat sampah basah dan kering, dan membawa pulang alat dapur dalam keadaan bersih.</td></tr>
+<tr><th scope="row">Madya</th><td>Telah memenuhi Purwa. Tahu perlengkapan berkemah perorangan dan regu. Menempatkan tenda tidur, tenda dapur, jemuran, rak piring, rak sepatu, dan tempat sampah, serta mengatur aliran air hujan. Mendirikan berbagai tenda (tidur, dapur, makan, atap ganda), melipat dan memeliharanya. Membuat pagar, tiang jemuran, dan rak sederhana.</td></tr>
+<tr><th scope="row">Utama</th><td>Telah mencapai Madya. Tahu perlengkapan untuk pasukan atau ambalan dan syarat perkemahan yang baik. Mengatur letak perkemahan regu dalam pasukan, termasuk lapangan upacara dan tempat berlatih. Tahu penentuan tempat mandi, cuci, dan kakus. Mendirikan tenda besar dari terpal atau tenda darurat dari bahan sekitar. Dapat mencari lokasi yang memenuhi syarat, mengusahakan air minum sehat, dan tahu cara mendapat izin orang tua, kwartir, pemerintah setempat, dan pemilik tanah.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="tambahan">Tambahan untuk Penegak dan Pandega</h3>
+<ul>
+<li>Purwa: melatih sedikitnya seorang Pramuka Siaga sampai mencapai TKK Berkemah.</li>
+<li>Madya: membuat pembagian tugas kerja (korve) bagi anggota regu atau sangga, dan melatih seorang Pramuka sampai tingkat Purwa.</li>
+<li>Utama: menyusun acara perkemahan Penggalang, Penegak, atau Pandega untuk sedikitnya 24 jam, dan melatih seorang Pramuka sampai tingkat Madya.</li>
+</ul>
+<h2 id="saran">Saran redaksi untuk pembina dan regu</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Jadikan tiga Persari Siaga bagian dari rencana setahun, dan beri anak satu tugas kecil di tiap Persari, misalnya merapikan tas atau memeriksa kebersihan tempat barung.</li>
+<li>Saat mengejar Purwa, latih regu dari satu tenda: siapa memegang tali, siapa membuat parit, siapa memeriksa simpul. Lihat <a href="/bacaan/peran-anggota-regu">membagi peran agar semua anggota belajar</a>.</li>
+<li>Pakai <a href="/bacaan/rundown-persami-pramuka">rundown Persami</a> dan <a href="/bacaan/merawat-tenda-sepulang-kemah">cara merawat tenda</a> sebagai acuan latihan.</li>
+<li>Untuk syarat Utama, belajar menilai risiko lokasi lebih dulu: <a href="/bacaan/enam-langkah-penerapan-manajemen-risiko-alam-terbuka">enam langkah manajemen risiko</a> dan <a href="/bacaan/bahaya-petir-saat-berkemah-prosedur">bahaya petir saat berkemah</a>.</li>
+<li>Siapkan kotak P3K dan baca <a href="/bacaan/luka-bakar-p3k-pramuka">pertolongan pertama luka bakar</a> sebelum kegiatan yang memakai api.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramukadiy.or.id/files/document/SK-016-1980-Tambahan%20Syarat-syarat-Dan-Gambar-Gambar-TKK.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 016 Tahun 1980 tentang Tambahan Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus</a>, Lampiran I bagian 3, ditetapkan 24 Januari 1980.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[2],
+      tags: [{ id: "skk", name: "SKK" }, { id: "skk-berkemah", name: "SKK Berkemah" }, { id: "persari", name: "Persari" }, { id: "persami", name: "Persami" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-penjelajah",
+      slug: "skk-penjelajah-pencari-jejak-pramuka-syarat-siaga-sampai-utama",
+      permalinkSlug: "skk-penjelajah-pencari-jejak",
+      title: "SKK Penjelajah: Syarat Mengikuti Jejak dari Siaga sampai Utama",
+      kind: "artikel",
+      excerpt: "SKK Penjelajah (Pencari Jejak) menurut SK Kwarnas 016/1980: Siaga mengikuti jejak 1 km, lalu tanda jejak, sandi, jejak manusia, dan membuat jejak untuk adik. Siaga tidak mengikuti SKK Pengembara.",
+      thumbnailUrl: "/images/bacaan/skk-penjelajah.jpg",
+      thumbnailAlt: "Jalan setapak di antara pohon pinus dengan jejak kaki, papan tanda, dan kompas.",
+      content: `<p>Menemukan jalan lewat tanda jejak adalah keterampilan Pramuka yang menyenangkan dan melatih ketelitian. SKK Penjelajah, juga disebut Pencari Jejak, mengaturnya dalam tiga tingkat, dimulai dari permainan sederhana untuk Siaga. Syaratnya ada di Keputusan Kwartir Nasional Nomor 016 Tahun 1980, bidang Keterampilan dan Teknik Pembangunan. Periksa ke kwartir setempat apakah masih dipakai.</p>
+<figure><img src="/images/bacaan/skk-penjelajah.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Jalan setapak di antara pohon pinus dengan jejak kaki, papan tanda, dan kompas."><figcaption>Tanda jejak menuntun regu sampai ke tujuan tanpa tersesat.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Siaga mengikuti jejak sejauh 1 km tanpa tersesat dua kali dan mengenal tempat penting di sekitar jalan. Tingkat berikutnya menambah jarak, jenis tanda, sandi, dan kemampuan membuat jejak untuk orang lain.</p></aside>
+<h2 id="siaga">Syarat untuk Siaga</h2>
+<ol>
+<li>Mengikuti jejak dengan tanda jejak sederhana sejauh sedikitnya 1 km tanpa tersesat, dilakukan sedikitnya dua kali.</li>
+<li>Menceritakan keadaan di sekitar jalan yang dilalui, termasuk tempat penting seperti puskesmas, dokter, kantor polisi, sekolah, bengkel, pasar, stasiun, kantor pos, dan kantor telepon.</li>
+<li>Mengenal beberapa jejak binatang di sekitar tempat tinggalnya.</li>
+</ol>
+<h2 id="tiga-tingkat">Penggalang, Penegak, dan Pandega</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-penjelajah" tabindex="0">
+<table>
+<caption id="tabel-penjelajah">Ringkasan tiga tingkat SKK Penjelajah.</caption>
+<thead><tr><th scope="col">Tingkat</th><th scope="col">Syarat utama</th></tr></thead>
+<tbody>
+<tr><th scope="row">Purwa</th><td>Tahu sedikitnya delapan tanda jejak dari berbagai bahan (kapur, batu, kayu, rumput). Mengikuti jejak buatan penguji sejauh minimal 3 km, dua kali, dengan catatan tanda 80% benar. Membaca surat sandi dengan kesalahan paling banyak 25%. Menceritakan keadaan sekitar jalan dan mengenal jejak binatang.</td></tr>
+<tr><th scope="row">Madya</th><td>Telah memenuhi Purwa. Mengikuti jejak minimal 5 km melalui berbagai medan, dua kali, dengan catatan 80% benar. Mengenal jejak manusia dalam berbagai keadaan (bersepatu, bertongkat, lari, pincang) atau jejak kuda.</td></tr>
+<tr><th scope="row">Utama</th><td>Telah mencapai Madya. Membaca surat sandi dan bahasa sandi. Mengikuti jejak melalui rintangan yang perlu dipecahkan dengan akal (gladi tangguh), sedikitnya dua kali. Mengenal jejak kendaraan dan arah geraknya. Membuat cetakan jejak dengan gips sedikitnya dua buah. Membuat &ldquo;cerita pembungkus&rdquo; dan tanda jejak untuk Siaga sejauh 1 km atau Penggalang sekitar 3 km.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Penegak dan Pandega ditambah syarat melatih seorang Pramuka: Siaga pada tingkat Purwa, lalu Pramuka pada tingkat Madya dan Utama.</p>
+<h2 id="pengembara">Catatan: SKK Pengembara tidak untuk Siaga</h2>
+<p>Dalam keputusan yang sama, SKK Pengembara untuk golongan Siaga ditiadakan. Untuk golongan di atasnya, Purwa mensyaratkan pengembaraan berkemah sehari semalam bersama seorang Pramuka sejenis, dengan perjalanan sekitar 10 km berjalan kaki atau 15 km bersepeda atau berperahu, dan laporan singkat tentang sejarah atau lingkungan daerahnya.</p>
+<h2 id="saran">Saran redaksi untuk pembina</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Untuk Siaga, buat jejak di halaman gudep atau taman dekat, dengan dua pembina atau relawan dewasa di titik awal dan akhir. Anak tidak berjalan sendirian di luar pengawasan.</li>
+<li>Gunakan bahan yang tidak merusak: kapur yang mudah hilang, tali, atau daun, dan bersihkan semua tanda setelah kegiatan.</li>
+<li>Siapkan peta kecil lokasi, daftar peserta, dan titik kumpul sebelum jejak dimulai. Lihat <a href="/bacaan/enam-langkah-penerapan-manajemen-risiko-alam-terbuka">enam langkah manajemen risiko</a>.</li>
+<li>Latihan sandi bisa memakai <a href="/bacaan/latihan-semaphore-dan-sandi-pramuka-permainan-regu-90-menit">permainan semaphore dan sandi</a>.</li>
+<li>Ajarkan anak tahu tempat penting di lingkungannya. Itu sejalan dengan butir SKU Siaga di <a href="/bacaan/siaga-menghadapi-kecelakaan">Siaga dan Kecelakaan</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramukadiy.or.id/files/document/SK-016-1980-Tambahan%20Syarat-syarat-Dan-Gambar-Gambar-TKK.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 016 Tahun 1980 tentang Tambahan Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus</a>, Lampiran I bagian 4 dan 5, ditetapkan 24 Januari 1980.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[2],
+      tags: [{ id: "skk", name: "SKK" }, { id: "skk-penjelajah", name: "SKK Penjelajah" }, { id: "tanda-jejak", name: "tanda jejak" }, { id: "sandi", name: "sandi" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-pencak-silat",
+      slug: "skk-pencak-silat-pramuka-syarat-siaga-sampai-utama",
+      permalinkSlug: "skk-pencak-silat-pramuka",
+      title: "SKK Pencak Silat: Syarat Senam, Jurus, dan Ketangkasan dari Siaga",
+      kind: "artikel",
+      excerpt: "SKK Pencak Silat menurut SK Kwarnas 016/1980: Siaga melakukan senam pagi, senam dasar paket A, senam irama, dan permainan ketangkasan; tingkat Purwa, Madya, dan Utama menambah jurus dan pembelaan.",
+      thumbnailUrl: "/images/bacaan/skk-pencak-silat.jpg",
+      thumbnailAlt: "Dua tongkat bersilang di depan matahari di atas matras hijau.",
+      content: `<p>SKK Pencak Silat berada di bidang Kesehatan dan Ketangkasan. Syaratnya melatih tubuh, keseimbangan, dan kesopanan lewat senam dan jurus, bukan sekadar bertanding. Aturannya ada di Keputusan Kwartir Nasional Nomor 016 Tahun 1980. Dokumen ini berusia 1980; periksa ke kwartir setempat dan pelatih perguruan apakah ada pembaruan.</p>
+<figure><img src="/images/bacaan/skk-pencak-silat.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Dua tongkat bersilang di depan matahari di atas matras hijau."><figcaption>Dimulai dari senam pagi, bukan dari pertarungan.</figcaption></figure>
+<aside class="article-note" aria-label="Keselamatan"><p><strong>Latih dengan pelatih yang kompeten.</strong> Jurus, kunci, dan pembelaan terhadap senjata (termasuk senjata tajam dan tongkat) berisiko cedera. Lakukan hanya dengan pelatih pencak silat atau perguruan yang berpengalaman, dengan pendampingan pembina, dan bukan dengan senjata sungguhan.</p></aside>
+<h2 id="siaga">Syarat untuk Siaga</h2>
+<p>Seorang Pramuka Siaga harus dapat melakukan:</p>
+<ol>
+<li>salah satu tipe Senam Pagi Indonesia;</li>
+<li>latihan dasar Pencak Silat (Paket A);</li>
+<li>senam irama Pencak Silat;</li>
+<li>permainan ketangkasan.</li>
+</ol>
+<h2 id="tiga-tingkat">Penggalang, Penegak, dan Pandega</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-silat" tabindex="0">
+<table>
+<caption id="tabel-silat">Ringkasan tiga tingkat SKK Pencak Silat.</caption>
+<thead><tr><th scope="col">Tingkat</th><th scope="col">Syarat utama</th></tr></thead>
+<tbody>
+<tr><th scope="row">Purwa</th><td>Senam Pagi Indonesia, Senam Dasar Pencak Silat (Paket A), Senam Irama Pencak Silat, dasar-dasar bela serang, dan latihan ketangkasan.</td></tr>
+<tr><th scope="row">Madya</th><td>Telah memenuhi Purwa. Beberapa tipe Senam Pagi Indonesia, Senam Dasar (Paket B), jurus dasar, permainan tunggal dan ganda, serta mengetahui dan dapat melakukan teknik pembelaan terhadap senjata tajam.</td></tr>
+<tr><th scope="row">Utama</th><td>Telah memenuhi Madya. Jurus Dasar dan Senam Dasar (Paket C), permainan tunggal dan ganda, beberapa kunci pegangan, pernah mengikuti pertandingan olahraga pencak silat, serta teknik pembelaan dan permainan tongkat atau toya.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="tambahan">Tambahan untuk Penegak dan Pandega</h3>
+<ul>
+<li>Purwa: mengetahui dasar-dasar melatih pencak silat dan melatih seorang Pramuka Siaga sampai mencapai TKK Pencak Silat.</li>
+<li>Madya: mengetahui sejarah dan struktur organisasi pencak silat, dan melatih seorang Pramuka sampai tingkat Purwa.</li>
+<li>Utama: mengetahui seluk-beluk organisasi, peraturan, dan kepemimpinan pencak silat, dan melatih seorang Pramuka sampai tingkat Madya.</li>
+</ul>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Ajak perguruan pencak silat setempat menjadi mitra latihan dan penguji, dan minta pelatih menyesuaikan jenis senam dengan versi yang mereka ajarkan.</li>
+<li>Mulailah latihan Siaga dengan pemanasan dan permainan ketangkasan di lapangan lunak. Kenalkan juga sikap hormat dan tertib yang menjadi dasar pencak silat.</li>
+<li>Siapkan area bebas benda keras, periksa kondisi kesehatan anak, dan sediakan air minum serta kotak P3K.</li>
+<li>Untuk bacaan sistem tanda kecakapan, lihat <a href="/bacaan/tanda-kecakapan-khusus-tkk-pramuka">TKK Pramuka</a> dan <a href="/bacaan/sku-siaga-mula-bantu-tata">SKU Siaga</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramukadiy.or.id/files/document/SK-016-1980-Tambahan%20Syarat-syarat-Dan-Gambar-Gambar-TKK.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 016 Tahun 1980 tentang Tambahan Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus</a>, Lampiran I bagian 2, ditetapkan 24 Januari 1980.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "skk", name: "SKK" }, { id: "pencak-silat", name: "pencak silat" }, { id: "senam-pagi", name: "senam pagi" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-siaga-garuda",
+      slug: "pramuka-siaga-garuda-syarat-penilaian-dan-arti-tanda",
+      permalinkSlug: "pramuka-siaga-garuda",
+      title: "Pramuka Siaga Garuda: Syarat, Penilaian, dan Arti Tandanya",
+      kind: "artikel",
+      excerpt: "Syarat Pramuka Siaga Garuda menurut Juknis Kwarnas 038/2017: SKU Siaga Tata, empat TKK per bidang, hasta karya, Persari, tim penilai, dan arti lambang Garuda.",
+      thumbnailUrl: "/images/bacaan/siaga-garuda.jpg",
+      thumbnailAlt: "Lencana segi lima berlambang burung Garuda dengan pita putih-merah-putih.",
+      content: `<p>Pramuka Garuda adalah penghargaan tertinggi pada tiap golongan. Untuk Siaga, anak yang mencapainya disebut Pramuka Siaga Garuda. Syarat dan tata caranya diatur Keputusan Kwartir Nasional Nomor 038 Tahun 2017 tentang Petunjuk Penyelenggaraan Pramuka Garuda. Artikel ini merangkum bagian yang berkaitan dengan Siaga; periksa ke kwartir cabang bila ada pembaruan.</p>
+<figure><img src="/images/bacaan/siaga-garuda.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Lencana segi lima berlambang burung Garuda dengan pita putih-merah-putih."><figcaption>Tanda Pramuka Garuda berbentuk segi lima dengan pita putih-merah-putih.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Siaga Garuda menuntut SKU Siaga Tata, minimal empat TKK dari tiap bidang, tiga hasta karya, pernah ikut pertemuan Siaga di kwartir dan Persari, serta dapat memakai komputer. Penilai terdiri dari ketua gudep, pembina, orang tua, andalan ranting, dan tokoh masyarakat; penetapan oleh Ketua Kwarcab.</p></aside>
+<h2 id="syarat">Syarat Pramuka Siaga Garuda</h2>
+<ol>
+<li>Telah menyelesaikan SKU tingkat Siaga Tata dan berlatih sedikitnya dua bulan setelah dilantik.</li>
+<li>Memiliki TKK untuk Pramuka Siaga sedikitnya empat macam dari masing-masing bidang kecakapan khusus (rumusan juknis: &ldquo;sekurang-kurangnya 4 macam dari masing-masing bidang&rdquo;; tanyakan ke kwarcab cara menghitungnya).</li>
+<li>Dapat menunjukkan hasil hasta karya sedikitnya tiga macam.</li>
+<li>Pernah mengikuti pertemuan Pramuka Siaga di kwartirnya.</li>
+<li>Pernah mengikuti Perkemahan Satu Hari (Persari).</li>
+<li>Dapat menggunakan perangkat komputer.</li>
+</ol>
+<p>Beberapa SKK untuk Siaga dapat Anda baca di <a href="/bacaan/skk-pembaca-pramuka">SKK Pembaca</a>, <a href="/bacaan/skk-berkemah-pramuka">SKK Berkemah</a>, <a href="/bacaan/skk-penjelajah-pencari-jejak">SKK Penjelajah</a>, <a href="/bacaan/skk-pencak-silat-pramuka">SKK Pencak Silat</a>, dan <a href="/bacaan/skk-penghijauan-siaga-sampai-pandega">SKK Penghijauan</a>. Syarat SKU tiap tingkat ada di <a href="/bacaan/sku-siaga-mula-bantu-tata">SKU Siaga</a>.</p>
+<h2 id="penilaian">Siapa yang menilai dan bagaimana</h2>
+<ul>
+<li><strong>Tim penilai:</strong> ketua gugus depan, pembina satuan, orang tua atau wali, seorang andalan ranting, dan tokoh masyarakat. Tim disahkan dengan surat keputusan Ketua Kwartir Cabang.</li>
+<li><strong>Cara menilai:</strong> pengamatan langsung, wawancara langsung, keterangan pihak ketiga (teman sebaya dan lingkungan terdekat), pengisian Formulir Penilaian Pramuka Garuda, dan sebagian lewat uji kecakapan. Penilaian pada dasarnya perseorangan.</li>
+<li><strong>Yang diperhatikan:</strong> keadaan dan lingkungan setempat, serta bakat, kebiasaan, usaha, dan kemajuan anak.</li>
+<li><strong>Penetapan:</strong> oleh Ketua Kwarcab berdasarkan rekomendasi tim penilai. Pemberian tanda dilakukan di Kwartir Cabang, dapat didahului doa, pengulangan janji, dan ucapan terima kasih kepada orang tua.</li>
+</ul>
+<h2 id="tanda">Tanda dan artinya</h2>
+<ul>
+<li>Tanda Pramuka Siaga Garuda berwarna dasar <strong>hijau</strong> (Penggalang merah, Penegak kuning, Pandega cokelat).</li>
+<li>Bentuknya segi lima beraturan (sisi 2,5 cm) dengan gambar burung Garuda sayap terbuka berwarna kuning emas, lambang Gerakan Pramuka di dada, dan pita putih bertuliskan SETIA, SIAP, SEDIA.</li>
+<li>Pitanya putih-merah-putih dengan lebar 2,5 cm.</li>
+<li>Segi lima mencerminkan Pancasila. Sayap terbuka melambangkan kekuatan untuk mencapai cita-cita tinggi. Jumlah bulu (17 pada tiap sayap, 8 pada ekor, 45 pada pangkal sayap dan dada) mengkiaskan semangat 17 Agustus 1945.</li>
+<li>Setia berarti setia kepada Tuhan Yang Maha Esa, bangsa dan negara, pemimpin, dan keluarga. Siap berarti siap berbuat kebajikan setiap saat. Sedia berarti bersedia berbakti dengan ikhlas.</li>
+<li>Lencana dikenakan pada acara khusus seperti HUT RI, Hari Pramuka, dan upacara pelantikan. Tanda harian dari kain dipasang di dada kiri di atas tanda penghargaan lain.</li>
+</ul>
+<h2 id="saran">Saran redaksi untuk pembina dan orang tua</h2>
+<p>Bagian ini pendapat redaksi, bukan isi juknis.</p>
+<ul>
+<li>Susun catatan kemajuan anak: tanggal SKU Siaga Tata, daftar TKK, foto hasta karya (dengan izin orang tua), dan tanggal Persari.</li>
+<li>Garuda bukan lomba. Fokuskan pada kebiasaan baik anak di rumah dan sekolah, sesuai Dwisatya dan Dwidarma. Lihat <a href="/bacaan/latihan-pramuka-siaga-mengamalkan-dwi-satya-dwidarma">contoh latihan Dwi Satya dan Dwidarma</a>.</li>
+<li>Hubungi kwartir cabang untuk jadwal penilaian dan formulir, karena penetapan dan pemberian tanda dilakukan di sana.</li>
+<li>Pelajari struktur satuan di <a href="/bacaan/barung-perindukan-siaga">Barung dan Perindukan</a> dan sistem lainnya di <a href="/bacaan/sistem-tanda-kecakapan-pramuka">Sistem Tanda Kecakapan Pramuka</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/SK-038-2017-Jukran-Pramuka-Garuda.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 038 Tahun 2017 tentang Petunjuk Penyelenggaraan Pramuka Garuda</a>, Bab II, IV, V, VI, dan VII. Berkas resmi Kwarnas berupa pindaian gambar; teks dibaca dari salinan dokumen yang sama.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir cabang untuk ketentuan terbaru.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "pramuka-garuda", name: "Pramuka Garuda" }, { id: "siaga-garuda", name: "Siaga Garuda" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "tanda-kecakapan", name: "tanda kecakapan" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
     ...getUUArticles(categories),
   ];
 }
