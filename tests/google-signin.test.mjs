@@ -7,10 +7,11 @@ import { sha256 } from "../functions/_shared/session.js";
 
 const origin = "https://www.pramuka.net";
 const config = { GOOGLE_CLIENT_ID: "client-id.apps.googleusercontent.com", GOOGLE_CLIENT_SECRET: "secret" };
+// Dengan scope openid saja Google hanya mengembalikan `sub`; extra field di bawah memastikan email dan nama tidak pernah disimpan.
 const profiles = {
-  "code-g1": { sub: "g-1", email: "a@example.org", email_verified: true, name: "Akun Satu" },
-  "code-g2": { sub: "g-2", email: "b@example.org", email_verified: true, name: "Akun Dua" },
-  "code-unverified": { sub: "g-3", email: "c@example.org", email_verified: false },
+  "code-g1": { sub: "g-1", email: "a@example.org", name: "Akun Satu" },
+  "code-g2": { sub: "g-2" },
+  "code-nosub": { email: "c@example.org" },
 };
 
 // Minimal D1 look-alike over node:sqlite so the real migrations and SQL run.
@@ -98,6 +99,7 @@ test("start redirects to Google with a state cookie; link mode needs a session; 
   const target = new URL(signIn.response.headers.get("Location"));
   assert.equal(target.origin + target.pathname, "https://accounts.google.com/o/oauth2/v2/auth");
   assert.equal(target.searchParams.get("client_id"), config.GOOGLE_CLIENT_ID);
+  assert.equal(target.searchParams.get("scope"), "openid", "ask Google for the account id only");
   assert.equal(target.searchParams.get("redirect_uri"), `${origin}/api/auth/google/callback`);
   assert.match(grabCookie(signIn.response, "__Host-pramuka_oauth_state"), /^__Host-pramuka_oauth_state=[0-9a-f]{32}\.login$/);
   assert.equal(signIn.limits.length, 1);
@@ -162,7 +164,7 @@ test("sign-in only works for linked, active accounts and never creates one", asy
   assert.equal(database.prepare("SELECT COUNT(*) AS total FROM sessions WHERE user_id = 'anna'").get().total, 1);
   assert.match(ok.response.headers.getSetCookie().find((cookie) => cookie.startsWith("__Host-pramuka_oauth_state=")), /Max-Age=0/);
 
-  const unlinked = await call(db, callbackPath("code-unverified", state), { cookie: stateCookie(state, "login") });
+  const unlinked = await call(db, callbackPath("code-nosub", state), { cookie: stateCookie(state, "login") });
   assert.equal(unlinked.response.status, 400);
   assert.match(await unlinked.response.text(), /tidak dapat dibaca/);
 

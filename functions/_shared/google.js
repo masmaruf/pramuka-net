@@ -1,4 +1,4 @@
-// Google Sign-In (OAuth 2.0 Authorization Code flow, scope openid email profile).
+// Google Sign-In (OAuth 2.0 Authorization Code flow, scope openid saja: hanya pengenal akun `sub`).
 // Kredensial dibaca dari env Pages: GOOGLE_CLIENT_ID dan GOOGLE_CLIENT_SECRET.
 // Tanpa keduanya, alur Google nonaktif: endpoint awal dan callback menjawab 503 yang jelas,
 // /api/auth/google/status melaporkan available=false, dan tombolnya tidak ditampilkan.
@@ -25,7 +25,7 @@ export function googleAuthUrl(request, clientId, state) {
   url.searchParams.set('client_id', clientId);
   url.searchParams.set('redirect_uri', googleRedirectUri(request));
   url.searchParams.set('response_type', 'code');
-  url.searchParams.set('scope', 'openid email profile');
+  url.searchParams.set('scope', 'openid');
   url.searchParams.set('state', state);
   url.searchParams.set('prompt', 'select_account');
   return url.toString();
@@ -70,13 +70,8 @@ export async function fetchGoogleProfile(accessToken) {
   if (!response.ok) return null;
   const profile = await response.json().catch(() => null);
   if (!profile || typeof profile.sub !== 'string' || !profile.sub) return null;
-  // Hanya terima email yang sudah diverifikasi Google.
-  if (typeof profile.email === 'string' && profile.email && profile.email_verified !== true) return null;
-  return {
-    sub: profile.sub,
-    email: typeof profile.email === 'string' && profile.email ? profile.email : null,
-    name: typeof profile.name === 'string' && profile.name.trim() ? profile.name.trim() : null,
-  };
+  // Dengan scope openid saja Google hanya mengirim `sub`; email dan nama sengaja tidak dibaca.
+  return { sub: profile.sub };
 }
 
 // Halaman galat sederhana untuk alur OAuth (GET): tanpa JSON, supaya
