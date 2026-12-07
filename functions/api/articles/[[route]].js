@@ -310,6 +310,18 @@ export const onRequest = endpoint(async ({ env, request, params }) => {
     fail(405, "Metode tidak diizinkan.");
   }
 
+  if (path === "kategori" && parts.length === 1) {
+    if (!isGet) fail(405, "Metode tidak diizinkan.");
+    const { results } = await db.prepare(`SELECT c.category_id AS id, COUNT(*) AS total
+      FROM contributions c WHERE ${publicWhere} AND c.kind != 'materi' GROUP BY c.category_id`).all();
+    const counts = {};
+    for (const { id, total } of results) {
+      const slug = categories.get(id)?.[1];
+      if (slug) counts[slug] = total;
+    }
+    return json({ counts });
+  }
+
   if ((path === "mine" || path === "moderation") && parts.length <= 2) {
     const user = await requireSession(request, env);
     const mine = path === "mine";

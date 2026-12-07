@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialImage } from "@/lib/social-image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { CalendarDays, Send } from "lucide-react";
@@ -7,12 +8,7 @@ import { EventFeed } from "./feed";
 
 const description = "Jadwal kegiatan Pramuka se-Indonesia dari mitra dan penyelenggara komunitas: jambore, kursus, lomba, dan pertemuan.";
 const url = "https://www.pramuka.net/event";
-const image = {
-  url: "/images/covers/cover-api-unggun.jpg",
-  width: 1920,
-  height: 1280,
-  alt: "Ilustrasi kegiatan Pramuka di sekitar api unggun",
-};
+const image = socialImage;
 
 export const metadata: Metadata = {
   title: "Event Pramuka",

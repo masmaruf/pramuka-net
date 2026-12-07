@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialImage } from "@/lib/social-image";
 import Link from "next/link";
 import { HelpCircle } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -11,8 +12,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: url },
-  openGraph: { url, title, description },
-  twitter: { card: "summary", title, description },
+  openGraph: { url, title, description, images: [socialImage] },
+  twitter: { card: "summary_large_image", title, description, images: [socialImage] },
 };
 
 const groups: { title: string; items: { q: string; a: React.ReactNode }[] }[] = [

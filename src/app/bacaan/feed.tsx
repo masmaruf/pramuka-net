@@ -102,6 +102,19 @@ function changeFilters(href: string) {
   }
 }
 
+// Topik tanpa bacaan terbit disembunyikan agar pembaca tidak membuka filter yang pasti kosong.
+function useTopicCounts() {
+  const [counts, setCounts] = useState<Record<string, number> | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    api<{ counts: Record<string, number> }>("/api/articles/kategori", { signal: controller.signal })
+      .then((result) => setCounts(result.counts))
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+  return counts;
+}
+
 export function BacaanFeed() {
   const search = useSearchParams();
   const jenis = search.get("jenis");
@@ -110,6 +123,7 @@ export function BacaanFeed() {
   const query = normalizeBacaanQuery(search.get("q"));
   const searchInput = useRef<HTMLInputElement>(null);
   const { articles, isLoading, isLoadingMore, hasMore, error, reload, loadMore } = useBacaanPages(kind, topic, query);
+  const topicCounts = useTopicCounts();
 
 
   function applyQuery(value: string) {
@@ -197,7 +211,9 @@ export function BacaanFeed() {
             className="min-h-11 max-w-full rounded-lg border bg-background px-3 text-foreground focus-visible:outline-ring"
           >
             <option value="">Semua topik</option>
-            {categories.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}
+            {categories
+              .filter(({ slug }) => !topicCounts || topicCounts[slug] > 0 || slug === topic)
+              .map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}
           </select>
         </label>
       </div>

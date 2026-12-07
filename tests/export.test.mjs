@@ -256,7 +256,7 @@ test("static assets and Pages Functions send the same security headers", async (
   assert.equal(response.status, 201);
   assert.equal(await response.text(), "ok");
   const rules = await readFile(new URL("_headers", output), "utf8");
-  for (const name of ["Strict-Transport-Security", "X-Frame-Options"]) {
+  for (const name of ["Strict-Transport-Security", "X-Frame-Options", "Content-Security-Policy", "Permissions-Policy"]) {
     assert.ok(rules.includes(`${name}: ${response.headers.get(name)}`), name);
   }
 });
@@ -286,4 +286,44 @@ test("route prefetch files are exported under the dotted names the router reques
   for (const name of ["artikel/__next.artikel.__PAGE__.txt", "bacaan/__next.bacaan.__PAGE__.txt", "program/sku/__next.program.$d$slug.__PAGE__.txt"]) {
     await access(new URL(name, output));
   }
+});
+
+test("information pages and the default share image carry a light og:image", async () => {
+  for (const path of ["/artikel", "/faq", "/panduan", "/hubungi", "/tentang", "/kebijakan", "/privasi", "/syarat"]) {
+    const page = await html(path);
+    assert.match(page, /<meta property="og:image" content="https:\/\/www\.pramuka\.net\/images\/og\/pramuka-net\.jpg"/, path);
+    assert.match(page, /<meta name="twitter:card" content="summary_large_image"/, path);
+  }
+  await access(new URL("images/og/pramuka-net.jpg", output));
+});
+
+test("the 404 page has its own title and stays out of the index", async () => {
+  const page = await readFile(new URL("404.html", output), "utf8");
+  assert.match(page, /<title>Halaman Tidak Ditemukan \| Pramuka\.net<\/title>/);
+  assert.match(page, /<meta name="robots" content="noindex"/);
+});
+
+test("public topic counts expose only published non-Materi Bacaan per topic slug", async () => {
+  let sql = "";
+  const db = {
+    prepare(text) {
+      sql = text;
+      return { all: async () => ({ results: [{ id: "c2", total: 83 }, { id: "c6", total: 0 }, { id: "unknown", total: 4 }] }) };
+    },
+  };
+  const response = await articlesEndpoint({
+    request: new Request("https://www.pramuka.net/api/articles/kategori"),
+    env: { DB: db },
+    params: { route: ["kategori"] },
+  });
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { counts: { "pengetahuan-dasar": 83, "pertolongan-pertama": 0 } });
+  assert.match(sql, /status = 'diterima' AND c\.deleted_at IS NULL AND c\.kind != 'materi' GROUP BY c\.category_id/);
+
+  const post = await articlesEndpoint({
+    request: new Request("https://www.pramuka.net/api/articles/kategori", { method: "POST", headers: { Origin: "https://www.pramuka.net" } }),
+    env: { DB: db },
+    params: { route: ["kategori"] },
+  });
+  assert.equal(post.status, 405);
 });

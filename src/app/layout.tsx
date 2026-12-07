@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialImage } from "@/lib/social-image";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { AuthProvider } from "@/lib/auth-context";
 import { ArticleStoreProvider } from "@/lib/article-store";
@@ -54,21 +55,14 @@ export const metadata: Metadata = {
     title: "Pramuka.net — Platform Kepanduan Indonesia",
     description:
       "Belajar Pramuka kapan saja di mana saja: materi SKU, SKK, dan teknik kepramukaan untuk Siaga sampai Pandega.",
-    images: [
-      {
-        url: "/images/covers/cover-api-unggun.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Anggota Pramuka di sekitar api unggun — Pramuka.net",
-      },
-    ],
+    images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
     title: "Pramuka.net — Platform Kepanduan Indonesia",
     description:
       "Platform komunitas kepanduan Indonesia untuk berbagi ilmu dan semangat Pramuka.",
-    images: ["/images/covers/cover-api-unggun.jpg"],
+    images: [socialImage.url],
   },
   robots: {
     index: true,

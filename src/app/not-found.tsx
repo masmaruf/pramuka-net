@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Compass, ArrowLeft, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+export const metadata: Metadata = {
+  title: "Halaman Tidak Ditemukan",
+  description: "Halaman yang kamu cari tidak ada atau sudah dipindahkan.",
+};
 
 export default function NotFound() {
   return (
