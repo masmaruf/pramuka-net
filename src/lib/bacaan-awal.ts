@@ -2674,6 +2674,362 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
       tags: [{ id: "ujian-sku", name: "ujian SKU" }, { id: "pelantikan", name: "pelantikan" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "kenaikan-tingkat", name: "kenaikan tingkat" }, { id: "kwarnas", name: "Kwarnas" }],
       isEditorPick: false,
     },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-juknis-kecakapan-khusus",
+      slug: "juknis-kecakapan-khusus-bidang-tingkat-warna-dan-ujian-tkk",
+      permalinkSlug: "juknis-kecakapan-khusus-tkk",
+      title: "Petunjuk Penyelenggaraan Kecakapan Khusus: Bidang, Tingkat, Warna, dan Ujian TKK",
+      kind: "artikel",
+      excerpt: "Aturan dasar SKK dan TKK menurut SK Kwarnas 134/1976: lima bidang dan warnanya, tingkat Purwa, Madya, Utama, bentuk tanda, penguji dua orang, dan cara menguji.",
+      thumbnailUrl: "/images/bacaan/juknis-kecakapan-khusus.jpg",
+      thumbnailAlt: "Lima bentuk dan warna tanda kecakapan khusus dalam satu baris.",
+      content: `<p>Sebelum mengejar satu TKK, ada baiknya memahami aturan mainnya. Keputusan Kwartir Nasional Nomor 134/KN/76 Tahun 1976 (31 Desember 1976) mengatur Petunjuk Penyelenggaraan Kecakapan Khusus, dan Keputusan Nomor 132 Tahun 1979 memuat daftar syarat dan gambar TKK-nya. Artikel ini merangkum aturan dasarnya dari terbitan resmi Kwarnas yang memuat kedua keputusan itu. Dokumen berumur 1976 dan 1979, jadi tanyakan ke kwartir setempat apakah ada ketentuan yang lebih baru, terutama soal pemasangan tanda.</p>
+<figure><img src="/images/bacaan/juknis-kecakapan-khusus.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Lima bentuk dan warna tanda kecakapan khusus dalam satu baris."><figcaption>Satu tanda, satu bidang, satu warna.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> TKK hanya mencakup satu bidang dan jenisnya tidak dibatasi. Siaga satu tingkat, golongan di atasnya tiga tingkat (Purwa, Madya, Utama). Ujian dilakukan perorangan oleh tim dua penguji, dan tidak boleh ada yang dinyatakan lulus tanpa ujian atau dipersulit sampai putus asa.</p></aside>
+<h2 id="pengertian">SKU dan SKK</h2>
+<p>Syarat Kecakapan Umum (SKU) mencakup berbagai bidang dan semua Pramuka pada waktunya harus mencapainya. Syarat Kecakapan Khusus (SKK) hanya satu bidang, disajikan dalam banyak macam agar Pramuka dapat memilih sesuai bakat, minat, kemampuan, dan kemungkinan setempat. Sistem ini dimaksudkan menjadi alat pendidikan, bukan perhiasan. Inisiatif harus datang dari anak, dan pembina mendorong serta memberi semangat.</p>
+<h2 id="bidang-warna">Lima bidang dan warnanya</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-bidang" tabindex="0">
+<table>
+<caption id="tabel-bidang">Bidang TKK dan warna dasar tandanya.</caption>
+<thead><tr><th scope="col">Bidang</th><th scope="col">Warna dasar</th></tr></thead>
+<tbody>
+<tr><th scope="row">Agama, mental, moral, spiritual, pembentukan pribadi dan watak</th><td>Kuning</td></tr>
+<tr><th scope="row">Patriotisme dan seni budaya</th><td>Merah</td></tr>
+<tr><th scope="row">Kesehatan dan ketangkasan</th><td>Putih</td></tr>
+<tr><th scope="row">Keterampilan dan teknik pembangunan</th><td>Hijau</td></tr>
+<tr><th scope="row">Sosial, perikemanusiaan, gotong royong, ketertiban masyarakat, perdamaian dunia, dan lingkungan hidup</th><td>Biru</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="tingkat">Tingkat dan bentuk tanda</h2>
+<ul>
+<li><strong>Siaga:</strong> satu tingkat saja, karena fungsinya merangsang minat. Bentuknya segitiga (panjang 3 cm, tinggi 2 cm, puncak di bawah) dan tidak berbingkai.</li>
+<li><strong>Penggalang, Penegak, Pandega:</strong> tiga tingkat. <em>Purwa</em> (tahu dan berminat) berbentuk lingkaran, <em>Madya</em> (memperlihatkan perhatian dan kecakapan) berbentuk bujur sangkar, dan <em>Utama</em> (menunjukkan kemahiran dan hasil dari kecakapannya) berbentuk segi lima. Bingkai Penggalang merah, bingkai Penegak dan Pandega kuning.</li>
+<li>Untuk Penegak dan Pandega, tiap tingkat juga mensyaratkan menolong sedikitnya seorang Pramuka sampai memenuhi syarat tingkat di bawahnya. Contohnya ada pada <a href="/bacaan/skk-penghijauan-siaga-sampai-pandega">SKK Penghijauan</a>.</li>
+</ul>
+<h2 id="hak-kewajiban">Hak, kewajiban, dan pencabutan</h2>
+<ul>
+<li>Yang memenuhi SKK berhak memiliki TKK yang sah. Kewajibannya: menggunakan kemampuan itu saat diperlukan, membina kecakapannya, dan meningkatkannya ke SKK golongan berikutnya.</li>
+<li>Pemegang TKK bidang sosial (misalnya PPPK, pemadam kebakaran, pengaman lalu lintas) harus siap berbakti kepada masyarakat dengan bantuan pengujinya.</li>
+<li>Penegak yang ingin memakai SKK yang sama dengan yang pernah diterima sebagai Penggalang harus mengulang ujiannya.</li>
+<li>Yang berhak memberi dan mencabut TKK adalah pembina yang langsung membina anak itu. Orang lain hanya boleh memberi saran. Pencabutan hanya dibenarkan bila anak sudah memiliki TKK sejenis yang lebih tinggi atau pindah golongan.</li>
+<li>TKK tidak bernilai sebagai tanda jabatan, pekerjaan, atau keahlian.</li>
+</ul>
+<h2 id="pemakaian">Pemakaian pada seragam</h2>
+<ul>
+<li>TKK dikenakan di lengan baju kanan, paling banyak lima buah; selebihnya ditempatkan pada tetampan yang diselempangkan dan hanya dipakai pada upacara kepramukaan. Lebar tetampan 8 cm untuk Siaga dan 10 cm untuk golongan lain, berwarna cokelat tua dengan hiasan tepi hijau (Siaga), merah (Penggalang), atau kuning (Penegak dan Pandega).</li>
+<li>Anak baru boleh mengenakan TKK setelah memenuhi SKK tertentu dan mencapai tingkat Siaga Bantu (Siaga), Penggalang Rakit, Penegak Bantara, atau dilantik sebagai Pandega.</li>
+<li>Penggalang tidak mengenakan TKK Siaga, dan Penegak atau Pandega tidak mengenakan TKK Penggalang; Pandega boleh mengenakan TKK Penegak.</li>
+</ul>
+<p>Catatan: bagian pemakaian ini berasal dari 1976 dan mungkin berbeda dengan aturan seragam yang berlaku sekarang. Cek ke kwartir.</p>
+<h2 id="ujian">Penguji dan cara menguji</h2>
+<ul>
+<li><strong>Tim penguji</strong> terdiri dari dua orang dari: pembina yang langsung membina anak, pembantu pembina, atau orang yang dianggap ahli di bidangnya, baik anggota maupun bukan anggota Gerakan Pramuka.</li>
+<li>Penguji memperhatikan lingkungan setempat (adat, kebiasaan, keadaan, keperluan) dan keadaan pribadi anak (kecerdasan, jasmani, usia, putri atau putra, sifat, bakat, minat, keuletan, usaha).</li>
+<li>Ujian pada pokoknya perorangan. Pada mata ujian yang harus berkelompok, penilaian tetap per orang.</li>
+<li>Mata ujian sesuai keinginan anak, pada waktu yang disepakati, dan sedapat mungkin berupa praktik.</li>
+<li>Setelah lulus diberikan surat pernyataan lulus yang memberi hak memperoleh dan mengenakan TKK itu.</li>
+<li>Tidak boleh seorang anak dinyatakan lulus tanpa ujian, dan tidak boleh penguji mempersulit ujian sampai anak bosan atau putus asa.</li>
+<li>Penguji menjaga segi keamanan, keselamatan, dan batas kemampuan jasmani anak. SKK adalah syarat minimum yang boleh dikembangkan penguji agar tidak menghambat atau mematahkan semangat.</li>
+</ul>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Pakai daftar bidang dan warna sebagai peta: ajak anak memilih satu bidang yang paling ia sukai, bukan mengejar tanda terbanyak.</li>
+<li>Cari ahli setempat (guru, tukang, perawat, pelatih olahraga) sebagai penguji kedua. Itu sesuai aturan dan memperkaya pengalaman anak.</li>
+<li>Bacaan terkait: <a href="/bacaan/tanda-kecakapan-khusus-tkk-pramuka">TKK Pramuka</a>, <a href="/bacaan/sistem-tanda-kecakapan-pramuka">Sistem Tanda Kecakapan</a>, serta contoh SKK: <a href="/bacaan/skk-pembaca-pramuka">Pembaca</a>, <a href="/bacaan/skk-berkemah-pramuka">Berkemah</a>, <a href="/bacaan/skk-penabung-pramuka">Penabung</a>, <a href="/bacaan/skk-juru-masak-pramuka">Juru Masak</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Petunjuk Penyelenggaraan Kecakapan Khusus (Keputusan Kwartir Nasional Gerakan Pramuka Nomor 134/KN/76 Tahun 1976) dan Syarat-syarat dan Gambar-gambar TKK (Nomor 132 Tahun 1979)</a>, terbitan Kwartir Nasional Gerakan Pramuka, Lampiran I Keputusan 134/KN/76, bab II sampai VII.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "skk", name: "SKK" }, { id: "tkk", name: "TKK" }, { id: "tanda-kecakapan", name: "tanda kecakapan" }, { id: "kecakapan-khusus", name: "kecakapan khusus" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-penabung",
+      slug: "skk-penabung-pramuka-syarat-siaga-sampai-utama",
+      permalinkSlug: "skk-penabung-pramuka",
+      title: "SKK Penabung: Syarat Menabung dari Siaga sampai Tingkat Utama",
+      kind: "artikel",
+      excerpt: "SKK Penabung menurut SK Kwarnas 132/1979: Siaga menabung teratur enam bulan, lalu Purwa, Madya, dan Utama tentang uang hasil usaha sendiri, tabungan bank, dan istilah perbankan.",
+      thumbnailUrl: "/images/bacaan/skk-penabung.jpg",
+      thumbnailAlt: "Tumpukan koin dan buku tabungan di atas meja.",
+      content: `<p>Menabung adalah kebiasaan yang dibawa Pramuka sejak Siaga: butir menabung muncul di SKU Siaga, dan ada pula SKK khusus untuk itu. SKK Penabung termasuk bidang agama, mental, moral, spiritual, pembentukan pribadi, dan watak (tanda berwarna kuning). Syaratnya ada di Keputusan Kwartir Nasional Nomor 132 Tahun 1979. Dokumen ini berumur 1979, termasuk istilah produk tabungannya; tanyakan ke kwartir setempat dan bank atau koperasi sekolah soal produk yang berlaku sekarang.</p>
+<figure><img src="/images/bacaan/skk-penabung.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Tumpukan koin dan buku tabungan di atas meja."><figcaption>Menabung teratur, dari celengan sampai tabungan bank.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Siaga memiliki buku tabungan, menabung teratur sedikitnya enam bulan, dan hafal lagu &ldquo;Mari Menabung&rdquo;. Tingkat lanjutan menambah uang hasil usaha sendiri, penjelasan tentang tabungan bank, sampai istilah perbankan.</p></aside>
+<h2 id="siaga">Syarat untuk Siaga</h2>
+<ol>
+<li>Memiliki buku Tabanas, buku Tabungan Pramuka, atau buku Tabungan Pelajar.</li>
+<li>Menabung uang secara teratur dalam buku itu sedikitnya enam bulan.</li>
+<li>Hafal menyanyikan lagu &ldquo;Mari Menabung&rdquo; ciptaan Imam Soetiono.</li>
+</ol>
+<h2 id="tingkat">Penggalang, Penegak, dan Pandega</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-penabung" tabindex="0">
+<table>
+<caption id="tabel-penabung">Ringkasan tiga tingkat SKK Penabung.</caption>
+<thead><tr><th scope="col">Tingkat</th><th scope="col">Syarat utama</th></tr></thead>
+<tbody>
+<tr><th scope="row">Purwa</th><td>Telah memenuhi SKK Penabung Siaga. Seluruh atau sebagian uang yang ditabung berasal dari usaha sendiri. Dapat membantu mengurus administrasi buku Tabungan Pramuka di perindukan Siaga atau pasukan Penggalang.</td></tr>
+<tr><th scope="row">Madya</th><td>Telah memenuhi Purwa. Dapat menjelaskan kepada Pramuka lain cara menabung di bank lewat Tabanas, Tabungan Pramuka, atau Tabungan Pelajar, dan perbedaan menabung di celengan dengan menabung di bank.</td></tr>
+<tr><th scope="row">Utama</th><td>Telah memenuhi Madya. Merencanakan, mempersiapkan, dan melaksanakan sandiwara kecil atau ceramah tentang menabung untuk Pramuka atau orang lain. Mengerti istilah perbankan seperti rekening giro, deposito, sertifikat BI, cek, dan traveller cheque.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Penegak dan Pandega ditambah syarat melatih seorang Pramuka: Siaga pada Purwa, lalu Pramuka pada Madya dan Utama.</p>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Buku tabungan anak sebaiknya atas nama dan dalam pengawasan orang tua atau wali. Jelaskan pada anak bahwa uang yang ditabung adalah miliknya, dan jangan meminta anak menyimpan uang kas gugus depan di tabungan pribadinya.</li>
+<li>Untuk uang hasil usaha sendiri, pilih kegiatan aman dan sesuai usia, misalnya menjual hasta karya kepada keluarga atau di bazar sekolah dengan pendampingan, dan jangan menyuruh anak berjualan kepada orang tak dikenal.</li>
+<li>Istilah perbankan di Utama bisa berubah. Pakai contoh produk dan istilah yang berlaku sekarang bersama petugas bank atau guru ekonomi sebagai penguji ahli.</li>
+<li>Kaitannya dengan SKU: butir menabung ada di <a href="/bacaan/sku-siaga-bantu">SKU Siaga Bantu</a> dan <a href="/bacaan/sku-siaga-tata">SKU Siaga Tata</a>. Aturan dasar SKK ada di <a href="/bacaan/juknis-kecakapan-khusus-tkk">Petunjuk Penyelenggaraan Kecakapan Khusus</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang I butir 5.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "skk", name: "SKK" }, { id: "skk-penabung", name: "SKK Penabung" }, { id: "menabung", name: "menabung" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-pengatur-ruangan",
+      slug: "skk-pengatur-ruangan-rumah-dan-meja-makan-untuk-siaga",
+      permalinkSlug: "skk-pengatur-ruangan-rumah-meja-makan",
+      title: "SKK Pengatur Ruangan, Pengatur Rumah, dan Pengatur Meja Makan",
+      kind: "artikel",
+      excerpt: "Tiga SKK rumah tangga menurut SK Kwarnas 132/1979: Siaga mengatur ruangan dan menyiapkan meja makan, lalu Pengatur Rumah dan Pengatur Meja Makan untuk Penggalang sampai Pandega.",
+      thumbnailUrl: "/images/bacaan/skk-pengatur-ruangan.jpg",
+      thumbnailAlt: "Meja makan dengan dua piring dan pot tanaman di ruangan yang rapi.",
+      content: `<p>Mengatur ruangan dan menyiapkan meja makan terdengar sederhana, tetapi melatih ketelitian, rasa seni, dan sopan santun. Ketiganya ada di bidang patriotisme dan seni budaya (tanda merah) dalam Keputusan Kwartir Nasional Nomor 132 Tahun 1979. Dokumen ini berumur 1979, jadi sesuaikan contoh dengan kebiasaan keluarga sekarang dan tanyakan ke kwartir bila ada pembaruan.</p>
+<figure><img src="/images/bacaan/skk-pengatur-ruangan.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Meja makan dengan dua piring dan pot tanaman di ruangan yang rapi."><figcaption>Meja yang rapi dan ruangan yang tertata.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Siaga mengambil SKK Pengatur Ruangan dan SKK Pengatur Meja Makan. Golongan di atasnya mengambil Pengatur Rumah dan Pengatur Meja Makan dengan tiga tingkat.</p></aside>
+<h2 id="ruangan">SKK Pengatur Ruangan (Siaga)</h2>
+<ol>
+<li>Mengatur dan menempatkan alat rumah tangga seperti meja, kursi, rak majalah, dan lemari di salah satu ruangan, misalnya ruang tamu, kamar tidur, atau ruang kerja.</li>
+<li>Menyusun gambar, bunga, tanaman, tirai, dan sejenisnya sebagai hiasan ruangan.</li>
+<li>Mengatur dan menyiapkan meja makan.</li>
+</ol>
+<h2 id="meja-makan">SKK Pengatur Meja Makan</h2>
+<p><strong>Siaga:</strong></p>
+<ol>
+<li>Menyiapkan dan menghidangkan minuman teh atau kopi panas untuk keluarga atau tamu.</li>
+<li>Menyiapkan meja makan sederhana untuk makan siang atau malam keluarga.</li>
+<li>Tahu dan dapat makan dengan atau tanpa sendok garpu, dan tahu sedikitnya sopan santun makan.</li>
+</ol>
+<div class="article-table" role="region" aria-labelledby="tabel-meja" tabindex="0">
+<table>
+<caption id="tabel-meja">Tiga tingkat SKK Pengatur Meja Makan untuk Penggalang, Penegak, dan Pandega.</caption>
+<thead><tr><th scope="col">Tingkat</th><th scope="col">Syarat utama</th></tr></thead>
+<tbody>
+<tr><th scope="row">Purwa</th><td>Menyiapkan jamuan teh panas dengan kue ala kadarnya. Menyiapkan meja makan pagi dan tahu memakai sendok, garpu, dan pisau. Melipat serbet dengan beberapa cara. Tahu sopan santun makan dan menyajikan makanan.</td></tr>
+<tr><th scope="row">Madya</th><td>Telah memenuhi Purwa. Menyiapkan minuman dingin. Menyiapkan meja jamuan makan siang atau malam sesuai tempat dan jumlah anggota keluarga. Tahu guna dan mengatur berbagai alat makan. Menyiapkan makan untuk orang sakit di meja atau nampan.</td></tr>
+<tr><th scope="row">Utama</th><td>Telah memenuhi Madya. Menyiapkan minuman khas Indonesia (misalnya bajigur, sekoteng, ronde, jahe). Menyiapkan meja makan siang atau malam gaya Amerika, atau meja pesta prasmanan atau pesta kebun.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="rumah">SKK Pengatur Rumah (Penggalang, Penegak, Pandega)</h2>
+<ul>
+<li><strong>Purwa:</strong> mengatur dan menghias ruangan secara sederhana tetapi berseni dengan memperhatikan komposisi, bentuk, dan warna; membuat sedikitnya dua hiasan dari bahan sekitar (bunga kebun, kertas, batu, buah, dahan); mengerti pengaturan lampu dan ventilasi.</li>
+<li><strong>Madya:</strong> mengatur dan menghias ruangan untuk rapat, perayaan sekolah atau kampung, dan ruang istirahat; merangkai bunga, atau membuat sedikitnya tiga benda hias dari bambu, tempurung, sabut, kayu, dan sejenisnya.</li>
+<li><strong>Utama:</strong> mengatur dan menghias ruang tamu dan panggung pada perhelatan keluarga; memelihara dan membersihkan perabot rumah tangga; mengatur ruang pameran sesuai peringatan seperti 17 Agustus atau hari raya.</li>
+<li>Penegak dan Pandega juga melatih Pramuka lain sampai tingkat di bawahnya: Purwa melatih Siaga sampai TKK Pengatur Ruangan.</li>
+</ul>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Butir menghidangkan teh atau kopi panas untuk Siaga perlu pendampingan orang dewasa: air panas dituang oleh orang dewasa atau anak hanya membawa gelas yang sudah aman. Lihat <a href="/bacaan/luka-bakar-p3k-pramuka">pertolongan pertama luka bakar</a>.</li>
+<li>Ganti contoh yang tidak lazim (misalnya sarapan gaya Eropa) dengan kebiasaan makan keluarga setempat, selama tujuan melatih ketelitian dan sopan santun tetap sama.</li>
+<li>Kegiatan ini cocok dilakukan di rumah bersama orang tua, lalu dilaporkan dengan foto meja atau ruangan, tanpa memperlihatkan wajah anak. Lihat <a href="/bacaan/cek-foto-kegiatan-pramuka">tiga cek sebelum mengunggah foto</a>.</li>
+<li>Aturan dasar SKK: <a href="/bacaan/juknis-kecakapan-khusus-tkk">Petunjuk Penyelenggaraan Kecakapan Khusus</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang II butir 1 sampai 3.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "skk", name: "SKK" }, { id: "skk-pengatur-ruangan", name: "SKK Pengatur Ruangan" }, { id: "meja-makan", name: "meja makan" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-pppk",
+      slug: "skk-pertolongan-pertama-pada-kecelakaan-pppk-syarat-siaga-sampai-utama",
+      permalinkSlug: "skk-pppk-pertolongan-pertama-kecelakaan",
+      title: "SKK Pertolongan Pertama pada Kecelakaan (PPPK): Syarat Siaga sampai Utama",
+      kind: "artikel",
+      excerpt: "Daftar syarat SKK PPPK menurut SK Kwarnas 132/1979, dari luka ringan untuk Siaga sampai regu penolong dan kasus berat untuk Utama, dengan catatan bahwa teknik P3K sudah berkembang.",
+      thumbnailUrl: "/images/bacaan/skk-pppk.jpg",
+      thumbnailAlt: "Pembalut segitiga bergambar palang dan kotak P3K berwarna merah.",
+      content: `<p>SKK Pertolongan Pertama pada Kecelakaan (PPPK) mengajak Pramuka belajar menolong dengan tenang dan terstruktur. Syaratnya ada di Keputusan Kwartir Nasional Nomor 132 Tahun 1979, bidang sosial, perikemanusiaan, gotong royong, ketertiban masyarakat, perdamaian dunia, dan lingkungan hidup (tanda biru). Artikel ini hanya merangkum daftar syarat. Ini bukan panduan tindakan.</p>
+<figure><img src="/images/bacaan/skk-pppk.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Pembalut segitiga bergambar palang dan kotak P3K berwarna merah."><figcaption>Siap menolong dimulai dari pengetahuan dan latihan yang benar.</figcaption></figure>
+<aside class="article-note" aria-label="Peringatan"><p><strong>Dokumen ini berumur 1979.</strong> Beberapa istilah dan cara di dalamnya, misalnya pernapasan tiruan dan penggunaan ramuan, sudah berkembang. Pelajari teknik P3K terkini dari pelatihan resmi (misalnya Palang Merah Indonesia atau fasilitas kesehatan) dan jangan menjadikan artikel ini rujukan tindakan. Untuk luka bakar, lihat <a href="/bacaan/luka-bakar-p3k-pramuka">pertolongan pertama luka bakar</a>.</p></aside>
+<h2 id="siaga">Syarat untuk Siaga</h2>
+<ol>
+<li>Mengetahui cara dan dapat menolong kecelakaan ringan: luka iris, luka garuk, luka bakar atau kena benda panas, dan benjut atau memar.</li>
+<li>Menggunakan dengan benar dan rapi pembalut segitiga untuk luka di kepala, tangan, dan kaki, serta pembalut panjang untuk jari dan lengan atau paha.</li>
+<li>Mengetahui cara menghentikan perdarahan hidung dan menolong sengatan serangga atau debu di mata.</li>
+<li>Mengetahui penggunaan obat atau ramuan untuk luka.</li>
+<li>Tahu nama dan alamat poliklinik atau puskesmas, dokter, atau rumah sakit terdekat.</li>
+</ol>
+<h2 id="tingkat">Penggalang, Penegak, dan Pandega</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-pppk" tabindex="0">
+<table>
+<caption id="tabel-pppk">Ringkasan tiga tingkat SKK PPPK.</caption>
+<thead><tr><th scope="col">Tingkat</th><th scope="col">Cakupan syarat</th></tr></thead>
+<tbody>
+<tr><th scope="row">Purwa</th><td>Menolong luka ringan, terkilir, hidung berdarah, gigitan atau sengatan binatang, dan debu di mata. Mencegah dan menolong orang yang lemas, pingsan, atau tersengat matahari. Membalut luka dengan berbagai pembalut. Mengenal letak urat nadi dan cara menghentikan perdarahan urat nadi. Membuat tandu darurat dan mengangkut penderita. Pernapasan tiruan. Mengetahui nama, alamat, dan nomor telepon puskesmas, rumah sakit, dan dokter setempat.</td></tr>
+<tr><th scope="row">Madya</th><td>Telah memenuhi Purwa. Menjadi anggota regu penolong (4 atau 5 orang) pada kecelakaan tiruan yang dibuat penguji, dengan memperhatikan ketepatan, kecepatan, dan kerja sama. Menyampaikan kejadian secara lisan, tertulis, atau lewat telepon kepada dokter, rumah sakit, polisi, atau keluarga. Mengangkut penderita melewati rintangan.</td></tr>
+<tr><th scope="row">Utama</th><td>Telah memenuhi Madya. Menolong berbagai patah tulang, perdarahan dalam, dugaan keracunan dan gegar otak, serta orang tenggelam, tertimbun, tersengat listrik, dan syok. Pernah memimpin regu penolong pada kecelakaan sungguhan atau tiruan.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Penegak dan Pandega ditambah syarat melatih Pramuka lain. Dokumen juga mencatat bahwa pemegang ijazah PPPK (Penolong dan Pengangkut) dari PMI berhak mendapat TKK PPPK tingkat Madya, dan tingkat Utama bagi yang aktif bertugas menolong kecelakaan sungguhan sedikitnya 10 kali sebagai relawan PMI.</p>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Untuk Siaga, fokuskan pada hal yang aman: tahu siapa dan ke mana meminta tolong, mengenal isi kotak P3K, dan membersihkan luka kecil bersama orang dewasa. Jangan menyuruh anak mencoba tindakan pada teman sungguhan.</li>
+<li>Undang instruktur PMI atau tenaga kesehatan setempat sebagai penguji ahli (aturan dasar SKK membolehkannya) dan ikuti kurikulum terkini mereka.</li>
+<li>Butir tentang ramuan dan obat sebaiknya diajarkan bersama tenaga kesehatan agar anak tidak memakai bahan yang justru berbahaya.</li>
+<li>Hubungkan dengan <a href="/bacaan/siaga-menghadapi-kecelakaan">Siaga dan Kecelakaan</a>, <a href="/bacaan/contoh-latihan-p3k-pramuka-penegak-untuk-sku">latihan P3K Penegak</a>, dan <a href="/bacaan/juknis-kecakapan-khusus-tkk">aturan dasar SKK</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang V butir 12.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Bukan pelatihan P3K. Rujuk dokumen asli, kwartir setempat, dan pelatih yang kompeten.</em></p>`,
+      category: categories[5],
+      tags: [{ id: "skk", name: "SKK" }, { id: "pppk", name: "PPPK" }, { id: "p3k", name: "P3K" }, { id: "pertolongan-pertama", name: "pertolongan pertama" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-sepeda-lalu-lintas",
+      slug: "skk-pengendara-sepeda-dan-pengaman-lalu-lintas-syarat-siaga-sampai-utama",
+      permalinkSlug: "skk-pengendara-sepeda-pengaman-lalu-lintas",
+      title: "SKK Pengendara Sepeda dan Pengaman Lalu Lintas: Syarat dan Catatan Keselamatan",
+      kind: "artikel",
+      excerpt: "Dua SKK jalan raya menurut SK Kwarnas 132/1979: merawat sepeda dan bersepeda jarak tertentu, serta memahami rambu dan menolong sesama di lalu lintas, dengan catatan keselamatan masa kini.",
+      thumbnailUrl: "/images/bacaan/skk-pengendara-sepeda.jpg",
+      thumbnailAlt: "Sepeda merah di jalan setapak di antara pohon pinus.",
+      content: `<p>Bersepeda adalah kegiatan murah dan sehat, dan lalu lintas adalah tempat yang paling sering mempertemukan anak dengan bahaya. Dua SKK mengaturnya: SKK Pengendara Sepeda (bidang keterampilan dan teknik pembangunan, tanda hijau) dan SKK Pengaman Lalu Lintas (bidang sosial, tanda biru). Syaratnya ada di Keputusan Kwartir Nasional Nomor 132 Tahun 1979. Dokumen berumur 1979 dan beberapa butirnya perlu disesuaikan dengan kondisi jalan dan aturan keselamatan sekarang.</p>
+<figure><img src="/images/bacaan/skk-pengendara-sepeda.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Sepeda merah di jalan setapak di antara pohon pinus."><figcaption>Merawat sepeda dan memahami aturan jalan.</figcaption></figure>
+<aside class="article-note" aria-label="Keselamatan"><p><strong>Utamakan keselamatan.</strong> Beberapa butir dalam dokumen lama, misalnya menyeberangkan orang dengan menghentikan kendaraan, membawa benda sambil bersepeda satu tangan, atau dua sepeda membawa tangga atau tandu, berisiko. Lakukan hanya di area latihan yang tertutup dari kendaraan, dengan helm, pendampingan orang dewasa, dan izin orang tua.</p></aside>
+<h2 id="sepeda-siaga">SKK Pengendara Sepeda untuk Siaga</h2>
+<ol>
+<li>Memiliki dan memelihara sepeda dengan baik hingga dapat dipakai kapan saja selama sedikitnya tiga bulan.</li>
+<li>Mengerti nama, guna, dan pentingnya bagian pokok sepeda.</li>
+<li>Pernah bersepeda sedikitnya 12 km untuk putra dan 10 km untuk putri (menurut teks asli, jarak dibedakan menurut putra dan putri).</li>
+<li>Mengerti peraturan dan tanda lalu lintas yang banyak dipakai di daerahnya.</li>
+</ol>
+<div class="article-table" role="region" aria-labelledby="tabel-sepeda" tabindex="0">
+<table>
+<caption id="tabel-sepeda">Ringkasan tiga tingkat SKK Pengendara Sepeda untuk Penggalang, Penegak, dan Pandega.</caption>
+<thead><tr><th scope="col">Tingkat</th><th scope="col">Syarat utama (ringkas)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Purwa</th><td>Merawat sepeda enam bulan, memahami aturan dan tanda lalu lintas, bersepeda minimal 20 km (putra) atau 15 km (putri), naik dan turun dari sisi kanan atau kiri, memperbaiki kerusakan ringan seperti ban bocor.</td></tr>
+<tr><th scope="row">Madya</th><td>Memahami semua tanda dan kode tangan lalu lintas, bersepeda minimal 30 km (putra) atau 25 km (putri), mengganti ban, memperbaiki pedal, bel, lampu, atau rantai.</td></tr>
+<tr><th scope="row">Utama</th><td>Merawat sepeda satu tahun, bersepeda minimal 60 km (putra) atau 35 km (putri) dua kali, serta membongkar, memasang, dan melumasi bagian sepeda.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="lalu-lintas">SKK Pengaman Lalu Lintas</h2>
+<ul>
+<li><strong>Siaga:</strong> membantu orang menyeberang dan menjelaskan kepada orang lain tentang rambu, tanda, isyarat lalu lintas, serta seragam petugas polisi lalu lintas.</li>
+<li><strong>Purwa:</strong> menjelaskan peraturan lalu lintas bagi pengemudi kendaraan bermotor dan tak bermotor, asas disiplin dan kesopanan lalu lintas, dan kegunaan SIM.</li>
+<li><strong>Madya:</strong> memberi pertolongan pertama pada kecelakaan lalu lintas, menyeberangkan kelompok anak, tahu kepada siapa melapor, dan membantu petugas saat macet.</li>
+<li><strong>Utama:</strong> mengerti pokok lalu lintas dan angkutan jalan raya, pernah membantu polisi lalu lintas di tempat kecelakaan, mampu memakai walkie talkie, dan memiliki SIM.</li>
+<li>Penegak dan Pandega juga melatih Pramuka lain pada tingkat di bawahnya.</li>
+</ul>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Pakai helm yang sesuai ukuran, periksa rem, lampu, dan bel sebelum berangkat, dan bersepeda berkelompok dengan pendamping di jalur aman.</li>
+<li>Untuk Siaga, latih tanda lalu lintas di lapangan dengan rambu buatan, lalu ajak anak mengamati rambu sungguhan di jalan lingkungan sambil digandeng orang dewasa.</li>
+<li>Butir menyeberangkan sebaiknya diganti dengan latihan menyeberang yang aman: berhenti, menoleh, menunggu, dan menyeberang di tempat yang sesuai.</li>
+<li>Untuk butir kecelakaan, ikuti <a href="/bacaan/siaga-menghadapi-kecelakaan">Siaga dan Kecelakaan</a> dan <a href="/bacaan/skk-pppk-pertolongan-pertama-kecelakaan">SKK PPPK</a>. Aturan dasar SKK ada di <a href="/bacaan/juknis-kecakapan-khusus-tkk">Petunjuk Penyelenggaraan Kecakapan Khusus</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang IV butir 29 dan bidang V butir 2.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli, kwartir setempat, dan aturan lalu lintas yang berlaku.</em></p>`,
+      category: categories[2],
+      tags: [{ id: "skk", name: "SKK" }, { id: "bersepeda", name: "bersepeda" }, { id: "lalu-lintas", name: "lalu lintas" }, { id: "keselamatan", name: "keselamatan" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-juru-masak",
+      slug: "skk-juru-masak-pramuka-syarat-siaga-sampai-tingkat-utama",
+      permalinkSlug: "skk-juru-masak-pramuka",
+      title: "SKK Juru Masak: Dari Hidangan Sederhana Siaga sampai Menu Perkemahan",
+      kind: "artikel",
+      excerpt: "SKK Juru Masak menurut SK Kwarnas 132/1979: Siaga membuat lauk sederhana dan air minum, lalu dapur, api terbuka, menu regu 3 hari, dan pengawetan makanan sampai tingkat Utama.",
+      thumbnailUrl: "/images/bacaan/skk-juru-masak.jpg",
+      thumbnailAlt: "Panci di atas api kecil dengan uap mengepul di tepi hutan.",
+      content: `<p>Makan bersama adalah bagian penting perkemahan, dan SKK Juru Masak melatih Pramuka menyiapkannya dari dapur rumah sampai dapur perkemahan. SKK ini termasuk bidang keterampilan dan teknik pembangunan (tanda hijau) dalam Keputusan Kwartir Nasional Nomor 132 Tahun 1979. Dokumen berumur 1979; periksa ke kwartir setempat dan sesuaikan dengan keamanan pangan sekarang.</p>
+<figure><img src="/images/bacaan/skk-juru-masak.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Panci di atas api kecil dengan uap mengepul di tepi hutan."><figcaption>Memasak aman dan bergizi untuk satu regu.</figcaption></figure>
+<aside class="article-note" aria-label="Keselamatan"><p><strong>Api, air panas, dan pisau butuh pengawasan.</strong> Semua latihan memasak dilakukan bersama pembina atau orang dewasa yang bertanggung jawab, dengan air bersih, area aman dari api, dan kotak P3K yang siap. Lihat <a href="/bacaan/luka-bakar-p3k-pramuka">pertolongan pertama luka bakar</a>.</p></aside>
+<h2 id="siaga">Syarat untuk Siaga</h2>
+<ol>
+<li>Dapat memasak dan menyiapkan air minum.</li>
+<li>Bersama seorang teman membuat makanan cuci mulut dari bahan yang mudah didapat di daerahnya, misalnya singkong, ubi, pisang, sagu, atau terigu.</li>
+<li>Membuat satu jenis lauk sederhana yang digoreng, direbus, atau dibakar.</li>
+<li>Mengetahui yang dimaksud hidangan &ldquo;4 sehat 5 sempurna&rdquo; (istilah dalam dokumen; banyak pedoman gizi sekarang memakai istilah gizi seimbang).</li>
+</ol>
+<h2 id="tingkat">Penggalang, Penegak, dan Pandega</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-masak" tabindex="0">
+<table>
+<caption id="tabel-masak">Ringkasan tiga tingkat SKK Juru Masak.</caption>
+<thead><tr><th scope="col">Tingkat</th><th scope="col">Syarat utama</th></tr></thead>
+<tbody>
+<tr><th scope="row">Purwa</th><td>Membuat dapur dan tahu syaratnya. Membuat api terbuka dari kayu tanpa minyak. Menghidangkan masakan untuk 5 orang (nasi, satu lauk kering, satu pencuci mulut, teh atau kopi panas). Tahu cara menyimpan makanan menurut aturan kesehatan. Pernah membantu juru masak di perkemahan 24 jam.</td></tr>
+<tr><th scope="row">Madya</th><td>Telah memenuhi Purwa. Menyusun menu dan kebutuhan bahan untuk satu regu berkemah paling lama 3 x 24 jam. Mengawetkan satu jenis makanan. Menghidangkan masakan satu regu (nasi, lauk kering, lauk berkuah atau sayur, pencuci mulut, minuman).</td></tr>
+<tr><th scope="row">Utama</th><td>Telah memenuhi Madya. Menyusun menu perkemahan satu regu 6 x 24 jam lengkap dengan peralatan dan bahan. Mengetahui nilai gizi beberapa bahan makanan. Mengawetkan sedikitnya dua jenis makanan agar tahan satu minggu.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Penegak dan Pandega ditambah syarat melatih Pramuka lain: Siaga pada Purwa, lalu Pramuka pada Madya dan Utama.</p>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Untuk Siaga, mulai dari hidangan tanpa api, seperti buah potong, atau kegiatan di dapur rumah dengan orang tua, sebelum memasak di luar.</li>
+<li>Saat menyusun menu regu, catat alergi dan pantangan anggota, jumlah porsi, sumber air bersih, dan tempat penyimpanan bahan agar tidak basi.</li>
+<li>Latih cuci tangan dan kebersihan alat sebelum dan sesudah memasak. Untuk gambaran syarat berkemah lain, lihat <a href="/bacaan/skk-berkemah-pramuka">SKK Berkemah</a>.</li>
+<li>Pakai <a href="/bacaan/rundown-persami-pramuka">rundown Persami</a> untuk menyisipkan jam memasak, dan baca <a href="/bacaan/enam-langkah-penerapan-manajemen-risiko-alam-terbuka">enam langkah manajemen risiko</a> untuk dapur lapangan.</li>
+<li>Aturan dasar SKK ada di <a href="/bacaan/juknis-kecakapan-khusus-tkk">Petunjuk Penyelenggaraan Kecakapan Khusus</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang IV butir 30.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[2],
+      tags: [{ id: "skk", name: "SKK" }, { id: "skk-juru-masak", name: "SKK Juru Masak" }, { id: "memasak", name: "memasak" }, { id: "perkemahan", name: "perkemahan" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
     ...getUUArticles(categories),
   ];
 }
