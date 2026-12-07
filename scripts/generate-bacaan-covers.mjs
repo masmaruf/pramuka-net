@@ -514,6 +514,57 @@ const covers = {
       + line('M-120 -318H80M-80 -218H120M-120 -118H80', ink, 6))
     + at(880, 560, rect(-20, -140, 130, 40, '#8d6a4a', 20) + oval(20, -120, 6, 12, '#5f4430') + line('M-30 -120h-30M110 -120h30', '#6b4a33', 6) + rect(-40, -100, 10, 100, '#6b4a33') + rect(100, -100, 10, 100, '#6b4a33'))
     + sprig(100, 606, 1.0, mint) + sprig(1100, 606, .9, mint),
+
+  // SKK Siaga dan Penggalang lanjutan (SK Kwarnas 132/1979).
+  'skk-pengumpul': rect(0, 0, 1200, 630, '#c4bf95')
+    + rect(0, 470, 1200, 160, '#a98262')
+    + at(420, 330, rect(-300, -150, 290, 300, paper, 12) + rect(10, -150, 290, 300, '#f1e4c8', 12) + rect(-12, -150, 24, 300, rust)
+      + [[-250, -110, clay], [-160, -110, '#668b8a'], [-250, 0, ochre], [-160, 0, forest], [40, -110, rust], [130, -110, '#d89a61'], [40, 0, '#668b8a'], [130, 0, pine]].map(([x, y, c]) => rect(x, y, 76, 92, c, 4) + rect(x + 8, y + 8, 60, 76, paper, 2) + rect(x + 14, y + 14, 48, 64, c, 2)).join(''))
+    + dot(860, 420, 46, ochre) + dot(860, 420, 34, sand) + dot(930, 470, 40, ochre) + dot(930, 470, 29, sand) + dot(820, 495, 34, ochre) + dot(820, 495, 24, sand)
+    + at(930, 260, path('M0 80Q-60 20 -10 -60Q50 -90 70 -20Q80 40 0 80Z', leaf) + line('M0 80Q10 0 30 -50', forest, 5))
+    + sprig(80, 606, 1.0, pine) + sprig(1120, 606, .95, pine),
+
+  'skk-kerajinan': rect(0, 0, 1200, 630, '#d6a779')
+    + rect(0, 480, 1200, 150, '#a98262')
+    + at(250, 340, dot(0, 0, 110, paper) + dot(0, 0, 86, '#f1e4c8') + dot(-28, -28, 12, '#a98262') + dot(28, -28, 12, '#a98262') + dot(-28, 28, 12, '#a98262') + dot(28, 28, 12, '#a98262')
+      + line('M-28 -28L28 28M28 -28L-28 28', clay, 5))
+    + path('M330 340Q460 210 560 340T800 330', 'none', clay, 8)
+    + at(760, 380, rect(-150, -100, 300, 200, rust, 16) + repeat(8, (i) => line(`M${-130 + i * 36} -100V100`, ochre, 8)) + repeat(6, (i) => line(`M-150 ${-80 + i * 34}H150`, sand, 8)))
+    + at(1030, 400, rect(-60, -110, 120, 180, paper, 8) + rect(-60, -110, 20, 180, clay) + line('M-50 -80h0M-50 -40h0M-50 0h0', paper, 0) + dot(-50, -80, 4, ink) + dot(-50, -40, 4, ink) + dot(-50, 0, 4, ink) + line('M-20 -70h60M-20 -40h60M-20 -10h40', ochre, 5))
+    + sprig(80, 606, 1.0, pine),
+
+  'skk-peta-cuaca': rect(0, 0, 1200, 630, '#a8b6a1')
+    + fade(.8, oval(300, 140, 150, 44, paper)) + fade(.8, oval(380, 120, 100, 40, paper)) + fade(.8, oval(860, 170, 170, 46, paper)) + fade(.8, oval(950, 150, 100, 40, paper))
+    + hills('#88a691', leaf) + ground(forest)
+    + at(560, 450, path('M-240 -110H240V110H-240Z', paper) + path('M-240 -110H240V110H-240Z', 'none', sand, 6)
+      + path('M-200 70Q-120 -20 -40 20T120 -40', 'none', clay, 6) + path('M-200 -70H-80V-10H-200Z', leaf) + path('M60 30Q140 -10 200 40V90H60Z', '#668b8a')
+      + path('M150 -70l30 30m0 -30l-30 30', rust, 'none', 1) + line('M150 -70L180 -40M180 -70L150 -40', rust, 8))
+    + at(930, 480, dot(0, 0, 70, ink) + dot(0, 0, 58, paper) + path('M0 -48L10 0L0 48L-10 0Z', clay) + dot(0, 0, 7, ink))
+    + sprig(80, 606, 1.0, mint) + sprig(1120, 606, .95, mint),
+
+  'skk-penerang': rect(0, 0, 1200, 630, pine)
+    + fade(.5, oval(600, 300, 500, 270, forest)) + ground(forest)
+    + at(300, 350, rect(-170, -110, 340, 220, paper, 12) + path('M-170 -100L0 20L170 -100', 'none', sand, 10) + path('M-170 100L-40 -10M170 100L40 -10', 'none', sand, 6) + rect(70, -80, 70, 50, clay, 4))
+    + at(700, 370, rect(-110, -70, 220, 150, ink, 20) + rect(-110, -70, 220, 40, '#334a46', 20) + dot(0, 15, 56, '#334a46') + dot(0, 15, 42, ink) + dot(0, 15, 20, '#668b8a') + rect(60, -90, 40, 24, clay, 6))
+    + at(990, 350, path('M-70 -50L40 -110V110L-70 50Z', clay) + rect(-110, -50, 50, 100, rust, 8) + line('M70 -70q40 70 0 140', mint, 6) + line('M100 -100q70 100 0 200', mint, 5))
+    + sprig(90, 606, 1.1, mint) + sprig(1110, 606, 1.0, mint),
+
+  'skk-semboyan': rect(0, 0, 1200, 630, '#a8b6a1')
+    + dot(940, 120, 74, paper) + hills('#88a691', leaf) + trees(forest) + ground(forest)
+    + path('M0 571Q248 491 474 504T870 493Q1031 457 1200 514V630H0Z', pine)
+    + at(480, 560, line('M0 0L-60 -330', '#6b4a33', 10) + at(-60, -330, rect(-150, -150, 150, 150, clay) + path('M-150 0L0 -150V0Z', ochre)))
+    + at(700, 560, line('M0 0L80 -310', '#6b4a33', 10) + at(80, -310, rect(0, -150, 150, 150, clay) + path('M0 0L150 -150V0Z', ochre)))
+    + at(590, 560, rect(-30, -150, 60, 150, ink, 20) + dot(0, -190, 36, '#d6a779'))
+    + sprig(100, 606, 1.0, mint) + sprig(1100, 606, .9, mint),
+
+  'skk-hewan-kecil': rect(0, 0, 1200, 630, '#c4bf95')
+    + dot(940, 120, 72, paper) + hills(mint, leaf) + ground('#75927b')
+    + rect(0, 470, 1200, 160, '#8d6a4a')
+    + at(300, 470, rect(-180, -200, 360, 200, rust, 12) + rect(-160, -180, 320, 160, '#334a46', 6) + repeat(8, (i) => line(`M${-150 + i * 40} -180V-20`, sand, 4)) + path('M-200 -200L0 -280L200 -200Z', clay))
+    + at(300, 470, oval(-40, -80, 42, 30, paper) + dot(20, -100, 18, paper) + oval(-70, -110, 14, 40, paper, -20) + dot(26, -104, 4, ink))
+    + at(760, 470, oval(0, -50, 70, 50, paper) + dot(-60, -100, 28, paper) + path('M-80 -120l-30 -20 20 30Z', clay) + path('M-62 -95l-30 6 28 12Z', ochre) + path('M70 -60L110 -100L90 -30Z', paper) + line('M-20 0v36M20 0v36', ochre, 6) + dot(-68, -104, 4, ink))
+    + at(980, 470, oval(0, -40, 50, 36, '#e8dfc8') + dot(34, -76, 20, '#e8dfc8') + path('M-40 -50l-50 -20 30 30Z', '#d9cfae') + path('M50 -78l30 4 -28 10Z', ochre) + line('M-10 0v26M14 0v26', ochre, 5) + dot(40, -80, 3, ink))
+    + sprig(80, 606, 1.0, pine) + sprig(1120, 606, .95, pine),
 };
 
 // Sparse, seeded marks keep the matte flat colors tactile without noisy JPEGs.

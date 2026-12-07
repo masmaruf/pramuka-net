@@ -3379,6 +3379,350 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
       tags: [{ id: "skk", name: "SKK" }, { id: "penunjuk-jalan", name: "penunjuk jalan" }, { id: "pengaman-kampung", name: "pengaman kampung" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "kwarnas", name: "Kwarnas" }],
       isEditorPick: false,
     },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-pengumpul-penggalang",
+      slug: "skk-pengumpul-perangko-lencana-mata-uang-tanaman-dan-benda-untuk-penggalang",
+      permalinkSlug: "skk-pengumpul-penggalang",
+      title: "SKK Pengumpul untuk Penggalang: Perangko, Lencana, Mata Uang, Tanaman, dan Benda",
+      kind: "artikel",
+      excerpt: "Enam SKK Pengumpul menurut SK Kwarnas 132/1979: jumlah dan lama koleksi perangko, lencana, mata uang, tanaman kering, tanaman hidup, dan benda untuk tingkat Purwa, Madya, dan Utama.",
+      thumbnailUrl: "/images/bacaan/skk-pengumpul.jpg",
+      thumbnailAlt: "Album berisi perangko, tiga koin, dan selembar daun di atas meja.",
+      content: `<p>Siaga memiliki satu SKK Pengumpul umum (lihat <a href="/bacaan/skk-juru-kebun-pengumpul-siaga">SKK Juru Kebun dan Pengumpul</a>). Mulai Penggalang, SKK Pengumpul dipisah menurut jenis benda dan bertingkat Purwa, Madya, dan Utama. Syaratnya ada di Keputusan Kwartir Nasional Nomor 132 Tahun 1979 (bidang keterampilan dan teknik pembangunan, tanda hijau). Dokumen berumur 1979; tanyakan ke kwartir setempat bila ada pembaruan.</p>
+<figure><img src="/images/bacaan/skk-pengumpul.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Album berisi perangko, tiga koin, dan selembar daun di atas meja."><figcaption>Koleksi yang dirawat, dicatat, dan dijelaskan.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Syarat utamanya jumlah koleksi dan lama mengumpulkan (3 bulan, 6 bulan, 1 tahun), ditambah catatan dan penjelasan tentang isi koleksi. Pengumpul Hewan juga ada di dokumen, tetapi tidak dirangkum di sini.</p></aside>
+<h2 id="tabel">Jumlah dan lama koleksi</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-pengumpul" tabindex="0">
+<table>
+<caption id="tabel-pengumpul">Syarat jumlah dan lama koleksi tiap tingkat, menurut SK 132/1979.</caption>
+<thead><tr><th scope="col">SKK</th><th scope="col">Purwa</th><th scope="col">Madya</th><th scope="col">Utama</th></tr></thead>
+<tbody>
+<tr><th scope="row">Perangko</th><td>200 lembar atau lebih, 3 bulan</td><td>300 lembar atau lebih, 6 bulan</td><td>500 lembar atau lebih, 1 tahun</td></tr>
+<tr><th scope="row">Lencana</th><td>15 buah atau lebih, 3 bulan</td><td>30 buah atau lebih, 6 bulan (sebagian dari daerah lain)</td><td>50 buah atau lebih, 1 tahun (sebagian dari luar negeri)</td></tr>
+<tr><th scope="row">Mata uang</th><td>20 keping atau lembar, 3 bulan</td><td>40 keping atau lembar, 6 bulan</td><td>75 keping atau lembar, 1 tahun</td></tr>
+<tr><th scope="row">Tanaman kering</th><td>25 buah atau lebih, 3 bulan</td><td>50 buah atau lebih, 6 bulan</td><td>100 buah atau lebih, 1 tahun</td></tr>
+<tr><th scope="row">Tanaman hidup</th><td>10 batang dari 4 macam, 3 bulan</td><td>10 batang dari 7 macam, 6 bulan</td><td>20 tanaman dari berbagai jenis atau suku, 1 tahun</td></tr>
+<tr><th scope="row">Benda</th><td>25 macam satu jenis benda, 3 bulan</td><td>35 macam, 6 bulan</td><td>50 macam, 1 tahun</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="syarat-lain">Syarat selain jumlah</h2>
+<ul>
+<li><strong>Perangko:</strong> menyusun rapi dan sistematis dengan keterangan (misalnya tanggal terbit dan masa berlaku); mengenal istilah filateli seperti sampul hari pertama dan perforasi; di Madya mengenali jenis, cap air, dan cara cetak; di Utama memakai kaca pembesar, pinset, dan katalog.</li>
+<li><strong>Lencana:</strong> mengerti gambar, warna, dan kegunaan lencana; mengerti arti warna dalam lambang; di Utama membuat desain lencana untuk sebuah lembaga atau panitia.</li>
+<li><strong>Mata uang:</strong> mengetahui tanggal terbit, masa berlaku, kode, dan membuat catatan ukuran, berat, warna; di Madya menggambar sketsa dua sisi uang; di Utama mengetahui sejarah uang dan istilah keuangan seperti inflasi.</li>
+<li><strong>Tanaman kering:</strong> mencatat tempat dan tanggal ditemukan, lama pengeringan, nama, dan sifat; di Madya menjelaskan cara mengeringkan secara sederhana; di Utama memperagakan pengambilan, pengeringan, dan pemeliharaan, serta membuat alat pengering.</li>
+<li><strong>Tanaman hidup:</strong> tahu kebutuhan air, sinar matahari, suhu, hama, dan pupuk; tahu cara mengembangbiakkan (tunas, setek, biji); di Utama mempelajari tanamannya lewat buku dan penyelidikan.</li>
+<li><strong>Benda:</strong> menyusun rapi dengan catatan tanggal, nama, pemberi, dan asal; menjelaskan segala hal tentang koleksi.</li>
+</ul>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Dokumen menyebut contoh benda seperti bungkus rokok. Redaksi menyarankan etiket makanan, kartu pos, foto, batu, atau motif batik sebagai gantinya untuk anak.</li>
+<li>Uang koleksi bukan uang jajan: simpan di album, jangan dibawa ke kegiatan, dan catat nilainya bersama orang tua.</li>
+<li>Ambil tanaman kering hanya dari bagian yang sudah gugur atau dari kebun sendiri. Jangan mengambil tumbuhan dilindungi atau dari kawasan konservasi.</li>
+<li>Tanaman hidup perlu perawatan rutin; bagi tugas dengan keluarga dan pilih tanaman yang tidak beracun.</li>
+<li>Buat pameran koleksi di barung atau pasukan agar penguji dan teman ikut melihat. Aturan dasar SKK: <a href="/bacaan/juknis-kecakapan-khusus-tkk">Petunjuk Penyelenggaraan Kecakapan Khusus</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang IV butir 19 sampai 25.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "skk", name: "SKK" }, { id: "skk-pengumpul", name: "SKK Pengumpul" }, { id: "koleksi", name: "koleksi" }, { id: "pramuka-penggalang", name: "Pramuka Penggalang" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-kerajinan",
+      slug: "skk-menjahit-juru-anyam-dan-penjilid-buku-untuk-siaga-dan-penggalang",
+      permalinkSlug: "skk-menjahit-anyam-penjilid-buku",
+      title: "SKK Menjahit, Juru Anyam, dan Penjilid Buku: Syarat Siaga dan Penggalang",
+      kind: "artikel",
+      excerpt: "Tiga SKK kerajinan tangan menurut SK Kwarnas 132/1979: Siaga membuat saputangan, anyaman sederhana, dan buku kecil, lalu tingkat Purwa sampai Utama untuk Penggalang.",
+      thumbnailUrl: "/images/bacaan/skk-kerajinan.jpg",
+      thumbnailAlt: "Kancing berbenang, anyaman, dan buku catatan kecil.",
+      content: `<p>Menjahit, menganyam, dan menjilid buku melatih ketelitian dan kesabaran. Ketiganya SKK bidang keterampilan dan teknik pembangunan (tanda hijau) dalam Keputusan Kwartir Nasional Nomor 132 Tahun 1979. Dokumen berumur 1979; tanyakan ke kwartir setempat bila ada pembaruan.</p>
+<figure><img src="/images/bacaan/skk-kerajinan.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Kancing berbenang, anyaman, dan buku catatan kecil."><figcaption>Jahit, anyam, jilid.</figcaption></figure>
+<aside class="article-note" aria-label="Keselamatan"><p><strong>Jarum, gunting, mesin jahit, dan cutter butuh pengawasan.</strong> Siaga memakai jarum tumpul atau jarum jahit dengan pengawasan dan menyimpan alat tajam di kotak tertutup. Mesin jahit dan alat potong dipakai bersama orang dewasa.</p></aside>
+<h2 id="menjahit">SKK Menjahit</h2>
+<p><strong>Siaga</strong> harus:</p>
+<ol>
+<li>Membuat saputangan atau taplak meja dengan tangan atau mesin jahit.</li>
+<li>Memasang kancing dan membuat lubang kancing.</li>
+<li>Membuat tanda barung dari kain dan menjahitnya di baju.</li>
+<li>Salah satu: membuat pakaian boneka, atau mainan dari kain, atau pakaian dalam untuk diri sendiri, atau pakaian bayi.</li>
+</ol>
+<ul>
+<li><strong>Purwa:</strong> menisik kain robek atau berlubang dan menambal; menjahit pakaian anak atau bayi, atau pakaian dalam atau olahraga sendiri; mengenal bagian mesin jahit atau mengambil ukuran badan; membuat sum biasa dan sum pinggiran.</li>
+<li><strong>Madya:</strong> menjahit kemeja atau bawahan seragam sendiri; memperbaiki kerusakan ringan mesin jahit atau membuat pola dasar; jahitan sarung dan setik balik.</li>
+<li><strong>Utama:</strong> menjahit celana panjang sendiri; membuat hiasan kain seperti aplikasi atau lipatan hias; memotong dan menjahit pakaian untuk wanita, pria, atau anak.</li>
+</ul>
+<h2 id="anyam">SKK Juru Anyam</h2>
+<p><strong>Siaga</strong> harus membuat sedikitnya tiga macam barang anyaman sederhana (misalnya selongsong ketupat, keranjang kecil, mainan anak) dari bahan seperti janur, jerami, kertas, rumput, atau pandan, serta tahu di mana bahan didapat dan cara menyiapkannya.</p>
+<ul>
+<li><strong>Purwa:</strong> menyiapkan bahan, membuat sedikitnya lima macam barang anyaman sederhana (selongsong ketupat, keranjang, tikar, kipas, dan sejenisnya), dan memperlihatkan hasilnya.</li>
+<li><strong>Madya:</strong> membuat sedikitnya tujuh macam barang, sederhana maupun sulit (tikar tenun atau lampit, besek, tas), dari bahan alam atau plastik dan rafia, dengan hiasan yang layak jual.</li>
+<li><strong>Utama:</strong> membuat anyaman halus seperti kap lampu atau tudung saji dari bambu, rotan, plastik, atau rami, dan menunjukkan karya yang dapat dijual.</li>
+</ul>
+<h2 id="jilid">SKK Penjilid Buku</h2>
+<p><strong>Siaga</strong> harus:</p>
+<ol>
+<li>Menyusun kertas menjadi bloknote atau menjahitnya menjadi buku kecil.</li>
+<li>Menyusun kertas tebal dan tipis, membuat kulit luar, dan menjilidnya menjadi album foto sederhana.</li>
+<li>Tahu nama dan mengenal berbagai jenis kertas.</li>
+</ol>
+<ul>
+<li><strong>Purwa:</strong> mengenal kertas dan bahan jilid (HVS, karton manila, linen, lem); membuat album foto, album perangko, atau notes; menyusun lembar menjadi bendel dengan kulit karton manila.</li>
+<li><strong>Madya:</strong> menjilid beberapa buku tulis atau majalah dengan kulit karton dan kertas marmer, pita jahitan, dan sudut linen; menyimpan buku agar tidak rusak oleh cuaca atau binatang.</li>
+<li><strong>Utama:</strong> menjilid buku tebal seperti kamus, membuat tulisan timbul di kulit buku, dan memperbaiki buku yang rusak jahitan atau jilidnya.</li>
+</ul>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Pakai satu proyek untuk tiga SKK: tanda barung dijahit sendiri, tempat pensil dianyam dari kertas, dan buku catatan barung dijilid sendiri.</li>
+<li>Bahan anyaman seperti janur dan pandan dipotong oleh orang dewasa. Rotan, bambu, dan lem panas hanya untuk tingkat lanjut dengan pengawasan.</li>
+<li>Butir barang yang dijual (Madya dan Utama) sebaiknya berupa bazar sekolah atau kegiatan keluarga dengan pendampingan, dan jangan menyuruh anak berjualan kepada orang tak dikenal.</li>
+<li>Hasil jilidan cocok dipakai untuk <a href="/bacaan/buku-saku-regu">buku saku regu</a>. Aturan dasar SKK: <a href="/bacaan/juknis-kecakapan-khusus-tkk">Petunjuk Penyelenggaraan Kecakapan Khusus</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang IV butir 7, 12, dan 28.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "skk", name: "SKK" }, { id: "menjahit", name: "menjahit" }, { id: "menganyam", name: "menganyam" }, { id: "kerajinan", name: "kerajinan" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-juru-peta-pengenal-cuaca",
+      slug: "skk-juru-peta-dan-pengenal-cuaca-untuk-siaga-dan-penggalang",
+      permalinkSlug: "skk-juru-peta-pengenal-cuaca",
+      title: "SKK Juru Peta dan Pengenal Cuaca: Syarat Siaga dan Penggalang",
+      kind: "artikel",
+      excerpt: "SKK Juru Peta dan Pengenal Cuaca menurut SK Kwarnas 132/1979: Siaga memakai kompas dan mencatat cuaca, Penggalang membuat denah, sketsa peta, dan memperkirakan hujan.",
+      thumbnailUrl: "/images/bacaan/skk-peta-cuaca.jpg",
+      thumbnailAlt: "Peta bergambar jalur dan kompas di bawah langit berawan.",
+      content: `<p>Membaca peta dan membaca langit adalah dua keterampilan luar ruang yang saling melengkapi. SKK Juru Peta dan SKK Pengenal Cuaca ada di bidang keterampilan dan teknik pembangunan (tanda hijau) dalam Keputusan Kwartir Nasional Nomor 132 Tahun 1979. Dokumen berumur 1979; tanyakan ke kwartir setempat bila ada pembaruan.</p>
+<figure><img src="/images/bacaan/skk-peta-cuaca.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Peta bergambar jalur dan kompas di bawah langit berawan."><figcaption>Peta, kompas, dan catatan cuaca.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Siaga memakai kompas untuk empat arah, menunjukkan tempat penting di sekitar rumah, dan mencatat cuaca harian. Penggalang membuat denah dan sketsa peta, memperkirakan hujan, dan mengenal awan.</p></aside>
+<h2 id="peta">SKK Juru Peta</h2>
+<p><strong>Siaga</strong> harus dapat:</p>
+<ol>
+<li>Memakai kompas atau alat lain untuk mencari empat arah (utara, selatan, barat, timur). Dokumen menyebutnya &ldquo;arah kiblat&rdquo;.</li>
+<li>Menunjukkan beberapa tempat penting di sekitar tempat tinggal: pasar, bengkel sepeda, rumah dokter, rumah sakit atau puskesmas, dan rumah ketua RT, RW, atau lurah.</li>
+</ol>
+<ul>
+<li><strong>Purwa:</strong> membuat denah rumah atau bangunan lain satu tingkat beserta halaman dengan skala tertentu; mengerti tanda peta (gunung, sungai, kota, batas wilayah); membuat sketsa peta sekitar rumah radius sedikitnya 1 km dengan tempat penting.</li>
+<li><strong>Madya:</strong> memakai kompas bidik; membuat peta lapangan berskala; membuat peta pita perjalanan 3 km; menaksir jarak dengan beberapa cara.</li>
+<li><strong>Utama:</strong> membuat peta secara triangulasi; mengubah peta pita menjadi peta daerah berskala; memakai peta topografi menuju koordinat yang ditentukan penguji; membuat dan membaca peta pemandangan.</li>
+</ul>
+<h2 id="cuaca">SKK Pengenal Cuaca</h2>
+<p><strong>Siaga</strong> harus:</p>
+<ol>
+<li>Memiliki catatan harian tentang suhu, hujan, angin, dan keadaan atau macam awan yang penting.</li>
+<li>Mengenal dan dapat menunjukkan atau menggambar sedikitnya dua macam awan.</li>
+<li>Dapat membaca barometer dan tahu tanda hari cerah dan tanda hari akan hujan.</li>
+</ol>
+<ul>
+<li><strong>Purwa:</strong> membuat catatan cuaca; tahu nama empat macam awan dan ketinggiannya; memperkirakan hujan; menjelaskan terjadinya hujan; mengunjungi stasiun cuaca; tahu arti titik embun, titik beku, dan suhu.</li>
+<li><strong>Madya dan Utama:</strong> materi mengarah ke cuaca penerbangan, misalnya atmosfer, hubungan ketinggian dan suhu, 10 bentuk awan, kode laporan cuaca, dan pengaruh cuaca terhadap pesawat. Rinciannya ada di dokumen asli.</li>
+</ul>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Mulai dari denah ruang latihan, lalu halaman sekolah, lalu sketsa sekitar rumah. Tandai puskesmas dan tempat meminta tolong di peta Siaga.</li>
+<li>Catatan cuaca harian cocok dibuat di tabel satu halaman: tanggal, suhu, ada hujan atau tidak, jenis awan. Barometer dan termometer bisa diganti alat sederhana atau data BMKG (periksa sumber data resmi daerah Anda).</li>
+<li>Pengamatan cuaca tidak boleh dilakukan di lapangan terbuka saat petir. Lihat <a href="/bacaan/bahaya-petir-saat-berkemah-prosedur">bahaya petir saat berkemah</a>.</li>
+<li>Lanjutkan ke <a href="/bacaan/skk-penjelajah-pencari-jejak">SKK Penjelajah dan Pencari Jejak</a> dan <a href="/bacaan/juknis-kecakapan-khusus-tkk">aturan dasar SKK</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang IV butir 33 dan 41.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[2],
+      tags: [{ id: "skk", name: "SKK" }, { id: "juru-peta", name: "juru peta" }, { id: "pengenal-cuaca", name: "pengenal cuaca" }, { id: "peta-dan-kompas", name: "peta dan kompas" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-penerang-korespondensi-potret",
+      slug: "skk-juru-penerang-korespondensi-dan-juru-potret-untuk-siaga-dan-penggalang",
+      permalinkSlug: "skk-juru-penerang-korespondensi-juru-potret",
+      title: "SKK Juru Penerang, Korespondensi, dan Juru Potret: Syarat dan Catatan Keamanan Daring",
+      kind: "artikel",
+      excerpt: "Tiga SKK komunikasi menurut SK Kwarnas 132/1979: Siaga bercerita tentang barungnya, menulis surat, dan memotret, dengan catatan keamanan daring untuk sahabat pena dan foto anak.",
+      thumbnailUrl: "/images/bacaan/skk-penerang.jpg",
+      thumbnailAlt: "Amplop, kamera, dan megafon di atas latar hijau tua.",
+      content: `<p>Menyampaikan kabar, menulis surat, dan memotret adalah cara Pramuka membagikan kegiatannya. Tiga SKK ini ada di Keputusan Kwartir Nasional Nomor 132 Tahun 1979: Juru Penerang dan Korespondensi (bidang sosial, tanda biru) dan Juru Potret (bidang keterampilan, tanda hijau). Dokumen berumur 1979, ketika surat, telegram, dan film masih umum. Tanyakan ke kwartir setempat dan sesuaikan dengan keadaan sekarang.</p>
+<figure><img src="/images/bacaan/skk-penerang.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Amplop, kamera, dan megafon di atas latar hijau tua."><figcaption>Surat, foto, dan suara.</figcaption></figure>
+<aside class="article-note" aria-label="Keamanan"><p><strong>Sahabat pena dan foto anak perlu dilindungi.</strong> Butir sahabat pena Siaga dijalankan lewat orang tua atau pembina, dengan lembaga resmi (kwartir), tanpa menyebar alamat rumah dan data pribadi. Lihat <a href="/bacaan/aturan-smart-keamanan-internet-pramuka">aturan SMART keamanan internet</a> dan <a href="/bacaan/cek-foto-kegiatan-pramuka">tiga cek sebelum mengunggah foto</a>.</p></aside>
+<h2 id="penerang">SKK Juru Penerang</h2>
+<p><strong>Siaga</strong> harus:</p>
+<ol>
+<li>Menceritakan kepada barung lain tentang keadaan barung atau perindukannya.</li>
+<li>Membuat laporan singkat tentang jalannya latihan Siaga.</li>
+<li>Dapat memakai pengeras suara (megafon atau mikrofon).</li>
+<li>Mengetahui nama surat kabar atau majalah di daerah terdekat.</li>
+</ol>
+<ul>
+<li><strong>Purwa:</strong> mengetahui media massa; menyusun cerita tentang peristiwa menarik; membuat laporan kegiatan Pramuka; menerangkan keadaan pasukan atau rencana kegiatan.</li>
+<li><strong>Madya:</strong> membuat berita pers; memakai alat penerangan masyarakat; menghadiri rapat dan membuat laporan tertulis.</li>
+<li><strong>Utama:</strong> merencanakan jumpa pers; memperbaiki kerusakan ringan megafon; menghibur tamu 15 menit; mengikuti tim penerangan; mengetahui kantor berita.</li>
+</ul>
+<h2 id="korespondensi">SKK Korespondensi</h2>
+<p><strong>Siaga</strong> harus:</p>
+<ol>
+<li>Memiliki sahabat pena sedikitnya tiga orang dari kwartir cabang berbeda di kwartir daerahnya.</li>
+<li>Menyampaikan surat undangan, ucapan terima kasih atau belasungkawa, dan pemberitahuan atau izin tidak masuk sekolah atau latihan.</li>
+<li>Tahu dan dapat mengirim surat lewat pos (biasa, kilat, kilat khusus, tercatat).</li>
+<li>Membuat cerita tentang latihan Siaga yang pernah diikuti.</li>
+</ol>
+<ul>
+<li><strong>Purwa:</strong> sahabat pena dari kwartir daerah berbeda; mesin ketik atau pencatatan surat (agenda dan ekspedisi); surat undangan, ucapan, izin, pengumuman, dan telegram; mengirim poswesel dan telegram.</li>
+<li><strong>Madya:</strong> mengetik sepuluh jari atau mengarsip surat; mengirim barang lewat pos; memo, surat edaran, surat resmi; berita pers.</li>
+<li><strong>Utama:</strong> sahabat pena dari negara lain; mengirim berita lewat radio; mengirim barang dan surat ke luar negeri.</li>
+</ul>
+<h2 id="potret">SKK Juru Potret</h2>
+<p><strong>Siaga</strong> harus:</p>
+<ol>
+<li>Tahu merek kamera, istilah DIN atau ASA, jumlah eksemplar, dan batas laku beberapa jenis film, dan dapat memasang film.</li>
+<li>Mengatur foto dalam album dan menjelaskan alasan pengaturannya.</li>
+<li>Memotret keadaan perkemahan atau bangunan dengan kamera film.</li>
+</ol>
+<ul>
+<li><strong>Purwa:</strong> merawat kamera, memakai diafragma dan pengatur jarak, memotret benda diam (pemandangan, perkemahan, monumen) masing-masing tiga foto.</li>
+<li><strong>Madya:</strong> memakai lampu kilat, memotret dalam dan luar ruangan siang dan malam serta foto kelompok, menyusun foto dan negatif.</li>
+<li><strong>Utama:</strong> lensa tele, film slide, memotret objek bergerak dan pemandangan, menjelaskan kelebihan dan kekurangan hasil karya.</li>
+</ul>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Sahabat pena kini dapat berupa surat kertas yang dikirim lewat gugus depan atau kwartir, bukan percakapan daring dengan orang tak dikenal.</li>
+<li>Untuk Juru Potret, kamera ponsel atau digital dapat menggantikan kamera film. Fokuskan pada komposisi, cahaya, dan menjelaskan alasan memotret.</li>
+<li>Jangan mengunggah foto anak tanpa izin orang tua dan pembina. Jangan menyertakan lokasi rumah dan nama lengkap.</li>
+<li>Surat tulis tangan ucapan terima kasih setelah kegiatan melatih kebiasaan baik. Aturan dasar SKK: <a href="/bacaan/juknis-kecakapan-khusus-tkk">Petunjuk Penyelenggaraan Kecakapan Khusus</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang IV butir 13 dan bidang V butir 10 dan 11.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[4],
+      tags: [{ id: "skk", name: "SKK" }, { id: "korespondensi", name: "korespondensi" }, { id: "juru-potret", name: "juru potret" }, { id: "keamanan-daring", name: "keamanan daring" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-juru-semboyan",
+      slug: "skk-juru-semboyan-untuk-penggalang-morse-dan-semaphore",
+      permalinkSlug: "skk-juru-semboyan-penggalang",
+      title: "SKK Juru Semboyan untuk Penggalang: Peluit, Morse, dan Semaphore",
+      kind: "artikel",
+      excerpt: "SKK Juru Semboyan menurut SK Kwarnas 132/1979: Penggalang menghafal abjad Morse dan Semaphore, lalu mengirim dan menerima berita dengan peluit dan bendera pada tingkat Purwa sampai Utama.",
+      thumbnailUrl: "/images/bacaan/skk-semboyan.jpg",
+      thumbnailAlt: "Seorang Pramuka memegang dua bendera semaphore di tepi hutan pinus.",
+      content: `<p>Semboyan adalah cara mengirim berita tanpa suara atau kabel: dengan tangan, peluit, bendera, atau cahaya. SKK Juru Semboyan (bidang keterampilan, tanda hijau) ada di Keputusan Kwartir Nasional Nomor 132 Tahun 1979, dan dokumen menyatakan SKK ini tidak diadakan untuk golongan Siaga. Dokumen berumur 1979; tanyakan ke kwartir setempat bila ada pembaruan.</p>
+<figure><img src="/images/bacaan/skk-semboyan.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Seorang Pramuka memegang dua bendera semaphore di tepi hutan pinus."><figcaption>Berita yang dikirim dengan bendera dan peluit.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Purwa menghafal abjad Morse dan Semaphore dan mengirim sedikitnya 50 huruf. Madya menambah kecepatan dan ketepatan, dan Utama masuk ke telegraf dan heliograf.</p></aside>
+<h2 id="tingkat">Syarat tiap tingkat</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-semboyan" tabindex="0">
+<table>
+<caption id="tabel-semboyan">Tiga tingkat SKK Juru Semboyan untuk Penggalang, Penegak, dan Pandega.</caption>
+<thead><tr><th scope="col">Tingkat</th><th scope="col">Syarat utama</th></tr></thead>
+<tbody>
+<tr><th scope="row">Purwa</th><td>Mengerti dan mengirim tanda dengan semboyan tangan dan peluit. Hafal abjad Morse dan Semaphore. Mengetahui ukuran, warna, sikap, dan cara memakai bendera Semaphore dan Morse beserta tongkatnya. Mengirim dan menerima berita dengan peluit dan abjad Morse, dan dengan bendera Semaphore, sedikitnya 50 huruf dengan kesalahan maksimal 20 persen.</td></tr>
+<tr><th scope="row">Madya</th><td>Telah memenuhi Purwa. Mengirim dan menerima berita sedikitnya 75 huruf dengan bendera Semaphore dan peluit Morse, kecepatan 20 huruf per menit, kesalahan maksimal 15 persen. Tahu tanda-tanda internasional.</td></tr>
+<tr><th scope="row">Utama</th><td>Telah memenuhi Madya. Mengirim berita 100 huruf dengan telegraf (kunci Morse) 30 huruf per menit, dan dengan lampu sinar matahari (heliograf) 20 huruf per menit dengan kesalahan maksimal 15 persen. Membuat salah satu alat Morse, misalnya kunci Morse listrik atau heliograf.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Penegak dan Pandega ditambah syarat melatih Pramuka lain: pada Purwa melatih seorang Pramuka hafal abjad Morse atau Semaphore, dan pada tingkat berikutnya melatih sampai tingkat di bawahnya.</p>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Latih lewat permainan regu: <a href="/bacaan/latihan-semaphore-dan-sandi-pramuka-permainan-regu-90-menit">latihan semaphore dan sandi 90 menit</a>. Berikan kartu abjad yang bisa dibawa dan ulangi sedikit-sedikit tiap latihan.</li>
+<li>Peluit hanya dibunyikan pendek dan terkontrol, jauh dari telinga teman. Hindari meniup peluit di dalam ruangan kecil.</li>
+<li>Heliograf atau cermin tidak boleh diarahkan ke mata orang, kendaraan, atau pesawat. Lakukan hanya di lapangan terbuka yang aman dan dengan pengawasan.</li>
+<li>Aturan dasar SKK: <a href="/bacaan/juknis-kecakapan-khusus-tkk">Petunjuk Penyelenggaraan Kecakapan Khusus</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang IV butir 27.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[4],
+      tags: [{ id: "skk", name: "SKK" }, { id: "juru-semboyan", name: "juru semboyan" }, { id: "semaphore", name: "semaphore" }, { id: "morse", name: "Morse" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-skk-hewan-peliharaan",
+      slug: "skk-peternak-kelinci-ayam-itik-merpati-dan-pemelihara-ternak-untuk-siaga-dan-penggalang",
+      permalinkSlug: "skk-hewan-peliharaan-siaga-penggalang",
+      title: "SKK Memelihara Hewan: Kelinci, Ayam, Itik, Merpati, dan Ternak untuk Siaga dan Penggalang",
+      kind: "artikel",
+      excerpt: "Lima SKK peternakan menurut SK Kwarnas 132/1979: syarat Siaga dan Purwa untuk kelinci, ayam, itik, merpati, dan ternak, dengan catatan kesejahteraan hewan dan kebersihan.",
+      thumbnailUrl: "/images/bacaan/skk-hewan-kecil.jpg",
+      thumbnailAlt: "Kandang kelinci dengan kelinci di dalamnya serta ayam dan merpati di halaman.",
+      content: `<p>Merawat hewan mengajarkan tanggung jawab: memberi makan tepat waktu, menjaga kebersihan, dan mengamati kesehatan. Lima SKK ini ada di bidang keterampilan dan teknik pembangunan (tanda hijau) dalam Keputusan Kwartir Nasional Nomor 132 Tahun 1979. Artikel ini hanya merangkum tingkat Siaga dan Purwa. Dokumen berumur 1979; tanyakan ke kwartir setempat bila ada pembaruan.</p>
+<figure><img src="/images/bacaan/skk-hewan-kecil.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Kandang kelinci dengan kelinci di dalamnya serta ayam dan merpati di halaman."><figcaption>Merawat hewan dengan tanggung jawab.</figcaption></figure>
+<aside class="article-note" aria-label="Keselamatan"><p><strong>Hewan adalah tanggung jawab jangka panjang dan sumber penyakit bila tidak dijaga.</strong> Siaga hanya boleh memelihara hewan dengan persetujuan dan pendampingan orang tua. Cuci tangan dengan sabun setelah menyentuh hewan atau kandang, dan jangan mencium atau memeluk unggas. Tingkat Madya dan Utama memuat menyembelih, penyuntikan, dan pengobatan hewan; itu hanya boleh dikerjakan atau diajarkan ahli dan tidak dirangkum di sini.</p></aside>
+<h2 id="siaga">Syarat untuk Siaga</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-hewan-siaga" tabindex="0">
+<table>
+<caption id="tabel-hewan-siaga">Syarat SKK pemeliharaan hewan untuk Siaga.</caption>
+<thead><tr><th scope="col">SKK</th><th scope="col">Syarat</th></tr></thead>
+<tbody>
+<tr><th scope="row">Peternak Kelinci</th><td>Membuat kandang kelinci sederhana dan memelihara sedikitnya seekor kelinci betina.</td></tr>
+<tr><th scope="row">Peternak Ayam</th><td>Memelihara 5 ekor ayam atau lebih selama sedikitnya 2 bulan, dan menunjukkan usaha pemeliharaan (pemberian makan dan kebersihan kandang).</td></tr>
+<tr><th scope="row">Peternak Itik, Mentok, atau Angsa</th><td>Memelihara 10 ekor atau lebih selama sedikitnya 2 bulan, dan menunjukkan usaha pemeliharaan.</td></tr>
+<tr><th scope="row">Pemelihara Merpati</th><td>Memelihara 4 ekor atau lebih selama sedikitnya 2 bulan, tahu cara mengatur dan memberi makan, serta menangkap, memegang, dan mengibaskan sayap merpati.</td></tr>
+<tr><th scope="row">Pemelihara Ternak</th><td>Memelihara 2 ekor ternak (sapi, kerbau, domba, dan sebagainya) atau lebih selama sedikitnya 2 bulan, menggembala dan memandikannya, serta menunjukkan usaha pemeliharaan.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="purwa">Gambaran tingkat Purwa (Penggalang)</h2>
+<ul>
+<li><strong>Kelinci:</strong> membuat kandang sederhana yang kuat; memelihara sedikitnya empat kelinci betina; memelihara seekor betina sampai melahirkan dan anaknya berumur 2 bulan.</li>
+<li><strong>Ayam:</strong> memelihara lebih dari 10 ekor selama 3 bulan; membuat ramuan pakan dan mengatur waktu makan dan minum; memelihara kandang dan mencegah penyakit; menjelaskan manfaat daging dan telur serta memilih dan menyimpan telur.</li>
+<li><strong>Itik:</strong> memelihara lebih dari 10 ekor selama 3 bulan; memelihara kandang; membuat ramuan pakan; menggembalakan itik dan tahu waktu dan tempat bertelur.</li>
+<li><strong>Merpati:</strong> memelihara tiga pasang atau lebih selama 3 bulan; memberi makan dan membersihkan kandang (terlebih pada musim hujan); mencegah penyakit dan mencegah gangguan merpati terhadap keluarga atau tetangga.</li>
+<li><strong>Ternak:</strong> memelihara empat ekor kambing atau domba (atau babi), dua ekor kerbau atau sapi, atau seekor kuda selama 3 bulan; menjaga kebersihan kandang; memberi makan dan minum; mengenal bahan pakan ternak.</li>
+</ul>
+<h2 id="saran">Saran redaksi</h2>
+<p>Bagian ini pendapat redaksi, bukan isi keputusan.</p>
+<ul>
+<li>Jumlah hewan di dokumen mungkin sulit dipenuhi di rumah di kota. Diskusikan dengan pembina agar dapat diganti dengan kegiatan di kebun hewan, peternakan sekolah, atau peternakan tetangga dengan pendampingan.</li>
+<li>Hewan sebaiknya tidak dibeli hanya demi SKK. Pastikan ada yang merawatnya setelah tiga bulan, dan jangan membiarkan atau melepas hewan peliharaan ke alam.</li>
+<li>Kandang yang bersih dan kering mencegah bau dan penyakit. Sediakan tempat minum bersih, dan konsultasikan hewan yang tampak sakit ke dokter hewan atau petugas peternakan.</li>
+<li>Kaitan dengan lingkungan: <a href="/bacaan/aksi-lingkungan-pramuka">aksi lingkungan Pramuka</a>. Aturan dasar SKK: <a href="/bacaan/juknis-kecakapan-khusus-tkk">Petunjuk Penyelenggaraan Kecakapan Khusus</a>.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Kecapakan-Khusus-TKK-SKK-1976-dan-1979.pdf">Syarat-syarat dan Gambar-gambar Tanda Kecakapan Khusus, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132 Tahun 1979</a>, terbitan Kwarnas, Lampiran II bidang IV butir 2, 15, 16, 17, dan 18.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi oleh Redaksi Pramuka.net. Rujuk dokumen asli dan kwartir setempat untuk ketentuan terbaru.</em></p>`,
+      category: categories[3],
+      tags: [{ id: "skk", name: "SKK" }, { id: "peternak", name: "peternak" }, { id: "memelihara-hewan", name: "memelihara hewan" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
     ...getUUArticles(categories),
   ];
 }
