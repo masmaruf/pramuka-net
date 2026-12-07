@@ -3,6 +3,8 @@
  * Impor artikel Bacaan redaksi dari src/lib/bacaan-awal.ts ke D1 `contributions`,
  * supaya bisa dikelola lewat CMS admin (/admin) seperti artikel komunitas.
  * Gunakan --uu-articles untuk membatasi operasi pada tiga artikel UU Pramuka.
+ * Gunakan --only=permalink-a,permalink-b untuk membatasi operasi pada artikel tertentu
+ * (berdasarkan permalinkSlug); skrip gagal bila ada permalink yang tidak ditemukan.
  *
  * Cara pakai:
  *   1. Terapkan dulu migrasinya:  npm run db:local        (lokal)
@@ -163,10 +165,18 @@ const uuArticleSlugs = new Set([
   "uu-kelembagaan-gerakan-pramuka-peran-pemerintah",
 ]);
 const allArticles = loadBacaanAwal();
-const articles = args.has("--uu-articles")
-  ? allArticles.filter((article) => uuArticleSlugs.has(article.permalinkSlug))
-  : allArticles;
-if (args.has("--uu-articles") && new Set(articles.map((article) => article.permalinkSlug)).size !== uuArticleSlugs.size) {
+const onlyArg = process.argv.slice(2).find((arg) => arg.startsWith("--only="));
+const onlySlugs = onlyArg ? onlyArg.slice("--only=".length).split(",").map((slug) => slug.trim()).filter(Boolean) : [];
+const articles = onlySlugs.length
+  ? allArticles.filter((article) => onlySlugs.includes(article.permalinkSlug))
+  : args.has("--uu-articles")
+    ? allArticles.filter((article) => uuArticleSlugs.has(article.permalinkSlug))
+    : allArticles;
+if (onlySlugs.length && articles.length !== new Set(onlySlugs).size) {
+  const found = new Set(articles.map((article) => article.permalinkSlug));
+  throw new Error(`Impor --only tidak menemukan: ${onlySlugs.filter((slug) => !found.has(slug)).join(", ")}`);
+}
+if (!onlySlugs.length && args.has("--uu-articles") && new Set(articles.map((article) => article.permalinkSlug)).size !== uuArticleSlugs.size) {
   throw new Error("Impor --uu-articles harus menemukan tepat tiga artikel UU yang diminta.");
 }
 const statements = buildStatements(articles);

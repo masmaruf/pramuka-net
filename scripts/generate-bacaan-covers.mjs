@@ -230,6 +230,71 @@ const covers = {
     + at(717, 514, repeat(5, (i) => line(`M-58 18c-31 -40 ${32 + i * 3} -67 ${87 + i * 2} -49c65 22 23 67 -18 58c-40 -9 -74 -19 -69 -39c5 -18 47 -25 70 -11`, i % 2 ? clay : rust, 3))
       + line('M-5 21q-10 25 -49 26M14 -23q45 -14 76 3', rust, 4), -11)
     + sprig(955, 609, .67, mint),
+
+  // Seri WOSM (Desember 2026): HealthAllies/LifeLeaders, kesehatan mental, internet aman, istirahat layar, siap menghadapi perubahan.
+  'healthallies-lifeleaders': rect(0, 0, 1200, 630, pine)
+    + fade(.5, oval(600, 300, 470, 260, forest)) + hills(leaf, forest) + ground(pine)
+    + fade(.3, repeat(13, (i) => line(`M${i * 100} 0v630`, mint, 2)))
+    + line('M330 560Q600 470 870 560', sand, 5)
+    + at(380, 290, path('M0 -170L148 -85V85L0 170L-148 85V-85Z', rust) + path('M0 -150L130 -75V75L0 150L-130 75V-75Z', clay)
+      + path('M0 -128L111 -64V64L0 128L-111 64V-64Z', paper)
+      + path('M0 52C-70 6 -62 -62 -26 -62C-8 -62 0 -46 0 -40C0 -46 8 -62 26 -62C62 -62 70 6 0 52Z', clay), -6)
+    + at(820, 290, path('M0 -170L148 -85V85L0 170L-148 85V-85Z', pine) + path('M0 -150L130 -75V75L0 150L-130 75V-75Z', ochre)
+      + path('M0 -128L111 -64V64L0 128L-111 64V-64Z', paper)
+      + dot(0, -22, 40, ochre) + rect(-22, 14, 44, 22, forest, 5) + rect(-15, 40, 30, 11, forest, 5)
+      + line('M0 -88v-14M-58 -52l-10 -9M58 -52l10 -9M-72 -20h-14M72 -20h14', clay, 5), 5)
+    + dot(600, 290, 8, sand) + dot(580, 292, 5, mint) + dot(620, 292, 5, mint)
+    + sprig(180, 600, 1.2, mint) + sprig(1030, 606, 1.15, mint),
+
+  'kesehatan-mental': rect(0, 0, 1200, 630, dusk)
+    + fade(.35, hills('#91aaa2', '#71958d'))
+    + line('M0 62Q300 112 600 82T1200 70', pine, 5)
+    + repeat(11, (i) => {
+      const x = 70 + i * 106, y = 78 + Math.sin(i * 0.6) * 12, len = 70 + (i * 37) % 55;
+      return rect(x - 11, y, 22, len, [clay, ochre, sand, mint, paper][i % 5], 3)
+        + path(`M${x - 11} ${y + len}l11 -14 11 14Z`, [clay, ochre, sand, mint, paper][i % 5]);
+    })
+    + dot(600, 380, 246, pine) + dot(600, 380, 232, paper)
+    + repeat(16, (i) => at(600, 380, path('M0 -36Q34 -110 0 -214Q-34 -110 0 -36Z', i % 2 ? clay : ochre), i * 22.5))
+    + repeat(8, (i) => at(600, 380, path('M0 -30Q20 -78 0 -128Q-20 -78 0 -30Z', i % 2 ? forest : leaf), i * 45 + 22.5))
+    + dot(600, 380, 40, rust) + dot(600, 380, 26, sand) + dot(600, 380, 10, clay)
+    + fade(.7, repeat(6, (i) => dot(170 + (i % 3) * 52, 440 + Math.floor(i / 3) * 52, 9, paper)))
+    + sprig(140, 606, 1.1, mint) + sprig(1062, 606, 1.2, mint),
+
+  'internet-aman': rect(0, 0, 1200, 630, pine)
+    + path('M0 420L1200 120V630H0Z', forest)
+    + fade(.3, repeat(14, (i) => line(`M0 ${430 + i * 28}L1200 ${130 + i * 28}`, leaf, 2)))
+    + phone(430, 320, -8,
+      rect(-84, -151, 168, 302, paper)
+      + rect(-70, -128, 100, 28, mint, 10) + rect(-30, -90, 100, 28, sand, 10) + rect(-70, -52, 82, 28, mint, 10)
+      + path('M0 -4L52 18V66Q52 108 0 132Q-52 108 -52 66V18Z', forest)
+      + line('M-20 70l14 14 28 -32', paper, 7))
+    + at(860, 330, path('M-78 -4V-62Q-78 -140 0 -140Q78 -140 78 -62V-4H46V-62Q46 -108 0 -108Q-46 -108 -46 -62V-4Z', sand)
+      + rect(-110, -8, 220, 170, rust, 22) + rect(-110, -8, 220, 170, clay, 22)
+      + dot(0, 62, 22, pine) + rect(-8, 70, 16, 50, pine, 6), 5)
+    + fade(.6, repeat(5, (i) => dot(640 + i * 34, 520 - i * 20, 6, mint)))
+    + sprig(170, 606, 1.25, mint) + sprig(1050, 608, 1.1, mint),
+
+  'istirahat-layar': rect(0, 0, 1200, 630, '#a8b6a1')
+    + dot(804, 130, 80, paper) + hills('#88a691', leaf) + trees(forest) + ground(forest)
+    + path('M0 571Q248 491 474 504T870 493Q1031 457 1200 514V630H0Z', pine)
+    + tent(700, 395, 1.02)
+    + rect(150, 478, 320, 54, rust, 26) + oval(150, 505, 26, 27, '#843d32') + oval(470, 505, 26, 27, sand)
+    + at(310, 468, rect(-78, -9, 156, 18, ink, 8) + rect(-70, -6, 140, 8, '#334a46', 4), -4)
+    + at(520, 470, oval(0, 22, 40, 11, ochre) + path('M-30 -26H30L24 18Q0 34 -24 18Z', clay) + oval(0, -26, 30, 9, paper)
+      + line('M22 -14q34 -5 28 18q-5 14 -26 10', clay, 7))
+    + sprig(210, 600, 1.0, mint) + sprig(980, 610, .9, mint) + sprig(1080, 600, 1.1, mint),
+
+  'siap-menghadapi': rect(0, 0, 1200, 630, '#d6a779')
+    + dot(600, 150, 86, paper) + hills(mint, leaf) + ground(forest)
+    + path('M470 630Q560 520 590 455Q610 410 640 392Q666 378 690 380Q650 386 628 412Q604 445 640 520Q664 575 800 630Z', sand)
+    + fade(.6, trees(pine))
+    + rect(580, 160, 22, 330, pine, 4)
+    + path('M602 190H846L896 218 846 246H602Z', clay) + path('M580 268H340L290 296 340 324H580Z', ochre)
+    + path('M602 346H800L850 374 800 402H602Z', sand) + path('M580 190v56h22v-56Z', rust)
+    + line('M620 218h196M560 296h-196M620 374h160', paper, 4)
+    + compass(270, 520, .82) + at(930, 500, bottle(0, 0, ochre, .8), 8)
+    + sprig(110, 608, 1.1, pine) + sprig(1100, 610, 1.0, pine),
 };
 
 // Sparse, seeded marks keep the matte flat colors tactile without noisy JPEGs.
@@ -243,7 +308,11 @@ const grain = [paper, pine].map((color) => fade(.12, repeat(5750, () => {
   return oval(x, y, (random() * 1.25 + .15).toFixed(1), (random() * .56 + .14).toFixed(1), color);
 }))).join('');
 
-await Promise.all(Object.entries(covers).map(async ([name, art]) => {
+// Tanpa argumen semua sampul dibuat ulang; `node scripts/generate-bacaan-covers.mjs nama-a nama-b` hanya menulis yang disebut.
+const wanted = new Set(process.argv.slice(2));
+const unknown = [...wanted].filter((name) => !(name in covers));
+if (unknown.length) throw new Error(`Sampul tidak dikenal: ${unknown.join(', ')}`);
+await Promise.all(Object.entries(covers).filter(([name]) => !wanted.size || wanted.has(name)).map(async ([name, art]) => {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">${art}${grain}</svg>`;
   const image = sharp(Buffer.from(svg)).removeAlpha();
   let quality = 84;

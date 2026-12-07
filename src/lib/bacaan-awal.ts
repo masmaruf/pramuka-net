@@ -1641,6 +1641,272 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
       tags: [{ id: "kelembagaan-pramuka", name: "kelembagaan Gerakan Pramuka" }, { id: "pemerintah-pramuka", name: "peran pemerintah" }, { id: "kwartir-pramuka", name: "kwartir Pramuka" }, { id: "gugus-depan", name: "gugus depan" }],
       isEditorPick: false,
     },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-healthallies-lifeleaders",
+      slug: "healthallies-dan-lifeleaders-inisiatif-pendidikan-wosm",
+      permalinkSlug: "healthallies-lifeleaders-wosm",
+      title: "HealthAllies dan LifeLeaders: Dua Inisiatif Pendidikan WOSM untuk Remaja",
+      kind: "artikel",
+      excerpt: "WOSM meluncurkan HealthAllies (kesehatan dan kesejahteraan) dan LifeLeaders (kepemimpinan dan keterampilan masa depan). Pramuka Indonesia termasuk 12 negara pelaksana LifeLeaders.",
+      thumbnailUrl: "/images/bacaan/healthallies-lifeleaders.jpg",
+      thumbnailAlt: "Dua lencana segi enam: satu bergambar hati, satu bergambar bola lampu.",
+      content: `<p>Pada Agustus 2024, Organisasi Kepanduan Sedunia (WOSM) mengumumkan dua inisiatif pendidikan baru untuk anak muda: HealthAllies dan LifeLeaders. Keduanya dirancang melengkapi Program Pendidikan Kepramukaan yang sudah dijalankan tiap organisasi kepanduan nasional, bukan menggantikannya. Artikel ini merangkum isinya untuk pelajar dan pembina Indonesia, dengan catatan jelas mana yang berasal dari WOSM dan mana saran redaksi.</p>
+<figure><img src="/images/bacaan/healthallies-lifeleaders.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Dua lencana segi enam: satu bergambar hati, satu bergambar bola lampu."><figcaption>Dua inisiatif, dua keluarga lencana tantangan.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> HealthAllies membahas kesehatan dan kesejahteraan, termasuk kesehatan mental dan keselamatan pribadi. LifeLeaders melatih kepemimpinan, inovasi, dan berpikir kritis. Setiap lencana tantangan mewajibkan proyek bakti masyarakat. Di Indonesia, Gerakan Pramuka menjalankan LifeLeaders sejak Januari 2025.</p></aside>
+<h2 id="empat-inisiatif">Dari dua menjadi empat inisiatif</h2>
+<p>Menurut WOSM, HealthAllies dan LifeLeaders bergabung dengan dua inisiatif yang sudah ada, Earth Tribe (lingkungan) dan Messengers of Peace (perdamaian). Hasilnya empat jalur pendidikan yang berbeda fokus: lingkungan, perdamaian, kesehatan, dan kepemimpinan. Semuanya mengajak anak muda belajar tentang isu yang memengaruhi generasi sekarang dan mendatang, lalu bertindak di lingkungannya. Untuk gambaran inisiatif perdamaian, baca <a href="/bacaan/messengers-of-peace-duta-perdamaian-pramuka-dunia">Messengers of Peace</a>.</p>
+<h2 id="healthallies">HealthAllies: tahu cara menjaga diri dan komunitas</h2>
+<p>HealthAllies membekali anak muda dengan pengetahuan untuk mengambil keputusan kesehatan yang tepat, mengelola kesejahteraan diri, dan ikut menjaga ketahanan komunitas. Topiknya mencakup gaya hidup sehat, kesehatan mental, kesehatan seksual dan reproduksi, serta keselamatan pribadi. WOSM mengembangkannya bersama Dana Kependudukan PBB (UNFPA) dan Organisasi Kesehatan Dunia (WHO).</p>
+<p>Dua lencana tantangan pertama di jalur ini adalah:</p>
+<ul>
+<li><strong>Nutrition Challenge</strong>, tentang gizi, dirancang bersama YUNGA di bawah Organisasi Pangan dan Pertanian PBB (FAO).</li>
+<li><strong>Mind Builders Challenge</strong>, juga dirancang bersama YUNGA dengan dukungan para ahli sukarela. WOSM sebelumnya menguji aktivitas kesehatan mental serupa di <a href="/bacaan/kesehatan-mental-remaja-lewat-kepramukaan">sebuah sekolah di India</a>.</li>
+</ul>
+<h2 id="lifeleaders">LifeLeaders: siap untuk dunia kerja dan kehidupan</h2>
+<p>LifeLeaders berfokus pada kepemimpinan, inovasi, dan berpikir kritis agar anggota siap menghadapi dunia kerja dan kehidupan. Keterampilan antarpribadi, kewirausahaan, dan kreativitas ikut dilatih. Dua lencana tantangan pertamanya:</p>
+<ul>
+<li><strong>Impact Innovators Challenge</strong>, disusun bersama World’s Largest Lesson.</li>
+<li><strong>EQ in Action Challenge</strong>, tentang kecerdasan emosional, didukung para ahli pendidikan sukarela.</li>
+</ul>
+<h2 id="cara-kerja">Cara kerjanya</h2>
+<ul>
+<li><strong>Aktivitas sesuai usia.</strong> Tiap tantangan punya kegiatan untuk berbagai kelompok usia di situs Scouts for SDGs. Pembina dan anggota memilih kegiatan, lalu mengumpulkan syarat untuk meraih lencana.</li>
+<li><strong>Proyek bakti masyarakat wajib.</strong> Anggota harus merancang dan melaksanakan proyek untuk komunitas sebagai langkah wajib meraih lencana.</li>
+<li><strong>Lencana digital.</strong> WOSM menyediakan ScoutPass, dompet digital untuk mengumpulkan dan membagikan lencana digital antaranggota di seluruh dunia. Tujuannya memberi bukti kompetensi yang dapat dikenali lembaga pendidikan dan pemberi kerja.</li>
+<li><strong>Disusun bersama banyak pihak.</strong> Menurut WOSM, inisiatif ini dikembangkan dengan masukan anak muda, ahli pendidikan, relawan, dan lebih dari 90 organisasi kepanduan nasional, serta diuji pada Jambore Pramuka Dunia ke-25. Mitra pendukungnya antara lain Accenture, UNFPA, FAO, World’s Largest Lesson, dan WHO.</li>
+</ul>
+<h2 id="di-indonesia">Bagaimana di Indonesia?</h2>
+<p>Laporan proyek yang dicatat di situs Scouts for SDGs menyebut Indonesia termasuk satu dari 12 negara pelaksana LifeLeaders dengan dukungan Accenture. Koordinator nasionalnya adalah seorang komisioner nasional, dan pendekatannya memakai design thinking: anggota mengenali masalah sosial atau lingkungan, membekali diri dengan keterampilan yang diperlukan, lalu membuat proyek untuk masyarakat.</p>
+<ul>
+<li>Periode proyek: 30 Januari 2025 sampai 15 Januari 2026.</li>
+<li>Pelatihan pelatih nasional diikuti 28 peserta dari 13 provinsi; tim nasional kemudian bertambah menjadi 38 anggota Pramuka.</li>
+<li>Angka yang dilaporkan: 25.460 jam layanan dan 24.039 penerima manfaat. Angka ini laporan pelaksana sendiri, belum audit independen.</li>
+</ul>
+<p>Koordinator proyek mencatat dua pelajaran: pencapaian target butuh pengelolaan tim dan komitmen, serta dukungan kepemimpinan dan administrasi dari organisasi nasional sangat menentukan.</p>
+<h2 id="mulai">Saran redaksi: cara memulai di gugus depan</h2>
+<p>Bagian ini pendapat redaksi, bukan keterangan WOSM.</p>
+<ul>
+<li>Tanyakan ke pembina atau kwartir setempat apakah gugus depan Anda dapat bergabung dalam program LifeLeaders atau HealthAllies, dan bahasa materi apa yang tersedia.</li>
+<li>Mulai dari satu kegiatan kecil yang masuk akal untuk satu regu, lalu catat apa yang dipelajari anggotanya.</li>
+<li>Pilih proyek bakti dari masalah nyata di sekitar sekolah atau kampung. <a href="/bacaan/aksi-lingkungan-pramuka">Merancang aksi lingkungan</a> dan <a href="/bacaan/bakti-sosial-tepat-sasaran-menentukan-penerima">bakti sosial yang tepat sasaran</a> dapat dipakai sebagai panduan awal.</li>
+<li>Topik kesehatan dan keselamatan pribadi menyentuh hal sensitif. Libatkan orang tua, guru, atau tenaga kesehatan setempat bila perlu, dan jaga privasi anggota.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://www.scout.org/news/news/world-scoutings-new-educational-initiatives">World Scouting’s new educational initiatives: HealthAllies and LifeLeaders</a>, WOSM, 9 Agustus 2024.</li>
+<li><a href="https://sdgs.scout.org/project/life-leaders-gerakan-pramuka-indonesia">Life Leaders Gerakan Pramuka Indonesia</a>, Scouts for SDGs, World Scouting.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi berbahasa Indonesia oleh Redaksi Pramuka.net. Ini bukan terjemahan resmi WOSM; rujuk sumber asli untuk ketentuan terbaru.</em></p>`,
+      category: categories[7],
+      tags: [{ id: "wosm", name: "wosm" }, { id: "healthallies", name: "healthallies" }, { id: "lifeleaders", name: "lifeleaders" }, { id: "scouts-for-sdgs", name: "scouts for sdgs" }, { id: "pelajar", name: "pelajar" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-kesehatan-mental-kepramukaan",
+      slug: "kesehatan-mental-remaja-lewat-kepramukaan-uji-coba-wosm",
+      permalinkSlug: "kesehatan-mental-remaja-lewat-kepramukaan",
+      title: "Kesehatan Mental Remaja Lewat Kepramukaan: Uji Coba WOSM di Sekolah India",
+      kind: "artikel",
+      excerpt: "WOSM menguji lima aktivitas Mental Health Challenge di sebuah sekolah di New Delhi: berbagi perasaan, mindfulness, rasa syukur, dan gerak. Apa yang bisa dipelajari regu Pramuka?",
+      thumbnailUrl: "/images/bacaan/kesehatan-mental.jpg",
+      thumbnailAlt: "Lukisan mandala berwarna di bawah untaian pita warna-warni.",
+      content: `<p>Pada 20 November 2023, WOSM menguji aktivitas Mental Health Challenge, tantangan kesehatan mental yang disiapkan dalam inisiatif Health and Well-being, di Vrinda International School, New Delhi, India. Pengujian diadakan atas undangan Bharat Scouts and Guides dan melibatkan 60 siswa serta para gurunya. Hasilnya menarik bagi pembina dan pelajar karena aktivitasnya sederhana dan dapat ditiru dengan bahan yang murah.</p>
+<figure><img src="/images/bacaan/kesehatan-mental.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Lukisan mandala berwarna di bawah untaian pita warna-warni."><figcaption>Mewarnai mandala dan menggantung pita syukur adalah dua dari lima aktivitas yang diuji.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Lima aktivitas, 2,5 jam per kelompok usia: perkenalan, berbicara tentang perasaan, mindfulness, rasa syukur, dan gerak. Peserta dan guru melaporkan suasana yang lebih terbuka. Artikel ini bukan panduan klinis dan tidak menggantikan bantuan tenaga profesional.</p></aside>
+<h2 id="latar">Mengapa topik ini dipilih</h2>
+<p>WOSM menyebut di India lebih dari separuh penduduk berusia di bawah 25 tahun, dan satu dari tiga anak muda memiliki pemahaman terbatas serta pandangan negatif tentang masalah kesehatan mental, sementara satu dari lima menstigma orang yang mengalaminya. Angka ini dikutip dari WOSM tanpa rincian sumber penelitian, sehingga sebaiknya dibaca sebagai gambaran, bukan data Indonesia. WOSM menambahkan bahwa tekanan sekolah, penggunaan zat, dan penggunaan internet yang bermasalah memperburuk keadaan, dan bahwa kesulitan serupa dialami anak muda di banyak negara.</p>
+<h2 id="uji-coba">Bagaimana uji coba berlangsung</h2>
+<p>Hari itu dimulai dengan pelatihan singkat untuk sepuluh guru sekolah dasar: cara memandu aktivitas dan menciptakan ruang aman untuk bercerita. Setelah itu, tim menjalankan sesi 2,5 jam untuk 30 siswa berusia 8–10 tahun dan sesi 2,5 jam lagi untuk 30 siswa berusia 12–14 tahun. Isinya sama, dengan penyesuaian refleksi yang lebih kompleks bagi siswa yang lebih tua. Menguji di sekolah memungkinkan WOSM melibatkan anak laki-laki dan perempuan, baik anggota kepanduan maupun bukan, untuk mendapat masukan sebelum program diluncurkan.</p>
+<h2 id="lima-aktivitas">Lima aktivitas yang diuji</h2>
+<ol>
+<li><strong>Perkenalan.</strong> Tiap siswa menyebutkan hal yang mewakili dirinya, perasaannya hari itu, dan hal yang ia syukuri.</li>
+<li><strong>Perasaan.</strong> Siswa menirukan ekspresi emosi dari kartu bergambar, lalu membicarakannya.</li>
+<li><strong>Mindfulness.</strong> Mengekspresikan diri sambil menenangkan pikiran dengan mewarnai mandala.</li>
+<li><strong>Rasa syukur.</strong> Siswa menulis hal yang disyukuri pada pita, lalu mengikatnya di tali yang digantung di kelas.</li>
+<li><strong>Gerak.</strong> Pose yoga dan meditasi.</li>
+</ol>
+<h2 id="temuan">Apa kata peserta</h2>
+<p>Seorang siswi mengatakan ia baru sadar bahwa salah satu teman dekatnya sedang sedih, padahal dirinya sendiri sedang gembira. Ia merasa lega karena kini mereka bisa lebih terbuka dan saling mendukung. Siswa lain menyadari bahwa gerak badan bisa menyenangkan dan berhubungan dengan kesejahteraan mentalnya. Para guru juga ikut menceritakan perasaan mereka sendiri agar anak merasa aman, dan seorang guru berharap ia mendapat kesempatan serupa saat sekolah dulu.</p>
+<h2 id="berikutnya">Langkah lanjutan WOSM</h2>
+<p>Setelah uji coba di Delhi, delapan gugus depan di India akan mencoba tantangan ini. Uji coba lain dikonfirmasi di Honduras, Kolombia, Tanzania, dan Prancis. Pada Agustus 2024, WOSM mengumumkan <a href="/bacaan/healthallies-lifeleaders-wosm">HealthAllies</a>, inisiatif pendidikan kesehatan dan kesejahteraan, bersama LifeLeaders.</p>
+<h2 id="adaptasi">Saran redaksi: menyesuaikan untuk regu Pramuka</h2>
+<p>Bagian ini saran redaksi, bukan keterangan WOSM.</p>
+<ul>
+<li><strong>Mulai dengan check-in.</strong> Awali latihan dengan satu putaran: “Perasaanku minggu ini satu kata.” Siapa pun boleh melewatkan giliran.</li>
+<li><strong>Jadikan sukarela.</strong> Jangan memaksa anggota bercerita. Aturan dasarnya: apa yang dibicarakan di lingkaran tidak diceritakan ke luar tanpa izin.</li>
+<li><strong>Pita syukur di tenda atau sudut regu.</strong> Cocok untuk perkemahan dan mudah dibuat dari tali dan kain bekas.</li>
+<li><strong>Gerak dan jeda.</strong> Peregangan atau latihan pernapasan di antara permainan membantu anggota yang mudah lelah. Lihat juga <a href="/bacaan/lima-cara-istirahat-dari-layar-pramuka">lima cara istirahat dari layar</a>.</li>
+<li><strong>Kenali batasnya.</strong> Pembina bukan psikolog. Jika ada anggota yang tampak sangat tertekan, menyakiti diri, atau berbicara tentang mengakhiri hidup, tetap tenang, dampingi, beri tahu orang tua atau wali, dan hubungi guru BK, puskesmas, atau tenaga kesehatan jiwa setempat.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://www.scout.org/news/pioneering-mental-health-education-through-scouting">Pioneering Mental Health Education Through Scouting</a>, WOSM, 19 Januari 2024.</li>
+<li><a href="https://www.scout.org/news/news/world-scoutings-new-educational-initiatives">World Scouting’s new educational initiatives: HealthAllies and LifeLeaders</a>, WOSM, 9 Agustus 2024.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi berbahasa Indonesia oleh Redaksi Pramuka.net. Ini bukan terjemahan resmi WOSM.</em></p>`,
+      category: categories[7],
+      tags: [{ id: "kesehatan-mental", name: "kesehatan mental" }, { id: "wosm", name: "wosm" }, { id: "mental-health-challenge", name: "mental health challenge" }, { id: "pelajar", name: "pelajar" }, { id: "healthallies", name: "healthallies" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-internet-aman-smart",
+      slug: "aman-di-dunia-maya-lima-aturan-smart-untuk-pramuka",
+      permalinkSlug: "aturan-smart-keamanan-internet-pramuka",
+      title: "Aman di Dunia Maya: Lima Aturan S.M.A.R.T. untuk Pramuka",
+      kind: "artikel",
+      excerpt: "Lima aturan keamanan internet dari WOSM, yaitu Safe, Meeting, Accepting, Reliable, dan Tell, plus tiga langkah melapor saat mengalami atau melihat masalah di acara daring.",
+      thumbnailUrl: "/images/bacaan/internet-aman.jpg",
+      thumbnailAlt: "Ponsel dengan lambang perisai dan gembok di sampingnya.",
+      content: `<p>Pramuka kini sering bertemu secara daring: rapat regu lewat grup pesan, lomba virtual, sampai acara internasional seperti JOTA-JOTI (Jamboree on the Air dan Jamboree on the Internet) yang menghubungkan anggota dari banyak negara. WOSM menulis panduan keselamatan untuk acara daring pada 2022. Isinya masih relevan untuk pelajar Indonesia yang aktif di grup, permainan, dan media sosial.</p>
+<figure><img src="/images/bacaan/internet-aman.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Ponsel dengan lambang perisai dan gembok di sampingnya."><figcaption>Aman di dunia maya dimulai dari kebiasaan kecil.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Jaga data pribadi, jangan bertemu kenalan daring tanpa pendampingan orang tua atau wali, hati-hati membuka tautan dan berkas, periksa kebenaran informasi sebelum membagikan, dan ceritakan kepada orang dewasa tepercaya bila ada yang membuat tidak nyaman.</p></aside>
+<h2 id="aturan-smart">Lima aturan S.M.A.R.T.</h2>
+<h3 id="safe">S: Safe (aman)</h3>
+<p>Jangan membagikan informasi pribadi saat mengobrol atau memposting: alamat surel, nama lengkap, kata sandi, nomor telepon, nama sekolah, atau data lain yang bisa mengenali Anda. Jangan pernah mengirim foto atau video yang bersifat pribadi, bahkan kepada orang yang Anda anggap teman. Apa yang sudah masuk internet akan tetap ada, jadi bagikan hanya yang siap Anda lihat publik. Sebelum mengunggah foto kegiatan, lihat juga <a href="/bacaan/cek-foto-kegiatan-pramuka">tiga cek sebelum mengunggah foto</a>.</p>
+<h3 id="meeting">M: Meeting (bertemu)</h3>
+<p>Anak dan remaja sebaiknya tidak menemui teman baru dari internet tanpa pengawasan orang tua atau wali. Kita tidak pernah tahu siapa yang ada di balik layar. WOSM menyebut penipuan, catfishing (menyamar sebagai orang lain), dan perilaku predator meningkat. Teman daring tetap orang asing, meski sudah lama mengobrol.</p>
+<h3 id="accepting">A: Accepting (menerima)</h3>
+<p>Hati-hati membuka surel, pesan, berkas, tautan, atau gambar dari sumber tak dikenal. Bahkan pesan dari kenalan bisa berbahaya bila akunnya diretas. Tautan atau berkas mencurigakan dapat membuat data dicuri, akun disalahgunakan, pesan otomatis terkirim ke keluarga dan teman, atau akses ke perangkat dan akun penting hilang.</p>
+<h3 id="reliable">R: Reliable (dapat diandalkan)</h3>
+<p>Siapa pun bisa memposting di internet, sehingga tidak semua yang ditemukan benar. Misinformasi dapat dipakai untuk menyesatkan dan memanipulasi. Sebagai warga yang bertanggung jawab, jangan membagikan kabar sebelum memeriksa sumbernya atau membandingkannya dengan sumber lain.</p>
+<h3 id="tell">T: Tell (ceritakan)</h3>
+<p>Beri tahu orang tua, wali, atau orang dewasa tepercaya bila ada orang atau konten yang membuat Anda tidak nyaman, terancam, atau cemas, atau bila Anda merasa dalam masalah. Bagi Pramuka, berbicara kepada orang dewasa tepercaya adalah cara mendapat bantuan dan membantu orang lain.</p>
+<h2 id="melapor">Tiga langkah saat ada masalah</h2>
+<ol>
+<li><strong>Ambil tangkapan layar.</strong> Simpan bukti, termasuk nama pengguna pelaku dan teks, gambar, atau video terkait. Ini penting bila pelaku menghapus pesannya.</li>
+<li><strong>Bicara dengan orang dewasa tepercaya.</strong> Jangan menghadapinya sendirian. Cerita lebih awal membantu karena sebagian masalah bisa cepat memburuk.</li>
+<li><strong>Laporkan ke pihak yang berwenang.</strong> Pada acara daring, lapor ke penyelenggara dengan rincian kejadian, nama pengguna, tanggal dan jam, serta tangkapan layar. Di media sosial, gunakan fitur lapor bawaan untuk pelecehan, penipuan, ujaran kebencian, spam, kekerasan, atau informasi palsu.</li>
+</ol>
+<p>Pada acara tingkat dunia, WOSM menyediakan bagian Safe From Harm dengan relawan terlatih bernama Listening Ears yang menerima laporan masalah keselamatan.</p>
+<h2 id="penyelenggara">Tanggung jawab penyelenggara acara daring</h2>
+<p>WOSM menegaskan bahwa orang dewasa yang terlibat bertanggung jawab atas keselamatan anak dan remaja selama acara. Tanggung jawab penyelenggara antara lain memastikan seluruh panitia dan relawan sudah mengikuti pelatihan Safe From Harm, menetapkan batas usia dan aturan pendampingan orang tua, menyediakan moderator di setiap ruang obrol, melarang berbagi data pribadi dan kontak antarpeserta yang belum saling kenal, menyediakan mekanisme laporan dan penyelidikan, serta menanggapi laporan secepat mungkin. Pembina yang mengadakan pertemuan daring untuk gugus depan dapat memakai daftar ini sebagai acuan.</p>
+<h2 id="latihan">Saran redaksi: latihan untuk regu</h2>
+<p>Bagian ini saran redaksi, bukan keterangan WOSM.</p>
+<ul>
+<li>Bagikan lima contoh pesan atau tautan (misalnya undangan hadiah dari akun tak dikenal) lalu minta regu memutuskan: buka, abaikan, atau tanyakan dulu. Diskusikan alasannya dengan huruf S, M, A, R, T.</li>
+<li>Buat aturan grup pesan regu: siapa admin, apa yang boleh dibagikan, dan kepada siapa anggota melapor.</li>
+<li>Pastikan pertemuan daring dihadiri pembina dan memakai tautan yang tidak dibagikan sembarangan.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://www.scout.org/news/news/be-safe-during-online-events">Be safe during online events</a>, WOSM, 21 September 2022.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi berbahasa Indonesia oleh Redaksi Pramuka.net. Ini bukan terjemahan resmi WOSM.</em></p>`,
+      category: categories[4],
+      tags: [{ id: "keamanan-internet", name: "keamanan internet" }, { id: "safe-from-harm", name: "safe from harm" }, { id: "jota-joti", name: "jota-joti" }, { id: "wosm", name: "wosm" }, { id: "pelajar", name: "pelajar" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-istirahat-layar",
+      slug: "lima-cara-istirahat-dari-layar-ala-kepanduan-dunia",
+      permalinkSlug: "lima-cara-istirahat-dari-layar-pramuka",
+      title: "Lima Cara Istirahat dari Layar ala Kepanduan Dunia",
+      kind: "bacaan-ringan",
+      excerpt: "Bergerak, latihan indra 4-3-2-1, kegiatan tanpa layar, akhir pekan tanpa gawai, dan memakai fitur kesejahteraan digital: lima cara dari WOSM untuk menyeimbangkan dunia daring dan dunia nyata.",
+      thumbnailUrl: "/images/bacaan/istirahat-layar.jpg",
+      thumbnailAlt: "Ponsel diletakkan di atas kayu di dekat tenda dan secangkir minuman di alam terbuka.",
+      content: `<p>Belajar daring, bermain gim, menonton video, dan mengobrol di media sosial membuat layar terasa tak pernah lepas dari tangan. WOSM mengajak anggotanya, termasuk remaja, memberi jeda. WOSM mengutip studi di Amerika Serikat yang menyebut remaja di sana dapat menghabiskan hingga sekitar sembilan jam sehari di depan layar. Angka itu bukan data Indonesia, tetapi cukup untuk membuat kita bertanya pada diri sendiri.</p>
+<figure><img src="/images/bacaan/istirahat-layar.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Ponsel diletakkan di atas kayu di dekat tenda dan secangkir minuman di alam terbuka."><figcaption>Meletakkan ponsel sejenak membuat ruang untuk alam dan teman.</figcaption></figure>
+<h2 id="bergerak">1. Tetap bergerak</h2>
+<p>Berjalan, meski hanya ke ruangan lain untuk mengambil air, meregangkan tangan dan kaki, dan mengalihkan mata dari layar dapat meredakan pegal dan lelah. Pasang pengingat untuk berdiri secara berkala, makan siang tanpa ponsel, atau mengobrol dengan seseorang.</p>
+<h2 id="jeda-indra">2. Jeda indra 4-3-2-1</h2>
+<p>Latihan lima menit ini melatih kesadaran pada saat ini:</p>
+<ol>
+<li>Letakkan ponsel atau laptop, tarik napas dalam tiga kali, dan hembuskan perlahan dari mulut.</li>
+<li>Sebutkan dalam hati empat hal yang terlihat, tiga yang terdengar, dua yang tercium, dan satu yang dapat disentuh.</li>
+</ol>
+<p>Latihan ini mengalihkan pikiran dari urusan daring dan cocok dilakukan saat merasa kewalahan, sebanyak yang Anda perlukan.</p>
+<h2 id="fisik">3. Pilih yang fisik, bukan digital</h2>
+<p>Coba ganti sebagian kegiatan daring dengan kegiatan langsung: membaca buku cetak di bangku taman, jalan ke pasar, menulis jurnal, menggambar, bermain gitar, memasak, mendengarkan musik, menari, atau berenang. Saat harus memakai perangkat cukup lama, atur posisi layar setinggi mata agar mata, leher, punggung, dan tangan tidak tegang.</p>
+<h2 id="akhir-pekan">4. Satu akhir pekan tanpa layar</h2>
+<p>Rencanakan akhir pekan bersama teman atau keluarga di alam: mendaki, berkemah, atau bersantai di pantai. Kegiatan seperti berkayak, memanjat, atau berlayar melatih keterampilan baru dan menantang fisik serta pikiran. Memang terasa berat jauh dari pesan dan media sosial, tetapi WOSM menyebut manfaatnya nyata: kedekatan dengan orang di sekitar dan kelegaan mental dan fisik. Bagi Pramuka, ini mudah dilakukan lewat perkemahan Sabtu-Minggu. Lihat contoh <a href="/bacaan/rundown-persami-pramuka">rundown Persami</a>.</p>
+<h2 id="alat-bantu">5. Pakai alat bantu</h2>
+<p>Ponsel Android punya aplikasi Digital Wellbeing, sedangkan perangkat Apple punya Screen Time. Keduanya menunjukkan berapa jam Anda memakai ponsel dalam seminggu, termasuk rincian per aplikasi. Gunakan datanya untuk menurunkan waktu layar sesuai prioritas. Tanyakan pada diri sendiri: bagaimana saya ingin memakai waktu? Mungkin untuk olahraga, kursus, tidur lebih awal, melukis, atau bersama keluarga. Buat target SMART (spesifik, terukur, dapat dicapai, relevan, dan berbatas waktu), tantang diri menurunkan waktu layar dari minggu ke minggu, dan ajak teman agar saling mengingatkan. Fitur seperti “Take a Break” di Instagram dan Facebook juga dapat membantu.</p>
+<aside class="article-note" aria-label="Catatan"><p><strong>Catatan:</strong> WOSM tetap menghargai manfaat internet untuk belajar, hiburan, dan bertemu teman, termasuk lewat JOTA-JOTI. Pesannya bukan menjauhi teknologi, melainkan menjaga keseimbangan agar tubuh, pikiran, dan hubungan tetap sehat. Bila jam layar sudah mengganggu tidur, belajar, atau suasana hati, bicarakan dengan orang tua, guru, atau tenaga kesehatan.</p></aside>
+<h2 id="coba-regu">Saran redaksi: coba bersama regu</h2>
+<p>Bagian ini saran redaksi, bukan keterangan WOSM.</p>
+<ul>
+<li>Buat tantangan satu minggu: tiap anggota mencatat waktu layarnya, lalu menetapkan satu target yang realistis.</li>
+<li>Pada latihan mingguan, sepakati satu jam tanpa ponsel dan sediakan kotak penyimpanan. Pembina memberi contoh.</li>
+<li>Akhiri latihan dengan latihan 4-3-2-1 di luar ruangan.</li>
+</ul>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://www.scout.org/news/5-ways-take-screen-break">5 ways to take a screen break</a>, WOSM, 22 September 2022.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi berbahasa Indonesia oleh Redaksi Pramuka.net. Ini bukan terjemahan resmi WOSM.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "waktu-layar", name: "waktu layar" }, { id: "kesejahteraan-digital", name: "kesejahteraan digital" }, { id: "kesehatan-mental", name: "kesehatan mental" }, { id: "wosm", name: "wosm" }, { id: "pelajar", name: "pelajar" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-07",
+      publishedAt: "2026-12-07",
+      id: "redaksi-siap-menghadapi-apa-pun",
+      slug: "siap-menghadapi-apa-pun-keterampilan-hidup-yang-dilatih-kepramukaan",
+      permalinkSlug: "siap-menghadapi-apa-pun-keterampilan-hidup-pramuka",
+      title: "Siap Menghadapi Apa Pun: Keterampilan Hidup yang Dilatih Kepramukaan",
+      kind: "artikel",
+      excerpt: "Bagaimana menyiapkan anak muda untuk masa depan yang sulit ditebak? Pandangan Chief Education & Development Officer WOSM: belajar sambil berbuat, bukti riset, dan tiga seruan untuk pendidikan nonformal.",
+      thumbnailUrl: "/images/bacaan/siap-menghadapi.jpg",
+      thumbnailAlt: "Papan penunjuk arah di persimpangan jalur di antara bukit dan pohon pinus.",
+      content: `<p>Bagaimana menyiapkan anak muda untuk masa depan yang tidak bisa diprediksi? Pertanyaan itu diajukan João Armando P. Gonçalves, Chief Education &amp; Development Officer World Scouting, dalam tulisannya pada 19 September 2026. Ia mengutip pendidik A. J. Juliani: tugas pendidik bukan menyiapkan siswa untuk sesuatu tertentu, melainkan membantu siswa menyiapkan diri untuk apa saja. Artikel ini merangkum gagasannya dan kaitannya dengan latihan Pramuka sehari-hari.</p>
+<figure><img src="/images/bacaan/siap-menghadapi.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Papan penunjuk arah di persimpangan jalur di antara bukit dan pohon pinus."><figcaption>Masa depan tidak bisa dipastikan, tetapi kemampuan memilih arah bisa dilatih.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Keterampilan seperti empati, rasa ingin tahu, ketangguhan, kreativitas, dan berpikir kritis tetap penting apa pun teknologinya. Kepanduan melatihnya lewat belajar sambil berbuat, dan WOSM mendorong pengakuan pendidikan nonformal serta ruang bagi anak muda mengambil keputusan.</p></aside>
+<h2 id="dunia-berubah">Dunia yang berubah cepat</h2>
+<p>Penulis menyebut kecerdasan buatan mengubah cara kita belajar dan bekerja, perubahan iklim membentuk ulang komunitas dan mata pencarian, dan konflik, ketimpangan, disinformasi, serta pasar kerja yang cepat berubah menimbulkan ketidakpastian. Karena itu persiapan tidak cukup berarti melatih anak untuk satu pekerjaan atau satu jalur. Pendidikan perlu menopang pribadi seutuhnya agar anak menjadi pembelajar yang lentur dan mampu membuat pilihan sendiri.</p>
+<p>Apa pun teknologi barunya, orang tetap perlu bekerja sama, beradaptasi, berkomunikasi, dan menilai dampak tindakannya terhadap orang lain dan lingkungan. WOSM menyebut banyak kemampuan ini sebagai “keterampilan hidup” (skills for life).</p>
+<h2 id="belajar-sambil-berbuat">Belajar sambil berbuat</h2>
+<p>Kepanduan bertumpu pada gagasan sederhana: anak muda belajar dengan melakukan. Regu yang merencanakan ekspedisi mungkin tidak merasa sedang mengikuti pelajaran kepemimpinan, padahal mereka mengambil keputusan bersama, membagi tugas, mengelola bekal, dan merespons ketika rencana tidak berjalan. Memasak bersama di perkemahan, mengatur proyek masyarakat, atau membaca rute melatih komunikasi, kerja sama, dan keberanian mencoba lagi setelah gagal di lingkungan yang aman. Pola ini akrab di Pramuka: lihat bagaimana <a href="/bacaan/peran-anggota-regu">membagi peran agar semua anggota regu belajar</a>.</p>
+<p>WOSM menekankan bahwa anak muda adalah pelaku, bukan penerima pasif. Mereka memilih, merencanakan petualangan, dan memikul tanggung jawab sesuai kemampuan dan minat, lalu merenungkan apa yang bisa diperbaiki. Orang dewasa mendukung, menantang, dan melindungi. Definisi yang dikutip: pendidikan kepanduan adalah proses yang disengaja untuk mendukung perkembangan pribadi, difasilitasi lingkungan kepanduan, tempat anak muda membentuk dan menjalani pengalaman pendidikan yang bermakna.</p>
+<h2 id="bukti">Apa kata penelitian</h2>
+<ul>
+<li>Studi World Scouting bersama Maynooth University menelaah kontribusi organisasi pemuda pada perkembangan pribadi, seperti pemecahan masalah, kolaborasi, ketangguhan, ekspresi diri, dan rasa tujuan hidup.</li>
+<li>Riset lain tentang Scouts for SDGs dan kepanduan di Singapura, Kenya, dan Inggris menunjukkan pendidikan nonformal menghubungkan belajar dengan aksi nyata: kemampuan beradaptasi, nilai bersama, dan kewargaan aktif.</li>
+<li>Di Inggris, 94% anak muda yang disurvei pada 2024–25 mengatakan kepanduan membantu mengembangkan keterampilan siap masa depan dan 84% merasa lebih percaya diri.</li>
+<li>Di Australia, riset menemukan anggota kepanduan lebih cenderung menghadapi masalah secara proaktif, menolong orang lain, dan bergaul dengan orang dari latar berbeda dibanding teman sebayanya.</li>
+</ul>
+<p>Catatan kritis: angka di atas berasal dari studi dan survei organisasi kepanduan di negara lain, bukan Indonesia, dan WOSM sendiri menyebut pendidikan jarang menghasilkan perubahan instan. Dampaknya tumbuh pelan lewat kondisi yang mendukung perkembangan.</p>
+<h2 id="tiga-seruan">Tiga seruan untuk pendidikan masa depan</h2>
+<p>Menjelang Sidang Umum PBB ke-81, penulis menyampaikan harapan di tiga bidang untuk pendidikan setelah 2030:</p>
+<ol>
+<li><strong>Akui pendidikan nonformal.</strong> Belajar tidak hanya di kelas. Pemerintah dan sistem pendidikan perlu mengakui dan berinvestasi pada kontribusi pendidikan nonformal, organisasi pemuda, dan pembelajaran komunitas.</li>
+<li><strong>Beri anak muda peran pengambil keputusan.</strong> Bila kemandirian dan kepemimpinan ingin dilatih, anak muda harus punya kesempatan nyata mempraktikkannya.</li>
+<li><strong>Akui peran anak muda dalam perdamaian.</strong> Lingkungan yang mempertemukan anak muda untuk belajar empati, dialog, inklusivitas, dan pengabdian akan menyiapkan mereka membangun komunitas yang lebih damai.</li>
+</ol>
+<h2 id="untuk-pelajar">Saran redaksi: untuk pelajar dan pembina</h2>
+<p>Bagian ini saran redaksi, bukan keterangan WOSM.</p>
+<ul>
+<li>Setelah kegiatan, tanyakan tiga hal: apa yang kita putuskan, apa yang tidak berjalan sesuai rencana, dan apa yang akan kita ubah lain kali. Refleksi ini mengubah kegiatan menjadi latihan keterampilan hidup.</li>
+<li>Beri anggota tugas yang benar-benar menentukan hasil, misalnya menyusun rute, anggaran bekal, atau urutan acara, bukan sekadar membawa perlengkapan.</li>
+<li>Catat keterampilan yang dipakai dalam kegiatan di <a href="/bacaan/buku-saku-regu">buku saku regu</a> agar perkembangan setiap anggota terlihat.</li>
+<li>Baca bagaimana jalur lencana WOSM membingkai hal serupa dalam <a href="/bacaan/healthallies-lifeleaders-wosm">HealthAllies dan LifeLeaders</a>.</li>
+</ul>
+<h2 id="enam-bidang">Enam bidang perkembangan</h2>
+<p>Halaman Skills for Life WOSM menyebut perjalanan pendidikan anggota usia sekitar 5 sampai 26 tahun bertumpu pada enam bidang perkembangan pribadi: sosial, fisik, intelektual, karakter, emosional, dan spiritual. Keenamnya cocok dipakai sebagai daftar periksa saat pembina menyusun program latihan.</p>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://www.scout.org/news/news/prepared-anything-helping-young-people-thrive">Prepared for anything: Helping young people thrive in an uncertain world</a>, João Armando P. Gonçalves, World Scouting, 19 September 2026.</li>
+<li><a href="https://www.scout.org/what-we-do/young-people-and-communities/life-skills">Skills for Life</a>, WOSM.</li>
+</ul>
+<p><em>Ringkasan dan adaptasi berbahasa Indonesia oleh Redaksi Pramuka.net. Ini bukan terjemahan resmi WOSM.</em></p>`,
+      category: categories[7],
+      tags: [{ id: "keterampilan-hidup", name: "keterampilan hidup" }, { id: "pendidikan-nonformal", name: "pendidikan nonformal" }, { id: "wosm", name: "wosm" }, { id: "pelajar", name: "pelajar" }, { id: "kepemimpinan-muda", name: "kepemimpinan muda" }],
+      isEditorPick: false,
+    },
     ...getUUArticles(categories),
   ];
 }

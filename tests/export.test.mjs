@@ -279,7 +279,7 @@ test("migrations build an empty database and the editorial import fits into it",
     else await writeFile(sql, previous);
   }
   const { total } = database.prepare("SELECT COUNT(*) AS total FROM contributions WHERE author_id = 'redaksi'").get();
-  assert.equal(total, 12);
+  assert.equal(total, 17);
 });
 
 test("route prefetch files are exported under the dotted names the router requests", async () => {
