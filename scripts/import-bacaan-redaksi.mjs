@@ -138,19 +138,32 @@ function buildStatements(articles) {
     const coverData = `data:image/jpeg;base64,${coverBytes.toString("base64")}`;
     const id = `kontribusi-${uuidFrom(`redaksi-bacaan:${article.permalinkSlug}`)}`;
     const tags = JSON.stringify(article.tags.map((tag) => tag.name.toLowerCase()));
-    const statement =
+    // D1 menolak satu pernyataan di atas 100 KB. Sampul 3D bisa lebih besar, jadi sisipkan
+    // potongan pertama lalu tambahkan sisanya dengan UPDATE yang hanya cocok bila panjang
+    // cover_data persis sama dengan potongan sebelumnya (aman dijalankan ulang).
+    const buildInsert = (cover) =>
       `INSERT INTO contributions (id, slug, permalink_slug, author_id, title, category_id, excerpt, content, word_count, cover_data, tags, kind, status, editor_pick, version, created_at, published_at, deleted_at)\n` +
       `SELECT ${sqlString(id)}, ${sqlString(article.slug)}, ${sqlString(article.permalinkSlug)}, 'redaksi', ` +
       `${sqlString(article.title)}, ${sqlString(article.category.id)}, ${sqlString(article.excerpt)}, ` +
-      `${sqlString(article.content)}, ${wordCount}, ${sqlString(coverData)}, ${sqlString(tags)}, ` +
+      `${sqlString(article.content)}, ${wordCount}, ${sqlString(cover)}, ${sqlString(tags)}, ` +
       `${sqlString(article.kind)}, 'diterima', ${article.isEditorPick ? 1 : 0}, 1, ` +
       `${sqlString(articleCreatedAt)}, ${sqlString(articlePublishedAt)}, NULL\n` +
       `WHERE NOT EXISTS (SELECT 1 FROM contributions WHERE permalink_slug = ${sqlString(article.permalinkSlug)});`;
+    const emptyBytes = Buffer.byteLength(buildInsert(""), "utf8");
+    const firstLength = Math.max(0, 90000 - emptyBytes);
+    const statement = buildInsert(coverData.slice(0, firstLength));
     const statementBytes = Buffer.byteLength(statement, "utf8");
     if (statementBytes > 95000) {
       throw new Error(`Pernyataan SQL terlalu besar (${statementBytes} byte; batas aman 95 KB, D1 menolak di atas 100 KB): ${article.permalinkSlug}`);
     }
     statements.push(statement);
+    for (let offset = firstLength; offset < coverData.length; offset += 80000) {
+      const chunk = coverData.slice(offset, offset + 80000);
+      statements.push(
+        `UPDATE contributions SET cover_data = cover_data || ${sqlString(chunk)}\n` +
+        `WHERE permalink_slug = ${sqlString(article.permalinkSlug)} AND length(cover_data) = ${offset};`,
+      );
+    }
   }
   return statements;
 }

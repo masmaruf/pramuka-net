@@ -1,0 +1,9 @@
+{
+  "name": "pramuka-net-render3d",
+  "private": true,
+  "type": "module",
+  "description": "Perender sampul Bacaan 3D (three.js) — dipakai lokal, bukan bagian build situs.",
+  "dependencies": {
+    "three": "0.170.0"
+  }
+}

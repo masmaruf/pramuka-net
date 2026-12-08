@@ -4331,6 +4331,447 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
       tags: [{ id: "skk", name: "SKK" }, { id: "peternak-lebah", name: "peternak lebah" }, { id: "lebah-madu", name: "lebah madu" }, { id: "pramuka-siaga", name: "Pramuka Siaga" }, { id: "kwarnas", name: "Kwarnas" }],
       isEditorPick: false,
     },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-lomba-tingkat-regu-penggalang",
+      slug: "lomba-tingkat-regu-penggalang-cara-menyiapkan-regu-berprestasi",
+      permalinkSlug: "lomba-tingkat-regu-penggalang",
+      title: "Lomba Tingkat Regu Penggalang: Cara Menyiapkan Regu agar Berprestasi",
+      kind: "artikel",
+      excerpt: "Panduan menyiapkan regu Penggalang untuk Lomba Tingkat (LT): tiga kelompok penilaian, makna istilah berprestasi, regu utuh, rencana persiapan delapan minggu, dan kesalahan umum pembina.",
+      thumbnailUrl: "/images/bacaan/lomba-tingkat-regu-penggalang.jpg",
+      thumbnailAlt: "Enam tenda regu dengan panji berwarna dan menara pionering di padang rumput pagi hari.",
+      content: `<p>Setiap tahun, ribuan regu Pramuka Penggalang berangkat ke Lomba Tingkat (LT) dengan satu pertanyaan di kepala pembinanya: <em>apa yang sebenarnya dinilai?</em> Banyak regu menghabiskan minggu-minggu terakhir untuk melatih satu-dua mata lomba yang dianggap menentukan, lalu terkejut ketika hasilnya ditentukan oleh hal lain. Artikel ini membahas cara menyiapkan regu untuk Lomba Tingkat Regu Penggalang berdasarkan dua dokumen resmi Kwartir Nasional, yaitu petunjuk penyelenggaraan tahun 1978 dan petunjuk pelaksanaan LT-V 2023, lalu menerjemahkannya menjadi rencana latihan yang bisa dijalankan satu gugus depan. Selalu rujuk juklak LT dari kwartir penyelenggara tahun ini, karena angka dan syarat bisa berubah.</p>
+<figure><img src="/images/bacaan/lomba-tingkat-regu-penggalang.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Enam tenda regu dengan panji berwarna dan menara pionering di padang rumput pagi hari."><figcaption>Regu yang siap adalah regu yang terbiasa, bukan regu yang baru berlatih seminggu.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> LT menilai kebiasaan regu sehari-hari. Nilai kelompok mental, agama, patriotisme, dan sikap bermasyarakat diprioritaskan di atas keterampilan dan pengetahuan. Mulailah dari buku regu dan kebiasaan, bukan dari trik lomba.</p></aside>
+<h2 id="apa-itu-lt">Apa itu LT, dan mengapa bukan sekadar lomba</h2>
+<p>Keputusan Kwartir Nasional Nomor 033/KN/78 (15 April 1978) mendefinisikan LT sebagai pertemuan regu-regu Penggalang dengan acara kreatif, rekreatif, dan edukatif dalam bentuk perlombaan. Kegiatan itu dipakai untuk mengevaluasi dan meningkatkan kecakapan Penggalang. Tujuannya dirumuskan sebagai pembinaan penghayatan kode kehormatan serta persaudaraan dan persatuan di kalangan Penggalang. Perhatikan urutannya: tujuan pertama bukan juara, melainkan penghayatan nilai.</p>
+<p>Keputusan yang sama memilih istilah <em>berprestasi</em> sebagai pengganti <em>menang</em> dan <em>juara</em>, dengan alasan agar peserta tidak semata-mata mengejar kemenangan, melainkan meningkatkan prestasi serta kesehatan mental dan fisik. Petunjuk pelaksanaan LT-V 2023 masih memakai bahasa yang sama: regu yang lolos disebut Regu Berprestasi, dan tingkat tertingginya Regu Berprestasi Tinggi. Pesannya konsisten: lomba adalah alat pendidikan.</p>
+<h2 id="jenjang">Lima jenjang LT</h2>
+<p>LT berjenjang dari gugus depan sampai nasional. Tabel berikut merangkum ketentuan dasar dalam keputusan 1978. Frekuensi di kolom terakhir adalah batas minimal pada dokumen itu; kalender sekarang ditetapkan oleh kwartir masing-masing.</p>
+<div class="article-table" role="region" aria-labelledby="tabel-jenjang-lt" tabindex="0">
+<table>
+<caption id="tabel-jenjang-lt">Jenjang Lomba Tingkat Regu Penggalang menurut SK Kwarnas 033/KN/78.</caption>
+<thead><tr><th scope="col">Jenjang</th><th scope="col">Tingkat</th><th scope="col">Diikuti oleh</th><th scope="col">Frekuensi minimal (1978)</th></tr></thead>
+<tbody>
+<tr><th scope="row">LT-I</th><td>Pasukan atau gugus depan</td><td>Semua regu Penggalang di pasukan itu</td><td>Sedikitnya sekali dalam 4 bulan</td></tr>
+<tr><th scope="row">LT-II</th><td>Kecamatan (kini kwartir ranting)</td><td>Regu berprestasi dari LT-I</td><td>Sedikitnya sekali setahun</td></tr>
+<tr><th scope="row">LT-III</th><td>Kabupaten atau kota (kwartir cabang)</td><td>Regu berprestasi dari LT-II</td><td>Sedikitnya sekali setahun</td></tr>
+<tr><th scope="row">LT-IV</th><td>Provinsi (kwartir daerah)</td><td>Regu berprestasi dari jenjang di bawahnya</td><td>Sedikitnya sekali dalam 2 tahun</td></tr>
+<tr><th scope="row">LT-V</th><td>Nasional</td><td>Regu berprestasi dari LT-IV</td><td>Sedikitnya sekali dalam 2 tahun</td></tr>
+</tbody>
+</table>
+</div>
+<p>Fakta penting yang sering terlewat: LT-I diselenggarakan oleh pembina gugus depan sendiri. Jadi seluruh kebiasaan menyiapkan LT bisa dilatih di rumah sendiri, tanpa menunggu undangan dari kwartir.</p>
+<h2 id="penilaian">Tiga kelompok penilaian dan urutan prioritasnya</h2>
+<p>Seluruh kegiatan LT dinilai dalam tiga kelompok. Kelompok Satu memuat mental, agama, patriotisme, dan sikap bermasyarakat. Kelompok Dua memuat keterampilan dan kecakapan, ketangkasan, karya dan usaha, serta praktik ketatalaksanaan regu. Kelompok Tiga memuat pengetahuan, kesehatan, kebersihan, dan kerapian. Materinya bersumber dari syarat kecakapan umum (SKU) dan kegiatan rutin latihan di satuan masing-masing, termasuk data tata laksana regu.</p>
+<p>Aturan yang paling berpengaruh ada di cara menentukan hasil. Nilai tiap kelompok dijumlahkan menjadi nilai akhir, lalu penekanan diberikan pertama pada Kelompok Satu, kedua pada Kelompok Dua, dan terakhir Kelompok Tiga. Contoh dalam dokumen: tiga regu sama-sama mengumpulkan 150 poin, tetapi regu dengan nilai Kelompok Satu tertinggi (60) yang ditetapkan sebagai Regu Berprestasi Tinggi, mengalahkan regu dengan nilai Kelompok Dua atau Tiga yang lebih tinggi. Artinya, regu yang cekatan tetapi saling menjatuhkan, curang, atau tidak peduli sesama bisa kalah dari regu yang lebih lambat tetapi kompak dan jujur.</p>
+<p>Konsekuensi praktisnya: bagi waktu latihan menurut bobot nilai, bukan menurut kesenangan. Jika semua latihan habis untuk tali-temali dan pionering (Kelompok Dua), siapkan juga waktu untuk kerja sama regu, kejujuran, ibadah, dan kepedulian sosial.</p>
+<h2 id="persyaratan">Persyaratan regu: contoh dari dua dokumen</h2>
+<p>Syarat peserta berubah mengikuti keputusan penyelenggara. Perbandingan berikut menunjukkan bahwa ada hal yang tetap dan ada yang berganti.</p>
+<div class="article-table" role="region" aria-labelledby="tabel-syarat-lt" tabindex="0">
+<table>
+<caption id="tabel-syarat-lt">Contoh syarat regu peserta.</caption>
+<thead><tr><th scope="col">Hal</th><th scope="col">SK 033/KN/78</th><th scope="col">Juklak LT-V 2023</th></tr></thead>
+<tbody>
+<tr><th scope="row">Jumlah anggota</th><td>8 sampai 10 orang</td><td>6 sampai 8 orang</td></tr>
+<tr><th scope="row">Usia</th><td>11 tahun dan belum 16 tahun</td><td>11 sampai 15 tahun, belum 16 tahun pada tanggal yang ditentukan</td></tr>
+<tr><th scope="row">Keanggotaan regu</th><td>Anggota tetap</td><td>Regu utuh sejak LT-I; pergantian hanya karena meninggal dunia atau pindah domisili dan dicatat di buku registrasi atau logbook regu</td></tr>
+<tr><th scope="row">Bukti pencapaian</th><td>Tanda kecakapan disertai keterangan resmi dari pembina</td><td>SK, piagam, dan foto kegiatan dari LT-I sampai LT-IV</td></tr>
+<tr><th scope="row">Pembina pendamping</th><td>Dari pembina gugus depan</td><td>Satu orang, pembina satuan yang mendampingi sejak LT-I, dengan surat tugas</td></tr>
+</tbody>
+</table>
+</div>
+<p>Dua pelajaran di sini. Pertama, konsep <em>regu utuh</em> membuat susunan regu tidak bisa diganti seenaknya menjelang lomba, jadi bina regu sejak awal. Kedua, bukti dokumen (SK, piagam, foto, logbook) dipersyaratkan sejak jenjang paling bawah, sehingga kebiasaan mencatat harus dimulai di LT-I.</p>
+<h2 id="delapan-minggu">Rencana persiapan delapan minggu</h2>
+<p>Berikut kerangka yang bisa disesuaikan. Ini rancangan redaksi, bukan ketentuan resmi.</p>
+<div class="article-table" role="region" aria-labelledby="tabel-rencana-lt" tabindex="0">
+<table>
+<caption id="tabel-rencana-lt">Rencana persiapan regu selama delapan minggu.</caption>
+<thead><tr><th scope="col">Minggu</th><th scope="col">Fokus</th><th scope="col">Bukti yang dicatat</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Audit regu: siapa bisa apa; bagi peran tetap</td><td>Tabel peran di buku regu</td></tr>
+<tr><th scope="row">2</th><td>Kelompok Satu: Satya, Darma, piket ibadah, kerja sama</td><td>Catatan kebiasaan harian regu</td></tr>
+<tr><th scope="row">3</th><td>Tata laksana regu: administrasi, uang kas, program</td><td>Buku regu terisi rapi</td></tr>
+<tr><th scope="row">4</th><td>Kemah ringan semalam: tenda, dapur, kebersihan</td><td>Foto dan evaluasi regu</td></tr>
+<tr><th scope="row">5</th><td>Keterampilan: tali-temali, pionering, kompas, sandi</td><td>Daftar keterampilan per anggota</td></tr>
+<tr><th scope="row">6</th><td>Ketangkasan dan kesehatan: jalan jauh, P3K dasar</td><td>Catatan latihan dan kondisi fisik</td></tr>
+<tr><th scope="row">7</th><td>Gladi bersih mini-LT antarregu di gugus depan</td><td>Nilai dan umpan balik tertulis</td></tr>
+<tr><th scope="row">8</th><td>Perbaikan, istirahat cukup, cek perlengkapan</td><td>Daftar periksa dokumen dan peralatan</td></tr>
+</tbody>
+</table>
+</div>
+<p>Untuk Kelompok Satu, ide latihan ada di <a href="/bacaan/latihan-pramuka-siaga-mengamalkan-dwi-satya-dwidarma">latihan mengamalkan Satya dan Darma</a> dan <a href="/bacaan/peran-anggota-regu">membagi peran agar semua anggota regu belajar</a>. Untuk administrasi, lihat <a href="/bacaan/administrasi-regu-penggalang">administrasi regu Penggalang</a> dan <a href="/bacaan/buku-saku-regu">buku saku regu</a>. Contoh program mingguannya ada di <a href="/bacaan/program-latihan-mingguan-penggalang">program latihan mingguan Penggalang</a>.</p>
+<h2 id="keselamatan">Kondisi fisik dan keselamatan</h2>
+<p>LT berbentuk perkemahan dan menuntut stamina. Petunjuk pelaksanaan LT-V 2023 menegaskan tujuan agar kegiatan berlangsung baik, aman, nyaman, dan selamat, dan mensyaratkan pembina pendamping memiliki sertifikat Safe From Harm. Dalam persiapan, biasakan regu membawa peralatan sendiri dalam satu kali angkut, karena juklak itu menyebut seluruh perlengkapan pribadi dan regu harus dapat diangkut peserta sekaligus. Latih jalan jauh bertahap, cek kondisi kesehatan setiap anggota, dan ikuti <a href="/bacaan/enam-langkah-penerapan-manajemen-risiko-alam-terbuka">enam langkah manajemen risiko alam terbuka</a>.</p>
+<h2 id="kesalahan">Lima kesalahan umum pembina</h2>
+<ol>
+<li><strong>Melatih trik, bukan kebiasaan.</strong> Skor Kelompok Satu lahir dari perilaku sehari-hari, yang tidak bisa dilatih dalam seminggu.</li>
+<li><strong>Pembina yang mengerjakan.</strong> Lomba menilai regu, bukan pembinanya. Biarkan Pemimpin Regu memimpin, sesuai sistem beregu yang menjadi dasar LT.</li>
+<li><strong>Menukar anggota menjelang lomba.</strong> Itu bertentangan dengan semangat regu utuh dan bisa mendiskualifikasi regu.</li>
+<li><strong>Administrasi ditulis belakangan.</strong> Dokumen yang disusun malam sebelum berangkat biasanya tidak sinkron dengan kenyataan.</li>
+<li><strong>Memperlakukan kekalahan sebagai aib.</strong> Regu yang tidak lolos tetap memperoleh pengalaman, sahabat, dan catatan perbaikan, tiga hal yang disebut sebagai sasaran LT.</li>
+</ol>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah LT hanya untuk Penggalang?</h3>
+<p>Ya. Keputusan 1978 mengatur LT sebagai lomba tingkat regu Pramuka Penggalang. Golongan lain memiliki bentuk kegiatan sendiri.</p>
+<h3>Apakah regu putra dan putri berlomba bersama?</h3>
+<p>Keputusan 1978 menyebut pelaksanaan putra dan putri dilakukan secara terpisah, boleh pada waktu dan tempat yang sama bila perlu, dengan perkemahan terpisah.</p>
+<h3>Berapa lama LT berlangsung?</h3>
+<p>Menurut keputusan 1978, tidak kurang dari tiga hari dan tidak lebih dari lima hari (LT-I antara satu sampai lima hari). Juklak tahun berjalan menentukan jadwal sesungguhnya.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/SK-33-KN-1978-PP-Lomba-Tingkat.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 033/KN/78 Tahun 1978 tentang Petunjuk Penyelenggaraan Lomba Tingkat Regu Pramuka Penggalang</a>.</li>
+<li><a href="https://pramuka.or.id/files/document/Juklak-LT-2023.pdf">Petunjuk Pelaksanaan Gerakan Pramuka Nomor 017 Tahun 2022 tentang Lomba Tingkat Regu Pramuka Penggalang Lima Tahun 2023</a>.</li>
+<li>Pengantar persiapan LT-IV dari sudut berita daerah: <a href="https://pramukajogja.or.id/jangan-hanya-paham-juklak-siapkan-fisik-hingga-mental-di-lt-iv-2026-kwarda-diy/">PramukaJogja</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net sebagai tafsir praktis. Dokumen 1978 adalah dokumen lama dan juklak tahun berjalan dari kwartir penyelenggara selalu menjadi rujukan utama.</em></p>`,
+      category: categories[2],
+      tags: [{ id: "lomba-tingkat", name: "Lomba Tingkat" }, { id: "lt", name: "LT" }, { id: "pramuka-penggalang", name: "Pramuka Penggalang" }, { id: "regu-berprestasi", name: "regu berprestasi" }, { id: "kwarnas", name: "Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-guru-jadi-pembina-pramuka",
+      slug: "guru-jadi-pembina-pramuka-rencana-satu-semester-realistis",
+      permalinkSlug: "guru-jadi-pembina-pramuka",
+      title: "Guru Jadi Pembina Pramuka: Rencana Satu Semester yang Realistis",
+      kind: "artikel",
+      excerpt: "Panduan untuk guru yang ditugasi membina Pramuka: dasar dalam UU 12/2010, rencana 16 pertemuan, cara mendelegasikan ke Pemimpin Regu, jenjang kursus KMD dan KML, dan tanda-tanda kelelahan.",
+      thumbnailUrl: "/images/bacaan/guru-pembina-pramuka-dua-ruang.jpg",
+      thumbnailAlt: "Meja guru dengan buku, papan tulis bertuliskan rencana semester, dan tenda dengan api unggun di padang rumput.",
+      content: `<p>Di banyak sekolah, penugasan sebagai pembina Pramuka datang bersama surat tugas awal tahun ajaran, bukan lewat pilihan pribadi. Sebagian guru menyambutnya sebagai panggilan, sebagian lain sebagai beban tambahan di atas jam mengajar, administrasi, dan ujian. Kedua sikap itu wajar. Yang penting adalah bagaimana tugas itu dijalankan agar anak-anak tetap belajar dan guru tidak kehabisan tenaga. Artikel ini menawarkan rencana satu semester yang realistis untuk guru pembina, dengan landasan hukum yang jelas dan langkah-langkah yang bisa dimulai pekan depan.</p>
+<figure><img src="/images/bacaan/guru-pembina-pramuka-dua-ruang.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Meja guru dengan buku, papan tulis bertuliskan rencana semester, dan tenda dengan api unggun di padang rumput."><figcaption>Dua ruang belajar yang saling melengkapi: kelas dan lapangan.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Pembina adalah tenaga pendidik dengan peran yang diatur undang-undang. Ia tidak perlu mengerjakan semuanya sendiri. Rencanakan satu semester sejak awal, serahkan teknis harian ke Pemimpin Regu, dan ikuti kursus agar bekal tidak berhenti di satu pelatihan.</p></aside>
+<h2 id="dasar">Apa yang dikatakan undang-undang tentang pembina</h2>
+<p>Undang-Undang Nomor 12 Tahun 2010 tentang Gerakan Pramuka menyebut tenaga pendidik dalam pendidikan kepramukaan terdiri atas pembina, pelatih, pamong, dan instruktur (Pasal 14 ayat 1). Tenaga pendidik itu harus memenuhi persyaratan standar tenaga pendidik (ayat 2). Evaluasi terhadap peserta didik dilakukan oleh pembina (Pasal 17 ayat 3). Metode belajar kepramukaan sendiri mencakup kehadiran orang dewasa yang memberikan dorongan dan dukungan (Pasal 7 ayat 3 huruf f). Peserta didik juga berhak mendapat perlindungan selama mengikuti kegiatan (Pasal 38 huruf d).</p>
+<p>Dari kutipan ini ada tiga pesan untuk guru. Pertama, menjadi pembina adalah peran pendidik, bukan sekadar menjaga anak berkumpul. Kedua, peran itu menuntut kompetensi yang diakui, sehingga mengikuti kursus bukan formalitas. Ketiga, orang dewasa yang hadir tugasnya mendorong dan mendukung, bukan mengambil alih. Pesan ketiga sekaligus meringankan beban: pembina yang baik justru memberi ruang kepada anak.</p>
+<h2 id="kursus">Jenjang kursus yang perlu diketahui</h2>
+<p>Kwartir Nasional menyelenggarakan Kursus Pembina Pramuka Mahir Tingkat Dasar (KMD) sebagai pintu masuk bagi calon pembina, dan Kursus Pembina Pramuka Mahir Tingkat Lanjutan (KML) sebagai tahap berikutnya. Pelatih pembina mengasuh kursus-kursus itu. Bila Anda ditugasi tetapi belum mengikuti KMD, daftarkan diri ke kwartir ranting atau kwartir cabang setempat. Ringkasan jenjang ada di halaman <a href="/program/kursus-pembina">Program Kursus Pembina</a>. Bagi guru yang sudah KMD, KML adalah langkah untuk mendalami golongan yang dibina.</p>
+<h2 id="rencana">Rencana 16 pertemuan dalam satu semester</h2>
+<p>Satu semester biasanya cukup untuk sekitar 14 sampai 18 pertemuan latihan setelah dikurangi libur dan ujian. Tabel berikut mengasumsikan 16 pertemuan berdurasi sekitar 90 sampai 120 menit untuk Pramuka Penggalang. Ini rancangan redaksi, bukan ketentuan resmi, dan mudah diadaptasi untuk golongan lain.</p>
+<div class="article-table" role="region" aria-labelledby="tabel-rencana-guru" tabindex="0">
+<table>
+<caption id="tabel-rencana-guru">Kerangka 16 pertemuan latihan.</caption>
+<thead><tr><th scope="col">Pertemuan</th><th scope="col">Fokus</th><th scope="col">Bentuk</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 sampai 2</th><td>Pemetaan peserta, pembentukan regu, pemilihan Pemimpin Regu</td><td>Permainan perkenalan dan musyawarah regu</td></tr>
+<tr><th scope="row">3 sampai 4</th><td>Satya dan Darma Pramuka serta tata tertib bersama</td><td>Diskusi kasus kecil dan latihan upacara singkat</td></tr>
+<tr><th scope="row">5 sampai 8</th><td>Syarat Kecakapan Umum tahap awal (tali-temali, sandi, P3K dasar)</td><td>Pos berputar, tiap regu mengajar regu lain</td></tr>
+<tr><th scope="row">9</th><td>Evaluasi tengah semester dan penyesuaian program</td><td>Rapat dewan pasukan bersama Pemimpin Regu</td></tr>
+<tr><th scope="row">10 sampai 13</th><td>Keterampilan lanjutan dan kegiatan di luar kelas</td><td>Penjelajahan sekolah, kebun regu, atau bakti kecil</td></tr>
+<tr><th scope="row">14</th><td>Kemah ringan atau perkemahan Jumat-Sabtu</td><td>Satu malam di sekolah atau bumi perkemahan terdekat</td></tr>
+<tr><th scope="row">15</th><td>Ujian SKU dan pengakuan pencapaian</td><td>Diuji pembina; catat di buku saku regu</td></tr>
+<tr><th scope="row">16</th><td>Evaluasi semester dan rencana semester berikut</td><td>Refleksi regu dan laporan singkat ke orang tua</td></tr>
+</tbody>
+</table>
+</div>
+<p>Tempel rencana ini di papan sekolah dan kirimkan ke kepala sekolah sejak awal semester, supaya latihan selaras dengan kalender akademik. Program ringkas yang terencana sejak awal jauh lebih mudah dijalankan daripada kegiatan insidental menjelang ujian. Contoh materi per pertemuan tersedia di <a href="/bacaan/program-latihan-mingguan-penggalang">program latihan mingguan Penggalang</a>.</p>
+<h2 id="delegasi">Cara mendelegasikan tanpa melepas tanggung jawab</h2>
+<p>Sistem among dalam UU 12/2010 (Pasal 10) menuntut pendidik berada di depan sebagai teladan, di tengah membangun kemauan, dan di belakang mendorong kemandirian. Dalam praktik guru pembina:</p>
+<ul>
+<li><strong>Beri Pemimpin Regu tugas nyata.</strong> Mintalah mereka memimpin pembukaan, membagi tugas regu, dan mengisi absensi. Pembina memeriksa dan memberi umpan balik singkat di akhir.</li>
+<li><strong>Gunakan rotasi.</strong> Tiap pertemuan, satu regu bertugas sebagai penyaji pos. Beban persiapan pembina turun dan anak belajar lebih dalam dengan mengajar.</li>
+<li><strong>Pisahkan keputusan.</strong> Keselamatan dan hal-hal yang berisiko tetap keputusan pembina. Memilih permainan, nama regu, dan pembagian tugas bisa diputuskan regu.</li>
+</ul>
+<p>Rujukan peran dalam regu ada di <a href="/bacaan/peran-anggota-regu">membagi peran agar semua anggota regu ikut belajar</a>, dan rencana pelatihan khusus Pemimpin Regu ada di <a href="/bacaan/melatih-pemimpin-regu-penggalang">melatih Pemimpin Regu Penggalang</a>.</p>
+<h2 id="integrasi">Mengintegrasikan nilai kepramukaan ke kelas</h2>
+<p>Nilai kepramukaan menurut UU 12/2010 Pasal 8 mencakup keimanan dan ketakwaan, kecintaan pada alam dan sesama, kecintaan pada tanah air, kedisiplinan dan keberanian, tolong-menolong, tanggung jawab, jernih dalam berpikir, hemat dan cermat, serta rajin dan terampil. Banyak di antaranya bisa dipraktikkan di kelas: piket yang adil, kerja kelompok bergilir memimpin, dan kebiasaan membereskan alat. Dengan begitu pembinaan karakter tidak hanya hidup pada jam latihan sore.</p>
+<h2 id="mulai">Tiga langkah untuk pekan ini</h2>
+<p>Jika semester sudah berjalan dan rencana belum ada, jangan menunggu semester depan. Pertama, tuliskan nama anak, regu, dan satu kekuatan tiap anak di selembar kertas, sehingga Anda memulai dari manusia, bukan dari materi. Kedua, jadwalkan rapat sepuluh menit dengan para Pemimpin Regu untuk meminta mereka memilih satu kegiatan yang ingin dipimpin pada pertemuan berikutnya. Ketiga, kirim pesan singkat kepada orang tua berisi jadwal latihan, perlengkapan, dan nama kontak pembina. Tiga langkah kecil ini sering lebih berdampak daripada dokumen rencana yang panjang.</p>
+<h2 id="tanda">Tanda-tanda Anda perlu bantuan</h2>
+<ul>
+<li>Latihan sering dibatalkan karena guru kelelahan atau bentrok jadwal.</li>
+<li>Semua urusan administrasi, mulai dari absensi sampai dokumentasi, ditangani satu orang.</li>
+<li>Anak-anak menunggu perintah pembina untuk hal yang bisa mereka putuskan sendiri.</li>
+</ul>
+<p>Solusinya sederhana tetapi sering terlewat: ajak guru lain, alumni Pramuka, atau Pramuka Penegak dan Pandega sekolah sebagai pendamping, dan hubungi kwartir ranting setempat untuk mentor. Sekolah juga dapat membantu dengan memberi penghargaan proporsional atas jam pengabdian pembina di luar jam mengajar. Pemerintah dan pemerintah daerah menurut Pasal 36 UU 12/2010 bertugas membantu ketersediaan tenaga, dana, dan fasilitas pendidikan kepramukaan.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah guru wajib bersertifikat KMD?</h3>
+<p>UU mensyaratkan tenaga pendidik memenuhi persyaratan standar. Bentuk dan prosedur sertifikasi diatur Kwartir Nasional, sehingga rujuklah kwartir setempat untuk syarat terkini.</p>
+<h3>Bolehkah pembina laki-laki membina Pramuka putri?</h3>
+<p>UU menyebut satuan terpisah antara putra dan putri sebagai salah satu unsur metode (Pasal 7 ayat 3 huruf h). Pastikan ada pendamping dewasa yang sesuai, sebagaimana kebijakan perlindungan anak di kwartir Anda.</p>
+<h3>Bagaimana bila sekolah tidak punya dana?</h3>
+<p>Iuran anggota sesuai kemampuan dan sumbangan masyarakat yang tidak mengikat adalah sumber keuangan menurut Pasal 43, dengan pengelolaan yang transparan, tertib, dan akuntabel. Catat dan laporkan semua pemasukan.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/UU-Gerakan-Pramuka.pdf">Undang-Undang Nomor 12 Tahun 2010 tentang Gerakan Pramuka</a>, Pasal 7, 8, 10, 14, 17, 36, 38, dan 43.</li>
+<li><a href="https://pramuka.or.id/files/document/SK-200-2011-Panduan-Kursus-Pembina-Pramuka-Mahir.pdf">Panduan Kursus Pembina Pramuka Mahir Tingkat Dasar (SK Kwarnas 200 Tahun 2011)</a>.</li>
+<li>Refleksi tentang peran ganda guru dan pembina: <a href="https://pramukajogja.or.id/pengabdian-ganda-di-ruang-kelas-dan-lapangan-refleksi-hari-guru-bagi-pembina-pramuka/">PramukaJogja</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Tabel rencana adalah rancangan redaksi dan perlu disesuaikan dengan kalender sekolah serta arahan kwartir setempat.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "guru-pembina", name: "guru pembina" }, { id: "pembina-pramuka", name: "pembina Pramuka" }, { id: "kmd", name: "KMD" }, { id: "rencana-latihan", name: "rencana latihan" }, { id: "uu-12-2010", name: "UU 12/2010" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-humas-gugus-depan",
+      slug: "humas-gugus-depan-siaran-pers-kegiatan-pramuka-dan-etika-foto-anak",
+      permalinkSlug: "humas-gugus-depan-siaran-pers",
+      title: "Humas Gugus Depan: Menyusun Siaran Pers Kegiatan Pramuka dan Menjaga Etika Foto Anak",
+      kind: "artikel",
+      excerpt: "Cara gugus depan menyusun siaran pers kegiatan Pramuka: kartu fakta, struktur piramida terbalik, contoh sebelum dan sesudah, hubungan dengan media, serta aturan foto dan data anak.",
+      thumbnailUrl: "/images/bacaan/dokumentasi-berita-kegiatan-pramuka.jpg",
+      thumbnailAlt: "Kamera dan buku catatan di atas meja kayu dengan api unggun yang kabur di belakangnya.",
+      content: `<p>Kegiatan Pramuka sering selesai dengan cerita yang tidak pernah sampai ke orang yang membutuhkannya: orang tua yang ingin tahu apa yang dipelajari anaknya, kepala sekolah yang menimbang dukungan, dan masyarakat yang perlu mengetahui bahwa pendidikan karakter benar-benar berlangsung. Foto menumpuk di ponsel, berita tidak terbit, dan rekam jejak gugus depan hilang bersama pergantian pengurus. Artikel ini membahas cara gugus depan menyusun siaran pers yang sederhana, jujur, dan aman bagi anak, sehingga kegiatan tercatat sekaligus bisa dibagikan ke media.</p>
+<figure><img src="/images/bacaan/dokumentasi-berita-kegiatan-pramuka.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Kamera dan buku catatan di atas meja kayu dengan api unggun yang kabur di belakangnya."><figcaption>Dokumentasi yang baik dimulai dari catatan, bukan dari kamera saja.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Siapkan kartu fakta sebelum acara, catat kutipan saat acara, dan tulis siaran pers sehari setelahnya dengan struktur piramida terbalik. Setiap foto dan nama anak melewati aturan perlindungan sebelum dipublikasikan.</p></aside>
+<h2 id="mengapa">Mengapa gugus depan perlu humas</h2>
+<p>Undang-Undang Nomor 12 Tahun 2010 menyebut orang tua berhak mengawasi penyelenggaraan pendidikan kepramukaan dan memperoleh informasi tentang perkembangan anaknya (Pasal 40). Pengelolaan keuangan gerakan pramuka juga harus transparan, tertib, dan akuntabel (Pasal 44). Informasi kegiatan bukan hanya pelengkap citra, melainkan bagian dari akuntabilitas. Siaran pers yang jujur memberi orang tua dan pemangku kepentingan gambaran apa yang terjadi, siapa yang terlibat, dan manfaatnya bagi anak.</p>
+<h2 id="kartu-fakta">Langkah 1: Kartu fakta sebelum acara</h2>
+<p>Kesulitan paling umum bukan kemampuan menulis, tetapi mencari data setelah acara selesai. Siapkan satu halaman berisi data pokok pada hari sebelum kegiatan. Tabel berikut dapat disalin ke berkas bersama pengurus.</p>
+<div class="article-table" role="region" aria-labelledby="tabel-kartu-fakta" tabindex="0">
+<table>
+<caption id="tabel-kartu-fakta">Isi kartu fakta kegiatan.</caption>
+<thead><tr><th scope="col">Bagian</th><th scope="col">Yang dicatat</th></tr></thead>
+<tbody>
+<tr><th scope="row">Identitas</th><td>Nama kegiatan, tema, tanggal, tempat, penyelenggara</td></tr>
+<tr><th scope="row">Peserta</th><td>Golongan dan jumlah peserta (angka, tanpa data pribadi)</td></tr>
+<tr><th scope="row">Narasumber</th><td>Nama dan jabatan tamu atau pemateri, ejaan yang benar</td></tr>
+<tr><th scope="row">Tujuan</th><td>Dua kalimat tentang apa yang ingin dipelajari anak</td></tr>
+<tr><th scope="row">Kontak</th><td>Satu orang penanggung jawab dan cara menghubunginya</td></tr>
+<tr><th scope="row">Izin</th><td>Daftar anak yang foto atau namanya boleh dipublikasikan</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="catatan">Langkah 2: Catat saat acara berjalan</h2>
+<p>Tunjuk satu pencatat, bukan seluruh panitia. Tugasnya sederhana: mencatat waktu, kejadian penting, dan dua atau tiga kutipan langsung dari narasumber atau peserta dengan izin mereka. Kutipan membuat berita hidup dan menjadi bukti bahwa tulisan didasarkan pada kejadian nyata. Hindari menciptakan kutipan setelah acara.</p>
+<p>Agar tidak mengganggu kegiatan, gunakan catatan singkat di buku saku regu atau buku kegiatan gugus depan. Cerita yang lebih reflektif dapat ditulis anak-anak sendiri, misalnya dengan panduan <a href="/bacaan/menulis-cerita-latihan">menulis cerita latihan yang tidak sekadar daftar kegiatan</a>.</p>
+<h2 id="struktur">Langkah 3: Susun dengan piramida terbalik</h2>
+<p>Siaran pers yang baik menaruh hal terpenting di paragraf pertama dan makin ke bawah makin rinci. Urutan yang disarankan:</p>
+<ol>
+<li><strong>Judul</strong> maksimal sekitar 60 karakter, memuat kata kunci (misalnya &ldquo;perkemahan Jumat Sabtu Penggalang&rdquo;) dan kata kerja aktif.</li>
+<li><strong>Teras berita (lead):</strong> satu sampai dua kalimat yang menjawab apa, siapa, kapan, dan di mana.</li>
+<li><strong>Tubuh berita:</strong> alasan dan proses (mengapa dan bagaimana), disertai kutipan.</li>
+<li><strong>Latar belakang:</strong> dua atau tiga kalimat tentang gugus depan atau program, agar pembaca baru memahami konteks.</li>
+<li><strong>Penutup dan kontak:</strong> rencana kegiatan berikutnya dan satu nama kontak.</li>
+</ol>
+<h3>Contoh sebelum dan sesudah</h3>
+<p><strong>Sebelum:</strong> &ldquo;Telah sukses digelar kegiatan perkemahan oleh gugus depan kami yang diikuti oleh banyak peserta dan berjalan dengan lancar sesuai rencana.&rdquo;</p>
+<p><strong>Sesudah:</strong> &ldquo;Sebanyak 36 Pramuka Penggalang dari Gugus Depan 01-001 bermalam di halaman sekolah pada Sabtu (6/12) untuk berlatih mendirikan tenda dan memasak bersama. Pembina Rina menyebut latihan itu bertujuan agar tiap regu belajar membagi tugas tanpa disuruh.&rdquo; (Nama dan angka pada contoh ini fiktif.)</p>
+<p>Perhatikan perbedaannya: versi kedua memuat angka, tindakan, tempat, tanggal, dan tujuan. Hindari klise seperti &ldquo;sukses digelar&rdquo; atau &ldquo;berjalan lancar&rdquo; kecuali ada bukti yang bisa disebut.</p>
+<h2 id="etika">Langkah 4: Aturan foto dan data anak</h2>
+<p>Peserta didik berhak mendapat perlindungan selama mengikuti kegiatan kepramukaan (UU 12/2010 Pasal 38 huruf d). Prinsip ini juga berlaku bagi jejak digital mereka. Terapkan daftar periksa berikut sebelum mengirim siaran pers:</p>
+<ul>
+<li><strong>Izin tertulis orang tua</strong> untuk foto atau nama anak, disimpan oleh gugus depan. Tanpa izin, gunakan foto dari belakang, siluet, atau foto kegiatan tanpa wajah.</li>
+<li><strong>Nama panggilan atau nama regu</strong> lebih aman daripada nama lengkap. Jangan mencantumkan alamat rumah, nama sekolah dengan kelas, atau nomor telepon anak.</li>
+<li><strong>Lokasi sensitif.</strong> Hindari menyebut waktu dan titik yang membuat anak mudah dilacak, misalnya jam tepat berjalan sendirian di rute tertentu.</li>
+<li><strong>Seragam dan keadaan wajar.</strong> Jangan memublikasikan foto anak yang sedang berganti pakaian, sakit, atau menangis tanpa alasan pendidikan yang jelas.</li>
+<li><strong>Hak koreksi.</strong> Sediakan satu kontak untuk menarik foto atau memperbaiki data bila orang tua keberatan.</li>
+</ul>
+<p>Ringkasan praktis ada di <a href="/bacaan/cek-foto-kegiatan-pramuka">tiga cek sebelum mengunggah foto kegiatan Pramuka</a> dan <a href="/bacaan/aturan-smart-keamanan-internet-pramuka">aturan SMART keamanan internet</a>.</p>
+<h2 id="media">Langkah 5: Mengirim ke media dan kwartir</h2>
+<p>Setelah naskah siap, kirim ke pengelola informasi kwartir ranting atau cabang, media lokal, dan portal sekolah. Praktik yang membantu:</p>
+<ul>
+<li>Kirim dalam 24 jam setelah acara sementara peristiwa masih segar.</li>
+<li>Sertakan 3 sampai 5 foto terpilih dengan keterangan, bukan berkas mentah yang menumpuk.</li>
+<li>Satu nama kontak yang dapat dihubungi, dengan nomor yang diangkat.</li>
+<li>Tawarkan bahan yang berbeda untuk saluran berbeda: berita lengkap untuk portal, cuplikan untuk media sosial, ringkasan satu paragraf untuk grup orang tua.</li>
+</ul>
+<p>Ukurannya adalah manfaat bagi pembaca, bukan jumlah unggahan. Satu berita yang jujur dan rapi lebih berguna daripada sepuluh unggahan acak.</p>
+<h2 id="jadwal">Ritme publikasi yang realistis</h2>
+<p>Gugus depan tidak perlu menulis setiap hari. Ritme sederhana yang tahan lama: satu siaran pers untuk setiap kegiatan besar (perkemahan, pelantikan, bakti masyarakat), satu rangkuman bulanan untuk orang tua, dan satu arsip tahunan yang berisi daftar kegiatan, jumlah peserta, dan pencapaian SKU. Simpan semuanya dalam satu folder bersama yang dinamai menurut tanggal dan kegiatan, dengan cadangan di dua tempat. Dengan begitu, ketika pengurus berganti, riwayat gugus depan tidak ikut hilang, dan laporan ke kwartir bisa disusun dari bahan yang sudah ada.</p>
+<h2 id="seo">Catatan untuk berita di situs sekolah atau gugus depan</h2>
+<p>Bila memiliki situs, beberapa kebiasaan sederhana membantu pembaca menemukan berita: judul unik per berita, deskripsi singkat 120 sampai 160 karakter, teks alternatif pada foto yang menjelaskan isi gambar, serta tautan ke berita atau halaman terkait. Jangan menyalin berita media lain, karena isi duplikat tidak membantu pembaca maupun mesin pencari. Beri kredit dan tautan bila mengutip.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Siapa yang sebaiknya menjadi humas gugus depan?</h3>
+<p>Satu orang dewasa sebagai penanggung jawab (pembina atau pengurus) dan satu Pramuka Penegak atau Pandega sebagai pencatat. Berikan tugas bergilir agar tidak bergantung pada satu orang.</p>
+<h3>Apakah berita harus sempurna secara jurnalistik?</h3>
+<p>Tidak. Berita yang jujur, jelas, dan tepat waktu lebih berguna daripada naskah yang tertahan berhari-hari demi kesempurnaan.</p>
+<h3>Bagaimana jika orang tua menolak foto anak dipublikasikan?</h3>
+<p>Hormati permintaan itu. Gunakan foto tanpa wajah atau tanpa anak tersebut, dan catat di daftar izin.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/UU-Gerakan-Pramuka.pdf">Undang-Undang Nomor 12 Tahun 2010 tentang Gerakan Pramuka</a>, Pasal 38, 40, dan 44.</li>
+<li>Pengantar tentang pentingnya mewartakan kegiatan oleh panitia: <a href="https://pramukajogja.or.id/jangan-cuma-sibuk-di-lapangan-tapi-lupa-mewartakan-catatan-internal-untuk-panitia-di-bumi-perkemahan/">PramukaJogja</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net sebagai panduan praktis. Contoh siaran pers memakai nama dan angka fiktif.</em></p>`,
+      category: categories[4],
+      tags: [{ id: "humas", name: "humas" }, { id: "siaran-pers", name: "siaran pers" }, { id: "dokumentasi", name: "dokumentasi" }, { id: "etika-foto-anak", name: "etika foto anak" }, { id: "gugus-depan", name: "gugus depan" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-melatih-pemimpin-regu",
+      slug: "melatih-pemimpin-regu-penggalang-program-dua-hari",
+      permalinkSlug: "melatih-pemimpin-regu-penggalang",
+      title: "Melatih Pemimpin Regu Penggalang: Program Dua Hari dan Rubrik Penilaian",
+      kind: "artikel",
+      excerpt: "Rancangan pelatihan dua hari bagi Pemimpin Regu Penggalang: tujuan, jadwal sesi, simulasi memimpin, rubrik lima kompetensi, dan cara menindaklanjuti di latihan mingguan.",
+      thumbnailUrl: "/images/bacaan/melatih-pemimpin-regu-penggalang.jpg",
+      thumbnailAlt: "Meja peta dengan kompas dan lentera, tunggul tempat duduk, dan panji regu di padang rumput.",
+      content: `<p>Dalam sistem beregu, Pemimpin Regu (Pinru) adalah pembina pertama bagi anggotanya. Ia menentukan suasana regu, cara tugas dibagi, dan apakah anggota baru merasa diterima atau diabaikan. Namun di banyak gugus depan, Pinru dipilih lalu dibiarkan belajar sendiri sambil berjalan. Artikel ini menawarkan rancangan pelatihan dua hari yang dapat diselenggarakan oleh satu gugus depan atau beberapa gugus depan bersama, lengkap dengan jadwal, simulasi, dan rubrik penilaian. Rancangan ini adalah saran redaksi, bukan kurikulum resmi, dan perlu disesuaikan dengan kebutuhan gugus depan serta arahan kwartir setempat.</p>
+<figure><img src="/images/bacaan/melatih-pemimpin-regu-penggalang.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Meja peta dengan kompas dan lentera, tunggul tempat duduk, dan panji regu di padang rumput."><figcaption>Seorang Pinru belajar membaca peta, orang, dan situasi.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Pinru perlu dilatih lima hal: komunikasi, pembagian peran, perencanaan, keselamatan, dan evaluasi. Dua hari cukup bila pelatihan didominasi praktik dan simulasi, dengan pembina berposisi di belakang sebagai pendorong.</p></aside>
+<h2 id="dasar">Dasar: kepemimpinan yang tumbuh dari pengalaman</h2>
+<p>Undang-Undang Nomor 12 Tahun 2010 menyebut metode belajar kepramukaan dilaksanakan melalui interaksi antara lain kegiatan belajar sambil melakukan, kegiatan berkelompok, bekerja sama, dan berkompetisi, serta kehadiran orang dewasa yang memberikan dorongan dan dukungan (Pasal 7 ayat 3). Sistem among menuntut pendidik di depan sebagai teladan, di tengah membangun kemauan, dan di belakang mendorong kemandirian (Pasal 10 ayat 3). Dua pasal ini menjadi pegangan: Pinru belajar memimpin dengan memimpin, dan pembina mendampingi tanpa mengambil alih.</p>
+<h2 id="tujuan">Tujuan pelatihan</h2>
+<p>Setelah dua hari, setiap peserta diharapkan dapat:</p>
+<ul>
+<li>menyampaikan instruksi tiga kalimat dengan jelas dan sopan;</li>
+<li>membagi peran regu secara adil dan mencatatnya;</li>
+<li>menyusun rencana latihan regu berdurasi 60 menit;</li>
+<li>mengenali tiga risiko dasar dalam kegiatan dan menghentikan kegiatan yang tidak aman;</li>
+<li>memimpin evaluasi singkat yang membuat anggota merasa didengar.</li>
+</ul>
+<h2 id="jadwal">Jadwal dua hari</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-jadwal-pinru" tabindex="0">
+<table>
+<caption id="tabel-jadwal-pinru">Contoh jadwal pelatihan Pemimpin Regu.</caption>
+<thead><tr><th scope="col">Waktu</th><th scope="col">Sesi</th><th scope="col">Bentuk</th></tr></thead>
+<tbody>
+<tr><th scope="row">Hari 1, 08.00</th><td>Pembukaan dan kontrak belajar</td><td>Permainan perkenalan, kesepakatan bersama</td></tr>
+<tr><th scope="row">Hari 1, 09.00</th><td>Peran Pinru: di depan, di tengah, di belakang</td><td>Diskusi kasus tiga situasi</td></tr>
+<tr><th scope="row">Hari 1, 10.30</th><td>Komunikasi: instruksi tiga kalimat</td><td>Latihan berpasangan dengan umpan balik</td></tr>
+<tr><th scope="row">Hari 1, 13.00</th><td>Membagi peran dan buku regu</td><td>Menyusun tabel peran dan jadwal piket</td></tr>
+<tr><th scope="row">Hari 1, 15.00</th><td>Merancang latihan 60 menit</td><td>Menulis rencana di kartu; presentasi singkat</td></tr>
+<tr><th scope="row">Hari 2, 08.00</th><td>Keselamatan dasar dan P3K sederhana</td><td>Pos praktik bersama pembina atau petugas kesehatan</td></tr>
+<tr><th scope="row">Hari 2, 09.30</th><td>Simulasi memimpin regu 20 menit</td><td>Tiap peserta memimpin, yang lain menjadi anggota</td></tr>
+<tr><th scope="row">Hari 2, 13.00</th><td>Evaluasi: dua bintang, satu harapan</td><td>Umpan balik antarpeserta dan dari pembina</td></tr>
+<tr><th scope="row">Hari 2, 15.00</th><td>Rencana tindak lanjut</td><td>Komitmen satu perubahan di regu masing-masing</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="sesi">Isi sesi kunci</h2>
+<h3>Peran di depan, di tengah, dan di belakang</h3>
+<p>Berikan tiga situasi: regu baru menjalankan permainan (di depan memberi contoh), regu bingung membagi tugas (di tengah membangun kemauan), dan regu sudah bisa berjalan sendiri (di belakang mendorong). Minta peserta menuliskan satu kalimat yang akan mereka ucapkan di tiap situasi. Tujuannya agar mereka sadar bahwa kepemimpinan berganti posisi menurut kebutuhan regu.</p>
+<h3>Instruksi tiga kalimat</h3>
+<p>Instruksi yang panjang membuat anggota bingung. Latih rumus tiga kalimat: apa yang dikerjakan, siapa mengerjakan apa, dan kapan selesai. Contoh: &ldquo;Kita mendirikan tenda sekarang. Dika dan Sari memasang tiang, yang lain menyiapkan pasak. Kita selesai dalam sepuluh menit.&rdquo; Latihan berpasangan dengan penilai mencentang apakah ketiganya jelas.</p>
+<h3>Membagi peran dan buku regu</h3>
+<p>Gunakan tabel peran dengan rotasi mingguan agar semua anggota belajar memegang tugas berbeda. Lihat <a href="/bacaan/peran-anggota-regu">membagi peran agar semua anggota regu ikut belajar</a> dan <a href="/bacaan/buku-saku-regu">buku saku regu</a>. Pinru dilatih mengisi buku itu sendiri, sehingga data regu tidak bergantung pada pembina.</p>
+<h3>Merancang latihan 60 menit</h3>
+<p>Beri kerangka tiga bagian: pembukaan (10 menit), inti (40 menit), penutup dan evaluasi (10 menit). Contoh inti: pos kompas dan peta, pos tali-temali, atau pos sandi. Sumber ide ada di <a href="/bacaan/latihan-semaphore-dan-sandi-pramuka-permainan-regu-90-menit">latihan semaphore dan sandi</a> dan <a href="/bacaan/cara-melatih-kompas-dan-peta-pramuka-dengan-simulasi-lapangan">melatih kompas dan peta dengan simulasi lapangan</a>.</p>
+<h3>Keselamatan dasar</h3>
+<p>Pinru perlu tahu tiga hal: kapan menghentikan kegiatan (cuaca, cedera, anggota hilang dari pandangan), siapa yang dihubungi, dan bahwa keselamatan tidak dapat ditawar demi lomba atau waktu. Rujukan: <a href="/bacaan/enam-langkah-penerapan-manajemen-risiko-alam-terbuka">enam langkah manajemen risiko alam terbuka</a> dan <a href="/bacaan/siaga-menghadapi-kecelakaan">Siaga menghadapi kecelakaan</a>. Latihan P3K sebaiknya dibimbing orang yang kompeten.</p>
+<h2 id="rubrik">Rubrik penilaian lima kompetensi</h2>
+<p>Gunakan skala 1 sampai 4 pada saat simulasi. Rubrik bukan untuk meluluskan atau menggagalkan, melainkan untuk memberi umpan balik spesifik.</p>
+<div class="article-table" role="region" aria-labelledby="tabel-rubrik-pinru" tabindex="0">
+<table>
+<caption id="tabel-rubrik-pinru">Rubrik penilaian simulasi memimpin regu.</caption>
+<thead><tr><th scope="col">Kompetensi</th><th scope="col">Skor 1 (perlu dilatih)</th><th scope="col">Skor 4 (sangat baik)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Komunikasi</th><td>Instruksi tidak jelas, banyak diulang</td><td>Instruksi tiga kalimat jelas, anggota paham</td></tr>
+<tr><th scope="row">Pembagian peran</th><td>Mengerjakan sendiri atau menunjuk sembarang</td><td>Peran adil dan sesuai kemampuan</td></tr>
+<tr><th scope="row">Perencanaan</th><td>Tidak ada urutan atau waktu</td><td>Urutan, waktu, dan alat tercatat</td></tr>
+<tr><th scope="row">Keselamatan</th><td>Mengabaikan risiko</td><td>Mengenali risiko dan mengambil tindakan</td></tr>
+<tr><th scope="row">Evaluasi</th><td>Menyalahkan anggota</td><td>Mendengar semua dan mencatat perbaikan</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="situasi-sulit">Tiga situasi sulit yang perlu dilatih</h2>
+<p>Pemimpin Regu yang baik tidak hanya tangkas ketika semua lancar. Latih juga situasi berikut dengan permainan peran, dan bahas apa yang akan dikatakan Pinru.</p>
+<ul>
+<li><strong>Anggota enggan ikut.</strong> Pinru mendekati secara pribadi, bertanya apa yang membuatnya ragu, dan menawarkan tugas kecil yang bisa ia kuasai. Memaksa di depan umum biasanya membuat anak makin menarik diri.</li>
+<li><strong>Dua anggota berselisih.</strong> Pinru memisahkan keduanya sejenak, mendengarkan masing-masing tanpa memihak, lalu mengajak kembali dengan kesepakatan sederhana. Bila perselisihan menyangkut keselamatan atau perundungan, Pinru wajib melapor kepada pembina.</li>
+<li><strong>Anggota tertinggal.</strong> Pinru menyesuaikan kecepatan regu, menunjuk pendamping, dan tidak meninggalkan siapa pun di belakang barisan. Prinsip ini juga yang menjaga keselamatan dalam perjalanan.</li>
+</ul>
+<p>Selama pelatihan, pembina cukup mengamati, mencatat, dan memberi umpan balik di akhir. Bila pembina terlalu cepat menyela, peserta belajar menunggu jawaban dari orang dewasa dan bukan mengandalkan penilaian sendiri.</p>
+<h2 id="tindak-lanjut">Tindak lanjut di latihan mingguan</h2>
+<p>Pelatihan dua hari hanya awal. Pembina dapat menjadwalkan sepuluh menit pertemuan Pinru di setiap latihan mingguan: Pinru melaporkan satu keberhasilan dan satu kendala, pembina mendengarkan lebih banyak dari berbicara. Setelah satu bulan, ulangi simulasi singkat dan bandingkan skor rubrik. Anak yang sebelumnya diam sering menjadi pemimpin yang cermat bila diberi ruang yang aman untuk mencoba.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Berapa jumlah peserta ideal?</h3>
+<p>Dua belas sampai dua puluh peserta dengan dua pembina, agar setiap peserta berkesempatan memimpin dalam simulasi.</p>
+<h3>Apakah pelatihan harus dua hari penuh?</h3>
+<p>Tidak. Jadwal dapat dipecah menjadi empat pertemuan setengah hari. Yang penting, praktik dan umpan balik lebih banyak daripada ceramah.</p>
+<h3>Siapa yang cocok menjadi fasilitator?</h3>
+<p>Pembina yang sudah mengikuti kursus pembina, atau Pramuka Penegak dan Pandega yang dipercaya, dengan pendampingan pembina dewasa.</p>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/UU-Gerakan-Pramuka.pdf">Undang-Undang Nomor 12 Tahun 2010 tentang Gerakan Pramuka</a>, Pasal 7 dan 10.</li>
+<li><a href="https://pramuka.or.id/files/document/SK-33-KN-1978-PP-Lomba-Tingkat.pdf">SK Kwarnas 033/KN/78</a> yang menempatkan sistem beregu sebagai dasar kegiatan Penggalang.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Jadwal dan rubrik adalah rancangan redaksi, bukan kurikulum resmi Kwarnas.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "pemimpin-regu", name: "Pemimpin Regu" }, { id: "pinru", name: "Pinru" }, { id: "pelatihan", name: "pelatihan" }, { id: "kepemimpinan", name: "kepemimpinan" }, { id: "pramuka-penggalang", name: "Pramuka Penggalang" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-belajar-sambil-melakukan-di-era-ai",
+      slug: "belajar-sambil-melakukan-di-era-ai-aturan-pakai-bagi-pembina-pramuka",
+      permalinkSlug: "belajar-sambil-melakukan-di-era-ai",
+      title: "Belajar Sambil Melakukan di Era AI: Enam Aturan Pakai bagi Pembina Pramuka",
+      kind: "artikel",
+      excerpt: "Enam aturan memakai AI di gugus depan tanpa meninggalkan prinsip belajar sambil melakukan: praktik dulu, data anak aman, hasil dicek, serta contoh tugas yang boleh, perlu hati-hati, dan jangan.",
+      thumbnailUrl: "/images/bacaan/belajar-sambil-melakukan-di-era-ai-pramuka.jpg",
+      thumbnailAlt: "Laptop dengan percakapan di layar di samping papan simpul tali, kompas, dan lentera di meja kayu.",
+      content: `<p>Alat kecerdasan buatan (AI) sudah masuk ke ruang kelas dan ruang latihan. Ada pembina yang memakainya untuk menyusun rencana latihan dalam lima menit, ada yang khawatir anak-anak menyerahkan seluruh tugas SKU kepada mesin. Dua sikap itu sama-sama tidak membantu. Pendidikan kepramukaan punya prinsip yang justru relevan di era ini: belajar sambil melakukan. Artikel ini menawarkan enam aturan pakai AI bagi pembina dan pengurus gugus depan, ditutup dengan contoh latihan satu jam yang menyandingkan layar dan tali.</p>
+<figure><img src="/images/bacaan/belajar-sambil-melakukan-di-era-ai-pramuka.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Laptop dengan percakapan di layar di samping papan simpul tali, kompas, dan lentera di meja kayu."><figcaption>Layar boleh membantu, tetapi tangan tetap belajar dengan tali dan kompas.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Jadikan AI sebagai asisten pembina untuk menyiapkan bahan, bukan pengganti pengalaman anak. Jangan memasukkan data pribadi anak, selalu periksa hasilnya, dan serahkan urusan keselamatan kepada sumber resmi serta orang yang kompeten.</p></aside>
+<h2 id="dasar">Dasar: belajar sambil melakukan</h2>
+<p>Undang-Undang Nomor 12 Tahun 2010 menyebut metode belajar kepramukaan diwujudkan antara lain lewat pengamalan kode kehormatan, kegiatan belajar sambil melakukan, kegiatan yang menantang, kegiatan di alam terbuka, dan kehadiran orang dewasa yang memberikan dorongan dan dukungan (Pasal 7 ayat 3). Penerapannya disesuaikan dengan kemampuan fisik dan mental pramuka (ayat 4). Jika sebuah penggunaan AI membuat anak berhenti melakukan, mencoba, dan bergerak, ia bertentangan dengan jiwa metode itu. Jika ia membantu pembina menyiapkan kegiatan yang membuat anak lebih banyak melakukan, ia sejalan.</p>
+<h2 id="aturan-1">Aturan 1: Praktik dulu, layar kemudian</h2>
+<p>Untuk keterampilan seperti simpul, kompas, tenda, atau P3K, anak harus melakukannya dengan tangan sendiri sebelum bertanya ke AI. Layar dipakai untuk memeriksa, menambah ide, atau mencari tahu mengapa sebuah simpul slip. Urutan itu menjaga kebiasaan mencoba dan gagal yang menjadi inti belajar.</p>
+<h2 id="aturan-2">Aturan 2: Jadikan AI asisten pembina</h2>
+<p>Pemakaian paling aman dan berguna ada di sisi persiapan pembina: menyusun variasi permainan, membuat daftar pertanyaan kuis, menulis draf undangan orang tua, atau meringkas materi untuk dibaca ulang. Pembina tetap penulis akhir yang menyunting dan bertanggung jawab. Contoh teknis penggunaannya ada di <a href="/bacaan/cara-membuat-prompt-sketsa-panorama-ai">cara membuat prompt sketsa panorama untuk AI</a> dan <a href="/bacaan/skenario-latihan-sketsa-panorama-terintegrasi-ai">skenario latihan sketsa panorama terintegrasi AI</a>.</p>
+<h2 id="aturan-3">Aturan 3: Jangan masukkan data pribadi anak</h2>
+<p>Nama lengkap, alamat, foto wajah, kondisi kesehatan, atau catatan perilaku anak tidak boleh diketik atau diunggah ke layanan AI. Layanan itu dikelola pihak ketiga dan kebijakan datanya berbeda-beda. Gunakan nama samaran atau kode (misalnya &ldquo;anggota A&rdquo;), dan baca ketentuan layanan sebelum dipakai. Ikuti pula prinsip <a href="/bacaan/aturan-smart-keamanan-internet-pramuka">aturan SMART keamanan internet</a> dan <a href="/bacaan/cek-foto-kegiatan-pramuka">tiga cek foto kegiatan</a>.</p>
+<h2 id="aturan-4">Aturan 4: Periksa setiap hasil</h2>
+<p>AI dapat menghasilkan jawaban yang meyakinkan tetapi keliru, termasuk nama, tanggal, atau aturan yang tidak ada. Biasakan tiga langkah pemeriksaan: cocokkan dengan sumber resmi, tanyakan pada orang yang paham, dan uji dalam skala kecil sebelum dipakai. Untuk aturan kepramukaan, rujuk dokumen Kwarnas dan UU 12/2010 langsung. Untuk P3K, api unggun, cuaca, dan risiko lapangan, jangan mengandalkan jawaban AI. Pakai rujukan resmi dan pelatih yang kompeten, seperti dalam <a href="/bacaan/enam-langkah-penerapan-manajemen-risiko-alam-terbuka">enam langkah manajemen risiko alam terbuka</a>.</p>
+<h2 id="aturan-5">Aturan 5: Jujur soal asal karya</h2>
+<p>Karya anak untuk SKU atau SKK, seperti laporan, kliping, atau gambar, harus hasil usaha anak. Bila AI dipakai (misalnya untuk memeriksa ejaan atau memberi contoh struktur), anak mencatatnya: alat apa, untuk apa, dan bagian mana yang ia ubah. Penilaian kecakapan dalam UU 12/2010 didasarkan pada pencapaian persyaratan dan nilai kepramukaan (Pasal 7 ayat 5), sehingga bukti yang diserahkan harus mencerminkan kemampuan anak sendiri. Kejujuran juga bagian dari Darma Pramuka: bertanggung jawab dan dapat dipercaya.</p>
+<h2 id="aturan-6">Aturan 6: Sesuaikan usia dan izin</h2>
+<p>Banyak layanan AI memiliki batas usia pengguna dan ketentuan izin orang tua. Bacalah syarat penyedia layanan, dan pakai akun pembina atau perangkat bersama dengan pengawasan, bukan akun pribadi anak. Untuk Siaga, mulailah dari kegiatan tanpa layar. Untuk Penggalang dan Penegak, perkenalkan AI sebagai topik literasi digital bersama diskusi tentang kelebihan dan batasnya.</p>
+<h2 id="tabel">Tugas yang boleh, hati-hati, dan jangan</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-ai-tugas" tabindex="0">
+<table>
+<caption id="tabel-ai-tugas">Panduan cepat penggunaan AI di gugus depan.</caption>
+<thead><tr><th scope="col">Kategori</th><th scope="col">Contoh tugas</th></tr></thead>
+<tbody>
+<tr><th scope="row">Boleh (dengan pengawasan)</th><td>Variasi permainan, bank soal kuis, draf undangan, ringkasan bahan bacaan untuk pembina, ide dekorasi, terjemahan istilah sederhana</td></tr>
+<tr><th scope="row">Hati-hati (cek dua kali)</th><td>Sejarah dan tanggal, kutipan aturan Gerakan Pramuka, rencana anggaran, dan teks naskah pidato anak</td></tr>
+<tr><th scope="row">Jangan</th><td>Saran medis atau P3K sebagai rujukan tunggal, penilaian risiko lapangan tanpa pemeriksa kompeten, data pribadi anak, menulis karya SKU tanpa dicatat</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="kebijakan">Contoh kebijakan satu halaman untuk gugus depan</h2>
+<p>Agar semua pembina sepakat, tulis kebijakan pendek dan bagikan kepada orang tua. Berikut kerangka yang dapat disalin dan disesuaikan.</p>
+<ul>
+<li><strong>Tujuan:</strong> AI dipakai untuk membantu pembina menyiapkan kegiatan, bukan menggantikan pengalaman langsung anak.</li>
+<li><strong>Siapa yang memakai:</strong> pembina dewasa. Anak memakai hanya dalam kegiatan terarah di bawah pengawasan.</li>
+<li><strong>Data:</strong> tidak ada nama lengkap, foto wajah, alamat, atau catatan kesehatan anak yang dimasukkan ke layanan AI.</li>
+<li><strong>Pemeriksaan:</strong> setiap hasil AI diperiksa pembina sebelum dipakai, dan hal terkait keselamatan dirujuk ke sumber resmi.</li>
+<li><strong>Kejujuran:</strong> karya anak yang dibantu AI ditandai, dan penilaian kecakapan didasarkan pada kemampuan anak.</li>
+<li><strong>Peninjauan:</strong> kebijakan ditinjau ulang setiap semester karena alat dan aturan layanan cepat berubah.</li>
+</ul>
+<p>Kebijakan pendek seperti ini juga memudahkan percakapan dengan orang tua yang cemas. Mereka dapat melihat bahwa gugus depan memikirkan data dan keselamatan anak, bukan sekadar mengikuti tren.</p>
+<h2 id="latihan">Contoh latihan satu jam: tali dulu, layar kemudian</h2>
+<p>Contoh ini untuk Penggalang dan dapat dijalankan dengan satu laptop di ruang latihan.</p>
+<ol>
+<li><strong>10 menit, tanpa layar:</strong> tiap regu mencoba membuat simpul pangkal dan simpul mati dari contoh yang ditunjukkan pembina.</li>
+<li><strong>15 menit, regu menguji:</strong> regu menguji kekuatan simpul dengan beban kecil yang aman dan mencatat mana yang lepas.</li>
+<li><strong>10 menit, layar:</strong> pembina menunjukkan satu pertanyaan ke AI, misalnya &ldquo;Mengapa simpul ini bisa lepas?&rdquo;, lalu jawabannya dibandingkan dengan buku panduan.</li>
+<li><strong>15 menit, regu mengoreksi:</strong> regu memutuskan bagian mana dari jawaban AI yang benar, meragukan, atau salah, lalu mencobanya langsung.</li>
+<li><strong>10 menit, evaluasi:</strong> tulis tiga pelajaran di buku regu, termasuk satu hal yang hanya bisa dipelajari dengan tangan.</li>
+</ol>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah AI boleh dipakai di kegiatan Siaga?</h3>
+<p>Sebaiknya jangan memperkenalkan layar langsung kepada Siaga. Pembina boleh memakai AI untuk menyiapkan bahan di belakang layar, tetapi kegiatannya tetap berbasis permainan dan sentuhan nyata.</p>
+<h3>Bagaimana jika anak mengumpulkan karya hasil AI?</h3>
+<p>Ajak anak berdiskusi, bukan menghukum. Tanyakan bagian mana yang ia pahami, minta ia mengerjakan ulang dengan kata-katanya sendiri, dan jelaskan alasan kejujuran. Catat sebagai pembelajaran.</p>
+<h3>Apakah ada aturan resmi Kwarnas tentang AI?</h3>
+<p>Saat artikel ini ditulis, kami tidak menemukan pedoman resmi khusus. Karena itu aturan di atas berasal dari prinsip UU 12/2010 dan praktik keamanan digital. Periksa edaran Kwarnas dan kwartir Anda untuk pembaruan.</p>
+<h2 id="sumber">Sumber</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/UU-Gerakan-Pramuka.pdf">Undang-Undang Nomor 12 Tahun 2010 tentang Gerakan Pramuka</a>, Pasal 6 dan 7.</li>
+<li>Artikel terkait di Pramuka.net: <a href="/bacaan/lima-cara-istirahat-dari-layar-pramuka">lima cara istirahat dari layar</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net sebagai panduan praktis. Aturan pakai adalah saran redaksi dan bukan ketentuan resmi Gerakan Pramuka.</em></p>`,
+      category: categories[4],
+      tags: [{ id: "ai", name: "AI" }, { id: "belajar-sambil-melakukan", name: "belajar sambil melakukan" }, { id: "literasi-digital", name: "literasi digital" }, { id: "pembina-pramuka", name: "pembina Pramuka" }, { id: "metode-kepramukaan", name: "metode kepramukaan" }],
+      isEditorPick: false,
+    },
     ...getUUArticles(categories),
   ];
 }
