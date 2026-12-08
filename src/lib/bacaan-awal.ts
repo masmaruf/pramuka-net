@@ -5886,6 +5886,375 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
       tags: [{ id: "jelajah-sejarah", name: "jelajah sejarah" }, { id: "cagar-budaya", name: "cagar budaya" }, { id: "racana", name: "Racana" }, { id: "keselamatan-gua", name: "keselamatan gua" }, { id: "penegak-pandega", name: "Penegak dan Pandega" }],
       isEditorPick: false,
     },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-safe-from-harm",
+      slug: "safe-from-harm-peraturan-perlindungan-anggota-gerakan-pramuka-dijelaskan-praktis",
+      permalinkSlug: "safe-from-harm-pramuka",
+      title: "Safe From Harm: Peraturan Perlindungan Anggota Gerakan Pramuka (Jukran 004/2021) Dijelaskan Praktis",
+      kind: "artikel",
+      excerpt: "Ringkasan praktis Jukran Kwarnas 004 Tahun 2021 tentang Peraturan Perlindungan bagi Anggota Gerakan Pramuka: jenis bahaya, kewajiban pembina, komite perlindungan, jalur lapor, larangan, dan sanksi.",
+      thumbnailUrl: "/images/bacaan/safe-from-harm-lingkungan-aman.jpg",
+      thumbnailAlt: "Kotak bertuliskan Lapor dan papan Aman untuk semua anggota di depan tenda dan lentera saat senja.",
+      content: `<p>Setiap orang tua yang melepas anaknya ke kegiatan Pramuka sedang memercayai satu hal: anak itu aman bersama kita. Kepercayaan itu perlu dijaga dengan aturan yang tertulis, bukan hanya niat baik. Kwartir Nasional Gerakan Pramuka telah menetapkan aturan itu dalam Petunjuk Penyelenggaraan Nomor 004 Tahun 2021 tentang Peraturan Perlindungan bagi Anggota Gerakan Pramuka, yang dikenal sebagai <em>Safe From Harm</em>. Artikel ini meringkas isinya dengan bahasa praktis untuk pembina, pengurus gugus depan, dan pengurus kwartir. Rujukan utamanya adalah teks petunjuk itu sendiri, yang saya baca dari berkas resmi Kwarnas.</p>
+<figure><img src="/images/bacaan/safe-from-harm-lingkungan-aman.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Kotak bertuliskan Lapor dan papan Aman untuk semua anggota di depan tenda dan lentera saat senja."><figcaption>Lingkungan yang aman memerlukan aturan, kotak lapor, dan orang yang menindaklanjutinya.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Petunjuk ini mewajibkan kwartir dan gugus depan menciptakan lingkungan yang aman, melarang perilaku yang membahayakan anggota muda, mewajibkan pelatihan perlindungan bagi orang dewasa, dan menyediakan jalur lapor dan sanksi. Tindak lanjut laporan paling lambat 12 jam setelah laporan pertama diterima.</p></aside>
+<h2 id="latar">Latar belakang</h2>
+<p>Menurut bagian menimbang, Gerakan Pramuka adalah organisasi pendidikan nonformal yang sebagian besar anggotanya anak dan pemuda yang berkegiatan di bawah bimbingan orang dewasa, sehingga memerlukan lingkungan berlatih dan berkegiatan yang aman, nyaman, sehat, dan selamat. Petunjuk ini mengingat UU 12/2010 tentang Gerakan Pramuka, UU 35/2014 tentang perubahan atas UU 23/2002 tentang Perlindungan Anak, AD/ART hasil Munas X, dan memperhatikan amandemen Konstitusi WOSM 2021 tentang <em>Safe From Harm</em>. Tujuan yang dinyatakan adalah melindungi anggota dari penyalahgunaan, pelecehan, penyimpangan, penelantaran, atau eksploitasi, dan mencapai indikator <em>zero harm, zero accident</em>.</p>
+<h2 id="istilah">Istilah kunci</h2>
+<p>Pasal 1 mendefinisikan sejumlah istilah. Beberapa yang penting: <strong>perundungan</strong> adalah tindakan menyakiti secara fisik maupun verbal oleh satu orang atau kelompok yang lebih kuat terhadap orang lain untuk merusak kepercayaan diri dan menimbulkan kecemasan atau ketakutan; <strong>pelecehan seksual</strong> mencakup perilaku bersifat penyalahgunaan seksual, permintaan bantuan seksual, perilaku verbal atau sentuhan fisik bernuansa seksual yang membuat penerima terhina, tersinggung, atau terintimidasi; <strong>pengabaian</strong> adalah meninggalkan anggota tanpa perawatan dan pengawasan memadai, termasuk kekurangan gizi dan makanan. Petunjuk juga mendefinisikan <strong>Komite Perlindungan</strong> sebagai kelompok yang dibentuk Dewan Kehormatan untuk edukasi, pencegahan, penanganan, dan penindakan, serta <strong>Kode Etik</strong> sebagai sistem norma yang menjadi pedoman perilaku. Anggota muda adalah yang berusia 7 sampai 25 tahun, sedangkan anggota dewasa mencakup mereka yang berusia di atas 26 tahun atau sudah menikah, termasuk pembina, andalan, pimpinan Saka dan Sako, anggota Gugus Darma, majelis pembimbing, dan staf kwartir.</p>
+<h2 id="bahaya">Jenis bahaya yang dihindari</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-jenis-bahaya" tabindex="0">
+<table>
+<caption id="tabel-jenis-bahaya">Jenis potensi bahaya menurut Pasal 3 dan 4.</caption>
+<thead><tr><th scope="col">Ranah</th><th scope="col">Jenis</th></tr></thead>
+<tbody>
+<tr><th scope="row">Kegiatan tatap muka</th><td>Perundungan, pelecehan seksual, kekerasan fisik, kekerasan verbal, pengabaian atau penelantaran</td></tr>
+<tr><th scope="row">Kegiatan dalam jaringan</th><td>Perundungan dunia maya, pencurian data, penyebaran hoaks, dan konten tidak pantas</td></tr>
+</tbody>
+</table>
+</div>
+<p>Perhatikan bahwa petunjuk memasukkan bahaya daring secara tersendiri. Latihan yang diselenggarakan secara <em>online</em> atau campuran harus mencerminkan prinsip yang sama (Pasal 9). Untuk kebiasaan aman di internet, lihat <a href="/bacaan/aturan-smart-keamanan-internet-pramuka">aturan SMART keamanan internet</a>.</p>
+<h2 id="area">Empat area penerapan</h2>
+<p>Pasal 5 menyebut empat area: program pembinaan anggota muda, pengelolaan serta pendidikan dan pelatihan anggota dewasa, struktur organisasi dan tata kelola, dan penyelenggaraan kegiatan. Setiap area punya strategi.</p>
+<ul>
+<li><strong>Program anggota muda (Pasal 6).</strong> Kembangkan budaya mendengarkan dan berkonsultasi. Semua kegiatan latihan, partisipasi, bakti masyarakat, atau tanggap darurat harus lebih dulu dinilai risikonya dengan standar manajemen risiko. Monitoring dan evaluasi mencakup kepatuhan pada prosedur keselamatan. Peralatan diperiksa berkala. Data pribadi anggota muda seperti kebutuhan medis dan pola makan disimpan rahasia dan hanya dapat diakses pihak berwenang. Penggunaan internet harus sehat dan aman.</li>
+<li><strong>Anggota dewasa (Pasal 7).</strong> Rekrutmen, seleksi, orientasi, dan diklat diselaraskan dengan tujuan perlindungan. Tanggung jawab menjaga kaum muda tercantum dalam uraian tugas. Pengangkatan anggota dewasa melalui pemeriksaan riwayat hidup dan rekam jejak. Pembina menaati kode etik dan menandatangani pakta integritas. Materi perlindungan menjadi komponen dalam KMD, KML, KPD, KPL, dan pelatihan lain. Penilaian kinerja memuat sikap dan dukungan terhadap perlindungan.</li>
+<li><strong>Struktur organisasi (Pasal 8).</strong> Dibentuk Komite Perlindungan, permanen atau <em>ad hoc</em>, dengan melibatkan secara <em>ex-officio</em> bidang terkait seperti pembinaan anggota muda dan dewasa, organisasi dan hukum, kehumasan, pengabdian masyarakat, Dewan Kerja, pendidikan dan pelatihan, dan pusat informasi. Setiap kwartir membangun sistem deteksi dini dan prosedur tertulis pelaporan. Dokumen penanganan bersifat rahasia.</li>
+<li><strong>Kegiatan (Pasal 9).</strong> Perlindungan menjadi pedoman perencanaan, pelaksanaan, pengawasan, evaluasi, pelaporan, dan tindak lanjut. Semua orang dewasa yang terlibat dalam kegiatan harus lulus Pelatihan Perlindungan, informasi perlindungan diberikan kepada semua peserta, dan setiap kwartir atau gugus depan harus segera bertindak atas tuduhan pelecehan.</li>
+</ul>
+<h2 id="lapor">Jalur lapor dan penanganan</h2>
+<p>Pasal 10 menyatakan laporan kejadian yang membahayakan disampaikan kepada Komite Perlindungan. Pimpinan kwartir, pimpinan gugus depan, dan anggota dewasa lain yang menerima laporan karena jabatannya meneruskannya kepada komite, dan setiap kwartir serta gugus depan wajib memiliki prosedur penerimaan laporan. Pasal 11 memuat kerangka penanganan: penerimaan laporan oleh komite, penyelidikan dan pengumpulan informasi, mendengar korban, saksi, dan terlapor, memberi tahu pembina, orang tua, atau wali bila korban anggota muda, dan melaporkan kepada instansi pemerintah atau otoritas hukum bila perlu. Sedapat mungkin penanganan juga memastikan dukungan psikososial atau perlindungan hukum segera dan berkelanjutan kepada korban, pengelolaan respons pers dengan juru bicara tunggal, pengarsipan kasus secara rahasia, protokol yang melindungi identitas pelapor, dan tindak lanjut paling lambat 12 jam sejak laporan pertama diterima.</p>
+<h2 id="larangan">Larangan bagi anggota dewasa dan muda</h2>
+<p>Pasal 12 memuat daftar larangan bagi anggota dewasa yang cukup rinci. Beberapa di antaranya: mendiskriminasi anggota berdasarkan profesi orang tua, status sosial, kondisi ekonomi, agama, atau identitas etnis; merespons perilaku yang tidak diinginkan dengan kekerasan; berduaan dalam waktu lama dengan anggota muda di tempat sepi; kontak fisik atau verbal yang tidak pantas; memanggil anggota muda dengan julukan yang tidak mereka sukai; menyuruh anggota muda melakukan pekerjaan yang seharusnya dilakukan orang dewasa; memakai kata-kata kasar; membuat komentar bernuansa seksual; memancing perasaan atau hubungan seksual dengan anggota muda; menonton konten tidak layak; membiarkan anggota muda terpapar bahan berbahaya; kekerasan fisik atau verbal; memberi perhatian khusus kepada satu anak; memaksa anak mengikuti kegiatan di luar minatnya; tidak melaporkan pelanggaran atas permohonan pelaku; merokok atau minum minuman keras di lingkungan anggota muda; dan melibatkan anggota muda sebagai pekerja anak. Pasal 13 menyatakan larangan yang sama berlaku bagi anggota muda terhadap anggota muda lainnya. Hal-hal lain yang termasuk pelanggaran akan diatur dalam pedoman tersendiri.</p>
+<h2 id="sanksi">Sanksi dan pengambilan keputusan</h2>
+<p>Pasal 14 sampai 17 menyatakan sanksi dimaksudkan sebagai pembinaan dan perubahan sikap, dapat diumumkan tanpa menyebut identitas pelaku sebagai pelajaran, dan bagi anggota muda bertujuan pendidikan kecuali diputuskan lain oleh pengadilan. Jenis sanksi: teguran lisan, teguran tertulis, pencabutan lisensi (Surat Hak Bina dan Surat Hak Latih), pemberhentian dari jabatan tertentu, dan pemberhentian dari keanggotaan. Bila dugaan melanggar hukum, penanganannya diserahkan kepada aparat penegak hukum. Keputusan diambil melalui sidang Dewan Kehormatan setelah menerima laporan Komite Perlindungan.</p>
+<h2 id="gugus-depan">Langkah praktis bagi gugus depan</h2>
+<ol>
+<li><strong>Tunjuk penanggung jawab.</strong> Satu orang atau tim kecil sebagai penerima laporan, dengan nomor kontak yang jelas.</li>
+<li><strong>Siapkan kode etik tertulis</strong> dan pakta integritas yang ditandatangani semua pembina.</li>
+<li><strong>Latih pembina.</strong> Pastikan pembina baru mengikuti pelatihan perlindungan sebelum bertugas mandiri, dan sertakan topik itu dalam <a href="/program/kursus-pembina">kursus pembina</a>.</li>
+<li><strong>Pasang informasi.</strong> Tempel aturan, kontak, dan jalur lapor di pangkalan, dan sampaikan kepada orang tua.</li>
+<li><strong>Nilai risiko tiap kegiatan.</strong> Terapkan <a href="/bacaan/sembilan-sisi-penilaian-risiko-kegiatan-pramuka">penilaian risiko</a> dan pastikan pendamping putra dan putri sesuai.</li>
+<li><strong>Jaga data dan foto.</strong> Rahasiakan data medis dan identitas, dan terapkan <a href="/bacaan/cek-foto-kegiatan-pramuka">tiga cek foto</a>.</li>
+<li><strong>Tindak lanjuti cepat.</strong> Bila ada laporan, ikuti prosedur, lindungi pelapor, dan teruskan kepada komite atau dewan kehormatan.</li>
+</ol>
+<h2 id="kaitan">Kaitan dengan aturan lain</h2>
+<p>Petunjuk ini sejalan dengan hak peserta didik atas perlindungan menurut UU 12/2010, dengan peran Dewan Kehormatan yang dibahas di <a href="/bacaan/paw-dewan-kehormatan-pramuka-ad-art-2023">Dewan Kehormatan dalam AD/ART 2023</a>, dan dengan aturan anggota dewasa di <a href="/bacaan/anggota-dewasa-gerakan-pramuka">anggota dewasa Gerakan Pramuka</a>. Untuk perundungan di perguruan tinggi, lihat <a href="/bacaan/orientasi-racana-tanpa-perpeloncoan">orientasi Racana tanpa perpeloncoan</a>.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Siapa yang harus mengikuti pelatihan perlindungan?</h3>
+<p>Pasal 9 menyatakan semua orang dewasa yang terlibat dalam kegiatan harus lulus Pelatihan Perlindungan. Orang tua pendamping dan panitia yang terlibat langsung sebaiknya ikut.</p>
+<h3>Apa yang dilakukan bila pelakunya pembina senior?</h3>
+<p>Prosedur yang sama berlaku. Laporan diteruskan kepada Komite Perlindungan dan Dewan Kehormatan, dan identitas pelapor dilindungi. Jangan menyelesaikan secara kekeluargaan bila menyangkut kekerasan atau pelecehan terhadap anak.</p>
+<h3>Apakah petunjuk ini bisa diubah atau dilengkapi?</h3>
+<p>Pasal 5 menyatakan landasan tambahan seperti pedoman, prosedur, dan pelatihan dapat dibuat. Periksa ke kwartir Anda untuk pedoman yang berlaku di wilayah itu.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Jukran-Kwarnas-004-2021-Safe-From-Harm.pdf">Petunjuk Penyelenggaraan Gerakan Pramuka Nomor 004 Tahun 2021 tentang Peraturan Perlindungan bagi Anggota Gerakan Pramuka (Safe From Harm)</a>, Pasal 1 sampai 17.</li>
+<li><a href="https://pramuka.or.id/peraturan">Daftar peraturan Kwartir Nasional</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net sebagai ringkasan. Langkah praktis adalah saran redaksi. Untuk keperluan resmi, rujuk teks petunjuk dan ketentuan kwartir Anda.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "safe-from-harm", name: "Safe From Harm" }, { id: "perlindungan-anak", name: "perlindungan anak" }, { id: "jukran-kwarnas", name: "Jukran Kwarnas" }, { id: "kode-etik", name: "kode etik" }, { id: "anggota-dewasa", name: "anggota dewasa" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-pramuka-peduli",
+      slug: "pramuka-peduli-bencana-sdm-lingkungan-menurut-juknis-230-2007",
+      permalinkSlug: "pramuka-peduli-juknis",
+      title: "Pramuka Peduli: Tiga Bidang, Tujuh Prinsip, dan Cara Gugus Depan Ikut Beraksi (Juknis 230/2007)",
+      kind: "artikel",
+      excerpt: "Penjelasan Petunjuk Penyelenggaraan Pramuka Peduli (Keputusan Kwarnas 230/2007): pengembangan SDM, penanggulangan bencana, pelestarian lingkungan, prinsip 7M, satgas, unit, aksi, dan catatan keselamatan.",
+      thumbnailUrl: "/images/bacaan/pramuka-peduli-dapur-umum-bantuan.jpg",
+      thumbnailAlt: "Dapur umum di bawah terpal biru dengan dandang beruap, kotak bantuan beras, air, P3K, dan selimut.",
+      content: `<p>Ketika bencana datang, Pramuka sering terlihat di lapangan: membantu dapur umum, menyortir bantuan, menjaga pengungsi anak, atau membersihkan lumpur. Di balik itu ada program yang tertata bernama Pramuka Peduli. Artikel ini menjelaskan isi Petunjuk Penyelenggaraan Pramuka Peduli yang ditetapkan dengan Keputusan Kwartir Nasional Nomor 230 Tahun 2007 (30 November 2007), yang saya baca dari berkas resmi Kwarnas, dan menerjemahkannya menjadi langkah yang bisa dipakai kwartir dan gugus depan. Keputusan itu mencabut Keputusan Kwarnas 148 dan 149 Tahun 1999.</p>
+<figure><img src="/images/bacaan/pramuka-peduli-dapur-umum-bantuan.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Dapur umum di bawah terpal biru dengan dandang beruap, kotak bantuan beras, air, P3K, dan selimut."><figcaption>Dapur umum dan logistik adalah salah satu bentuk aksi Pramuka Peduli saat bencana.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Pramuka Peduli mencakup tiga bidang: pengembangan sumber daya manusia, penanggulangan bencana, dan pelestarian lingkungan hidup. Pendekatannya Tri Bina (Bina Diri, Bina Satuan, Bina Masyarakat) dan prinsip 7M. Ia dikelola oleh Satuan Tugas di kwartir dan dilaksanakan oleh unit bersama masyarakat.</p></aside>
+<h2 id="pengertian">Pengertian dan struktur</h2>
+<p>Juknis mendefinisikan Pramuka Peduli sebagai bentuk kepedulian Pramuka dalam menghadapi situasi yang tidak menguntungkan bagi sebagian masyarakat. Ada tiga istilah organisasi. <strong>Satuan Tugas (Satgas)</strong> dibentuk kwartir untuk mengelola kegiatan. <strong>Unit Pramuka Peduli</strong> dibentuk oleh satgas atau anggota Gerakan Pramuka bersama masyarakat dengan koordinasi Kwartir Cabang. <strong>Aksi Pramuka Peduli</strong> adalah kegiatan bakti bersama masyarakat, pemerintah, lembaga swadaya, dan organisasi masyarakat lain. Satgas terdiri atas unsur pimpinan kwartir, andalan, Dewan Kerja Penegak dan Pandega, staf kwartir, pimpinan Saka, dan unsur pendukung lain, dengan ketua, wakil ketua, sekretaris, dan anggota yang terbagi menurut tiga bidang.</p>
+<h2 id="tujuan">Tujuan dan sasaran</h2>
+<p>Tujuan khususnya antara lain menumbuhkan kesetiakawanan sosial, meningkatkan pengetahuan dan keterampilan anggota tentang pengembangan sumber daya manusia, penanggulangan bencana, dan pelestarian lingkungan, membantu mencegah bahaya narkoba, HIV/AIDS dan masalah kesehatan, membantu meringankan beban masyarakat yang tertimpa bencana alam, kebakaran, dan konflik, serta mencegah terjadinya bencana. Sasarannya mencakup anggota Pramuka dari Siaga hingga Pandega beserta anggota dewasa, masyarakat dan kaum dhuafa yang menjadi sasaran program pemerintah, dan masyarakat yang terkena bencana atau tinggal di daerah rawan.</p>
+<h2 id="tri-bina">Tri Bina dan prinsip 7M</h2>
+<p>Juknis memakai pendekatan Tri Bina: Bina Diri, Bina Satuan, dan Bina Masyarakat. Pelaksanaan dipandu tujuh prinsip yang disebut 7M.</p>
+<div class="article-table" role="region" aria-labelledby="tabel-7m" tabindex="0">
+<table>
+<caption id="tabel-7m">Prinsip 7M Pramuka Peduli menurut Keputusan Kwarnas 230/2007.</caption>
+<thead><tr><th scope="col">Prinsip</th><th scope="col">Maknanya</th></tr></thead>
+<tbody>
+<tr><th scope="row">Mendidik</th><td>Mengandung pendidikan nyata, termasuk keterampilan dasar untuk hidup</td></tr>
+<tr><th scope="row">Mudah</th><td>Praktis dan dapat dilakukan siapa saja, berkesinambungan</td></tr>
+<tr><th scope="row">Manfaat</th><td>Manfaatnya langsung dirasakan masyarakat dan Pramuka</td></tr>
+<tr><th scope="row">Murah</th><td>Memanfaatkan media dan barang yang ada, biaya serendah mungkin</td></tr>
+<tr><th scope="row">Massal</th><td>Melibatkan masyarakat luas dengan asas gotong royong</td></tr>
+<tr><th scope="row">Mitra kerja</th><td>Melibatkan pemerintah, swasta, dan organisasi kemasyarakatan</td></tr>
+<tr><th scope="row">Media massa</th><td>Menyebarluaskan informasi untuk meningkatkan kepedulian dan citra Gerakan Pramuka</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="bidang">Tiga bidang kegiatan</h2>
+<ul>
+<li><strong>Pengembangan sumber daya manusia:</strong> pelatihan dan pendidikan seperti pembinaan anak jalanan, kemah sastra, pemberantasan buta aksara, penyuluhan pertanian, dan penyuluhan pemberantasan penyakit; serta aksi seperti karya bakti Lebaran, bantuan bagi yatim piatu dan kaum dhuafa, pendidikan, dan kesehatan atau gizi.</li>
+<li><strong>Penanggulangan bencana:</strong> tahap pra bencana berupa pelatihan manajemen bencana, pelatihan berbasis masyarakat, sosialisasi, dan pelatihan brigade penolong. Tahap saat bencana berupa kelompok brigade penolong atau SAR, kelompok kesehatan, kelompok bantuan sosial (dapur umum, logistik, pendataan), dan kelompok pekerjaan umum (rehabilitasi sarana dan prasarana). Tahap pasca bencana berupa aksi peduli, bantuan kemanusiaan seperti bumbung kemanusiaan, natura, dan pakaian layak pakai, serta kemah bakti.</li>
+<li><strong>Pelestarian lingkungan hidup:</strong> pelatihan budidaya tanaman, sarana air bersih, pengelolaan sampah terpadu (<em>reduce, reuse, recycle, replant</em>), daur ulang, dan pencegahan perubahan iklim; aksi seperti bersih pantai, laut, dan daerah aliran sungai, penghijauan, pelestarian flora dan fauna, dan wisata alam.</li>
+</ul>
+<h2 id="rencana">Rencana kerja dan mekanisme</h2>
+<p>Rencana kerja mencakup pembentukan satgas di kwartir daerah dan cabang, koordinasi dengan unsur terkait, identifikasi potensi Pramuka dan masyarakat, perencanaan program serta komunikasi, informasi, dan edukasi, perencanaan dan pelaksanaan aksi, dan pelaporan, monitoring, dan evaluasi. Unit dibina satgas kwartir cabang, satgas kwartir daerah memberi pelayanan dan informasi, dan satgas nasional dapat membentuk kelompok kerja kebijakan. Dana bersumber dari Gerakan Pramuka, pemerintah, serta sumbangan masyarakat dan mitra yang tidak mengikat. Monitoring dilakukan periodik minimal tiga bulan sekali dan insidental setiap aksi. Evaluasi mencakup proses, hasil, dan dampak. Penghargaan dapat berupa TKK, Tanda Ikut Serta Kegiatan (TISKA), Tanda Ikut Serta Gotong Royong (TIGOR), atau piagam.</p>
+<h2 id="gugus-depan">Apa yang dapat dilakukan gugus depan</h2>
+<ol>
+<li><strong>Petakan potensi.</strong> Catat keterampilan anggota, perlengkapan, dan kontak instansi setempat seperti BPBD, puskesmas, dan pemadam kebakaran.</li>
+<li><strong>Latih lebih dulu.</strong> Fokus pada pra bencana: pengenalan risiko di lingkungan, P3K, evakuasi, dan kebakaran. Rujukan di <a href="/bacaan/tanggap-kebakaran-pramuka">tanggap kebakaran untuk Pramuka</a> dan <a href="/bacaan/siaga-menghadapi-kecelakaan">Siaga menghadapi kecelakaan</a>.</li>
+<li><strong>Gabung dengan kwartir.</strong> Hubungi satgas Pramuka Peduli di kwartir cabang agar aksi terkoordinasi, bukan berjalan sendiri-sendiri.</li>
+<li><strong>Kerjakan aksi yang sesuai usia.</strong> Aksi lapangan berat seperti SAR atau rehabilitasi lebih cocok untuk Penegak, Pandega, dan orang dewasa terlatih. Siaga dan Penggalang dapat terlibat dalam bentuk yang aman, misalnya menyiapkan paket bantuan, menggambar kartu penyemangat, atau kampanye di lingkungan, dengan pendamping penuh.</li>
+<li><strong>Catat dan laporkan.</strong> Buat laporan singkat, termasuk foto yang aman, dan kirimkan kepada kwartir.</li>
+</ol>
+<h2 id="keselamatan">Catatan keselamatan</h2>
+<p>Juknis bertujuan membantu masyarakat, tetapi relawan yang tidak siap dapat menjadi korban baru. Rujuk kebijakan manajemen risiko Gerakan Pramuka dan penilaian risiko di <a href="/bacaan/sembilan-sisi-penilaian-risiko-kegiatan-pramuka">sembilan sisi penilaian risiko</a>. Jangan mengirim anak ke zona bencana tanpa koordinasi dengan petugas dan izin orang tua, hindari pekerjaan berbahaya, perhatikan kesehatan mental peserta yang melihat kondisi korban, dan lindungi anak dan korban dari pengambilan foto tanpa izin. Prinsip perlindungan anggota juga berlaku di lapangan, seperti dibahas di <a href="/bacaan/safe-from-harm-pramuka">Safe From Harm</a>. Terdapat pula juknis terpisah tentang Pramuka Peduli penanggulangan bencana (Keputusan Kwarnas 248/2010) yang perlu dirujuk untuk detail teknis.</p>
+<h2 id="memulai">Memulai dari yang kecil</h2>
+<p>Gugus depan yang baru mengenal program ini tidak perlu langsung membentuk satgas. Mulailah dengan satu pertemuan pemetaan: apa risiko di lingkungan sekolah atau desa, siapa yang bisa dihubungi, dan keterampilan apa yang dimiliki anggota. Tetapkan satu aksi sederhana per semester, misalnya membuat peta jalur evakuasi, melatih P3K dasar, atau kampanye pemilahan sampah bersama warga. Dokumentasikan hasilnya, dan sampaikan kepada kwartir cabang agar dapat disambungkan ke jaringan Pramuka Peduli yang lebih luas. Ingat prinsip murah dan mudah: kegiatan yang berhasil biasanya memakai barang yang sudah ada dan melibatkan warga sejak awal.</p>
+
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah Pramuka Peduli hanya untuk bencana?</h3>
+<p>Tidak. Menurut juknis, ada tiga bidang: pengembangan sumber daya manusia, penanggulangan bencana, dan pelestarian lingkungan hidup.</p>
+<h3>Apakah setiap gugus depan harus membentuk satgas?</h3>
+<p>Juknis menyebut satgas dibentuk di kwartir daerah dan cabang. Gugus depan berperan sebagai bagian dari unit atau pelaksana aksi bersama masyarakat dengan koordinasi kwartir cabang.</p>
+<h3>Dari mana dana kegiatan?</h3>
+<p>Dari Gerakan Pramuka, pemerintah, dan sumbangan masyarakat atau mitra yang tidak mengikat. Catat dan pertanggungjawabkan secara terbuka.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Salinan-SK-230-2007-Jukran-Pramuka-Peduli.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 230 Tahun 2007 tentang Petunjuk Penyelenggaraan Pramuka Peduli</a>.</li>
+<li><a href="https://pramuka.or.id/peraturan">Daftar peraturan Kwartir Nasional</a>, termasuk Keputusan 248 Tahun 2010 tentang Juknis Pramuka Peduli Penanggulangan Bencana.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Langkah gugus depan dan catatan keselamatan adalah saran redaksi, bukan bagian dari keputusan Kwarnas.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "pramuka-peduli", name: "Pramuka Peduli" }, { id: "penanggulangan-bencana", name: "penanggulangan bencana" }, { id: "bakti-masyarakat", name: "bakti masyarakat" }, { id: "jukran-kwarnas", name: "Jukran Kwarnas" }, { id: "satgas", name: "satgas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-gudep-ramah-lingkungan",
+      slug: "gudep-ramah-lingkungan-lima-komponen-enam-perilaku-dan-indikatornya",
+      permalinkSlug: "gudep-ramah-lingkungan",
+      title: "Gugus Depan Ramah Lingkungan: Lima Komponen, Enam Perilaku, dan Indikator yang Bisa Diukur",
+      kind: "artikel",
+      excerpt: "Panduan Program Gugus Depan Ramah Lingkungan (Keputusan Kwarnas 106/2017): lima komponen, enam perilaku peduli, indikator pengukuran, tahapan, dan kaitannya dengan penilaian Gudep Tergiat dan akreditasi.",
+      thumbnailUrl: "/images/bacaan/gudep-ramah-lingkungan-enam-perilaku.jpg",
+      thumbnailAlt: "Tiga tong pilah sampah, penampung air hujan, panel surya, dan kebun bibit di depan papan Gudep Hijau.",
+      content: `<p>Banyak gugus depan melakukan kegiatan lingkungan, tetapi sedikit yang mengukur hasilnya. Kwartir Nasional menyediakan kerangka pengukuran itu dalam Panduan Program Gugus Depan Ramah Lingkungan, yang ditetapkan dengan Keputusan Kwarnas Nomor 106 Tahun 2017 (31 Maret 2017). Panduan ini saya baca dari berkas resmi Kwarnas. Isinya dapat dipakai pembina yang ingin lebih dari sekadar aksi tanam pohon tahunan: ada komponen, perilaku, dan indikator yang bisa dicatat. Artikel ini merangkumnya dan menunjukkan cara memulainya dengan sumber daya sederhana. Untuk rancangan proyek 90 hari yang melengkapi kerangka ini, lihat <a href="/bacaan/proyek-hijau-90-hari-pramuka">proyek hijau 90 hari</a>.</p>
+<figure><img src="/images/bacaan/gudep-ramah-lingkungan-enam-perilaku.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Tiga tong pilah sampah, penampung air hujan, panel surya, dan kebun bibit di depan papan Gudep Hijau."><figcaption>Sarana sederhana seperti tong pilah dan penampung air hujan menjadi media belajar.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Gugus depan ramah lingkungan dinilai dari lima komponen (kebijakan, kurikulum, kemitraan, sarana, dan dokumentasi) dan enam perilaku peduli. Indikator diukur minimal setelah satu tahun, dan hasilnya menjadi bagian penilaian Gudep Tergiat dan akreditasi.</p></aside>
+<h2 id="dasar">Dasar dan tujuan</h2>
+<p>Panduan menyebut UU 12/2010 Pasal 4 yang menyatakan salah satu tujuan Gerakan Pramuka adalah melestarikan lingkungan hidup, dan Prinsip Dasar Kepramukaan tentang kepedulian terhadap bangsa, tanah air, sesama hidup, dan alam seisinya. Dasar lainnya antara lain UU 32/2009 tentang Perlindungan dan Pengelolaan Lingkungan Hidup dan Keputusan Kwarnas 151/1995 tentang TKK Lingkungan Hidup. Tujuannya memberi acuan kerja kwartir dan gugus depan dalam mewujudkan gugus depan ramah lingkungan. Sasaran yang dirumuskan: Gerakan Pramuka menjadi garda terdepan, gugus depan menjadi tempat pendidikan nilai pelestarian lingkungan, dan anggota menjadi Pramuka Patriot Lingkungan di tempat tinggalnya.</p>
+<h2 id="komponen">Lima komponen</h2>
+<p>Bab II menyebut lima komponen yang membentuk program. (Bagian penutup panduan menyebut empat komponen; di sini kita mengikuti rincian lima komponen pada Bab II.)</p>
+<div class="article-table" role="region" aria-labelledby="tabel-komponen-ramling" tabindex="0">
+<table>
+<caption id="tabel-komponen-ramling">Lima komponen Gugus Depan Ramah Lingkungan dan contoh indikatornya.</caption>
+<thead><tr><th scope="col">Komponen</th><th scope="col">Isi</th><th scope="col">Contoh indikator</th></tr></thead>
+<tbody>
+<tr><th scope="row">Kebijakan</th><td>Kesepakatan dan aturan di tingkat pengurus gugus depan</td><td>Visi dan misi, rencana dan anggaran, peraturan, program peningkatan kapasitas pembina</td></tr>
+<tr><th scope="row">Kurikulum</th><td>Mendorong perubahan perilaku, minimal enam perilaku peduli</td><td>SKU dan SKK berisi kegiatan dan aksi ramah lingkungan</td></tr>
+<tr><th scope="row">Kemitraan dan partisipatif</th><td>Bekerja sama dengan pihak lain dalam aksi</td><td>Rencana dan laporan, surat kesepakatan kerja sama, daftar peserta dari luar Gerakan Pramuka</td></tr>
+<tr><th scope="row">Sarana dan prasarana</th><td>Sarana berbasis lingkungan sebagai media belajar</td><td>Tempat sampah terpisah, komposter, biopori, penampung air hujan, stiker hemat energi, kebun percontohan</td></tr>
+<tr><th scope="row">Dokumentasi dan media</th><td>Menyebarluaskan proses dan hasil</td><td>Papan imbauan, majalah dinding, publikasi di media sosial dan media massa</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="perilaku">Enam perilaku peduli</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-perilaku-ramling" tabindex="0">
+<table>
+<caption id="tabel-perilaku-ramling">Enam perilaku peduli lingkungan dan contoh indikator terukur.</caption>
+<thead><tr><th scope="col">Perilaku</th><th scope="col">Indikator terukur (contoh dari panduan)</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Sampah 3R</th><td>Sampah organik dan anorganik terpilah; jumlah sampah berkurang konsisten; sampah organik menjadi kompos; residu yang dibawa ke pembuangan berkurang</td></tr>
+<tr><th scope="row">2. Hemat dan konservasi air</th><td>Penggunaan atau biaya air menurun; air hujan dan air bekas ditampung dan dimanfaatkan secara proporsional</td></tr>
+<tr><th scope="row">3. Energi ramah lingkungan</th><td>Kwh listrik atau biayanya menurun; ada peralatan hemat energi; ada upaya energi terbarukan</td></tr>
+<tr><th scope="row">4. Mengurangi emisi karbon</th><td>Penurunan emisi dari kendaraan atau peralatan; transportasi hijau, angkutan massal, produk lokal</td></tr>
+<tr><th scope="row">5. Hidup sehat</th><td>Berkurangnya penyakit endemik seperti demam berdarah dan sakit perut; cuci tangan, jamban sehat, tidak merokok, memberantas jentik</td></tr>
+<tr><th scope="row">6. Konservasi keanekaragaman hayati</th><td>Bertambahnya jenis tumbuhan atau hewan di gugus depan; jumlah bibit yang ditanam dan dilindungi; pemanfaatan pangan lokal</td></tr>
+</tbody>
+</table>
+</div>
+<p>Panduan menegaskan bahwa indikator dapat diukur minimal setelah dijalankan selama satu tahun. Itu pengingat bahwa perubahan perilaku tidak instan. Contoh praktik di panduan antara lain membawa botol minum dan tempat makan sendiri, membuat kompos dengan keranjang takakura, menampung air bekas cucian beras untuk menyiram tanaman, membuat lubang resapan biopori, menempel stiker hemat air dan listrik, serta menanam tanaman obat dan buah di lahan sempit. Rujukan praktis lahan kecil ada di <a href="/bacaan/kebun-regu-pramuka-pot-lahan-kecil">kebun regu pot dan lahan kecil</a>.</p>
+<h2 id="prinsip">Prinsip pelaksanaan</h2>
+<p>Panduan mengacu pada prinsip 7M Pramuka Peduli (mendidik, mudah, manfaat, murah, massal, mitra kerja, media massa) dan menambah prinsip partisipatif dan berkelanjutan. Partisipatif berarti seluruh unsur gugus depan, yakni majelis pembimbing, pembina, dan peserta didik, terlibat sejak perencanaan hingga evaluasi. Berkelanjutan berarti kegiatan terencana dan terus-menerus. Sarana tidak harus mahal: komposter dapat dibuat dari kaleng atau tong bekas, dan pembibitan dapat memakai gelas plastik bekas. Penjelasan 7M ada di <a href="/bacaan/pramuka-peduli-juknis">Pramuka Peduli</a>.</p>
+<h2 id="tahapan">Tahapan di gugus depan</h2>
+<ol>
+<li>Ketua gugus depan bersama pembina satuan menyusun rencana penerapan: anggaran, sarana, program latihan, kerja sama, media, dan koordinasi dengan kwartir.</li>
+<li>Rencana mencakup pengelolaan sampah, air, energi, emisi, hidup sehat, dan keanekaragaman hayati, serta kemah ramah lingkungan, misalnya berkemah dengan target <em>zero waste</em>.</li>
+<li>Gugus depan menyiapkan sarana yang menjadi media belajar.</li>
+<li>Ketua menyampaikan kesiapan kepada Kwartir Ranting atau Cabang, yang mengutus perwakilan untuk membimbing dan memberi tahu bahwa gugus depan telah ikut program.</li>
+<li>Gugus depan melaksanakan program dan melaporkan capaian indikator, bekerja sama dengan media, dan melapor rutin kepada kwartir.</li>
+<li>Kwartir menilai berkala dan menyampaikan hasilnya. Monitoring dilakukan minimal tiga bulan sekali.</li>
+</ol>
+<h2 id="penilaian">Penilaian dan penghargaan</h2>
+<p>Evaluasi mencakup proses, hasil, dan dampak. Evaluasi dampak dilakukan pihak eksternal seperti kwartir dengan alat evaluasi, misalnya daftar periksa sederhana yang dicontohkan di lampiran. Pencapaian program menjadi bagian instrumen penilaian Gugus Depan Tergiat dan akreditasi, serta dasar pengakuan dari kwartir. Akreditasi gugus depan sendiri dinilai oleh tim asesor yang ditunjuk kwartir dan, menurut <a href="https://pramuka.id/akreditasi-gugus-depan-sebagai-upaya-penjaminan-mutu-pendidikan-kepramukaan">penjelasan Kwarnas di Warta Pramuka</a>, mencakup antara lain data keanggotaan, administrasi, pengelolaan, kompetensi pembina, kegiatan, pencapaian SKU, SKK, dan SPG, serta sarana dan prasarana.</p>
+<h2 id="mulai">Memulai dalam tiga langkah</h2>
+<ol>
+<li><strong>Pilih dua perilaku.</strong> Misalnya sampah dan air. Tulis kondisi awal selama satu minggu.</li>
+<li><strong>Tetapkan petugas dan sarana.</strong> Satu regu bertanggung jawab atas tong pilah, satu regu atas penampung air, dan satu regu atas dokumentasi.</li>
+<li><strong>Laporkan setiap tiga bulan.</strong> Tempel grafik di papan dan kirim ringkasan kepada majelis pembimbing dan kwartir ranting.</li>
+</ol>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah gugus depan harus punya komposter dan panel surya?</h3>
+<p>Tidak. Panduan memberi contoh indikator, bukan daftar wajib. Pilih sarana yang sesuai dengan kondisi dan anggaran, dan pastikan ia benar-benar dipakai sebagai media belajar.</p>
+<h3>Bagaimana mengukur air dan listrik tanpa meteran terpisah?</h3>
+<p>Gunakan tagihan sekolah atau perkiraan wadah ukur untuk bagian yang dipantau. Catat kondisi awal dan bandingkan secara proporsional, sebagaimana diminta panduan.</p>
+<h3>Apakah program ini hanya untuk sekolah?</h3>
+<p>Tidak. Gugus depan dapat berbasis sekolah, komunitas, atau lembaga. Terapkan sesuai fasilitas yang ada.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/SK-Kwarnas-106-2017-Panduan-Program-Gudep-Ramling.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 106 Tahun 2017 tentang Panduan Program Gugus Depan Ramah Lingkungan</a>, Bab I sampai V dan lampiran evaluasi.</li>
+<li><a href="https://pramuka.or.id/files/document/UU-Gerakan-Pramuka.pdf">UU Nomor 12 Tahun 2010 tentang Gerakan Pramuka</a>, Pasal 4.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Langkah memulai adalah saran redaksi. Rujuk panduan dan kwartir setempat untuk alat evaluasi resmi.</em></p>`,
+      category: categories[3],
+      tags: [{ id: "gudep-ramah-lingkungan", name: "gudep ramah lingkungan" }, { id: "perilaku-peduli", name: "perilaku peduli lingkungan" }, { id: "indikator", name: "indikator" }, { id: "jukran-kwarnas", name: "Jukran Kwarnas" }, { id: "3r", name: "3R" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-anti-tembakau",
+      slug: "gerakan-pramuka-anti-tembakau-kawasan-tanpa-asap-rokok-di-kegiatan-kepramukaan",
+      permalinkSlug: "pramuka-anti-tembakau",
+      title: "Gerakan Pramuka Anti Tembakau: Kawasan Tanpa Asap Rokok di Kegiatan dan Pangkalan",
+      kind: "artikel",
+      excerpt: "Isi Surat Keputusan Kwarnas 095 Tahun 2007 tentang Gerakan Pramuka Anti Tembakau: larangan merokok saat kegiatan, penolakan sponsor rokok, perkemahan tanpa asap, kantor dan gugus depan sebagai Kawasan Tanpa Rokok, serta cara menerapkannya.",
+      thumbnailUrl: "/images/bacaan/pramuka-bebas-asap-rokok.jpg",
+      thumbnailAlt: "Gerbang kayu dengan tanda dilarang merokok besar di depan deretan tenda berwarna-warni.",
+      content: `<p>Di sebagian kegiatan Pramuka, asap rokok masih menjadi pemandangan yang dianggap biasa: pembina merokok di tepi lapangan, panitia mengisap rokok di belakang tenda, atau spanduk acara memuat nama perusahaan rokok. Padahal Kwartir Nasional telah menetapkan sikap yang jelas sejak 2007 melalui Surat Keputusan Nomor 095 Tahun 2007 tentang Gerakan Pramuka Anti Tembakau. Artikel ini menguraikan isi surat keputusan itu, yang saya baca dari berkas resmi Kwarnas, dan menunjukkan cara menerapkannya di gugus depan, perkemahan, dan kwartir tanpa menghakimi perokok.</p>
+<figure><img src="/images/bacaan/pramuka-bebas-asap-rokok.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Gerbang kayu dengan tanda dilarang merokok besar di depan deretan tenda berwarna-warni."><figcaption>Gerbang perkemahan tanpa asap rokok: aturan yang terlihat sejak pintu masuk.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Surat Keputusan Kwarnas 095/2007 melarang pembina, pamong, instruktur, anggota dewasa, dan peserta didik merokok saat kegiatan kepramukaan, melarang sponsor dan iklan rokok, dan mendorong perkemahan serta kantor kwartir dan gugus depan menjadi kawasan tanpa asap rokok.</p></aside>
+<h2 id="isi">Tujuh ketetapan</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-sk-tembakau" tabindex="0">
+<table>
+<caption id="tabel-sk-tembakau">Ketetapan Surat Keputusan Kwarnas 095 Tahun 2007 (31 Mei 2007).</caption>
+<thead><tr><th scope="col">Urutan</th><th scope="col">Isi ketetapan</th></tr></thead>
+<tbody>
+<tr><th scope="row">Pertama</th><td>Pembina, pamong, instruktur, anggota dewasa lainnya, dan peserta didik tidak dibenarkan merokok pada saat kegiatan kepramukaan</td></tr>
+<tr><th scope="row">Kedua</th><td>Setiap kegiatan kepramukaan tidak dibenarkan melibatkan sponsorship, reklame, iklan, dan sejenisnya dari perusahaan rokok dan turunannya</td></tr>
+<tr><th scope="row">Ketiga</th><td>Setiap kegiatan perkemahan di semua tingkatan diupayakan menjadi Perkemahan Tanpa Asap Rokok</td></tr>
+<tr><th scope="row">Keempat</th><td>Menciptakan kantor kwartir di setiap tingkatan dan gugus depan tanpa asap rokok, yang secara bertahap diwujudkan menjadi Kawasan Tanpa Asap Rokok (KTR)</td></tr>
+<tr><th scope="row">Kelima</th><td>Setiap anggota wajib membantu mengembangkan wilayah atau KTR</td></tr>
+<tr><th scope="row">Keenam</th><td>Gerakan Pramuka bersama komponen bangsa lain secara konsisten menyelamatkan kaum muda dari bahaya adiksi merokok dan turunannya</td></tr>
+<tr><th scope="row">Ketujuh</th><td>Keputusan berlaku sejak ditetapkan</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="dasar">Dasar pertimbangan</h2>
+<p>Surat keputusan menimbang bahwa untuk melindungi kaum muda, khususnya anggota Gerakan Pramuka, dari bahaya asap rokok yang berpotensi mengganggu kesehatan, perlu ditumbuhkan kesadaran bahaya tembakau dalam setiap kegiatan kepramukaan secara internal maupun eksternal. Ia juga menimbang perlunya ketetapan yang menyentuh setiap anggota dan membatasi perilaku merokok di setiap aktivitas kepramukaan. Dasar yang dicantumkan mencakup AD/ART, UU 23/1992 tentang Kesehatan, PP 19/2003 tentang Pengamanan Rokok bagi Kesehatan, kesepakatan WOSM dan WHO tahun 2007 tentang penanggulangan masalah tembakau bagi kaum muda, dan kesepakatan bersama peserta Rakernas Gerakan Pramuka 2006. Karena beberapa peraturan perundangan itu telah berubah sejak 2007, periksa ketentuan terbaru tentang kawasan tanpa rokok di daerah Anda, tetapi substansi keputusan ini tetap dapat dipakai sebagai sikap organisasi.</p>
+<h2 id="sfh">Kaitan dengan Safe From Harm</h2>
+<p>Petunjuk perlindungan anggota (Jukran 004/2021) melarang anggota dewasa merokok dan minum minuman keras di lingkungan anggota muda (Pasal 12). Dua aturan ini saling menguatkan: keputusan 2007 menetapkan sikap anti tembakau, sedangkan petunjuk 2021 mengaitkannya dengan perlindungan anggota muda. Penjelasannya ada di <a href="/bacaan/safe-from-harm-pramuka">Safe From Harm</a>.</p>
+<h2 id="gudep">Menerapkan di gugus depan</h2>
+<ol>
+<li><strong>Umumkan aturan.</strong> Tempel tanda dilarang merokok di pangkalan, sanggar, dan pintu masuk, dan sebutkan dalam surat pemberitahuan kegiatan kepada orang tua.</li>
+<li><strong>Beri teladan.</strong> Pembina yang merokok perlu menahan diri selama kegiatan, tidak merokok di hadapan peserta, dan tidak menyediakan area merokok yang terlihat anak. Teladan lebih kuat daripada ceramah.</li>
+<li><strong>Tolak sponsor rokok.</strong> Bila ada tawaran dukungan, jelaskan dengan sopan bahwa kegiatan Pramuka tidak menerima sponsor atau iklan rokok, dan cari mitra lain.</li>
+<li><strong>Jadikan perkemahan tanpa asap.</strong> Cantumkan di surat edaran dan tata tertib perkemahan, siapkan petugas yang mengingatkan dengan sopan, dan sediakan alternatif seperti jadwal istirahat dan minuman hangat.</li>
+<li><strong>Edukasi.</strong> Masukkan materi bahaya tembakau dalam latihan, misalnya diskusi, poster, dan permainan peran menolak ajakan merokok. Rujukan latihan gaya hidup sehat ada di <a href="/bacaan/siap-menghadapi-apa-pun-keterampilan-hidup-pramuka">keterampilan hidup Pramuka</a> dan di perilaku hidup sehat pada <a href="/bacaan/gudep-ramah-lingkungan">gugus depan ramah lingkungan</a>.</li>
+<li><strong>Dukung yang ingin berhenti.</strong> Arahkan perokok dewasa ke layanan berhenti merokok di puskesmas, tanpa mempermalukan.</li>
+</ol>
+<h2 id="kwartir">Menerapkan di kwartir dan kegiatan besar</h2>
+<p>Kwartir dapat menetapkan kantor dan ruang rapat sebagai kawasan tanpa asap rokok, memasang tanda, dan mencantumkan aturan dalam surat edaran kegiatan. Panitia perkemahan besar dapat menyediakan satu pos informasi yang menjelaskan aturan, menyusun tata tertib bersama petugas keamanan, dan menolak sponsor produk tembakau. Rancangan <a href="/bacaan/perjusa-perkemahan-jumat-sabtu">Perjusa</a> dan <a href="/bacaan/pesta-siaga-rancangan-sehari">Pesta Siaga</a> dapat memuat aturan ini sejak awal.</p>
+<h2 id="alasan">Mengapa penting bagi anak dan remaja</h2>
+<p>Surat keputusan menyebut tujuan melindungi kaum muda dari bahaya asap rokok yang berpotensi mengganggu kesehatan dan dari adiksi merokok. Anak melihat dan meniru orang dewasa di sekitarnya, termasuk pembina. Selain itu, perkemahan dan ruang latihan sering berupa area terbatas seperti tenda atau sanggar, tempat asap mudah menumpuk dan terhirup orang lain. Organisasi kesehatan dunia secara umum menyatakan tidak ada tingkat paparan asap rokok orang lain yang dianggap aman, sehingga kebijakan paling sederhana adalah tidak ada asap sama sekali di sekitar anak. Karena itu aturan ini bukan soal moral, melainkan soal kesehatan dan keteladanan.</p>
+<h2 id="contoh-aturan">Contoh kalimat tata tertib perkemahan</h2>
+<p>Berikut contoh rumusan yang dapat dimasukkan ke tata tertib, sebagai saran redaksi: &ldquo;Seluruh area perkemahan adalah kawasan tanpa asap rokok. Pembina, pamong, instruktur, panitia, tamu, dan peserta tidak merokok selama kegiatan berlangsung. Kegiatan ini tidak menerima sponsor atau iklan produk tembakau. Pelanggaran ditegur dengan sopan oleh petugas tata tertib dan dicatat.&rdquo; Cetak aturan itu pada papan pengumuman di pintu masuk dan bagikan kepada tamu undangan sejak awal agar tidak ada yang merasa dipermalukan di tengah acara.</p>
+<h2 id="teguran">Menegur dengan sopan</h2>
+<p>Menegur orang dewasa memang canggung. Tunjuk dua atau tiga petugas yang sudah dibekali kalimat sederhana, misalnya: &ldquo;Mohon maaf, Kak, di area ini kami tidak merokok. Ada ruang terbuka di luar gerbang bila diperlukan.&rdquo; Bila yang melanggar adalah tamu penting atau pejabat, serahkan teguran kepada ketua panitia. Jangan menegur sambil mengomentari pribadi, dan jangan mengajak anak ikut menegur orang dewasa. Catat pelanggaran berulang dan bahas dalam evaluasi. Kuncinya konsisten: aturan yang ditegakkan setengah hati justru melemahkan pesan kepada peserta.</p>
+
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah larangan hanya berlaku saat kegiatan?</h3>
+<p>Ketetapan pertama berlaku pada saat kegiatan kepramukaan. Ketetapan keempat dan kelima mendorong kantor, gugus depan, dan wilayah menjadi kawasan tanpa asap rokok secara bertahap.</p>
+<h3>Bagaimana dengan rokok elektrik?</h3>
+<p>Surat keputusan tahun 2007 menyebut tembakau dan turunannya serta bahaya adiksi merokok. Banyak kwartir dan sekolah kini juga membatasi rokok elektrik. Tanyakan ke kwartir atau satuan pendidikan Anda untuk aturan tambahan yang berlaku.</p>
+<h3>Apakah boleh menerima bantuan dari perusahaan yang punya lini rokok?</h3>
+<p>Ketetapan kedua melarang sponsor dan iklan dari perusahaan rokok dan turunannya. Bila ragu, diskusikan dengan pengurus kwartir dan majelis pembimbing.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/SK-095-2007-Gerakan-Pramuka-Anti-Tembakau.pdf">Surat Keputusan Ketua Kwartir Nasional Gerakan Pramuka Nomor 095 Tahun 2007 tentang Gerakan Pramuka Anti Tembakau</a>.</li>
+<li><a href="https://pramuka.or.id/files/document/Jukran-Kwarnas-004-2021-Safe-From-Harm.pdf">Jukran Kwarnas 004 Tahun 2021 (Safe From Harm)</a>, Pasal 12.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Langkah penerapan adalah saran redaksi. Periksa peraturan daerah tentang kawasan tanpa rokok di wilayah Anda.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "anti-tembakau", name: "anti tembakau" }, { id: "kawasan-tanpa-rokok", name: "kawasan tanpa rokok" }, { id: "hidup-sehat", name: "hidup sehat" }, { id: "jukran-kwarnas", name: "SK Kwarnas" }, { id: "perkemahan", name: "perkemahan" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-dianpinsat",
+      slug: "geladian-pimpinan-satuan-penegak-dianpinsat-tujuan-isi-dan-cara-menyelenggarakan",
+      permalinkSlug: "dianpinsat-pimpinan-satuan-penegak",
+      title: "Geladian Pimpinan Satuan Penegak (Dianpinsat): Tujuan, Isi Latihan, dan Cara Menyelenggarakannya",
+      kind: "artikel",
+      excerpt: "Isi Petunjuk Penyelenggaraan Geladian Pimpinan Satuan Penegak (Keputusan Kwarnas 031/KN/78): tujuan, peserta, bentuk, metode, mata latihan, penyelenggara, dan saran penyesuaian untuk gugus depan masa kini.",
+      thumbnailUrl: "/images/bacaan/dianpinsat-geladian-pimpinan-satuan-penegak.jpg",
+      thumbnailAlt: "Papan tulis Rencana Semester dengan empat panji sangga berwarna dan ransel di padang rumput senja.",
+      content: `<p>Setiap tahun, banyak gugus depan di berbagai daerah menyelenggarakan Dianpinsat, singkatan dari Geladian atau Gladian Pimpinan Satuan Penegak, bagi pengurus dewan ambalan dan pemimpin sangga. Pemberitaan dari Yogyakarta menunjukkan format ini masih hidup: sebuah gugus depan di Sleman mengusung tema khusus, dan yang lain memadukan manajemen organisasi dengan praktik lapangan. Artikel ini kembali ke dokumen asalnya, yaitu Petunjuk Penyelenggaraan Geladian Pimpinan Satuan Penegak yang ditetapkan dengan Keputusan Kwarnas Nomor 031/KN/78 pada 8 April 1978. Dokumen itu sudah tua, tetapi logikanya jelas: latih pemimpin lewat praktik. Saya membacanya dari berkas resmi dan menambahkan saran penyesuaian untuk masa kini.</p>
+<figure><img src="/images/bacaan/dianpinsat-geladian-pimpinan-satuan-penegak.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Papan tulis Rencana Semester dengan empat panji sangga berwarna dan ransel di padang rumput senja."><figcaption>Empat panji sangga dan papan rencana: pemimpin belajar merencanakan, memimpin, dan melapor.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Dianpinsat melatih pengurus dewan ambalan, pemimpin sangga, dan wakilnya melalui kegiatan praktik, bukan ceramah. Pembina menerapkan sistem among dan sistem beregu. Peserta berganti peran sebagai pemimpin, dan hasilnya dilaporkan serta dievaluasi.</p></aside>
+<h2 id="pengertian">Pengertian dan tujuan</h2>
+<p>Menurut dokumen itu, geladian pimpinan satuan penegak adalah alat bagi pembina dan pembantu pembina untuk menerapkan sistem among dan melatih langsung teknik kepramukaan dengan prinsip dasar metodik, khususnya sistem beregu. Ia juga tempat memberi latihan kepada pengurus Dewan Ambalan, Pemimpin Sangga, dan Wakil Pemimpin Sangga untuk mengembangkan kepemimpinan, meningkatkan kecakapan dalam teknik kepramukaan, dan menanamkan kesadaran akan tugas dan kewajiban sebagai pemimpin satuan. Tujuannya meningkatkan pengetahuan dan kemampuan para pemimpin satuan sekaligus mendorong pembina menerapkan sistem among dan sistem beregu sebaik-baiknya. Penjelasan sistem among ada di <a href="/bacaan/sistem-among-pramuka">sistem among Pramuka</a>.</p>
+<h2 id="sasaran">Sasaran</h2>
+<p>Peserta diharapkan mampu mengelola dan memimpin satuannya, menyelenggarakan administrasi dan keuangan dengan cermat dan tertib, merencanakan, melaksanakan, dan menilai program dan kegiatan, membuat laporan, meningkatkan mutu kecakapan diri dan anggota satuan, membina kerja sama, dan aktif bermusyawarah dalam dewan ambalan atau pertemuan penegak tingkat kecamatan. Semua kemampuan ini mudah dikenali sebagai kompetensi yang dibutuhkan pemimpin muda hari ini.</p>
+<h2 id="bentuk">Bentuk dan waktu</h2>
+<ul>
+<li>Berbentuk latihan atau kegiatan praktik secara praktis, dengan teori sekadarnya.</li>
+<li>Dapat tanpa bermalam, yaitu beberapa kali latihan dalam jangka tertentu, atau dengan bermalam di tenda atau asrama.</li>
+<li>Dapat dilaksanakan satu kali atau beberapa kali pada hari Minggu atau hari lain di luar jadwal ambalan, pada satu kali atau beberapa kali persami, atau dalam perkemahan atau asrama tiga sampai lima hari berturut-turut saat liburan sekolah.</li>
+<li>Diselenggarakan terpisah untuk putra dan putri. Kegiatan bersama dapat dilakukan dengan persetujuan majelis pembimbing, dan bila bermalam tempat putra dan putri harus terpisah cukup jauh dengan pembina masing-masing.</li>
+</ul>
+<h2 id="penyelenggara">Penyelenggara dan peserta</h2>
+<p>Penyelenggaraan menjadi kewajiban pembina penegak atas nama pembina gugus depan untuk tingkat ambalan atau gugus depan, kwartir ranting atas nama kwartir cabang untuk tingkat kecamatan, dan kwartir cabang untuk tingkat cabang, dengan pelaksanaan diserahkan kepada Dewan Kerja Penegak dan Pandega di bawah bimbingan kwartir. Peserta adalah anggota dewan penegak di tingkat ambalan, pemimpin sangga dan wakilnya, serta calon pemimpin sangga yang ditugaskan pembina. Peserta disusun dalam sangga dan peran pemimpin dipilih lalu digilir sehingga semua pernah merasakan menjadi pemimpin atau wakil. Untuk tingkat kecamatan atau cabang, peserta 30 sampai 60 orang dengan ambalan tidak lebih dari lima sangga atau 40 orang. Setelah selesai, peserta menerima surat keterangan sebagai penghargaan.</p>
+<h2 id="metode">Metode latihan</h2>
+<p>Dokumen menyebut banyak metode: ceramah dengan banyak tanya jawab, musyawarah, seminar dan lokakarya, diskusi, pemecahan masalah, studi kasus, curah gagasan, bermain peran, penampilan dan pameran, berganti pangkalan (<em>base method</em>), darmawisata dan karyawisata, kerja kelompok, alat bantu pandang-dengar, pencatatan dan pelaporan, wawancara, penggalakan (stimulans), dan kejutan. Dengan kata lain, pelatihannya bervariasi dan aktif, jauh dari model satu arah.</p>
+<h2 id="mata-latihan">Mata latihan</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-mata-latihan" tabindex="0">
+<table>
+<caption id="tabel-mata-latihan">Bidang mata latihan menurut Pt. 36.</caption>
+<thead><tr><th scope="col">Bidang</th><th scope="col">Contoh materi</th></tr></thead>
+<tbody>
+<tr><th scope="row">Patriotisme dan spiritual</th><td>Kegiatan keagamaan, Pancasila, mengenal lingkungan, masyarakat, dan negara, seni budaya, hukum, pembangunan</td></tr>
+<tr><th scope="row">Organisasi dan administrasi</th><td>Sejarah kepramukaan, organisasi kepramukaan dunia, administrasi sangga, ambalan, dan gugus depan, pembukuan keuangan sederhana</td></tr>
+<tr><th scope="row">Peranan pemimpin satuan</th><td>Sikap dan disiplin pribadi, dewan kerja ambalan, sistem beregu, merencanakan hingga melapor, melatih SKU dan SKK</td></tr>
+<tr><th scope="row">Kegiatan</th><td>Perkemahan, api unggun, gizi dan memasak, upacara dan adat ambalan, mengenal alam dan cuaca, kelestarian alam, hasta karya, olahraga dan ketahanan mental, gladi tangguh dan halang rintang</td></tr>
+</tbody>
+</table>
+</div>
+<p>Kegiatan diselenggarakan bertahap, bervariasi, dalam suasana persaudaraan yang akrab dan menyenangkan namun bersungguh-sungguh, serta secara jujur dan disiplin.</p>
+<h2 id="panitia">Panitia, penilaian, dan pembiayaan</h2>
+<p>Bila perlu dibentuk panitia sederhana yang terdiri atas pembina, orang tua, atau tokoh masyarakat. Tim teknis terdiri atas pembina dan pembantu pembina, dengan ketua tim bergilir sehingga banyak pembina mendapat kesempatan memimpin, dan dapat dibantu pembina lain, Penegak dan Pandega melalui Dewan Kerja Cabang, atau ahli dari luar Gerakan Pramuka. Penilaian dilakukan oleh penyelenggara, peserta, dan pihak lain yang terkait. Penyelenggara menyusun laporan tentang kesulitan dan hambatan, usaha mengatasinya, perkembangan, serta kesimpulan dan saran. Biaya diusahakan dengan swadaya dan gotong royong, bantuan masyarakat atau pemerintah yang tidak mengikat, dan hasil usaha dana, dengan prinsip hemat, dan wajib dipertanggungjawabkan.</p>
+<h2 id="masa-kini">Penyesuaian untuk masa kini</h2>
+<p>Dokumen 1978 ditulis dalam bahasa dan konteks zamannya, sehingga beberapa hal perlu disesuaikan. Saran redaksi berikut tidak mengubah isi dokumen, tetapi membantu pelaksanaannya: tambahkan sesi perlindungan anggota dan etika kepemimpinan sesuai <a href="/bacaan/safe-from-harm-pramuka">Safe From Harm</a>; masukkan literasi digital dan keamanan internet (<a href="/bacaan/aturan-smart-keamanan-internet-pramuka">aturan SMART</a>); latih penyusunan program dengan contoh nyata seperti <a href="/bacaan/latihan-musyawarah-ambalan-untuk-sku-penegak">latihan musyawarah ambalan</a>; kaitkan dengan pengembangan SKU dan portofolio seperti <a href="/bacaan/cara-membuat-portofolio-sku-penegak">portofolio SKU Penegak</a>; dan terapkan <a href="/bacaan/sembilan-sisi-penilaian-risiko-kegiatan-pramuka">penilaian risiko</a> sebelum kegiatan lapangan. Peran Dewan Kerja dalam penyelenggaraan dibahas di <a href="/bacaan/dewan-kerja-pramuka-dkr-dkc-dkd-dkn">Dewan Kerja Pramuka</a>.</p>
+<h2 id="contoh">Contoh rancangan dua hari</h2>
+<p>Hari pertama: pembukaan dan pembagian sangga, sesi peran pemimpin sangga dan sistem beregu, pos kasus nyata tentang konflik dalam sangga, penyusunan rencana kegiatan satu bulan, dan malam refleksi di tenda. Hari kedua: latihan administrasi dan pembukuan sederhana, bermain peran memimpin rapat, gladi halang rintang yang aman, penyusunan laporan, dan evaluasi oleh peserta dan penyelenggara. Setiap peserta mendapat giliran memimpin satu sesi pendek dan menerima umpan balik tertulis.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah Dianpinsat sama dengan Dianpinru?</h3>
+<p>Keduanya geladian pimpinan satuan, tetapi untuk golongan berbeda. Dianpinsat untuk Penegak (dewan ambalan dan pemimpin sangga), sedangkan Dianpinru untuk pemimpin regu Penggalang, seperti pada <a href="/bacaan/melatih-pemimpin-regu-penggalang">melatih pemimpin regu Penggalang</a>.</p>
+<h3>Apakah dokumen 1978 masih berlaku?</h3>
+<p>Dokumen itu masih tercantum dalam daftar peraturan Kwarnas. Karena sudah lama, periksa petunjuk terbaru dan kebijakan kwartir setempat, dan padukan dengan ketentuan Pola dan Mekanisme Pembinaan Penegak dan Pandega yang lebih baru.</p>
+<h3>Siapa yang cocok menjadi pelatih?</h3>
+<p>Pembina Penegak yang terlatih, pelatih kursus, dan Penegak atau Pandega berpengalaman dari Dewan Kerja, dengan pengawasan pembina. Tim bergilir agar banyak pembina belajar.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Salinan-SK-31-KN-1978-Juklak-Dianpinsat.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 031/KN/78 tentang Petunjuk Penyelenggaraan Geladian Pimpinan Satuan Penegak</a>, Pt. 1 sampai 40.</li>
+<li>Contoh pemberitaan Dianpinsat di gugus depan: <a href="https://pramukajogja.or.id/gugus-depan-sma-negeri-1-tempel-gelar-dianpinsat-2026-usung-tema-cakrabuana/">PramukaJogja (SMA Negeri 1 Tempel)</a> dan <a href="https://pramukajogja.or.id/padukan-manajemen-organisasi-dan-praktik-lapangan-dianpinsat-man-2-kulon-progo-siapkan-pemimpin-berkarakter/">PramukaJogja (MAN 2 Kulon Progo)</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Contoh rancangan dan penyesuaian masa kini adalah saran redaksi, bukan bagian dari keputusan Kwarnas.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "dianpinsat", name: "Dianpinsat" }, { id: "dewan-ambalan", name: "dewan ambalan" }, { id: "pemimpin-sangga", name: "pemimpin sangga" }, { id: "kepemimpinan-penegak", name: "kepemimpinan Penegak" }, { id: "sk-kwarnas", name: "SK Kwarnas" }],
+      isEditorPick: false,
+    },
     ...getUUArticles(categories),
   ];
 }
