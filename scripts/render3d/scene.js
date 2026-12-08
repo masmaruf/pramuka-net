@@ -2374,6 +2374,45 @@ const scenes = {
     return { ctx, cam, o: { exposure: 1.05, bloom: [0.3, 0.7, 0.9], tilt: [0.55, 0.16, 9], highTint: "#fff0cc", shadowTint: "#2b5686", vignette: 0.45, sat: 1.1 } };
   },
 
+  /* Kursus pembina: latihan dan buku pegangan di alam terbuka. */
+  "kmd-pembina-pramuka"() {
+    const ctx = meadow(211, "pagi");
+    const board = makeNoticeBoard(["KMD", "AMONG", "SKU", "LATIHAN", "PRAKTIK", "RENCANA"]);
+    board.position.set(0, ctx.heightAt(0, -2), -2); ctx.scene.add(board);
+    makeTent(ctx, { x: -7, z: -5, color: "#2f7fb5", w: 2.8, l: 3.2, h: 1.9 });
+    makeTent(ctx, { x: 7, z: -5, color: "#d9772a", w: 2.8, l: 3.2, h: 1.9 });
+    makeFlagPole(ctx, { x: -6, z: -3, height: 5.2, flagW: 1.8 });
+    const book = makeOpenBook(); book.scale.setScalar(0.8); book.position.set(3.4, ctx.heightAt(3.4, 2), 2); ctx.scene.add(book);
+    const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 600);
+    cam.position.set(0, 2.8, 9.4); cam.lookAt(0, 2.2, -1.5);
+    return { ctx, cam, o: { exposure: 1.05, bloom: [0.3, 0.7, 0.9], tilt: [0.55, 0.16, 9], highTint: "#fff0cc", shadowTint: "#2b5686", vignette: 0.45 } };
+  },
+  "kml-pembina-pramuka"() {
+    const ctx = meadow(213, "senja");
+    const board = makeNoticeBoard(["KML", "SIAGA", "PENGGALANG", "PENEGAK", "PANDEGA", "PRAKTIK"]);
+    board.position.set(0, ctx.heightAt(0, -2), -2); ctx.scene.add(board);
+    makeTent(ctx, { x: -7, z: -5, color: "#b84733", w: 2.8, l: 3.2, h: 1.9 });
+    makeTent(ctx, { x: 7, z: -5, color: "#4b8a45", w: 2.8, l: 3.2, h: 1.9 });
+    makeLanternPost(ctx, { x: -5, z: 1.2, height: 3, power: 16, scale: 1.1 });
+    const compass = makeCompass(); compass.position.set(3.2, ctx.heightAt(3.2, 2) + 0.2, 2); ctx.scene.add(compass);
+    const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 600);
+    cam.position.set(0, 2.8, 9.4); cam.lookAt(0, 2.2, -1.5);
+    return { ctx, cam, o: { exposure: 1.02, bloom: [0.55, 0.8, 0.82], tilt: [0.52, 0.16, 10], highTint: "#ffbf80", shadowTint: "#2a3f6e", vignette: 0.55 } };
+  },
+
+  "sku-penggalang-juknis"() {
+    const ctx = meadow(215, "pagi");
+    const board = makeNoticeBoard(["SKU", "RAMU", "RAKIT", "TERAP", "LATIHAN", "UJIAN"]);
+    board.position.set(0, ctx.heightAt(0, -2), -2); ctx.scene.add(board);
+    makeTent(ctx, { x: -7, z: -5, color: "#2f7fb5", w: 2.8, l: 3.2, h: 1.9 });
+    makeTent(ctx, { x: 7, z: -5, color: "#4b8a45", w: 2.8, l: 3.2, h: 1.9 });
+    makeFlagPole(ctx, { x: -6, z: -3, height: 5.2, flagW: 1.8 });
+    const book = makeNotebook(); book.scale.setScalar(0.6); book.position.set(3.2, ctx.heightAt(3.2, 2), 2); ctx.scene.add(book);
+    const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 600);
+    cam.position.set(0, 2.8, 9.4); cam.lookAt(0, 2.2, -1.5);
+    return { ctx, cam, o: { exposure: 1.05, bloom: [0.3, 0.7, 0.9], tilt: [0.55, 0.16, 9], highTint: "#fff0cc", shadowTint: "#2b5686", vignette: 0.45 } };
+  },
+
   /* Pusdiklatnas: gedung pusat pendidikan, tumpukan buku kurikulum, papan nama */
   "pusdiklatnas-gedung-kurikulum"() {
     const ctx = meadow(207, "senja");
