@@ -5093,6 +5093,404 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
       tags: [{ id: "proyek-hijau", name: "proyek hijau" }, { id: "pramuka-santri", name: "Pramuka Santri" }, { id: "lingkungan-hidup", name: "lingkungan hidup" }, { id: "pengelolaan-sampah", name: "pengelolaan sampah" }, { id: "kebun-sekolah", name: "kebun sekolah" }],
       isEditorPick: false,
     },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-penggalang-garuda",
+      slug: "pramuka-penggalang-garuda-jalur-persiapan-dan-penilaian",
+      permalinkSlug: "penggalang-garuda",
+      title: "Pramuka Penggalang Garuda: Jalur Persiapan 12 Bulan dan Cara Penilaian yang Adil",
+      kind: "artikel",
+      excerpt: "Syarat Pramuka Penggalang Garuda menurut Keputusan Kwarnas 038 Tahun 2017, susunan tim penilai, cara menilai, dan rencana persiapan 12 bulan bagi pembina, orang tua, dan peserta didik.",
+      thumbnailUrl: "/images/bacaan/penggalang-garuda-jalur-persiapan.jpg",
+      thumbnailAlt: "Jalur tanah dengan papan SKU, TKK, dan UJI menuju gerbang kayu yang menggantungkan lencana Garuda berpita merah putih.",
+      content: `<p>Setiap beberapa bulan, pangkalan di berbagai daerah melantik Penggalang yang mencapai tingkat Garuda. Pelantikan itu sering tampak seperti puncak sebuah acara, padahal sebenarnya ia ujung dari perjalanan panjang yang dimulai bertahun-tahun sebelumnya. Artikel ini menguraikan syarat Pramuka Penggalang Garuda yang tercantum dalam Keputusan Kwartir Nasional Gerakan Pramuka Nomor 038 Tahun 2017 tentang Petunjuk Penyelenggaraan Pramuka Garuda, lalu menawarkan rencana persiapan 12 bulan yang bisa dipakai pembina dan orang tua tanpa mengubah isi ketentuan.</p>
+<figure><img src="/images/bacaan/penggalang-garuda-jalur-persiapan.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Jalur tanah dengan papan SKU, TKK, dan UJI menuju gerbang kayu yang menggantungkan lencana Garuda berpita merah putih."><figcaption>Jalur menuju Garuda: kecakapan umum, kecakapan khusus, lalu penilaian.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Garuda adalah pengakuan atas kecakapan dan keteladanan, bukan hadiah lomba. Syaratnya berlapis: SKU tingkat Terap, TKK, hasta karya, kecakapan teknologi dan bahasa, serta penilaian oleh tim yang melibatkan gugus depan, orang tua, kwartir, dan tokoh masyarakat.</p></aside>
+<h2 id="apa">Apa itu Pramuka Garuda</h2>
+<p>Keputusan Kwarnas 038/2017 mendefinisikan Pramuka Garuda sebagai anggota muda Gerakan Pramuka yang telah mencapai kecakapan dan penghargaan tertinggi pada masing-masing jenjang pendidikan kepramukaan. Ada empat macam: Siaga Garuda, Penggalang Garuda, Penegak Garuda, dan Pandega Garuda. Tanda Pramuka Garuda berbentuk segi lima beraturan dengan relief burung Garuda, dan warna dasarnya berbeda menurut golongan: hijau untuk Siaga, merah untuk Penggalang, kuning untuk Penegak, dan cokelat untuk Pandega. Selain tanda harian, ada tanda dari logam yang digantungkan pada pita kalung. Pemilik tanda berhak mengenakannya dan menerima sertifikat, serta berkewajiban mengamalkan Satya dan Darma Pramuka, meningkatkan kemampuan, dan membantu menggiatkan gugus depan.</p>
+<p>Tujuan penyelenggaraannya, menurut petunjuk yang sama, adalah memberi motivasi agar peserta didik mengamalkan Satya dan Darma Pramuka, memberi kebanggaan atas perbuatan baik yang dibiasakan, dan menarik minat kaum muda mengikuti jejak Pramuka Garuda. Perhatikan bahwa semua tujuan itu berbicara tentang kebiasaan dan keteladanan, bukan tentang perolehan tanda semata.</p>
+<h2 id="syarat">Syarat Penggalang Garuda</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-syarat-garuda" tabindex="0">
+<table>
+<caption id="tabel-syarat-garuda">Syarat Pramuka Penggalang Garuda menurut Keputusan Kwarnas 038 Tahun 2017.</caption>
+<thead><tr><th scope="col">Bidang</th><th scope="col">Isi syarat</th></tr></thead>
+<tbody>
+<tr><th scope="row">SKU</th><td>Telah menyelesaikan SKU tingkat Penggalang Terap dan berlatih sekurang-kurangnya dua bulan setelah dilantik</td></tr>
+<tr><th scope="row">TKK</th><td>Memiliki sekurang-kurangnya lima macam TKK dari bidang-bidang kecakapan khusus, di antaranya sekurang-kurangnya dua macam Tingkat Utama dan tiga macam Tingkat Madya; jenis TKK wajib mengikuti ketentuan gugus depan</td></tr>
+<tr><th scope="row">Teladan</th><td>Menjadi contoh yang baik dalam pasukan Penggalang, di rumah, di sekolah, dan bermanfaat bagi lingkungan pergaulannya sesuai Satya dan Darma Pramuka</td></tr>
+<tr><th scope="row">Hasta karya</th><td>Dapat membuat hasta karya sekurang-kurangnya enam macam</td></tr>
+<tr><th scope="row">Teknologi</th><td>Dapat menggunakan komputer dan teknologi informasi minimal internet</td></tr>
+<tr><th scope="row">Bahasa</th><td>Dapat berkomunikasi menggunakan salah satu bahasa internasional</td></tr>
+</tbody>
+</table>
+</div>
+<p>Dua catatan penting. Pertama, syarat TKK menyebut tingkat Utama dan Madya. Pembahasan jenis dan tingkatnya ada di <a href="/bacaan/tanda-kecakapan-khusus-tkk-pramuka">TKK Pramuka</a> dan <a href="/bacaan/juknis-kecakapan-khusus-tkk">juknis kecakapan khusus</a>. Kedua, syarat komputer dan internet tidak berarti anak bebas daring tanpa pengawasan. Kegiatan yang dinilai harus dilakukan bersama pembina dan memakai kebiasaan aman seperti pada <a href="/bacaan/aturan-smart-keamanan-internet-pramuka">aturan SMART keamanan internet</a>.</p>
+<h2 id="penilai">Siapa yang menilai</h2>
+<p>Menurut Bab IV petunjuk itu, penilai calon Pramuka Garuda terdiri dari Ketua Gugus Depan, Pembina Satuan, orang tua atau wali calon, seorang Andalan Ranting, dan tokoh masyarakat. Bila Andalan Ranting tidak tersedia, dapat diisi andalan satu tingkat di atasnya. Susunan tim disahkan dengan surat keputusan Ketua Kwartir Cabang. Komposisi ini patut dihargai: penilaian tidak dibebankan pada satu orang, dan orang tua ikut menjadi bagian dari proses.</p>
+<p>Dalam melaksanakan tugas, tim wajib memperhatikan keadaan, waktu, dan lingkungan setempat; sifat, kebiasaan, dan perilaku calon, termasuk bakat, kecerdasan, ketangkasan, keterampilan, kondisi awal, usaha, dan kemajuannya; serta keterangan tertulis dari pihak yang berkepentingan seperti guru, orang tua, dan tokoh masyarakat. Penilaian dilakukan secara perorangan, bukan kolektif.</p>
+<h2 id="cara-menilai">Cara menilai</h2>
+<p>Untuk Penggalang Garuda, penilaian dilakukan dengan cara pengamatan langsung, wawancara langsung, membaca dan mendengar keterangan pihak ketiga seperti teman sebaya dan unsur lingkungan terdekat, mengisi formulir penilaian Pramuka Garuda, dan beberapa di antaranya melalui uji kecakapan. Dengan kata lain, bukti dikumpulkan dari beberapa arah. Anak yang pandai menjawab di depan penguji tetapi diceritakan temannya sebagai pengganggu tidak otomatis lolos, dan anak yang pemalu tetapi dikenal tekun dapat ditunjukkan dengan keterangan pihak ketiga.</p>
+<h2 id="jalur">Jalur persiapan 12 bulan</h2>
+<p>Kerangka berikut adalah saran redaksi, bukan bagian dari ketentuan Kwarnas. Sesuaikan dengan kalender sekolah dan kebijakan gugus depan.</p>
+<div class="article-table" role="region" aria-labelledby="tabel-jalur-garuda" tabindex="0">
+<table>
+<caption id="tabel-jalur-garuda">Rencana persiapan Penggalang Garuda selama 12 bulan.</caption>
+<thead><tr><th scope="col">Bulan</th><th scope="col">Fokus</th><th scope="col">Bukti yang disimpan</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 sampai 2</th><td>Cek posisi: SKU Terap tuntas? TKK apa yang sudah dimiliki? Pilih TKK yang cocok dengan minat dan kegiatan gugus depan</td><td>Daftar capaian dan rencana</td></tr>
+<tr><th scope="row">3 sampai 5</th><td>Kejar TKK Madya; latihan hasta karya (target enam macam, sesuaikan bahan murah dan aman)</td><td>Foto karya dengan tanggal, catatan pembimbing TKK</td></tr>
+<tr><th scope="row">6 sampai 8</th><td>TKK Utama, kegiatan yang bermanfaat bagi lingkungan, latihan komputer dan internet bersama pembina</td><td>Laporan kegiatan, catatan keamanan daring</td></tr>
+<tr><th scope="row">9 sampai 10</th><td>Bahasa internasional: kosakata kepramukaan, perkenalan diri, presentasi singkat; latihan wawancara</td><td>Rekaman latihan atau catatan penguji</td></tr>
+<tr><th scope="row">11</th><td>Kumpulkan keterangan dari guru, orang tua, tokoh masyarakat; rapikan portofolio</td><td>Surat keterangan, formulir penilaian</td></tr>
+<tr><th scope="row">12</th><td>Penilaian oleh tim, tindak lanjut, dan pelantikan bila ditetapkan</td><td>Berita acara dan sertifikat</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="portofolio">Portofolio yang jujur</h2>
+<p>Portofolio sederhana membantu semua penilai: satu map berisi daftar syarat, bukti setiap syarat (foto, catatan, laporan, karya), keterangan pihak ketiga, dan refleksi anak tentang apa yang ia pelajari. Prinsipnya sama dengan portofolio SKU Penegak yang dibahas di <a href="/bacaan/cara-membuat-portofolio-sku-penegak">cara membuat portofolio SKU</a>. Jangan menyuruh orang dewasa membuatkan karya. Penilai yang memperhatikan perilaku dan kemajuan akan segera tahu ketika bukti tidak sesuai dengan kemampuan yang tampak.</p>
+<h2 id="peran">Peran pembina, orang tua, dan kwartir</h2>
+<p>Petunjuk Kwarnas membagi peran: peserta didik mengikuti proses latihan dan menjadi teladan, pembina memberi motivasi dan bimbingan terus-menerus, keluarga memberi dorongan dan suasana yang menyenangkan, dan kwartir memotivasi serta memfasilitasi penyelenggaraan penilaian. Orang tua tidak perlu mengajari semua kecakapan, tetapi perlu menjaga agar anak tidak merasa dikejar target. Tanda yang dikejar demi gengsi cenderung rapuh, sedangkan kebiasaan yang tumbuh dari minat bertahan lebih lama.</p>
+<h2 id="keliru">Kesalahan yang sering terjadi</h2>
+<ul>
+<li>Menjadikan Garuda sebagai target kelas atau lomba antarpangkalan, padahal petunjuk menekankan keteladanan dan penilaian perorangan.</li>
+<li>Mengabaikan syarat berlatih setelah pelantikan SKU Terap, sehingga calon belum memiliki cukup waktu untuk membuktikan kebiasaan.</li>
+<li>Menyerahkan penilaian kepada satu pembina, tanpa orang tua, Andalan Ranting, dan tokoh masyarakat.</li>
+<li>Mengumpulkan TKK semata untuk memenuhi jumlah, tanpa kaitan dengan minat dan manfaat bagi lingkungan.</li>
+<li>Memakai tanda tanpa pelantikan atau pengesahan, atau meniru tanda sembarangan.</li>
+</ul>
+<h2 id="berita">Contoh pelantikan di lapangan</h2>
+<p>Pemberitaan tentang pelantikan Pramuka Garuda, misalnya 21 Penggalang di sebuah madrasah di Kulon Progo yang dimuat <a href="https://pramukajogja.or.id/capaian-tertinggi-21-penggalang-mtsn-3-kulon-progo-raih-pramuka-garuda/">PramukaJogja</a>, memperlihatkan bahwa pelantikan sering dihadiri majelis pembimbing dan dipandang sebagai amanah untuk menjadi teladan. Gunakan berita seperti ini sebagai gambaran suasana, bukan sebagai pengganti petunjuk resmi.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah syarat ini masih berlaku?</h3>
+<p>Petunjuk yang dirujuk adalah Keputusan Kwarnas 038 Tahun 2017. Kwarnas dapat memperbarui ketentuan, dan kwartir setempat dapat memiliki petunjuk teknis tambahan. Periksa ke kwartir cabang sebelum menetapkan jadwal penilaian.</p>
+<h3>Bagaimana dengan Siaga Garuda?</h3>
+<p>Siaga memiliki syarat sendiri pada petunjuk yang sama. Rangkuman ada di <a href="/bacaan/pramuka-siaga-garuda">Pramuka Siaga Garuda</a>.</p>
+<h3>Apakah Garuda menjamin sesuatu setelah lulus?</h3>
+<p>Petunjuk menjamin hak mengenakan tanda dan menerima sertifikat. Klaim lain, seperti kemudahan seleksi tertentu, harus diperiksa pada aturan lembaga yang bersangkutan dan jangan dijanjikan kepada peserta.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/SK-038-2017-Jukran-Pramuka-Garuda.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 038 Tahun 2017 tentang Petunjuk Penyelenggaraan Pramuka Garuda</a>, Bab II sampai V.</li>
+<li><a href="/bacaan/sku-dan-tku-pramuka">SKU dan TKU Pramuka</a> dan <a href="/bacaan/sistem-tanda-kecakapan-pramuka">sistem tanda kecakapan</a> di Pramuka.net.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Rencana 12 bulan adalah saran redaksi. Rujuk teks keputusan Kwarnas dan petunjuk kwartir untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "pramuka-garuda", name: "Pramuka Garuda" }, { id: "penggalang", name: "Penggalang" }, { id: "tkk", name: "TKK" }, { id: "sku", name: "SKU" }, { id: "penilaian", name: "penilaian" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-perjusa-sekolah",
+      slug: "perjusa-rancangan-perkemahan-jumat-sabtu-di-halaman-sekolah",
+      permalinkSlug: "perjusa-perkemahan-jumat-sabtu",
+      title: "Perjusa: Rancangan Perkemahan Jumat-Sabtu di Halaman Sekolah yang Aman dan Bermakna",
+      kind: "artikel",
+      excerpt: "Rancangan Perkemahan Jumat-Sabtu (Perjusa) di halaman sekolah: tujuan belajar, perizinan, jadwal 24 jam, tata tenda, makanan dan air, keselamatan, perlindungan peserta, serta evaluasi.",
+      thumbnailUrl: "/images/bacaan/perjusa-perkemahan-jumat-sabtu-sekolah.jpg",
+      thumbnailAlt: "Lapangan sekolah senja dengan deretan tenda warna-warni, api unggun menyala, menara pionering berbendera, dan papan bertuliskan Perjusa.",
+      content: `<p>Perkemahan Jumat-Sabtu, yang di banyak sekolah disingkat Perjusa, adalah cara yang realistis untuk memberi pengalaman berkemah bagi Penggalang tanpa biaya besar dan perjalanan jauh. Kegiatannya diadakan di halaman sekolah atau lingkungan terdekat, dimulai sepulang sekolah Jumat dan berakhir pada Sabtu. Sebuah gugus depan yang menjalankannya di Sleman, misalnya, memadukan salat Jumat berjamaah, lomba pionering, cerdas cermat, hasta karya, jelajah alam sekitar sekolah, api unggun, pentas seni, dan pelantikan pada upacara penutupan. Artikel ini tidak mengulang berita itu, tetapi menyusun rancangan yang bisa ditiru dengan memperhatikan keselamatan dan tujuan belajar.</p>
+<figure><img src="/images/bacaan/perjusa-perkemahan-jumat-sabtu-sekolah.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Lapangan sekolah senja dengan deretan tenda warna-warni, api unggun menyala, menara pionering berbendera, dan papan bertuliskan Perjusa."><figcaption>Perjusa memindahkan suasana perkemahan ke halaman sekolah.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Perjusa bukan sekadar acara menginap. Rancanglah satu tujuan belajar, jadwal yang menyeimbangkan kegiatan, ibadah, dan istirahat, dan prosedur keselamatan yang sudah diuji sebelum hari pertama.</p></aside>
+<h2 id="tujuan">Mulai dari tujuan belajar</h2>
+<p>Pendidikan kepramukaan memakai beberapa metode, di antaranya belajar sambil melakukan, sistem berkelompok, kegiatan di alam terbuka, dan sistem satuan terpisah untuk putra dan putri. Pembahasannya ada di <a href="/bacaan/8-metode-kepramukaan-contoh-penerapan-latihan">delapan metode kepramukaan</a>. Perjusa cocok untuk melatih beberapa di antaranya sekaligus. Tuliskan satu atau dua tujuan yang dapat diamati, misalnya: setiap regu mampu mendirikan tenda dan menyusun jadwal piket tanpa disuruh, atau setiap regu mampu memasak sederhana dan menjaga kebersihan area. Tujuan itulah yang menentukan jadwal, bukan sebaliknya.</p>
+<h2 id="izin">Perizinan dan persiapan administratif</h2>
+<ul>
+<li>Izin tertulis dari kepala sekolah atau pimpinan lembaga, serta pemberitahuan kepada majelis pembimbing gugus depan.</li>
+<li>Surat izin dan data kontak orang tua, termasuk catatan alergi, penyakit kronis, dan obat yang dikonsumsi.</li>
+<li>Surat pemberitahuan kepada kwartir ranting atau cabang bila kegiatan memerlukan pendampingan atau pelantikan tingkat tertentu.</li>
+<li>Daftar peserta dan pendamping dengan kontak darurat, serta pembagian tugas pendamping putra dan putri.</li>
+</ul>
+<h2 id="jadwal">Contoh jadwal 24 jam</h2>
+<p>Jadwal berikut adalah saran redaksi untuk Penggalang di halaman sekolah. Sesuaikan dengan waktu ibadah, cuaca, dan jumlah peserta.</p>
+<div class="article-table" role="region" aria-labelledby="tabel-jadwal-perjusa" tabindex="0">
+<table>
+<caption id="tabel-jadwal-perjusa">Contoh jadwal Perjusa dari Jumat sore sampai Sabtu siang.</caption>
+<thead><tr><th scope="col">Waktu</th><th scope="col">Kegiatan</th><th scope="col">Catatan</th></tr></thead>
+<tbody>
+<tr><th scope="row">Jumat 14.00</th><td>Registrasi, pembagian regu, mendirikan tenda</td><td>Pembina mengecek patok, tali, dan alas tenda</td></tr>
+<tr><th scope="row">Jumat 16.00</th><td>Upacara pembukaan, pengarahan keselamatan, simulasi evakuasi</td><td>Tunjukkan titik kumpul dan lokasi alat pemadam</td></tr>
+<tr><th scope="row">Jumat 17.00</th><td>Memasak dan makan malam regu, istirahat, ibadah</td><td>Beri waktu cukup untuk ibadah sesuai keyakinan masing-masing</td></tr>
+<tr><th scope="row">Jumat 19.30</th><td>Api unggun dan pentas seni regu</td><td>Petugas api dan ember air disiapkan sebelum menyala</td></tr>
+<tr><th scope="row">Jumat 21.30</th><td>Apel malam dan istirahat</td><td>Jaga bergilir oleh pendamping</td></tr>
+<tr><th scope="row">Sabtu 05.00</th><td>Bangun, ibadah, olahraga ringan, sarapan</td><td>Cek kesehatan anak</td></tr>
+<tr><th scope="row">Sabtu 08.00</th><td>Pionering, cerdas cermat, hasta karya, jelajah sekitar sekolah</td><td>Rotasi pos, pembina mengamati proses</td></tr>
+<tr><th scope="row">Sabtu 11.00</th><td>Refleksi regu, upacara penutupan, pelantikan bila memenuhi syarat</td><td>Bongkar tenda dan bersih-bersih area</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="tata-tenda">Tata tenda dan area</h2>
+<p>Susun tenda dengan jarak cukup antartenda dan jauh dari pohon besar, tiang listrik, dan saluran air. Pisahkan area putra dan putri sesuai prinsip satuan terpisah, dengan pendamping dewasa yang sesuai. Tentukan satu pintu masuk, area dapur, area cuci, toilet, dan titik kumpul, lalu tandai dengan papan. Jangan menyalakan api unggun di dekat tenda, atap, atau semak kering. Rancangan penyelamatan dari kebakaran dibahas di <a href="/bacaan/tanggap-kebakaran-pramuka">tanggap kebakaran untuk Pramuka</a>, dan perawatan tenda sesudah kegiatan di <a href="/bacaan/merawat-tenda-sepulang-kemah">merawat tenda sepulang kemah</a>.</p>
+<h2 id="makan-air">Makanan, air, dan kebersihan</h2>
+<ul>
+<li>Pastikan air minum cukup dan bersih. Bila ada materi penjernihan air, ukur kebersihan hasilnya dan jangan menyuruh peserta meminum hasil praktik kecuali sudah dijamin aman.</li>
+<li>Pilih menu sederhana yang dimasak matang. Tanyakan alergi sebelum menyusun menu dan sediakan alternatif.</li>
+<li>Pisahkan sampah organik dan anorganik, dan bawa pulang semua sampah.</li>
+<li>Cuci tangan dengan sabun sebelum makan dan setelah memasak.</li>
+</ul>
+<h2 id="keselamatan">Keselamatan dan perlindungan peserta</h2>
+<p>UU 12/2010 Pasal 38 huruf d menyatakan peserta didik berhak mendapat perlindungan dalam mengikuti kegiatan kepramukaan. Terjemahannya untuk Perjusa: rasio pendamping yang memadai, pendamping putri untuk peserta putri, jaga malam, kotak P3K lengkap dan petugas yang paham cara memakainya, nomor darurat yang ditempel, dan kesiapan membawa anak ke fasilitas kesehatan. Siapkan juga rencana cuaca: tempat berlindung bila hujan deras atau petir. Prosedur petir ada di <a href="/bacaan/bahaya-petir-saat-berkemah-prosedur">bahaya petir saat berkemah</a>. Metode menilai risiko dijelaskan di <a href="/bacaan/sembilan-sisi-penilaian-risiko-kegiatan-pramuka">sembilan sisi penilaian risiko</a>.</p>
+<h2 id="pelantikan">Pelantikan dan kegiatan prestasi</h2>
+<p>Banyak gugus depan memanfaatkan perkemahan untuk pelantikan tingkat Penggalang, misalnya Ramu. Pastikan pelantikan hanya diberikan bagi peserta yang telah memenuhi syarat dan diuji, serta tidak menjadikan Perjusa pembenaran untuk melantik semua peserta. Perlombaan seperti pionering dan cerdas cermat sebaiknya mengacu pada tujuan belajar: bukan siapa terbaik, tetapi apa yang dipelajari setiap regu. Contoh pendekatan lomba yang berfokus pada proses ada di <a href="/bacaan/lomba-tingkat-regu-penggalang">lomba tingkat regu Penggalang</a>, dan teknik pionering ada di <a href="/bacaan/pionering-pramuka">pionering Pramuka</a>.</p>
+<h2 id="evaluasi">Evaluasi</h2>
+<p>Akhiri dengan refleksi singkat di setiap regu: apa yang paling berhasil, apa yang paling sulit, apa yang akan kami ubah. Catat juga dari sisi penyelenggara: jumlah anak yang sakit, kejadian nyaris celaka, waktu yang molor, dan keluhan orang tua. Simpan catatan itu untuk perkemahan berikutnya.</p>
+<h2 id="daftar-periksa">Daftar periksa hari-H</h2>
+<p>Satu lembar daftar periksa yang dibaca bersama pendamping sebelum anak berdatangan akan mencegah banyak kelalaian kecil. Periksa bahwa lokasi sudah disurvei dan bebas dari benda tajam, lubang, dan genangan; kotak P3K terisi dan petugasnya jelas; air minum, tempat cuci, dan toilet siap; titik kumpul dan alat pemadam telah ditunjukkan; daftar hadir dan kontak darurat orang tua ada di tangan pembina; pendamping putra dan putri sudah mendapat pembagian jaga; serta jadwal dan rencana cuaca sudah dibaca semua regu. Bila ada satu butir yang belum terpenuhi, tunda bagian kegiatan yang bergantung padanya. Menunda kegiatan jauh lebih murah daripada menangani kejadian yang tidak diinginkan.</p>
+<p>Libatkan juga pemimpin regu sejak awal. Mintalah mereka menyusun jadwal piket, memeriksa perlengkapan regu, dan memimpin simulasi evakuasi. Dengan demikian, perkemahan menjadi tempat latihan kepemimpinan, sesuai semangat <a href="/bacaan/melatih-pemimpin-regu-penggalang">melatih pemimpin regu Penggalang</a>.</p>
+
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah Perjusa harus di halaman sekolah?</h3>
+<p>Tidak harus. Halaman sekolah dipilih karena dekat, murah, dan mudah diawasi, tetapi lokasi lain dapat dipakai asalkan aman dan mendapat izin.</p>
+<h3>Berapa jumlah pendamping yang ideal?</h3>
+<p>Tidak ada angka tunggal yang dikutip di sini. Sesuaikan dengan ketentuan kwartir dan hasil penilaian risiko, dan pastikan setiap regu dapat diawasi, termasuk pada malam hari.</p>
+<h3>Bagaimana jika sebagian anak tidak boleh menginap?</h3>
+<p>Sediakan format alternatif, misalnya mengikuti kegiatan siang hari tanpa menginap, agar anak tidak tertinggal dalam pendidikan kepramukaan.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/UU-Gerakan-Pramuka.pdf">UU Nomor 12 Tahun 2010 tentang Gerakan Pramuka</a>, Pasal 38.</li>
+<li>Contoh pemberitaan Perjusa di tingkat pangkalan: <a href="https://pramukajogja.or.id/wujudkan-generasi-cerdas-tangguh-dan-berkarakter-sdn-godean-2-sukses-gelar-perjusa/">PramukaJogja</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Jadwal dan daftar periksa adalah saran redaksi. Tanyakan kwartir setempat untuk persyaratan resmi perkemahan.</em></p>`,
+      category: categories[2],
+      tags: [{ id: "perjusa", name: "Perjusa" }, { id: "perkemahan", name: "perkemahan" }, { id: "penggalang", name: "Penggalang" }, { id: "keselamatan", name: "keselamatan" }, { id: "kegiatan-sekolah", name: "kegiatan sekolah" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-tanggap-kebakaran",
+      slug: "tanggap-kebakaran-untuk-pramuka-pencegahan-apar-dan-api-unggun",
+      permalinkSlug: "tanggap-kebakaran-pramuka",
+      title: "Tanggap Kebakaran untuk Pramuka: Pencegahan, APAR, dan Pengamanan Api Unggun",
+      kind: "artikel",
+      excerpt: "Panduan keselamatan kebakaran untuk gugus depan dan perkemahan: sumber api yang sering lalai, teknik APAR Tarik-Arahkan-Tekan-Sapu, aturan api unggun, latihan evakuasi, dan peran Pramuka sebagai penyampai pesan pencegahan.",
+      thumbnailUrl: "/images/bacaan/tanggap-kebakaran-pramuka-apar.jpg",
+      thumbnailAlt: "Alat pemadam api ringan, ember pasir dan air di dekat api unggun terkendali, dengan papan titik kumpul di belakangnya.",
+      content: `<p>Api adalah bagian dari kenangan berkemah, tetapi juga salah satu bahaya yang paling cepat berubah menjadi bencana. Di kegiatan Pramuka, api muncul dari kompor, api unggun, lilin, lampu, kabel listrik, dan korek yang dibawa anak-anak. Kesadaran baru terbentuk bila pengetahuan dipadukan dengan pengalaman langsung. Sejumlah gugus depan di Yogyakarta, misalnya, bekerja sama dengan dinas pemadam kebakaran untuk melatih ratusan anggota mengenali penyebab kebakaran dan memakai alat pemadam api ringan (APAR). Artikel ini merangkum prinsip yang bisa dipakai gugus depan mana pun: cegah dulu, siapkan alat, latihan, dan tahu kapan harus lari, bukan melawan api.</p>
+<figure><img src="/images/bacaan/tanggap-kebakaran-pramuka-apar.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Alat pemadam api ringan, ember pasir dan air di dekat api unggun terkendali, dengan papan titik kumpul di belakangnya."><figcaption>Alat pemadam, ember pasir dan air, serta titik kumpul harus siap sebelum api dinyalakan.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Pencegahan lebih penting daripada pemadaman. Selamatkan orang lebih dulu, hubungi bantuan, dan padamkan hanya api kecil yang baru mulai dengan jalur keluar di belakang Anda. Anak-anak tidak diminta memadamkan api besar.</p></aside>
+<h2 id="penyebab">Sumber api yang sering diabaikan</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-sumber-api" tabindex="0">
+<table>
+<caption id="tabel-sumber-api">Sumber api di kegiatan Pramuka dan pencegahan dasarnya.</caption>
+<thead><tr><th scope="col">Sumber</th><th scope="col">Risiko</th><th scope="col">Pencegahan</th></tr></thead>
+<tbody>
+<tr><th scope="row">Api unggun</th><td>Percikan mengenai tenda, semak, atau pakaian; api ditinggal</td><td>Lokasi terbuka berbatas batu atau tanah, petugas api tetap, ember air dan pasir, padamkan hingga dingin</td></tr>
+<tr><th scope="row">Kompor dan tabung gas</th><td>Kebocoran dan ledakan; tumpahan minyak</td><td>Pasang di tempat datar dan berventilasi, jauh dari tenda, periksa selang dan sambungan, jangan mengisi ulang saat kompor menyala</td></tr>
+<tr><th scope="row">Lilin dan obor</th><td>Menyambar kain dan kertas</td><td>Gunakan lentera tertutup; jangan meninggalkan nyala tanpa pengawas</td></tr>
+<tr><th scope="row">Listrik dan pengisi daya</th><td>Korsleting, kabel panas</td><td>Jangan menumpuk kabel, jangan memakai peralatan yang rusak, jauhkan dari air</td></tr>
+<tr><th scope="row">Korek dan petasan</th><td>Dipakai bermain oleh anak</td><td>Hanya pembina yang membawa korek; larang petasan dan kembang api</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="api-unggun">Mengamankan api unggun</h2>
+<ol>
+<li><strong>Pilih lokasi.</strong> Tanah terbuka yang jauh dari tenda, pohon, semak kering, dan atap. Sebagai patokan redaksi, jauhkan lebih dari beberapa langkah lebar dari tenda terdekat, dan patuhi aturan pengelola lokasi.</li>
+<li><strong>Siapkan batas.</strong> Bersihkan daun dan rumput kering di sekeliling lingkaran, dan buat batas batu atau parit kecil.</li>
+<li><strong>Siapkan alat.</strong> Ember air, ember pasir, sekop, dan satu pembina dewasa yang bertugas menjaga api sampai padam.</li>
+<li><strong>Atur peserta.</strong> Peserta duduk melingkar dengan jarak aman, rambut panjang diikat, dan tidak ada yang melompati api.</li>
+<li><strong>Padamkan.</strong> Siram dengan air, aduk, siram lagi, dan pastikan abu dingin saat disentuh punggung tangan dari jarak dekat. Jangan menguburkan bara yang masih panas.</li>
+</ol>
+<h2 id="apar">APAR: Tarik, Arahkan, Tekan, Sapu</h2>
+<p>Teknik yang banyak diajarkan dengan singkatan PASS (<em>pull, aim, squeeze, sweep</em>) dapat dipakai sebagai kartu ingatan: <strong>Tarik</strong> pin pengaman, <strong>Arahkan</strong> selang atau nozzle ke dasar api, <strong>Tekan</strong> tuas, dan <strong>Sapu</strong> dari sisi ke sisi. Beberapa hal yang sering terlewat:</p>
+<ul>
+<li>Periksa jarum pada indikator tekanan: jarum pada daerah hijau berarti tekanan cukup. Periksa pula masa berlaku dan segel pin.</li>
+<li>APAR memiliki jenis berbeda, misalnya berisi air, busa, serbuk kimia kering, atau karbon dioksida, dan cocok untuk kelas api tertentu. Baca label.</li>
+<li>Berdiri dengan jalur keluar di belakang Anda, dan berhenti bila api membesar atau asap menebal.</li>
+<li>Jangan menyiramkan air pada api minyak atau peralatan listrik yang bertegangan.</li>
+<li>Untuk api kecil di wajan, menutup dengan penutup panci atau kain basah yang diperas dapat membantu; jangan mengangkat wajan yang menyala.</li>
+</ul>
+<p>Latihan memakai APAR sebaiknya dipandu petugas pemadam kebakaran atau pelatih resmi, dengan alat latihan yang aman. Jangan menguji APAR sungguhan di gugus depan tanpa pendampingan.</p>
+<h2 id="evakuasi">Evakuasi dan titik kumpul</h2>
+<p>Sebelum kegiatan dimulai, tunjukkan titik kumpul dan jalur keluar. Aturannya sederhana: bunyikan tanda bahaya, tinggalkan barang, keluar dengan tenang, menuju titik kumpul, hitung peserta per regu, dan baru kemudian laporkan kepada pembina. Hubungi nomor darurat nasional 112 atau dinas pemadam kebakaran setempat dan sebutkan lokasi, jenis kejadian, dan keadaan korban. Simpan nomor itu di papan pengumuman dan telepon pembina. Bila pakaian seseorang terbakar, ajarkan urutan <em>berhenti, jatuhkan diri, guling</em> sambil menutupi wajah. Penanganan luka bakar dibahas di <a href="/bacaan/luka-bakar-p3k-pramuka">luka bakar dan P3K</a>.</p>
+<h2 id="latihan">Latihan sederhana untuk gugus depan</h2>
+<ul>
+<li><strong>Jelajah risiko.</strong> Regu berkeliling sekolah atau tempat latihan mencari sumber api, jalur keluar, dan alat pemadam, lalu menggambar peta.</li>
+<li><strong>Latihan evakuasi.</strong> Satu kali sebulan, bunyikan peluit tanda bahaya dan ukur berapa lama seluruh peserta tiba di titik kumpul.</li>
+<li><strong>Iklan layanan masyarakat.</strong> Setiap regu membuat poster atau video singkat tentang satu penyebab kebakaran. Pendekatan ini mengubah peserta menjadi penyampai pesan, bukan hanya penerima materi.</li>
+<li><strong>Kunjungan ke dinas pemadam.</strong> Ajukan permohonan kunjungan atau pelatihan, dan bawa catatan pertanyaan dari regu.</li>
+</ul>
+<h2 id="kaitan">Kaitan dengan kecakapan Pramuka</h2>
+<p>Keselamatan dari api sejalan dengan semangat Siap Menghadapi Apa Pun yang dibahas di <a href="/bacaan/siap-menghadapi-apa-pun-keterampilan-hidup-pramuka">keterampilan hidup Pramuka</a>, dengan latihan menghadapi kecelakaan di <a href="/bacaan/siaga-menghadapi-kecelakaan">Siaga menghadapi kecelakaan</a>, dan dengan manajemen risiko di <a href="/bacaan/enam-langkah-penerapan-manajemen-risiko-alam-terbuka">enam langkah manajemen risiko alam terbuka</a>. Persyaratan berkemah ada di <a href="/bacaan/skk-berkemah-pramuka">SKK Berkemah</a>.</p>
+<h2 id="peran-pramuka">Pramuka sebagai agen pencegahan</h2>
+<p>Pesan pencegahan lebih tahan lama bila disampaikan teman sebaya. Ajak regu menjadi duta keselamatan: memeriksa colokan listrik dan kompor di sekretariat, membuat stiker nomor darurat untuk rumah anggota, dan mengajari adik Siaga cara keluar ruangan saat alarm berbunyi. Hasilnya dapat dilaporkan kepada majelis pembimbing sebagai kegiatan bakti yang konkret. Libatkan orang tua dengan mengirim daftar periksa kecil untuk rumah: apakah kabel masih utuh, apakah tabung gas terpasang rapi, dan apakah ada jalur keluar yang tidak terhalang.</p>
+<p>Evaluasi dengan angka sederhana: berapa lama waktu yang dibutuhkan seluruh anggota untuk tiba di titik kumpul, berapa titik rawan yang ditemukan dan diperbaiki, dan berapa anggota yang dapat menyebutkan langkah APAR tanpa membaca. Angka itu menunjukkan apakah latihan benar-benar mengubah kebiasaan.</p>
+
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah anak boleh memakai APAR?</h3>
+<p>Hanya dalam latihan yang dipandu petugas dan dengan alat yang aman. Dalam keadaan nyata, prioritas anak adalah menjauh dan memberi tahu orang dewasa.</p>
+<h3>Perlukah gugus depan memiliki APAR sendiri?</h3>
+<p>Sebuah perkemahan sebaiknya memiliki alat pemadam yang sesuai dan petugas yang tahu cara memakainya. Kebutuhan pastinya bergantung pada hasil penilaian risiko dan aturan pengelola lokasi.</p>
+<h3>Apakah api unggun masih layak dipertahankan?</h3>
+<p>Api unggun dapat dipertahankan bila dikelola dengan aman. Jika kondisi kering atau berangin, gantilah dengan lentera atau lilin elektronik dan tetap pertahankan makna kebersamaannya.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li>Contoh pelatihan tanggap kebakaran bersama dinas pemadam kebakaran: <a href="https://pramukajogja.or.id/siap-jadi-agen-pencegahan-ratusan-pramuka-stembayo-ikuti-edukasi-tanggap-kebakaran/">PramukaJogja</a>.</li>
+<li>Pedoman dari dinas pemadam kebakaran, BPBD, atau pelatih resmi setempat untuk jenis APAR dan prosedur di wilayah Anda.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net sebagai panduan umum. Artikel ini bukan pengganti pelatihan resmi pemadam kebakaran. Patokan jarak dan latihan adalah saran redaksi.</em></p>`,
+      category: categories[5],
+      tags: [{ id: "kebakaran", name: "kebakaran" }, { id: "apar", name: "APAR" }, { id: "api-unggun", name: "api unggun" }, { id: "keselamatan", name: "keselamatan" }, { id: "evakuasi", name: "evakuasi" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-bertemu-ular",
+      slug: "bertemu-ular-di-kegiatan-pramuka-jaga-jarak-dan-tindakan-saat-tergigit",
+      permalinkSlug: "bertemu-ular-kegiatan-pramuka",
+      title: "Bertemu Ular di Kegiatan Pramuka: Jaga Jarak, Cegah Gigitan, dan Tindakan Saat Tergigit",
+      kind: "artikel",
+      excerpt: "Panduan keselamatan bagi gugus depan yang berkegiatan di alam terbuka: mencegah gigitan ular, aturan jaga jarak, memanggil petugas terlatih, dan pertolongan pertama yang dianjurkan WHO.",
+      thumbnailUrl: "/images/bacaan/bertemu-ular-jaga-jarak-pramuka.jpg",
+      thumbnailAlt: "Jalur tanah di padang rumput dengan papan Jaga Jarak, ular melingkar di kejauhan, dan kotak P3K di sisi kiri.",
+      content: `<p>Ular hampir pasti hadir di wilayah tropis tempat Pramuka berkegiatan: kebun, tepi sungai, semak sekitar perkemahan, bahkan halaman sekolah. Kebanyakan ular menghindari manusia, tetapi pertemuan tetap bisa berakhir buruk bila orang panik, mendekat, atau mencoba menangkapnya. Beberapa Saka dan komunitas memberikan pengenalan reptil kepada anggotanya, termasuk cara mengenali jenis dan menanganinya dengan prosedur keselamatan. Artikel ini mengambil sudut pandang yang lebih sederhana untuk gugus depan umum: anak-anak tidak perlu belajar memegang ular. Mereka perlu belajar mencegah gigitan, menjaga jarak, dan menyiapkan bantuan.</p>
+<figure><img src="/images/bacaan/bertemu-ular-jaga-jarak-pramuka.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Jalur tanah di padang rumput dengan papan Jaga Jarak, ular melingkar di kejauhan, dan kotak P3K di sisi kiri."><figcaption>Jaga jarak dan panggil petugas terlatih. Anak tidak perlu mendekat.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Jangan mendekati, menangkap, atau memukul ular. Gunakan alas kaki tertutup, penerangan di malam hari, dan area perkemahan yang bersih. Bila ada yang tergigit, tenangkan, batasi gerakan bagian tubuh yang tergigit, dan segera bawa ke fasilitas kesehatan.</p></aside>
+<h2 id="mengapa">Mengapa topik ini penting</h2>
+<p>WHO memperkirakan sekitar 5,4 juta orang digigit ular setiap tahun, dengan 1,8 sampai 2,7 juta kasus keracunan bisa dan sekitar 81.410 sampai 137.880 kematian. Pekerja pertanian dan anak-anak termasuk yang paling terdampak. Anak biasanya mengalami efek lebih berat daripada orang dewasa karena massa tubuhnya lebih kecil. Angka itu berlaku global, bukan khusus untuk Indonesia atau Pramuka, tetapi pesan praktisnya jelas: sebagian besar kasus parah dapat dicegah, dan penanganan yang cepat membantu menyelamatkan nyawa.</p>
+<h2 id="cegah">Mencegah gigitan di perkemahan</h2>
+<p>Penjelasan WHO tentang pencegahan sangat sejalan dengan kebiasaan baik berkemah. Hingga 80 persen gigitan terjadi pada kaki atau tungkai di bawah lutut, sehingga alas kaki yang menutup dan celana panjang sangat membantu. Ular cenderung pemalu dan bersembunyi di tumpukan sampah dan material bekas, sehingga menjaga rumput pendek dan membersihkan area dekat tempat tidur, jalur, dan tempat bermain mengurangi risiko. Berjalan di malam hari tanpa penerangan menambah bahaya karena beberapa ular aktif di malam hari.</p>
+<div class="article-table" role="region" aria-labelledby="tabel-cegah-ular" tabindex="0">
+<table>
+<caption id="tabel-cegah-ular">Kebiasaan pencegahan gigitan ular di kegiatan Pramuka.</caption>
+<thead><tr><th scope="col">Situasi</th><th scope="col">Kebiasaan yang dianjurkan</th></tr></thead>
+<tbody>
+<tr><th scope="row">Memilih lokasi tenda</th><td>Hindari semak lebat, tumpukan kayu atau batu, dan lubang di tanah; bersihkan sampah dan makanan yang mengundang tikus</td></tr>
+<tr><th scope="row">Berjalan</th><td>Pakai sepatu tertutup dan celana panjang; jangan berjalan sambil menatap telepon; gunakan tongkat atau tanda langkah di semak</td></tr>
+<tr><th scope="row">Malam hari</th><td>Bawa senter atau lampu kepala ke toilet dan area dapur; jangan berjalan berkelompok tanpa cahaya</td></tr>
+<tr><th scope="row">Mengambil kayu atau barang</th><td>Lihat dulu sebelum mengangkat; jangan memasukkan tangan ke lubang atau celah tanpa memeriksa</td></tr>
+<tr><th scope="row">Menyimpan sepatu</th><td>Gantung atau simpan tertutup; periksa dan kibaskan sebelum dipakai</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="bertemu">Bila bertemu ular</h2>
+<ol>
+<li><strong>Berhenti dan tenang.</strong> Gerakan mendadak dan teriakan membuat ular terancam dan membuat anak lain panik.</li>
+<li><strong>Mundur perlahan.</strong> Beri ruang dan jangan memotong jalan keluar ular. Ular lebih sering lari bila diberi jalan.</li>
+<li><strong>Kumpulkan peserta.</strong> Hitung anak di titik aman. Pembina menjaga pandangan ke ular dari jarak aman, bila memungkinkan.</li>
+<li><strong>Jangan menangkap, memukul, atau melempar.</strong> Banyak gigitan terjadi justru saat orang mencoba membunuh atau menangkap ular.</li>
+<li><strong>Panggil petugas terlatih.</strong> Di banyak daerah, dinas pemadam kebakaran dan komunitas reptil setempat membantu mengevakuasi ular dari permukiman. Simpan nomornya sebelum kegiatan.</li>
+<li><strong>Foto dari jauh hanya bila aman.</strong> Gambar dapat membantu petugas mengenali jenis, tetapi jangan berisiko demi foto.</li>
+</ol>
+<p>Membedakan ular berbisa dan tidak berbisa dari bentuk kepala atau pola warna tidak dapat diandalkan oleh orang awam. Karena itu, anggap setiap ular liar berpotensi berbahaya. Perspektif konservasi juga penting: banyak ular tidak berbahaya bagi manusia dan berperan mengendalikan hama pengerat. Evakuasi oleh petugas terlatih melindungi manusia sekaligus hewan.</p>
+<h2 id="gigitan">Bila ada yang tergigit</h2>
+<p>WHO menyatakan sebagian besar cara pertolongan pertama yang sering dipakai tidak efektif, berbahaya, atau menunda perawatan medis. Pendekatan terbaik yang dinyatakan adalah membuat korban tidak bergerak dan mencegahnya berjalan-jalan, lalu membawanya tanpa menunda ke fasilitas kesehatan. Bila memungkinkan, baringkan miring untuk melindungi jalan napas. Tekanan pada lokasi gigitan dengan bantalan atau perban kompresi dapat menunda efek sistemik, tetapi hanya dianjurkan untuk ular yang bisanya dominan menyerang saraf, bukan yang menyebabkan kerusakan jaringan setempat. Karena orang awam sulit mengenali jenisnya, ikuti arahan tenaga kesehatan.</p>
+<ul>
+<li><strong>Lakukan:</strong> tenangkan korban, batasi gerak, lepaskan cincin atau gelang di dekat gigitan sebelum bengkak, catat waktu kejadian dan perkembangan gejala, hubungi layanan darurat, dan angkut korban dengan tandu darurat.</li>
+<li><strong>Jangan lakukan:</strong> mengikat dengan tali sempit, menyayat luka, menghisap bisa, menggunakan bahan kimia, menempelkan benda panas, atau memberi ramuan tradisional. WHO menyebut tindakan seperti ini berbahaya, tidak efektif, atau membuang waktu berharga.</li>
+<li><strong>Penanganan medis:</strong> obat penawar bisa (antivenom) adalah perawatan paling efektif untuk gigitan yang mengancam nyawa, dan hasilnya terbaik bila diberikan sedini mungkin. Ketersediaannya berbeda di tiap fasilitas, sehingga tanyakan fasilitas terdekat sebelum kegiatan.</li>
+</ul>
+<p>Latihan P3K umum dibahas di <a href="/bacaan/skk-pppk-pertolongan-pertama-kecelakaan">SKK Pertolongan Pertama pada Kecelakaan</a> dan <a href="/bacaan/contoh-latihan-p3k-pramuka-penegak-untuk-sku">contoh latihan P3K Penegak</a>.</p>
+<h2 id="persiapan">Persiapan sebelum kegiatan di alam terbuka</h2>
+<ul>
+<li>Survei lokasi: tanyakan pengelola tentang satwa yang sering terlihat dan fasilitas kesehatan terdekat.</li>
+<li>Catat nomor puskesmas, rumah sakit, dan petugas evakuasi satwa setempat.</li>
+<li>Briefing singkat sebelum berangkat: aturan sepatu, senter, jangan menyentuh hewan liar, dan siapa yang dilapori.</li>
+<li>Jangan membiarkan anak berjalan sendirian ke semak atau toilet malam hari.</li>
+<li>Masukkan skenario gigitan ke dalam rencana risiko: lihat <a href="/bacaan/enam-langkah-penerapan-manajemen-risiko-alam-terbuka">manajemen risiko alam terbuka</a> dan <a href="/bacaan/sembilan-sisi-penilaian-risiko-kegiatan-pramuka">penilaian risiko</a>.</li>
+</ul>
+<h2 id="sikap">Sikap terhadap satwa liar</h2>
+<p>Pendidikan kepramukaan menanamkan cinta alam dan kasih sayang sesama manusia. Dalam konteks ular, sikap itu berarti menghormati satwa tanpa menempatkan diri dalam bahaya. Ajarkan anak bahwa menjaga jarak adalah bentuk hormat, bahwa kita tidak mengganggu satwa di habitatnya, dan bahwa menelepon petugas bukan tanda takut. Pembina dapat mengundang narasumber dari komunitas pencinta reptil atau petugas setempat untuk bercerita tentang jenis satwa di wilayah itu, dengan peragaan dari jarak aman. Tugaskan pula regu untuk membuat poster sederhana yang menjelaskan kebiasaan aman di perkemahan sehingga pesan tersebut menyebar kepada keluarga.</p>
+<p>Setelah kejadian apa pun, sekecil apa pun, catat apa yang terjadi, siapa yang terlibat, dan apa yang dipelajari. Catatan itu membantu gugus depan memperbaiki prosedur dan menjadi bahan pelatihan berikutnya.</p>
+
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Bolehkah Pramuka belajar memegang ular?</h3>
+<p>Pengenalan hewan dapat dilakukan oleh narasumber terlatih dengan prosedur keselamatan. Untuk anak, redaksi menyarankan belajar mengamati dari jauh dan mengenali perilaku. Memegang ular liar tidak termasuk latihan dasar kepramukaan.</p>
+<h3>Apakah ular harus dibunuh bila masuk perkemahan?</h3>
+<p>Tidak. Jaga jarak dan panggil petugas terlatih. Membunuh ular justru berisiko tinggi bagi orang yang melakukannya dan tidak selalu perlu.</p>
+<h3>Apakah perban kompresi cocok untuk semua gigitan?</h3>
+<p>Tidak. WHO hanya mengaitkannya dengan ular yang bisanya terutama menyerang saraf. Karena orang awam sulit mengidentifikasi jenis ular, tindakan paling aman adalah mengikuti arahan tenaga kesehatan dan segera ke fasilitas kesehatan.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://www.who.int/en/news-room/fact-sheets/detail/snakebite-envenoming">WHO: Snakebite envenoming (lembar fakta)</a>.</li>
+<li><a href="https://www.who.int/news-room/questions-and-answers/item/snakebite-envenoming">WHO: Snakebite envenoming (tanya jawab), bagian pencegahan dan pertolongan pertama</a>.</li>
+<li>Contoh latihan pengenalan reptil oleh Saka Bhayangkara: <a href="https://pramukajogja.or.id/kenali-karakter-hingga-cara-evakuasi-saka-bhayangkara-seyegan-bekali-anggota-dengan-pengetahuan-dunia-reptil/">PramukaJogja</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net sebagai informasi umum dan bukan pengganti nasihat medis. Dalam keadaan darurat, hubungi layanan kesehatan setempat.</em></p>`,
+      category: categories[5],
+      tags: [{ id: "ular", name: "ular" }, { id: "gigitan-ular", name: "gigitan ular" }, { id: "p3k", name: "P3K" }, { id: "keselamatan", name: "keselamatan" }, { id: "alam-terbuka", name: "alam terbuka" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-merawat-relawan-pembina",
+      slug: "merawat-relawan-pembina-lima-kebutuhan-agar-bertahan",
+      permalinkSlug: "merawat-relawan-pembina",
+      title: "Merawat Relawan Pembina: Lima Kebutuhan agar Mereka Bertahan dan Berkembang",
+      kind: "artikel",
+      excerpt: "Pembina, pelatih, dan pamong adalah relawan. Berdasarkan pesan World Scouting pada Hari Relawan Internasional, artikel ini menyusun lima kebutuhan relawan dewasa dan alat praktis bagi gugus depan dan kwartir untuk merawatnya.",
+      thumbnailUrl: "/images/bacaan/merawat-relawan-pembina-pramuka.jpg",
+      thumbnailAlt: "Bangku kayu melingkar di sekitar api unggun dengan kacu merah putih dan papan Terima Kasih Pembina dan Pelatih saat senja.",
+      content: `<p>Setiap tanggal 5 Desember dunia memperingati Hari Relawan Internasional. Dalam pesannya pada peringatan 2026, Ketua World Scout Committee Daniël Corsen menyampaikan terima kasih kepada seluruh relawan Pramuka dengan tema &ldquo;Volunteering in Scouting: Celebrating our commitment, shaping our future&rdquo;. Menurut pesan yang dimuat ulang oleh PramukaJogja, lebih dari 4,2 juta relawan dewasa berkontribusi dalam kepramukaan di seluruh dunia. Di Indonesia, mereka adalah pembina, pelatih, pamong, instruktur, dan anggota dewasa lainnya. Pertanyaannya sederhana tetapi sering dilupakan: setelah kita berterima kasih, apa yang kita lakukan supaya mereka tetap bertahan?</p>
+<figure><img src="/images/bacaan/merawat-relawan-pembina-pramuka.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Bangku kayu melingkar di sekitar api unggun dengan kacu merah putih dan papan Terima Kasih Pembina dan Pelatih saat senja."><figcaption>Ucapan terima kasih perlu dibarengi tempat duduk, suara, dan pengalaman yang baik.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Relawan bertahan bila pengalamannya bermakna, aman, fleksibel, dihargai, dan didengar. Lima kebutuhan ini dapat dikelola dengan alat sederhana tanpa biaya besar.</p></aside>
+<h2 id="dasar">Mengapa relawan perlu dirawat</h2>
+<p>UU 12/2010 menyebut tenaga pendidik kepramukaan terdiri dari pembina, pelatih, pamong, dan instruktur, yang dikenal sebagai anggota dewasa. Gerakan Pramuka juga memiliki sifat sukarela, sebagaimana dibahas di <a href="/bacaan/sifat-gerakan-pramuka-mandiri-sukarela-nonpolitis">sifat Gerakan Pramuka</a>. Sukarela berarti tidak dibayar sebagai pekerja, tetapi bukan berarti boleh diperlakukan sebagai tenaga murah. Pesan World Scouting menyoroti bahwa mempertahankan dan melibatkan relawan sama pentingnya dengan menarik relawan baru, sebab pengalaman hari ini menentukan kekuatan gerakan di masa depan.</p>
+<h2 id="kebutuhan">Lima kebutuhan relawan dewasa</h2>
+<p>Pesan itu menyebut beberapa hal: peluang yang relevan, fleksibel, dan sesuai kenyataan hidup masa kini; kualitas pengalaman yang memberi tujuan, kebersamaan, pembelajaran, dan dampak nyata; pengakuan yang tidak hanya melihat lamanya pengabdian tetapi juga tanggung jawab, keterampilan, dan kepemimpinan; lingkungan yang aman, sehat, dan berkelanjutan; dan ruang bagi relawan di meja pengambilan keputusan. Redaksi merangkumnya menjadi lima kebutuhan yang mudah diingat.</p>
+<div class="article-table" role="region" aria-labelledby="tabel-lima-kebutuhan" tabindex="0">
+<table>
+<caption id="tabel-lima-kebutuhan">Lima kebutuhan relawan dewasa dan tindakan sederhana untuk memenuhinya.</caption>
+<thead><tr><th scope="col">Kebutuhan</th><th scope="col">Pertanyaan relawan</th><th scope="col">Tindakan gugus depan atau kwartir</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Tujuan</th><td>Apa gunanya waktu saya di sini?</td><td>Sampaikan dampak pada anak: cerita perubahan, bukan hanya daftar kegiatan</td></tr>
+<tr><th scope="row">2. Belajar</th><td>Apakah saya bertambah mampu?</td><td>Tawarkan kursus, pendampingan senior, dan rotasi tugas</td></tr>
+<tr><th scope="row">3. Kebersamaan dan rasa aman</th><td>Apakah saya dihormati dan aman?</td><td>Aturan perilaku jelas, tempat mengadu, perlindungan terhadap pelecehan dan perundungan</td></tr>
+<tr><th scope="row">4. Fleksibilitas</th><td>Apakah peran ini sesuai dengan hidup saya?</td><td>Tawarkan peran per proyek, daring, atau jam terbatas</td></tr>
+<tr><th scope="row">5. Pengakuan dan suara</th><td>Apakah kontribusi saya dilihat dan saya didengar?</td><td>Ucapan terima kasih yang spesifik, kesempatan memimpin, tempat di rapat keputusan</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="alat">Alat praktis untuk gugus depan</h2>
+<h3>Peta peran tiga ukuran waktu</h3>
+<p>Tidak semua orang bisa hadir tiap minggu. Buat daftar tugas dengan tiga ukuran: tugas kecil (satu sampai dua jam, misalnya menjadi juri satu pos atau menulis laporan), tugas sedang (satu hari, misalnya menemani kemah), dan tugas rutin (mendampingi satuan mingguan). Alumni, orang tua, dan profesional dapat mengambil tugas kecil dan sedang. Gagasan ini sejalan dengan <a href="/bacaan/pramuka-seumur-hidup">peta peran Pramuka seumur hidup</a>.</p>
+<h3>Kartu selamat datang 30 hari</h3>
+<p>Relawan baru sering tersesat pada bulan pertama. Siapkan kartu berisi nama pendamping, jadwal latihan, peran yang diharapkan, tempat bertanya, dan tiga hal yang boleh dan tidak boleh dilakukan. Tawarkan pertemuan singkat pada hari ketujuh dan hari ketiga puluh untuk menanyakan apa yang membingungkan.</p>
+<h3>Belajar yang terjangkau</h3>
+<p>Informasikan jalur kursus pembina di <a href="/program/kursus-pembina">Program Kursus Pembina</a>, dan bantu guru yang ditugasi menjadi pembina dengan pendampingan seperti pada <a href="/bacaan/guru-jadi-pembina-pramuka">guru jadi pembina Pramuka</a>. Pembina yang merasa belum siap lebih mudah mundur.</p>
+<h3>Pengakuan yang spesifik</h3>
+<p>&ldquo;Terima kasih atas bantuannya&rdquo; mudah dilupakan. Ucapan yang menyebut tindakan dan dampaknya lebih berkesan: &ldquo;Terima kasih sudah menyiapkan pos tali-temali sampai selesai, regu kami jadi berani mencoba simpul baru.&rdquo; Selain ucapan, pertimbangkan sertifikat, kesempatan menjadi narasumber, atau catatan di laporan tahunan. Hindari membandingkan relawan secara terbuka.</p>
+<h3>Suara dalam keputusan</h3>
+<p>Undang pembina satuan ke rapat perencanaan program, dan minta masukan sebelum jadwal ditetapkan. Pada tingkat kwartir, libatkan mereka dalam evaluasi pelayanan seperti pada <a href="/bacaan/kwartir-melayani-gugus-depan">tujuh pertanyaan evaluasi layanan kwartir</a>.</p>
+<h2 id="aman">Lingkungan yang aman dan sehat</h2>
+<p>Rasa aman mencakup beberapa hal: bebas dari perundungan, pelecehan, dan diskriminasi; beban kerja yang wajar; keselamatan saat kegiatan; dan perlindungan data pribadi. Siapkan jalur pengaduan yang bisa dipercaya dan tanggapi dengan serius. Bila relawan merasa lelah, tawarkan jeda atau peran yang lebih ringan sebelum mereka mundur sepenuhnya. Peran Gugus Darma bagi anggota dewasa yang tidak aktif sebagai pembina dibahas di <a href="/bacaan/gugus-darma-pramuka">Gugus Darma Pramuka</a>.</p>
+<h2 id="mundur">Ketika relawan hendak berhenti</h2>
+<p>Berhenti tidak selalu merupakan kegagalan. Tanyakan alasannya dengan terbuka, tawarkan peran yang lebih ringan, dan catat masukan sebagai bahan perbaikan. Pastikan serah terima tugas dan arsip dilakukan dengan baik agar satuan tidak kehilangan kontinuitas. Ucapan terima kasih yang tulus saat mereka pergi sering membuat mereka kembali di kemudian hari atau membantu merekrut orang lain.</p>
+<h2 id="ukur">Mengukur apakah kita berhasil</h2>
+<ul>
+<li>Berapa pembina yang masih aktif setelah satu tahun sejak bergabung?</li>
+<li>Berapa banyak yang mengikuti kursus atau pelatihan dalam setahun?</li>
+<li>Berapa banyak peran kecil yang terisi oleh orang tua atau alumni?</li>
+<li>Apakah relawan merasa didengar? Tanyakan dengan survei tiga pertanyaan setiap semester.</li>
+</ul>
+<h2 id="contoh">Contoh rencana satu semester</h2>
+<p>Sebuah gugus depan dapat memulai dengan langkah kecil. Pada bulan pertama, pembina mendata relawan yang ada, termasuk alumni dan orang tua, dan menanyakan berapa waktu yang realistis bagi masing-masing. Pada bulan kedua, pengurus menyusun peta peran tiga ukuran waktu dan membagikan kartu selamat datang kepada setiap relawan baru. Pada bulan ketiga, gugus depan mengadakan pertemuan apresiasi yang sederhana, misalnya makan bersama dan penyampaian cerita tentang perubahan anak yang didampingi. Pada bulan keempat, pengurus meminta masukan lewat survei tiga pertanyaan dan membahas hasilnya terbuka. Pada bulan kelima dan keenam, gugus depan menindaklanjuti dua usulan yang paling banyak disebut dan melaporkan hasilnya kepada semua relawan.</p>
+<p>Rencana ini tidak memerlukan anggaran besar, tetapi menuntut konsistensi. Satu pesan penting dari pesan World Scouting adalah bahwa relawan ingin merasa dihargai, didukung, dan terhubung dengan tujuan bersama. Perasaan itu dibangun lewat kebiasaan kecil yang dilakukan berulang, bukan lewat satu acara besar setahun sekali.</p>
+
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah relawan boleh dibayar honor?</h3>
+<p>Honor atau uang transpor, bila ada, harus mengikuti aturan keuangan kwartir dan gugus depan serta dicatat transparan. Artikel ini tidak menetapkan besaran dan fokus pada bentuk penghargaan nonuang.</p>
+<h3>Bagaimana jika pembina tidak aktif tetapi tidak mau mundur?</h3>
+<p>Ajak bicara dengan hormat, tawarkan peran yang lebih ringan, dan rujuk ketentuan AD/ART tentang keanggotaan dan pergantian pengurus bila menyangkut jabatan.</p>
+<h3>Apakah relawan boleh memberi masukan terhadap program kwartir?</h3>
+<p>Boleh dan sebaiknya. Gunakan jalur yang sah seperti rapat kerja dan musyawarah, serta sampaikan masukan secara konstruktif.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li>Pesan Hari Relawan Internasional 2026 dari World Scouting, dimuat ulang di <a href="https://pramukajogja.or.id/hari-relawan-internasional-2026-pesan-daniel-corsen-rayakan-komitmen-bentuk-masa-depan-kepramukaan/">PramukaJogja</a>.</li>
+<li><a href="https://pramuka.or.id/files/document/UU-Gerakan-Pramuka.pdf">UU Nomor 12 Tahun 2010 tentang Gerakan Pramuka</a>, ketentuan tentang tenaga pendidik.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Lima kebutuhan adalah rangkuman redaksi dari pesan World Scouting, bukan istilah resmi. Alat praktis adalah saran redaksi.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "relawan", name: "relawan" }, { id: "pembina", name: "pembina" }, { id: "pengakuan", name: "pengakuan" }, { id: "regenerasi", name: "regenerasi" }, { id: "hari-relawan", name: "Hari Relawan Internasional" }],
+      isEditorPick: false,
+    },
     ...getUUArticles(categories),
   ];
 }
