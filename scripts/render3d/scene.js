@@ -970,6 +970,49 @@ function makeJar(color) {
   const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.06, 18), new THREE.MeshStandardMaterial({ color: "#c9973c", metalness: 0.7, roughness: 0.4 })); lid.position.y = 0.41; g.add(lid);
   return shadowAll(g);
 }
+function makeShovel() {
+  const g = new THREE.Group(), wood = new THREE.MeshStandardMaterial({ color: "#a47a48", roughness: 0.85 }), steel = new THREE.MeshStandardMaterial({ color: "#8c9299", metalness: 0.7, roughness: 0.4 });
+  const h = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.5, 8), wood); h.position.y = 0.95; g.add(h);
+  const grip = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.05, 0.05), wood); grip.position.y = 1.7; g.add(grip);
+  const blade = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.42, 0.025), steel); blade.position.y = 0.0 + 0.21; blade.rotation.x = 0.1; g.add(blade);
+  const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.03, 0.22, 8), steel); sock.position.y = 0.5; g.add(sock);
+  return shadowAll(g);
+}
+function makeWheelbarrow() {
+  const g = new THREE.Group(), blue = new THREE.MeshStandardMaterial({ color: "#2f6fa8", roughness: 0.5, metalness: 0.2 }), dark = new THREE.MeshStandardMaterial({ color: "#222", roughness: 0.8 }), wood = new THREE.MeshStandardMaterial({ color: "#a47a48", roughness: 0.85 });
+  const tray = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.38, 0.8), blue); tray.position.set(0.1, 0.62, 0); g.add(tray);
+  const soil = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.1, 0.68), new THREE.MeshStandardMaterial({ color: "#4a3022", roughness: 1 })); soil.position.set(0.1, 0.84, 0); g.add(soil);
+  const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.1, 18), dark); wheel.rotation.x = Math.PI / 2; wheel.position.set(0.78, 0.28, 0); g.add(wheel);
+  [-0.3, 0.3].forEach((z) => {
+    const hd = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.06, 0.06), wood); hd.position.set(-0.7, 0.66, z); hd.rotation.z = 0.12; g.add(hd);
+    const lg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.5, 0.06), wood); lg.position.set(-0.35, 0.28, z); g.add(lg);
+  });
+  return shadowAll(g);
+}
+function makeBrickStack() {
+  const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: "#b4503a", roughness: 0.95 });
+  for (let r = 0; r < 5; r++) for (let i = 0; i < 4 - (r > 2 ? 1 : 0); i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.14, 0.2), m); b.position.set(-0.6 + i * 0.44 + (r % 2) * 0.12, 0.07 + r * 0.145, (r % 2) * 0.02); g.add(b); }
+  return shadowAll(g);
+}
+function makeMedalBoard() {
+  const g = new THREE.Group(), wood = new THREE.MeshStandardMaterial({ map: woodTexture("#7b5535", "#2a190b", 261), roughness: 0.9 }), gold = new THREE.MeshStandardMaterial({ color: "#f0c850", metalness: 0.6, roughness: 0.35, emissive: "#7a5410", emissiveIntensity: 0.55 });
+  const velvet = new THREE.MeshStandardMaterial({ color: "#1f3b2b", roughness: 1 });
+  const board = new THREE.Mesh(new THREE.BoxGeometry(4.6, 2.9, 0.12), wood); board.position.y = 2.4; g.add(board);
+  const face = new THREE.Mesh(new THREE.BoxGeometry(4.3, 2.6, 0.04), velvet); face.position.set(0, 2.4, 0.07); g.add(face);
+  [-2.1, 2.1].forEach((x) => { const p = new THREE.Mesh(new THREE.BoxGeometry(0.18, 3.9, 0.18), wood); p.position.set(x, 1.95, -0.12); g.add(p); });
+  const ribbons = [["#2f58a8", "#ffffff"], ["#6b3a8a", "#2f58a8"], ["#c8281f", "#ffffff"], ["#f2c230", "#2f8a3c"], ["#6a3f1e", "#f2c230"], ["#c8281f", "#ffffff"]];
+  const pent = (r) => { const s = new THREE.Shape(); for (let i = 0; i < 5; i++) { const a = Math.PI / 2 + (i * Math.PI * 2) / 5, px = Math.cos(a) * r, py = Math.sin(a) * r; if (i) s.lineTo(px, py); else s.moveTo(px, py); } s.closePath(); return s; };
+  ribbons.forEach(([main, edge], i) => {
+    const x = -1.75 + i * 0.7, tex = canvasTexture(64, 128, (c, w, h) => { c.fillStyle = main; c.fillRect(0, 0, w, h); c.fillStyle = edge; c.fillRect(0, 0, 8, h); c.fillRect(w - 8, 0, 8, h); });
+    const rb = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.95), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.7 })); rb.position.set(x, 2.95, 0.1); g.add(rb);
+    const medal = new THREE.Mesh(new THREE.ExtrudeGeometry(pent(0.25), { depth: 0.04, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.015, bevelSegments: 1 }), gold); medal.position.set(x, 2.28, 0.1); g.add(medal);
+    const core = new THREE.Mesh(new THREE.CircleGeometry(0.12, 18), new THREE.MeshStandardMaterial({ color: "#b3202a", roughness: 0.5 })); core.position.set(x, 2.28, 0.16); g.add(core);
+  });
+  const tex2 = canvasTexture(1024, 200, (c, w, h) => { c.fillStyle = "#e9d9b0"; c.fillRect(0, 0, w, h); c.fillStyle = "#3a2a14"; c.textAlign = "center"; c.font = "900 84px 'Trebuchet MS', sans-serif"; c.fillText("TANDA PENGHARGAAN", w / 2, 120); });
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.5, 0.05), [wood, wood, wood, wood, new THREE.MeshStandardMaterial({ map: tex2, roughness: 0.8 }), wood]); plate.position.set(0, 1.55, 0.09); g.add(plate);
+  return shadowAll(g);
+}
+
 
 function render(ctx, cam, o) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -1679,6 +1722,125 @@ const scenes = {
     cam.position.set(0, 2.4, 9.6); cam.lookAt(0, 1.7, -1);
     return { ctx, cam, o: { exposure: 1.02, bloom: [0.28, 0.7, 0.92], tilt: [0.52, 0.16, 10], highTint: "#fff0cc", shadowTint: "#2b5686", vignette: 0.45, sat: 1.12 } };
   },
+  /* Raimuna: perkemahan besar Penegak dan Pandega dengan api unggun dan papan Raimuna */
+  "raimuna-pertemuan-penegak-pandega"() {
+    const ctx = createCtx(161);
+    ctx.heightAt = terrainHeight(27.7, 30, 4);
+    makeSky(ctx, { top: "#2a3f7a", mid: "#f08a55", bot: "#fcc88a", sunDir: [-0.55, 0.06, -0.8], sunCol: "#ff9d5a", sunPow: 1.3 });
+    setupLight(ctx, { fog: "#e8a577", fogDensity: 0.016, hemi: ["#7e93c8", "#5f7440", 0.5], sun: ["#ff9f5e", 2.8, [-22, 8, -14]], shadowSize: 34 });
+    makeTerrain(ctx, { colorAt: (c, x, y, z) => { const n = fbm(x * 0.12, z * 0.12, 5); c.set("#556f38").lerp(col("#76944a"), n).multiplyScalar(0.8 + fbm(x * 0.7, z * 0.7, 9) * 0.3); } });
+    scatterGrass(ctx, { count: 8000, radius: 26, colors: ["#5e8636", "#78a043", "#4f7a30", "#96ad4e"] });
+    scatterForest(ctx, { count: 420, minR: 28, maxR: 82, exclude: (x, z) => z > 8 });
+    const cols = ["#2f7fb5", "#d9772a", "#3f9a5e", "#c8423a", "#e0b04a", "#7a5aa8"];
+    [[-8.5, -4.5], [-4.6, -6.2], [0, -7.2], [4.6, -6.2], [8.5, -4.5], [-6.5, -10], [-2.2, -11.5], [2.6, -11.5], [6.8, -10]].forEach(([x, z], i) => makeTent(ctx, { x, z, rotY: (i % 3 - 1) * 0.3, color: cols[i % 6], w: 2.9, l: 3.3, h: 1.9, dome: i % 2 === 0, glow: i % 3 === 0, doorColor: "#ffbf6a" }));
+    makeCampfire(ctx, { x: 0, z: 0, scale: 1.3, light: 110 });
+    [[-3.4, 0.4, 1.35], [3.4, 0.4, -1.35]].forEach(([x, z, r]) => { const b = makeBench(); b.position.set(x, ctx.heightAt(x, z), z); b.rotation.y = r; ctx.scene.add(b); });
+    [[-6.2, -3.0], [6.2, -3.0]].forEach(([x, z]) => makeFlagPole(ctx, { x, z, height: 5.4, flagW: 1.9 }));
+    makeBunting(ctx, { a: [-6.2, 5.2, -3.0], b: [6.2, 5.2, -3.0], n: 16, sag: 1.0 });
+    const sb = makeSignBoard({ title: "RAIMUNA", sub: "Penegak dan Pandega", dir: 1, w: 3.6, h: 1.0, base: "#c79a62", seed: 300 }), hold = new THREE.Group();
+    [-1.3, 1.3].forEach((s) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 1.9, 7), new THREE.MeshStandardMaterial({ color: "#6b4a2c", roughness: 0.9 })); p.position.set(s, 0.95, 0); hold.add(p); });
+    sb.position.set(0, 1.9, 0.1); hold.add(sb); hold.position.set(-3.9, ctx.heightAt(-3.9, 3), 3); hold.rotation.y = 0.25; shadowAll(hold); ctx.scene.add(hold);
+    makeLanternPost(ctx, { x: 4.8, z: 2.2, height: 3.1, power: 18, scale: 1.1 });
+    const cam = new THREE.PerspectiveCamera(42, W / H, 0.1, 600);
+    cam.position.set(0, 2.6, 11.5); cam.lookAt(0, 1.7, -3);
+    return { ctx, cam, o: { exposure: 1.05, bloom: [0.6, 0.85, 0.8], tilt: [0.52, 0.16, 11], highTint: "#ffb878", shadowTint: "#26386a", vignette: 0.58 } };
+  },
+
+  /* Perkemahan Wirakarya: kerja bakti dengan gerobak, sekop, tumpukan batu bata, dan bedeng sayur */
+  "perkemahan-wirakarya-karya-bakti"() {
+    const ctx = createCtx(163);
+    ctx.heightAt = terrainHeight(28.8, 28, 3);
+    makeSky(ctx, { top: "#5d97dc", mid: "#ffe0b0", bot: "#fff0d0", sunDir: [0.45, 0.4, -0.5], sunCol: "#ffe8c0", sunPow: 0.6 });
+    setupLight(ctx, { fog: "#f4e6c4", fogDensity: 0.011, hemi: ["#bcd6f2", "#78914a", 0.9], sun: ["#fff0cc", 3.5, [18, 22, 12]], shadowSize: 28 });
+    makeTerrain(ctx, { colorAt: (c, x, y, z) => { const n = fbm(x * 0.1, z * 0.1, 4); c.set("#68964a").lerp(col("#8bb251"), n).multiplyScalar(0.88 + fbm(x * 0.8, z * 0.8, 2) * 0.24); } });
+    scatterGrass(ctx, { count: 8000, radius: 26, colors: ["#6fa03e", "#8bb54c", "#5f9138", "#a6c05c"] });
+    scatterFlowers(ctx, { count: 240, radius: 20, colors: ["#ffe27a", "#ffffff", "#ff9bb0"] });
+    scatterForest(ctx, { count: 360, minR: 26, maxR: 80, exclude: (x, z) => z > 6 });
+    [[-3.8, -2.2, "#4f9a3c", "#d6332c"], [0, -3.2, "#5aa63e", "#e6c93a"], [3.8, -2.2, "#4f9a3c", "#d6332c"]].forEach(([x, z, p, f]) => { const b = makeRaisedBed(3.0, 1.3, p, f); b.position.set(x, ctx.heightAt(x, z), z); ctx.scene.add(b); });
+    const w1 = makeWheelbarrow(); w1.position.set(-1.8, ctx.heightAt(-1.8, 2.4), 2.4); w1.rotation.y = -0.5; ctx.scene.add(w1);
+    [[-0.4, 3.0, 0.3], [0.2, 3.2, -0.2]].forEach(([x, z, r]) => { const s = makeShovel(); s.position.set(x, ctx.heightAt(x, z), z); s.rotation.z = 1.2; s.rotation.y = r; s.position.y += 0.1; ctx.scene.add(s); });
+    const br = makeBrickStack(); br.position.set(2.6, ctx.heightAt(2.6, 2.4), 2.4); br.rotation.y = 0.3; ctx.scene.add(br);
+    const bk = makeBucket("#c8281f", "#c9b27a"); bk.position.set(1.0, ctx.heightAt(1.0, 3.6), 3.6); ctx.scene.add(bk);
+    makeTent(ctx, { x: -9.5, z: -7, rotY: 0.3, color: "#2f7fb5", w: 2.9, l: 3.3, h: 1.9 });
+    makeTent(ctx, { x: 9.5, z: -7, rotY: -0.4, color: "#d9772a", w: 2.9, l: 3.3, h: 1.9 });
+    const sb = makeSignBoard({ title: "WIRAKARYA", sub: "75% karya bakti", dir: 1, w: 3.2, h: 0.95, base: "#c79a62", seed: 310 }), hold = new THREE.Group();
+    [-1.3, 1.3].forEach((s) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 1.9, 7), new THREE.MeshStandardMaterial({ color: "#6b4a2c", roughness: 0.9 })); p.position.set(s, 0.95, 0); hold.add(p); });
+    sb.position.set(0, 1.9, 0.1); hold.add(sb); hold.position.set(4.3, ctx.heightAt(4.3, 0.2), 0.2); hold.rotation.y = -0.3; shadowAll(hold); ctx.scene.add(hold);
+    const cam = new THREE.PerspectiveCamera(38, W / H, 0.1, 600);
+    cam.position.set(0, 2.9, 9.8); cam.lookAt(0, 1.0, -0.5);
+    return { ctx, cam, o: { exposure: 1.02, bloom: [0.28, 0.7, 0.92], tilt: [0.55, 0.16, 9], highTint: "#fff0cc", shadowTint: "#2b5686", vignette: 0.45, sat: 1.12 } };
+  },
+
+  /* Pertemuan Pramuka: empat panji golongan (hijau, merah, kuning, coklat) dan papan pertemuan */
+  "pertemuan-pramuka-empat-golongan"() {
+    const ctx = createCtx(165);
+    ctx.heightAt = terrainHeight(29.9, 28, 3);
+    makeSky(ctx, { top: "#4a7fc8", mid: "#ffd8a0", bot: "#ffeccb", sunDir: [-0.45, 0.3, -0.7], sunCol: "#ffdfa8", sunPow: 0.9 });
+    setupLight(ctx, { fog: "#f4dcb0", fogDensity: 0.012, hemi: ["#b0cbee", "#78914a", 0.85], sun: ["#ffe3b0", 3.3, [-18, 16, -12]], shadowSize: 28 });
+    makeTerrain(ctx, { colorAt: (c, x, y, z) => { const n = fbm(x * 0.12, z * 0.12, 5); c.set("#64924a").lerp(col("#86ad50"), n).multiplyScalar(0.86 + fbm(x * 0.7, z * 0.7, 9) * 0.26); } });
+    scatterGrass(ctx, { count: 9000, radius: 26, colors: ["#6fa03e", "#8bb54c", "#5f9138", "#a6c05c"] });
+    scatterFlowers(ctx, { count: 280, radius: 22, colors: ["#ffe27a", "#ffffff", "#ff9bb0"] });
+    scatterForest(ctx, { count: 380, minR: 24, maxR: 78, exclude: (x, z) => z > 8 });
+    [["#3f9a3c", -7.2, -1.2], ["#d6332c", -4.0, 0.2], ["#f2c230", 4.0, 0.2], ["#6a3f1e", 7.2, -1.2]].forEach(([c, x, z]) => { const p = makePennantStaff(c); p.position.set(x, ctx.heightAt(x, z), z); ctx.scene.add(p); });
+    const sb = makeSignBoard({ title: "PERTEMUAN", sub: "empat golongan Pramuka", dir: 1, w: 3.8, h: 1.0, base: "#e0b04a", seed: 320 }), hold = new THREE.Group();
+    [-1.8, 1.8].forEach((s) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 1.8, 7), new THREE.MeshStandardMaterial({ color: "#6b4a2c", roughness: 0.9 })); p.position.set(s, 0.9, 0); hold.add(p); });
+    sb.position.set(0, 1.8, 0.1); hold.add(sb); hold.position.set(0, ctx.heightAt(0, -4.4), -4.4); shadowAll(hold); ctx.scene.add(hold);
+    [[-9.6, -3], [9.6, -3]].forEach(([x, z]) => makeFlagPole(ctx, { x, z, height: 5.2, flag: false }));
+    makeBunting(ctx, { a: [-9.6, 5.0, -3], b: [9.6, 5.0, -3], n: 18, sag: 0.9 });
+    makeTent(ctx, { x: -12, z: -9, rotY: 0.3, color: "#2f7fb5", w: 2.9, l: 3.3, h: 1.9 });
+    makeTent(ctx, { x: 12, z: -9, rotY: -0.4, color: "#d9772a", w: 2.9, l: 3.3, h: 1.9 });
+    const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 600);
+    cam.position.set(0, 2.9, 11.5); cam.lookAt(0, 2.0, -2);
+    return { ctx, cam, o: { exposure: 1.03, bloom: [0.4, 0.8, 0.88], tilt: [0.5, 0.16, 10], highTint: "#ffe3b0", shadowTint: "#2c4a78", vignette: 0.5, sat: 1.1 } };
+  },
+
+  /* Perkemahan Besar Penggalang (Jambore): tenda berderet, tiga tiang bendera, bendera Merah Putih paling tinggi */
+  "perkemahan-besar-penggalang-jambore"() {
+    const ctx = createCtx(167);
+    ctx.heightAt = terrainHeight(30.1, 28, 3);
+    makeSky(ctx, { top: "#4b86d0", mid: "#ffdcae", bot: "#fff0d2", sunDir: [0.5, 0.3, -0.6], sunCol: "#ffe0b0", sunPow: 0.8 });
+    setupLight(ctx, { fog: "#f4e0b8", fogDensity: 0.011, hemi: ["#b4cff0", "#7a9446", 0.9], sun: ["#ffe6b8", 3.4, [20, 18, -12]], shadowSize: 30 });
+    makeTerrain(ctx, { colorAt: (c, x, y, z) => { const n = fbm(x * 0.1, z * 0.1, 4); c.set("#66944a").lerp(col("#88b052"), n).multiplyScalar(0.88 + fbm(x * 0.8, z * 0.8, 2) * 0.24); } });
+    scatterGrass(ctx, { count: 8000, radius: 26, colors: ["#6fa03e", "#8bb54c", "#5f9138", "#a6c05c"] });
+    scatterFlowers(ctx, { count: 260, radius: 22, colors: ["#ffe27a", "#ffffff", "#ff9bb0"] });
+    scatterForest(ctx, { count: 380, minR: 28, maxR: 82, exclude: (x, z) => z > 8 });
+    makeFlagPole(ctx, { x: 0, z: -4, height: 6.2, flagW: 2.2 });
+    makeFlagPole(ctx, { x: -2.2, z: -4, height: 5.0, flag: false });
+    makeFlagPole(ctx, { x: 2.2, z: -4, height: 5.0, flag: false });
+    [[-7, -7], [-3.6, -8.5], [3.6, -8.5], [7, -7], [-10, -4.5], [10, -4.5]].forEach(([x, z], i) => makeTent(ctx, { x, z, rotY: (i % 3 - 1) * 0.25, color: i % 2 ? "#c8423a" : "#d9772a", w: 2.9, l: 3.3, h: 1.9 }));
+    makeBunting(ctx, { a: [-9.5, 4.6, -1], b: [9.5, 4.6, -1], n: 18, sag: 1.0 });
+    [[-9.5, -1], [9.5, -1]].forEach(([x, z]) => makeFlagPole(ctx, { x, z, height: 4.8, flag: false }));
+    makeHopscotch(ctx, { x: -3.2, z: 2.6, rotY: 0.2 });
+    const sb = makeSignBoard({ title: "JAMBORE", sub: "Perkemahan Besar Penggalang", dir: 1, w: 3.8, h: 1.0, base: "#c79a62", seed: 330 }), hold = new THREE.Group();
+    [-1.4, 1.4].forEach((s) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 1.9, 7), new THREE.MeshStandardMaterial({ color: "#6b4a2c", roughness: 0.9 })); p.position.set(s, 0.95, 0); hold.add(p); });
+    sb.position.set(0, 1.9, 0.1); hold.add(sb); hold.position.set(3.6, ctx.heightAt(3.6, 2.6), 2.6); hold.rotation.y = -0.2; shadowAll(hold); ctx.scene.add(hold);
+    const cam = new THREE.PerspectiveCamera(42, W / H, 0.1, 600);
+    cam.position.set(0, 2.8, 11.5); cam.lookAt(0, 2.6, -4);
+    return { ctx, cam, o: { exposure: 1.03, bloom: [0.4, 0.8, 0.88], tilt: [0.5, 0.16, 10], highTint: "#ffe6b8", shadowTint: "#2c4a78", vignette: 0.48, sat: 1.12 } };
+  },
+
+  /* Tanda penghargaan Gerakan Pramuka: papan lencana dengan pita warna-warni */
+  "tanda-penghargaan-lencana-gerakan-pramuka"() {
+    const ctx = createCtx(169);
+    ctx.heightAt = terrainHeight(31.2, 28, 3);
+    makeSky(ctx, { top: "#35568f", mid: "#f1a46a", bot: "#fcd9a2", sunDir: [-0.5, 0.12, -0.8], sunCol: "#ffb36b", sunPow: 1.1 });
+    setupLight(ctx, { fog: "#efba8a", fogDensity: 0.015, hemi: ["#8fa8d6", "#6d7e44", 0.6], sun: ["#ffb674", 3.0, [-20, 11, -14]], shadowSize: 28 });
+    makeTerrain(ctx, { colorAt: (c, x, y, z) => { const n = fbm(x * 0.12, z * 0.12, 5); c.set("#587f3e").lerp(col("#7c9a47"), n).multiplyScalar(0.85 + fbm(x * 0.7, z * 0.7, 9) * 0.3); } });
+    scatterGrass(ctx, { count: 9000, radius: 26, colors: ["#67943a", "#7fa545", "#557f33", "#9fb552"] });
+    scatterFlowers(ctx, { count: 260, radius: 22, colors: ["#ffe27a", "#ffffff", "#ff9bb0"] });
+    scatterForest(ctx, { count: 400, minR: 22, maxR: 76, exclude: (x, z) => z > 8 });
+    const mb = makeMedalBoard(); mb.position.set(0, ctx.heightAt(0, -2), -2); ctx.scene.add(mb);
+    [-6.5, 6.5].forEach((x) => makeFlagPole(ctx, { x, z: -3, height: 4.8, flag: false }));
+    makeBunting(ctx, { a: [-6.5, 4.7, -3], b: [6.5, 4.7, -3], n: 14, sag: 0.8 });
+    const tb = makeCampTable(3.2, 1.6, 1.0); tb.position.set(0, ctx.heightAt(0, 2.6), 2.6); ctx.scene.add(tb);
+    const nb = makeNotebook(); nb.scale.setScalar(0.5); nb.position.set(-0.6, ctx.heightAt(0, 2.6) + 1.0, 2.6); ctx.scene.add(nb);
+    makeLanternPost(ctx, { x: 5.0, z: 1.0, height: 3.0, power: 16, scale: 1.1 });
+    makeLanternPost(ctx, { x: -5.0, z: 1.0, height: 3.0, power: 16, scale: 1.1 });
+    const cam = new THREE.PerspectiveCamera(36, W / H, 0.1, 600);
+    cam.position.set(0, 2.9, 9.4); cam.lookAt(0, 2.2, -2);
+    return { ctx, cam, o: { exposure: 1.02, bloom: [0.55, 0.8, 0.82], tilt: [0.52, 0.16, 10], highTint: "#ffbf80", shadowTint: "#2a3f6e", vignette: 0.55 } };
+  },
+
 
 };
 

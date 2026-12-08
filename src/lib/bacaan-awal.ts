@@ -6634,6 +6634,370 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
       tags: [{ id: "kewirausahaan", name: "kewirausahaan" }, { id: "pelatihan-pembina", name: "pelatihan pembina" }, { id: "pandega", name: "Pandega" }, { id: "jukran-kwarnas", name: "SK Kwarnas" }, { id: "etika-usaha", name: "etika usaha" }],
       isEditorPick: false,
     },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-raimuna-juknis",
+      slug: "raimuna-perkemahan-penegak-dan-pandega-menurut-juknis-13-1978",
+      permalinkSlug: "raimuna-juknis",
+      title: "Raimuna: Perkemahan Penegak dan Pandega menurut Juknis 13/1978, dari Tujuan hingga Laporan",
+      kind: "artikel",
+      excerpt: "Isi Petunjuk Penyelenggaraan Raimuna (Keputusan Kwarnas 13/KN/1978): asal nama, tujuan, fungsi, jenjang dan jadwal, pelaksana, peserta tamu, pengorganisasian, pembiayaan, laporan, serta catatan untuk gugus depan masa kini.",
+      thumbnailUrl: "/images/bacaan/raimuna-pertemuan-penegak-pandega.jpg",
+      thumbnailAlt: "Perkemahan senja dengan api unggun, tenda berwarna-warni, dua tiang bendera, dan papan Raimuna Penegak dan Pandega.",
+      content: `<p>Raimuna sering disebut seperti Jambore untuk Penegak dan Pandega, tetapi dokumen asalnya memuat lebih banyak daripada itu: siapa yang memimpin, siapa yang hanya mendampingi, siapa boleh diundang, dan bagaimana uang dipertanggungjawabkan. Dokumen itu adalah Petunjuk Penyelenggaraan Raimuna, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 13/KN/1978, ditetapkan di Jakarta pada 11 Februari 1978 oleh Pj. Ketua Kwarnas saat itu, Letjen TNI (Purn) Mashudi. Saya membacanya langsung dari berkas resmi di situs Kwarnas. Naskahnya lama dan memakai istilah zamannya, tetapi ia masih menjadi acuan sejarah bagi banyak kegiatan Penegak dan Pandega, termasuk <a href="/bacaan/dianpinsat-pimpinan-satuan-penegak">Dianpinsat</a> dan <a href="/bacaan/peta-perjalanan-penegak-pandega">jalur pembinaan Penegak dan Pandega</a>.</p>
+<figure><img src="/images/bacaan/raimuna-pertemuan-penegak-pandega.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Perkemahan senja dengan api unggun, tenda berwarna-warni, dua tiang bendera, dan papan Raimuna Penegak dan Pandega."><figcaption>Raimuna: perkemahan besar yang direncanakan dan dipimpin Penegak dan Pandega sendiri.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Raimuna adalah pertemuan Pramuka berbentuk perkemahan untuk Penegak dan Pandega putra dan putri dari berbagai satuan. Pelaksananya adalah Penegak dan Pandega dengan Dewan Kerja sebagai inti, sedangkan orang dewasa berperan sebagai pelindung, penasihat, dan pendamping.</p></aside>
+<h2 id="asal-nama">Mengapa ada Raimuna</h2>
+<p>Bagian menimbang menyebut tiga alasan. Pertama, Penggalang sudah memiliki Jambore sebagai wadah kegiatan bersama, sehingga Penegak dan Pandega perlu wadah tersendiri dengan istilah lain sesuai prinsip dasar metodik pendidikan kepramukaan. Kedua, Penegak dan Pandega perlu diberi kesempatan memimpin, merencanakan, melaksanakan, dan mengevaluasi kegiatan sesuai kebutuhan dan aspirasi pemuda. Ketiga, kata &ldquo;Raimuna&rdquo; yang berasal dari bahasa daerah Irian Jaya dipandang tepat sebagai pengganti kata Jambore bagi Penegak dan Pandega, karena memperkaya bahasa Indonesia dan memiliki kesamaan cita-cita, tujuan, dan sasaran dengan Jambore. Penjelasan itu bersumber dari bagian menimbang dokumen.</p>
+<h2 id="tujuan">Pengertian, tujuan, sasaran, dan fungsi</h2>
+<p>Raimuna didefinisikan sebagai pertemuan Pramuka berbentuk perkemahan yang diselenggarakan untuk Pramuka Penegak dan Pandega, putra maupun putri, dari berbagai satuan. Tujuannya membina dan mengembangkan persaudaraan dan persatuan di kalangan Penegak dan Pandega, sekaligus memberi kegiatan yang kreatif, rekreatif, dan produktif yang bersifat edukatif. Sasarannya empat: meningkatnya takwa, meningkatnya rasa tanggung jawab dan cinta terhadap bangsa serta diri sendiri, meningkatnya kemantapan mental, fisik, pengetahuan, jiwa kepemimpinan dan kepercayaan diri, serta bertambahnya pengalaman, keterampilan, dan sahabat.</p>
+<p>Lima fungsi disebutkan: sarana membina mental, fisik, pengetahuan, dan keterampilan; sarana membina kepemimpinan dan kemampuan mengelola organisasi; sarana kepercayaan untuk menyelenggarakan acara pertemuan besar &ldquo;dari, oleh, dan untuk&rdquo; Penegak dan Pandega di bawah bimbingan pembina dan tanggung jawab kwartir; pertukaran pengalaman dan pendapat; serta pembiasaan hidup bersama, gotong royong, toleransi, dan setia kawan.</p>
+<h2 id="jenjang">Jenjang penyelenggara dan jadwalnya</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-raimuna" tabindex="0">
+<table>
+<caption id="tabel-raimuna">Penyelenggara dan frekuensi Raimuna menurut Pt. 5.</caption>
+<thead><tr><th scope="col">Tingkat</th><th scope="col">Penyelenggara</th><th scope="col">Frekuensi dalam dokumen</th></tr></thead>
+<tbody>
+<tr><th scope="row">Nasional</th><td>Kwartir Nasional</td><td>Satu kali dalam empat tahun; memuat juga pesta karya dan kegiatan bakti</td></tr>
+<tr><th scope="row">Daerah</th><td>Kwartir Daerah</td><td>Satu kali dalam tiga tahun</td></tr>
+<tr><th scope="row">Cabang</th><td>Kwartir Cabang</td><td>Satu kali dalam dua tahun</td></tr>
+<tr><th scope="row">Kecamatan</th><td>Koordinator Kecamatan</td><td>Satu kali dalam satu tahun</td></tr>
+</tbody>
+</table>
+</div>
+<p>Frekuensi ini adalah ketentuan tahun 1978. Jadwal kegiatan hari ini ditetapkan oleh kwartir masing-masing dan berubah mengikuti kebijakan serta anggaran, sehingga jangan menjadikan tabel ini sebagai kalender tetap.</p>
+<h2 id="pelaksana">Siapa melaksanakan, siapa mendampingi</h2>
+<p>Pelaksana Raimuna adalah Penegak dan Pandega, dengan Dewan Kerja Penegak dan Pandega sebagai inti dan koordinator. Para andalan, anggota majelis pembimbing, pelatih pembina, dan pembina bertindak sebagai pelindung, anggota kehormatan, penasihat, dan pendamping. Pelaksana disusun dalam panitia-panitia yang jumlah dan macamnya didasarkan pada efisiensi, efektivitas, kebutuhan, serta situasi. Panitia bertugas merencanakan, mengendalikan, dan mengevaluasi seluruh pelaksanaan termasuk dana, perlengkapan, alat, dan fasilitas, dan bertanggung jawab kepada kwartir atau koordinator kecamatan yang bersangkutan. Pimpinan perkemahan juga dipegang Penegak dan Pandega dan bertanggung jawab kepada ketua panitia pelaksana. Pembagian peran ini sejalan dengan pola among yang dibahas di <a href="/bacaan/sistem-among-pramuka">sistem among</a>: orang dewasa tut wuri handayani.</p>
+<h2 id="kegiatan">Isi kegiatan</h2>
+<p>Acara disusun dari delapan sumber nilai: filsafat Pancasila dan agama; jiwa perjuangan 1945; persahabatan dan kekeluargaan; perkembangan ekonomi, sosial, dan teknologi; seni budaya, kesehatan, kesejahteraan, dan kelestarian lingkungan hidup; keamanan dan ketertiban masyarakat; adat istiadat dan tata susila; serta kepemimpinan dan kewiraswastaan. Kegiatan disesuaikan dengan aspirasi pemuda-pemudi pada umumnya, minat dan kemampuan Penegak dan Pandega, dan kebutuhan masyarakat setempat. Dalam Raimuna harus ada kegiatan bakti masyarakat yang lingkupnya tidak lebih luas daripada Perkemahan Wirakarya (lihat <a href="/bacaan/wirakarya-juknis">Perkemahan Wirakarya</a>). Titik berat kegiatan adalah peningkatan kemantapan mental, fisik, pengetahuan, dan keterampilan. Pelaksanaannya menerapkan sistem among dan prinsip dasar metodik kepramukaan, serta diarahkan membina kepemimpinan dan kemampuan manajemen.</p>
+<h2 id="peserta">Peserta dan syarat</h2>
+<p>Peserta adalah Penegak dan Pandega putra maupun putri dari berbagai satuan yang diundang. Penyelenggara boleh mengundang Penegak dan Pandega dari gugus depan di luar negeri dan dari negara lain (kebijakannya diatur Kwarnas), serta pemuda-pemudi bukan anggota Gerakan Pramuka berusia 16 sampai 25 tahun sebagai peserta tamu. Jumlah peserta ditentukan oleh kebijakan penyelenggara, keadaan dan kemampuan sarana setempat, minat Penegak dan Pandega, dan kemampuan pengirim.</p>
+<p>Syarat minimum peserta anggota: memenuhi SKU dan ketentuan panitia; izin orang tua atau wali; izin kepala sekolah atau atasan di tempat bekerja; surat keterangan sehat jasmani; surat keterangan dari gugus depan, koordinator kecamatan, atau kwartir; dan membayar uang peserta. Peserta tamu harus bersedia menaati tata tertib secara tertulis, mewakili sekolah atau perkumpulan yang tujuannya sejalan dengan Gerakan Pramuka, memiliki hobi atau pengalaman berkemah dan kegiatan pencinta alam, memenuhi syarat keterampilan panitia, membawa izin orang tua, izin sekolah atau atasan, keterangan sehat, surat dari pengurus sekolah atau perkumpulan, dan membayar iuran.</p>
+<h2 id="organisasi">Pengorganisasian perkemahan</h2>
+<p>Peserta dikelompokkan dalam satuan kecil beranggota paling sedikit 5 dan paling banyak 10 orang. Satuan yang lebih besar merupakan gabungan satuan kecil, tidak lebih dari enam. Perkemahan mengikuti prinsip perkemahan Pramuka, dengan tempat putra dan putri terpisah oleh daerah pemisah. Orang dewasa dan tokoh masyarakat yang berpartisipasi bertindak sebagai pendamping atau penasihat sesuai keahlian.</p>
+<h2 id="biaya">Biaya, laporan, dan tanda</h2>
+<p>Biaya diusahakan secara gotong royong oleh peserta, gugus depan, kwartir, dan majelis pembimbing, ditambah dana yang diusahakan panitia dari luar Gerakan Pramuka. Semua pemasukan dan pengeluaran dimuat dalam laporan pertanggungjawaban keuangan yang terbuka dan disampaikan dalam waktu satu bulan sesudah Raimuna selesai. Panitia juga menyusun laporan tertulis dari tahap pemikiran sampai penyelesaian. Lambang dan bendera Raimuna dibuat dengan memperhatikan ketentuan lambang Gerakan Pramuka. Tanda yang diperoleh peserta boleh dikenakan pada seragam selama Raimuna dan sampai satu bulan sesudahnya; untuk ketentuan yang lebih baru tentang masa pakai tanda kegiatan, lihat <a href="/bacaan/tanda-penghargaan-juknis">tanda penghargaan Gerakan Pramuka</a>.</p>
+<h2 id="praktik">Apa yang masih relevan</h2>
+<ul>
+<li><strong>Kepemimpinan ada pada Penegak dan Pandega.</strong> Jika dewan kerja hanya menjadi penonton, itu menyimpang dari semangat dokumen.</li>
+<li><strong>Kegiatan bakti adalah bagian wajib.</strong> Rancang bersama pemerintah desa atau kelurahan agar manfaatnya terasa.</li>
+<li><strong>Keuangan terbuka.</strong> Siapkan laporan dalam sebulan dan bagikan ke semua pihak yang berkontribusi.</li>
+<li><strong>Penilaian risiko.</strong> Dokumen 1978 belum memuat kebijakan manajemen risiko; padukan dengan <a href="/bacaan/manajemen-risiko-juknis">kebijakan manajemen risiko 2007</a> dan <a href="/bacaan/safe-from-harm-pramuka">Safe From Harm</a>.</li>
+<li><strong>Peserta tamu.</strong> Gunakan syarat tertulis dan izin orang tua untuk peserta di bawah 18 tahun.</li>
+</ul>
+<p>Bagian praktik ini adalah saran redaksi, bukan isi keputusan Kwarnas.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apa beda Raimuna dan Jambore?</h3>
+<p>Menurut dokumen, Raimuna untuk Penegak dan Pandega dan Jambore untuk Penggalang. Dokumen Raimuna secara tegas menyebut nama itu dipilih sebagai pengganti kata Jambore bagi golongan Penegak dan Pandega. Lihat <a href="/bacaan/perkemahan-besar-penggalang-juknis">Jambore dan Perkemahan Besar Penggalang</a>.</p>
+<h3>Apakah Raimuna masih memuat kegiatan bakti?</h3>
+<p>Ya, dokumen mewajibkan kegiatan bakti di dalamnya, dengan cakupan tidak lebih luas daripada Perkemahan Wirakarya.</p>
+<h3>Apakah dokumen 1978 masih berlaku?</h3>
+<p>Berkasnya masih tercantum dalam daftar peraturan di situs Kwarnas. Karena usia dan perubahan ketentuan organisasi sesudahnya, tanyakan kepada kwartir Anda apakah ada petunjuk Raimuna yang lebih baru, misalnya pedoman panitia setiap Raimuna Nasional.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Salinan-SK-13-KN-1978-Raimuna.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 13/KN/1978 tentang Petunjuk Penyelenggaraan Raimuna</a>.</li>
+<li><a href="https://pramuka.or.id/peraturan">Daftar peraturan Kwartir Nasional</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Periksa petunjuk kwartir yang terbaru untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[2],
+      tags: [{ id: "raimuna", name: "Raimuna" }, { id: "penegak", name: "Penegak" }, { id: "pandega", name: "Pandega" }, { id: "perkemahan", name: "perkemahan" }, { id: "jukran-kwarnas", name: "Juknis Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-wirakarya-juknis",
+      slug: "perkemahan-wirakarya-75-persen-karya-bakti-menurut-juknis-22-1978",
+      permalinkSlug: "wirakarya-juknis",
+      title: "Perkemahan Wirakarya: 75 Persen Karya Bakti, 25 Persen Kepramukaan (Juknis 22/1978)",
+      kind: "artikel",
+      excerpt: "Isi Petunjuk Penyelenggaraan Perkemahan Wirakarya (Keputusan Kwarnas 22/KN/1978): pengertian, sasaran, perbandingan kegiatan 75 banding 25, keterlibatan masyarakat, peserta, batas satu minggu, pembiayaan, laporan, dan tanda Tigor.",
+      thumbnailUrl: "/images/bacaan/perkemahan-wirakarya-karya-bakti.jpg",
+      thumbnailAlt: "Bedeng sayur, gerobak, sekop, tumpukan batu bata, dan ember di perkemahan dengan papan Wirakarya 75 persen karya bakti.",
+      content: `<p>Dalam daftar kegiatan Penegak dan Pandega, Perkemahan Wirakarya menempati posisi yang tidak biasa: ia perkemahan, tetapi tenda hanyalah sarana. Isinya kerja nyata bersama masyarakat. Dokumen yang mengaturnya adalah Petunjuk Penyelenggaraan Perkemahan Wirakarya, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 022/KN/78 yang ditetapkan di Jakarta pada 16 Maret 1978. Saya membacanya langsung dari berkas resmi Kwarnas, lalu membandingkannya dengan ketentuan yang lebih baru tentang tanda penghargaan. Artikel ini merangkum isinya dan menyarankan cara membuat kegiatan serupa tetap bermakna pada masa kini.</p>
+<figure><img src="/images/bacaan/perkemahan-wirakarya-karya-bakti.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Bedeng sayur, gerobak, sekop, tumpukan batu bata, dan ember di perkemahan dengan papan Wirakarya 75 persen karya bakti."><figcaption>Wirakarya: kemah dipakai untuk bekerja bersama warga, bukan sekadar menginap.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Perkemahan Wirakarya (PW) adalah pertemuan Pramuka berbentuk perkemahan bagi Penegak dan Pandega untuk berintegrasi dengan masyarakat dan ikut dalam pembangunan. Kegiatannya 75 persen karya bakti dan 25 persen kepramukaan, dan hasilnya harus dirasakan serta dijaga masyarakat.</p></aside>
+<h2 id="alasan">Alasan dan pengertian</h2>
+<p>Menurut bagian menimbang, karya bakti Penegak dan Pandega kepada masyarakat, baik perorangan maupun kelompok, adalah pendidikan kepramukaan yang membina rasa tanggung jawab terhadap masyarakat serta realisasi Tri Satya dan Dasa Darma. Untuk mendorong dan meningkatkan kegiatan itu sebagai partisipasi Pramuka dalam pembangunan, perlu wadah berbentuk Perkemahan Wirakarya. Pengertiannya: pertemuan Pramuka berbentuk perkemahan untuk Penegak dan Pandega dari berbagai satuan, untuk berintegrasi dengan masyarakat dan ikut serta dalam kegiatan pembangunan masyarakat sebagaimana tersirat dalam Tri Satya.</p>
+<h2 id="sasaran">Tujuan, sasaran, dan fungsi</h2>
+<p>Tujuannya membina mental, fisik, pengetahuan, pengalaman, dan keterampilan Penegak dan Pandega melalui kegiatan nyata yang hasilnya berguna bagi masyarakat. Enam sasaran dirinci: tambahan pengetahuan dan keterampilan untuk mengabdi; mental dan fisik yang lebih mantap untuk bergaul dengan masyarakat; rasa tanggung jawab yang lebih meyakinkan; sikap dan cara berpikir yang lebih matang menghadapi tantangan; pengalaman menyelenggarakan proyek sumbangsih yang positif dan produktif; serta kepemimpinan dan jiwa kewiraswastaan yang mampu menggerakkan partisipasi masyarakat. Fungsinya delapan, antara lain sarana darma bakti, sarana Gerakan Pramuka berintegrasi dengan masyarakat, sarana menerapkan keterampilan dari latihan satuan ke perbuatan nyata, pertukaran pendapat, dan pembinaan gotong royong.</p>
+<h2 id="penyelenggara">Penyelenggara dan pelaksana</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-wirakarya" tabindex="0">
+<table>
+<caption id="tabel-wirakarya">Penyelenggara PW menurut Pt. 5.</caption>
+<thead><tr><th scope="col">Tingkat</th><th scope="col">Penyelenggara</th><th scope="col">Frekuensi dalam dokumen</th></tr></thead>
+<tbody>
+<tr><th scope="row">Nasional</th><td>Kwartir Nasional</td><td>Bila dianggap perlu</td></tr>
+<tr><th scope="row">Daerah</th><td>Kwartir Daerah</td><td>Sedikitnya tiga tahun sekali</td></tr>
+<tr><th scope="row">Cabang</th><td>Kwartir Cabang</td><td>Sedikitnya dua tahun sekali</td></tr>
+<tr><th scope="row">Kecamatan</th><td>Koordinator Kecamatan</td><td>Sedikitnya satu tahun sekali</td></tr>
+</tbody>
+</table>
+</div>
+<p>Pelaksana adalah Penegak dan Pandega dengan Dewan Kerja sebagai inti. Berbeda dari Raimuna, badan pelaksana PW harus mengikutsertakan anggota masyarakat di luar Gerakan Pramuka, khususnya tenaga ahli dari bidang yang diperlukan, misalnya pertanian, bangunan, kesehatan, atau lingkungan. Pelaksana disusun dalam panitia dan bertanggung jawab kepada kwartir atau koordinator kecamatan yang bersangkutan.</p>
+<h2 id="kegiatan">Rasio 75 banding 25</h2>
+<p>Kegiatan PW bersifat kreatif, rekreatif, produktif, dan edukatif, dilaksanakan bagi kepentingan pembangunan masyarakat, dan bersumber pada nilai-nilai yang sama dengan Raimuna. Titik beratnya adalah karya bakti yang memberi ketenteraman, kesejahteraan, dan kebahagiaan masyarakat. Ketentuannya eksplisit: kegiatan PW adalah 75 persen karya bakti dan 25 persen kepramukaan. Selain itu, hasil karya bakti harus dirasakan masyarakat sebagai hasil gotong royong masyarakat dan Gerakan Pramuka, dan menjadi milik yang dijaga dan dipelihara masyarakat. Untuk itu PW dilaksanakan dengan mengikutsertakan masyarakat setempat. Pelaksanaannya menerapkan prinsip dasar metodik kepramukaan dan diarahkan membina kepemimpinan, kewiraswastaan, dan kemampuan manajemen.</p>
+<h2 id="peserta">Peserta dan persyaratan</h2>
+<p>Peserta PW nasional adalah Penegak dan Pandega dari daerah dan yang diundang; PW daerah, cabang, dan kecamatan mengikuti wilayahnya masing-masing ditambah undangan. Penyelenggara harus mengundang pemuda-pemudi bukan anggota Gerakan Pramuka berusia 16 sampai 25 tahun untuk ikut menjadi peserta dan mengikuti kegiatan bakti. Untuk PW daerah dan cabang dapat diundang Penegak dan Pandega dari gugus depan di luar negeri dan dari negara lain, dengan kebijakan yang diatur Kwarnas.</p>
+<p>Syarat anggota: memenuhi syarat kecakapan atau keterampilan yang ditetapkan panitia, izin orang tua atau wali, izin kepala sekolah atau atasan, surat keterangan sehat jasmani, surat keterangan dari gugus depan, koordinator kecamatan, atau kwartir, dan membayar iuran. Peserta bukan anggota menyatakan kesediaan menaati tata tertib, memiliki hobi atau pengalaman berkemah, pencinta alam, dan bakti masyarakat, serta membawa izin, surat sehat, dan membayar iuran.</p>
+<h2 id="pengorganisasian">Pengorganisasian dan batas waktu</h2>
+<p>Peserta dikelompokkan dalam satuan kecil beranggota 5 sampai 10 orang; satuan besar terdiri atas paling banyak enam satuan kecil; satuan putra dan putri terpisah. Pimpinan PW dipegang Penegak dan Pandega. Perkemahan putra dan putri dipisahkan oleh daerah pemisah. Para andalan, anggota majelis pembimbing, pelatih pembina, pembina, tokoh masyarakat, dan tenaga ahli bertindak sebagai pendamping dan penasihat. Satu batasan penting terdapat di bagian lain-lain: setiap peserta tidak boleh mengikuti perkemahan lebih dari satu minggu. Penyelenggara juga menentukan nama, tema, dan moto sebagai pengarah kegiatan.</p>
+<h2 id="biaya">Biaya, laporan, dan tanda</h2>
+<p>Biaya memakai prinsip swadaya dan swasembada dengan semangat gotong royong, dipikul peserta (termasuk orang tua atau wali), gugus depan, kwartir, majelis pembimbing, serta sumber dari pemerintah dan masyarakat yang diusahakan panitia. Penggunaan dilakukan dengan hemat, mengingat daya guna dan tepat guna. Laporan pertanggungjawaban keuangan disampaikan terbuka kepada semua pihak dalam waktu satu bulan sesudah PW, dan sebelum disahkan diteliti oleh komisi verifikasi yang beranggotakan ahli keuangan atau akuntan. Laporan tertulis memuat 13 butir mulai dari pemikiran sampai saran perbaikan, dan dikirim ke kwartir, pihak pemberi bantuan, serta Kwarnas, kwarda, dan kwarcab. Tanda Bakti yang diterima peserta dikenakan pada seragam Pramuka. Ketentuan terbaru (Keputusan Kwarnas 175/2012) menyebut Tanda Ikut Serta Bakti Gotong Royong (Tigor) bagi yang aktif dalam PW dan membatasi pemakaian Tigor maksimal enam bulan sejak diserahkan. Rinciannya di <a href="/bacaan/tanda-penghargaan-juknis">tanda penghargaan Gerakan Pramuka</a>.</p>
+<h2 id="praktik">Menyiapkan Wirakarya masa kini</h2>
+<ul>
+<li><strong>Mulai dari kebutuhan warga.</strong> Lakukan survei dengan perangkat desa atau kelurahan untuk menentukan proyek: saluran air, jembatan kecil, taman baca, bedeng sayur, atau pengelolaan sampah. Contoh proyek lingkungan ada di <a href="/bacaan/proyek-hijau-90-hari-pramuka">proyek hijau 90 hari</a>.</li>
+<li><strong>Hitung rasio.</strong> Buat jadwal yang jujur: berapa jam kerja nyata dan berapa jam kegiatan kepramukaan, agar mendekati 75 banding 25.</li>
+<li><strong>Libatkan warga dan ahli.</strong> Sesuai dokumen, ajak tenaga ahli masuk panitia, dan beri tahu warga bahwa hasilnya akan menjadi milik mereka.</li>
+<li><strong>Rencanakan perawatan.</strong> Tentukan siapa yang memelihara hasil karya setelah perkemahan selesai.</li>
+<li><strong>Keselamatan kerja.</strong> Dokumen 1978 tidak memuat prosedur keselamatan kerja; siapkan alat pelindung, pengawasan alat, dan penilaian risiko dengan <a href="/bacaan/sembilan-sisi-penilaian-risiko-kegiatan-pramuka">sembilan sisi penilaian risiko</a>.</li>
+</ul>
+<p>Bagian ini adalah saran redaksi, bukan isi keputusan Kwarnas.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apa beda Wirakarya dan Raimuna?</h3>
+<p>Raimuna mengutamakan persaudaraan, kepemimpinan, dan pertukaran pengalaman dengan satu kegiatan bakti. Wirakarya menempatkan karya bakti sebagai inti (75 persen). Lihat <a href="/bacaan/raimuna-juknis">Raimuna</a>.</p>
+<h3>Bolehkah perkemahan berlangsung lebih dari seminggu?</h3>
+<p>Dokumen menyatakan tiap peserta tidak boleh mengikuti perkemahan lebih dari satu minggu.</p>
+<h3>Apakah peserta non-Pramuka boleh ikut?</h3>
+<p>Boleh, bahkan penyelenggara diminta mengundang pemuda usia 16 sampai 25 tahun, dengan syarat tertulis seperti izin orang tua dan kesediaan menaati tata tertib.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Salinan-SK-22-KN-1978-PP-Perkemahan-Wirakarya.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 022/KN/78 tentang Petunjuk Penyelenggaraan Perkemahan Wirakarya</a>.</li>
+<li><a href="https://pramuka.or.id/files/document/SK-175-2012-Jukran-Tanda-Penghargaan.pdf">Keputusan Kwarnas 175 Tahun 2012 tentang Petunjuk Penyelenggaraan Tanda Penghargaan Gerakan Pramuka</a> (untuk Tigor).</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Periksa petunjuk kwartir yang terbaru untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[2],
+      tags: [{ id: "wirakarya", name: "Wirakarya" }, { id: "karya-bakti", name: "karya bakti" }, { id: "penegak", name: "Penegak" }, { id: "pandega", name: "Pandega" }, { id: "jukran-kwarnas", name: "Juknis Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-pertemuan-pramuka-juknis",
+      slug: "pertemuan-pramuka-jenis-dan-aturan-penyelenggaraan-menurut-juknis-193-1998",
+      permalinkSlug: "pertemuan-pramuka-juknis",
+      title: "Pertemuan Pramuka: Jenis per Golongan dan Aturan Penyelenggaraan (Juknis 193/1998)",
+      kind: "artikel",
+      excerpt: "Ikhtisar Penyesuaian Petunjuk Penyelenggaraan Pertemuan Pramuka (Keputusan Kwarnas 193/1998): jenis pertemuan tiap golongan, pola kegiatan, perencanaan, tanggung jawab, laporan, dukungan administrasi, dan pertemuan dengan Pramuka negara lain.",
+      thumbnailUrl: "/images/bacaan/pertemuan-pramuka-empat-golongan.jpg",
+      thumbnailAlt: "Empat panji hijau, merah, kuning, dan coklat di padang rumput dengan papan Pertemuan empat golongan Pramuka.",
+      content: `<p>Pesta Siaga, Jambore, Raimuna, Perkemahan Wirakarya, Lomba Tingkat: semuanya dikenal sebagai &ldquo;pertemuan Pramuka&rdquo;, dan ada dokumen payung yang mengatur semuanya. Dokumen itu adalah Penyesuaian Petunjuk Penyelenggaraan Pertemuan Pramuka, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 193 Tahun 1998, ditetapkan di Jakarta pada 21 Oktober 1998. Ia menyesuaikan petunjuk awal tahun 1976 (Keputusan 130/KN/76) dengan Rencana Strategik 1994 sampai 1999, dan menginstruksikan jajaran Gerakan Pramuka melaksanakan pertemuan Pramuka dalam upaya mencapai Pramuka Garuda. Saya membaca teks resminya dari situs Kwarnas. Artikel ini merangkum jenis dan aturan umum yang menjadi dasar kegiatan lain.</p>
+<figure><img src="/images/bacaan/pertemuan-pramuka-empat-golongan.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Empat panji hijau, merah, kuning, dan coklat di padang rumput dengan papan Pertemuan empat golongan Pramuka."><figcaption>Setiap golongan punya jenis pertemuannya sendiri, dengan sifat yang sesuai usianya.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Pertemuan Pramuka adalah pertemuan sejumlah Pramuka dari beberapa satuan yang segolongan, berisi latihan bersama. Jenisnya berbeda untuk Siaga, Penggalang, Penegak, dan Pandega. Aturan umumnya mencakup perencanaan, panitia, pengawasan, penilaian, laporan, dan dukungan administrasi.</p></aside>
+<h2 id="pengertian">Pengertian, sasaran, dan fungsi</h2>
+<p>Pertemuan Pramuka adalah pertemuan antara sejumlah Pramuka dari beberapa satuan yang segolongan dan berisi acara latihan bersama; ia juga kegiatan anak didik yang dipilih sesuai keadaan, kepentingan, perkembangan, dan kemampuan mereka serta masyarakat setempat. Sasarannya agar pengalaman, pengetahuan, kecakapan, dan keterampilan meningkat; rasa kekeluargaan tumbuh di antara sesama Pramuka dan warga; dan keyakinan akan pentingnya ketertiban masyarakat dan perdamaian dunia bertambah. Fungsinya: mendorong latihan biasa di satuan, membuka hubungan integrasi dengan masyarakat, bertukar pengalaman, dan menilai kegiatan serta kecakapan yang dicapai.</p>
+<h2 id="golongan">Jenis pertemuan tiap golongan</h2>
+<p>Pertemuan diselenggarakan menurut golongan (Siaga, Penggalang, Penegak, Pandega) dan menurut jenis kelamin secara terpisah, dengan pengecualian pertemuan bersama putra-putri di bawah pengawasan pembina masing-masing. Bila berbentuk perkemahan, tempat putra dan putri harus terpisah dan berjauhan.</p>
+<div class="article-table" role="region" aria-labelledby="tabel-pertemuan" tabindex="0">
+<table>
+<caption id="tabel-pertemuan">Macam pertemuan menurut golongan (Pasal 10 sampai 16).</caption>
+<thead><tr><th scope="col">Golongan</th><th scope="col">Nama dan sifat</th><th scope="col">Contoh bentuk</th></tr></thead>
+<tbody>
+<tr><th scope="row">Siaga</th><td>Pesta Siaga: rekreatif, riang gembira, banyak gerak</td><td>Rekreasi, permainan bersama, pameran, pasar siaga, darmawisata, pesta seni budaya, perkemahan siang hari, pawai hias</td></tr>
+<tr><th scope="row">Penggalang</th><td>Pesta Penggalang: rekreatif, kreatif, boleh berisi perlombaan sehat, bakti, dan pendidikan keagamaan</td><td>Latihan bersama, perkemahan, demonstrasi, pameran, karyawisata, api unggun, penjelajahan, kegiatan keagamaan, lomba tingkat, Jambore, Perkemahan Bakti</td></tr>
+<tr><th scope="row">Penegak dan Pandega</th><td>Umumnya bersama; Pandega kadang sendiri untuk kegiatan khusus seperti penelitian atau kuliah kerja nyata</td><td>Perppanitera, seminar dan lokakarya, Pesta Karya (Takanas, Takada, Takacab, Takatan), Perkemahan Wirakarya, Musppanitera</td></tr>
+</tbody>
+</table>
+</div>
+<p>Contoh rancangan Pesta Siaga ada di <a href="/bacaan/pesta-siaga-rancangan-sehari">Pesta Siaga: rancangan sehari</a>, dan Jambore dibahas di <a href="/bacaan/perkemahan-besar-penggalang-juknis">Perkemahan Besar Penggalang</a>. Untuk Penegak dan Pandega, lihat <a href="/bacaan/raimuna-juknis">Raimuna</a> dan <a href="/bacaan/wirakarya-juknis">Perkemahan Wirakarya</a>. Dokumen menetapkan bahwa penyelenggaraan Perppanitera, pesta karya, dan PW tingkat nasional dijadikan satu acara kegiatan.</p>
+<h2 id="pola">Pola kegiatan dan sistem among</h2>
+<p>Kegiatan disusun sesuai bentuk pertemuan, keadaan dan kebutuhan anak serta masyarakat, perkembangan rohani dan jasmani, dan tema. Penyajiannya beraneka ragam, menarik, tidak menjemukan, menambah pengalaman, menumbuhkan rasa ikut serta, mempertebal percaya diri, memupuk persaudaraan dan kebangsaan, serta mempertebal kepercayaan kepada Tuhan. Sumber nilainya meliputi keagamaan, adat dan tata susila, Pancasila, sejarah perjuangan bangsa, seni budaya, kesehatan dan olahraga, kesejahteraan keluarga, perdamaian dunia, kewiraan, dan kewarganegaraan.</p>
+<p>Pelaksanaannya banyak praktik dengan moto belajar sambil melakukan, belajar sambil mengajar, berbuat untuk belajar, belajar untuk mencari nafkah, mencari nafkah untuk hidup, dan hidup untuk berbakti. Sistem among mengharuskan pembina bersikap ing ngarsa sung tulada, ing madya bangun karsa, dan tut wuri handayani. Penekanannya berbeda per golongan: Siaga pada keteladanan di depan, Penggalang pada membangun kemauan di tengah, dan Penegak dan Pandega pada memberi kekuatan di belakang. Rujukan lengkap ada di <a href="/bacaan/sistem-among-pramuka">sistem among</a>.</p>
+<h2 id="tanggung-jawab">Perencanaan dan tanggung jawab</h2>
+<p>Rencana mencakup jenis pertemuan, tujuan, tempat dan waktu, susunan panitia, penerapan kerja, perincian acara, ketentuan peserta, perlengkapan dan perbekalan, rencana biaya, penelitian, pengawasan, dan penilaian. Panitia penyelenggara terdiri dari anggota dan bukan anggota Gerakan Pramuka. Tanggung jawab penyelenggaraan: pimpinan gugus depan untuk tingkat gugus depan; koordinator kecamatan atas nama kwarcab untuk tingkat kecamatan; kwarcab untuk cabang; kwarda untuk daerah; dan Kwarnas untuk nasional. Untuk Penegak dan Pandega, pemikiran sampai penyelesaian diserahkan sepenuhnya kepada Dewan Kerja yang bersangkutan dengan bimbingan dan tanggung jawab orang dewasa.</p>
+<h2 id="pengawasan">Pengawasan, penilaian, dan laporan</h2>
+<p>Pengawasan dilakukan tim yang ditunjuk kwartir. Penilaian dilakukan tim penilai dengan data dari panitia, peserta, dan pihak lain agar objektif, meliputi semua segi, dan hasilnya dipakai untuk pertemuan berikutnya. Kwartir dapat membentuk tim verifikasi keuangan. Laporan tertulis memuat 13 butir: pemikiran, perencanaan, persiapan, pelaksanaan, penyelesaian, kesulitan dan hambatan, hasil kegiatan, hasil penilaian, peserta dan pengaturannya, personalia panitia, pertanggungjawaban keuangan, kesimpulan, dan saran. Laporan dikirim ke kwartir, pihak pemberi bantuan, dan Kwarnas serta kwarda dan kwarcab untuk berbagi pengalaman.</p>
+<h2 id="administrasi">Dukungan administrasi dan komunikasi</h2>
+<p>Dukungan administrasi meliputi personel panitia, logistik (perlengkapan pribadi, satuan, tempat atau arena, acara, makanan), serta anggaran yang dipikul bersama oleh peserta dan orang tua, gugus depan dan majelis pembimbing, kwartir cabang, daerah, dan nasional beserta majelis pembimbing, serta sumber lain yang tidak mengikat. Semua pemasukan dan pengeluaran dilaporkan terbuka dalam surat edaran, dan sisa biaya diserahkan ke kwartir. Pengumuman dibedakan menjadi dua: ke dalam Gerakan Pramuka agar peserta punya waktu persiapan, dan publikasi ke masyarakat untuk memperoleh bantuan dan partisipasi. Untuk perhubungan, panitia mengupayakan angkutan gratis atau potongan biaya dan peminjaman peralatan telekomunikasi dari instansi terkait. Praktik publikasi masa kini dibahas di <a href="/bacaan/humas-juknis">hubungan masyarakat Gerakan Pramuka</a>.</p>
+<h2 id="luar-negeri">Pertemuan dengan Pramuka negara lain</h2>
+<p>Pertemuan Penggalang, Penegak, dan Pandega yang diselenggarakan Gerakan Pramuka dapat diikuti Pramuka negara lain, gugus depan asing resmi di Indonesia, dan mereka yang diundang. Sebaliknya, pertemuan yang diselenggarakan organisasi kepramukaan dunia atau negara lain dapat diikuti Pramuka Indonesia bila ada undangan, dengan syarat sesuai kemampuan. Kwartir membentuk panitia khusus untuk penerimaan atau pengiriman. Selain itu dikenal program kunjungan timbal balik: antar-Pramuka negara lain menjadi wewenang Kwarnas; antar-gugus depan dalam satu cabang dan antar-cabang dalam satu daerah menjadi wewenang kwartir cabang dan kwartir daerah dengan sepengetahuan tingkat di atasnya.</p>
+<h2 id="praktik">Memakai dokumen ini untuk merancang kegiatan</h2>
+<ul>
+<li>Tentukan golongan, jenis pertemuan, dan tema lebih dulu; barulah susun acara.</li>
+<li>Buat daftar 11 butir rencana sebagai daftar periksa panitia.</li>
+<li>Pastikan peran orang dewasa sesuai golongan: lebih memandu pada Siaga, semakin mundur pada Penegak dan Pandega.</li>
+<li>Pasang jadwal laporan dan verifikasi keuangan sejak awal.</li>
+<li>Perhatikan keamanan dan perlindungan peserta dengan <a href="/bacaan/manajemen-risiko-juknis">kebijakan manajemen risiko</a>.</li>
+</ul>
+<p>Daftar di atas adalah saran redaksi, bukan isi keputusan Kwarnas.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah dokumen ini masih berlaku?</h3>
+<p>Keputusan ini masih tercantum dalam daftar peraturan Kwarnas, tetapi usianya lebih dari dua dekade. Beberapa istilah (misalnya Pesta Karya) jarang dipakai kini. Tanyakan kepada kwartir Anda tentang pedoman yang lebih baru untuk kegiatan tertentu.</p>
+<h3>Apakah Pesta Penggalang boleh berupa lomba?</h3>
+<p>Boleh sebagian, selama sehat dan sportif dan untuk mencapai tingkat kecakapan tertentu. Dokumen Perkemahan Besar Penggalang menegaskan bahwa Jambore bukan arena memperebutkan kejuaraan.</p>
+<h3>Siapa memimpin pertemuan Penegak dan Pandega?</h3>
+<p>Dewan Kerja Penegak dan Pandega dengan bimbingan dan tanggung jawab orang dewasa.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Salinan-SK-193-1998-Penyesuaian-Juklak-Pertemuan-Pramuka.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 193 Tahun 1998 tentang Penyesuaian Petunjuk Penyelenggaraan Pertemuan Pramuka</a>.</li>
+<li><a href="https://pramuka.or.id/peraturan">Daftar peraturan Kwartir Nasional</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Periksa petunjuk kwartir yang terbaru untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "pertemuan-pramuka", name: "pertemuan Pramuka" }, { id: "penyelenggaraan-kegiatan", name: "penyelenggaraan kegiatan" }, { id: "sistem-among", name: "sistem among" }, { id: "jukran-kwarnas", name: "Juknis Kwarnas" }, { id: "kwartir", name: "kwartir" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-perkemahan-besar-penggalang-juknis",
+      slug: "jambore-dan-perkemahan-besar-penggalang-menurut-juknis-132-1976",
+      permalinkSlug: "perkemahan-besar-penggalang-juknis",
+      title: "Jambore dan Perkemahan Besar Penggalang menurut Juknis 132/1976: Bukan Arena Kejuaraan",
+      kind: "artikel",
+      excerpt: "Isi Petunjuk Penyelenggaraan Perkemahan Besar Penggalang (Keputusan Kwarnas 132/KN/76): tiga bentuk, tingkat Jambore, peserta, sifat non-kejuaraan, organisasi panitia, jadwal, sarana, aturan bendera, dan Ikut Serta Berjambore.",
+      thumbnailUrl: "/images/bacaan/perkemahan-besar-penggalang-jambore.jpg",
+      thumbnailAlt: "Barisan tenda, tiga tiang bendera dengan Merah Putih paling tinggi, rentang bendera segitiga, dan papan Jambore.",
+      content: `<p>Jambore adalah kegiatan yang paling dikenal dari golongan Penggalang, tetapi banyak orang tidak tahu bahwa Jambore hanyalah salah satu dari tiga bentuk Perkemahan Besar Penggalang. Dokumen yang mengaturnya adalah Petunjuk Penyelenggaraan Perkemahan Besar Penggalang, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132/KN/76, ditetapkan di Jakarta pada 31 Desember 1976 oleh Ketua Kwarnas, Letjen TNI M. Sarbini. Dokumen ini mengacu pada Keputusan 130/KN/76 tentang Pertemuan Pramuka (yang disesuaikan pada 1998, lihat <a href="/bacaan/pertemuan-pramuka-juknis">ikhtisar pertemuan Pramuka</a>). Saya membacanya langsung dari berkas resmi Kwarnas. Naskahnya sudah tua, tetapi beberapa prinsipnya masih bernilai untuk perkemahan Penggalang: kegiatan harus mendidik, bukan memperebutkan juara.</p>
+<figure><img src="/images/bacaan/perkemahan-besar-penggalang-jambore.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Barisan tenda, tiga tiang bendera dengan Merah Putih paling tinggi, rentang bendera segitiga, dan papan Jambore."><figcaption>Tata letak bendera dalam dokumen: Merah Putih lebih tinggi daripada bendera Gerakan Pramuka dan bendera perkemahan.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Perkemahan Besar Penggalang berbentuk Jambore, Perkemahan Bakti Penggalang (PB), atau Perkemahan Bersama Penggalang. Kegiatannya rekreatif, kreatif, bakti, dan keagamaan, serta secara tegas bukan lomba tingkat dan bukan arena kejuaraan.</p></aside>
+<h2 id="tiga-bentuk">Tiga bentuk perkemahan besar</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-bentuk-jambore" tabindex="0">
+<table>
+<caption id="tabel-bentuk-jambore">Bentuk Perkemahan Besar Penggalang menurut Pt. 9 sampai 11 dan Pt. 21.</caption>
+<thead><tr><th scope="col">Bentuk</th><th scope="col">Ciri</th><th scope="col">Tingkat dan peserta</th></tr></thead>
+<tbody>
+<tr><th scope="row">Jambore</th><td>Dititikberatkan pada persaudaraan</td><td>Nasional, daerah, cabang, kecamatan; peserta dari wilayah itu dan yang diundang</td></tr>
+<tr><th scope="row">Perkemahan Bakti Penggalang (PB)</th><td>Dititikberatkan pada bakti kepada masyarakat sesuai kemampuan anak</td><td>Hanya tingkat cabang dan kecamatan; tidak di tingkat daerah atau nasional</td></tr>
+<tr><th scope="row">Perkemahan Bersama Penggalang</th><td>Diikuti beberapa gugus depan dalam satu desa atau desa berdekatan</td><td>Wewenang gugus depan; tidak di tingkat kecamatan ke atas</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="tujuan">Pengertian, sasaran, dan fungsi</h2>
+<p>Perkemahan Besar Penggalang adalah pertemuan Pramuka berbentuk perkemahan antara Penggalang dari berbagai satuan, bersifat rekreatif, riang gembira, penuh persaudaraan, berisi kegiatan menarik dan kreatif serta bakti masyarakat dan keagamaan. Sasarannya empat: menumbuhkan cinta kepada Tuhan, persahabatan dan jiwa sosial, cinta alam dan bangsa serta kepercayaan diri, dan patriotisme. Fungsinya delapan, termasuk menambah pengalaman, melatih anak mengurus rumah tangga sendiri, memberi selingan untuk mempraktikkan kemampuan dari latihan satuan, bertukar pengalaman, menumbuhkan gotong royong, menilai kegiatan, mendapat hal baru, dan membuka hubungan dengan masyarakat. Dokumen juga menyebut perkemahan sebagai alat penilaian: apakah peraturan, rencana, dan petunjuk dapat dilaksanakan secara efisien. Penilaian perorangan dan satuan dimulai sejak keberangkatan dari pangkalan asal sampai pulang kembali.</p>
+<h2 id="peserta">Peserta dan pengelompokan</h2>
+<p>Syarat minimum peserta ditentukan penyelenggara: telah memenuhi syarat kecakapan umum tertentu, izin orang tua atau wali, izin kepala sekolah atau atasan, surat sehat, surat dari gugus depan atau kwartir, iuran perkemahan, kebijakan panitia sesuai kemampuan sarana, serta minat dan kemauan peserta dengan menghindari syarat berdasarkan kejuaraan. Penggalang dikelompokkan dalam regu, pasukan, dan satuan yang lebih besar, terpisah antara putra dan putri, didampingi pembina yang jumlahnya ditentukan penyelenggara. Dokumen tahun 1976 menyatakan kelompok putra didampingi pembina putra dan kelompok putri pembina putri; ketentuan perlindungan anggota yang berlaku sekarang perlu dibaca bersama, antara lain <a href="/bacaan/safe-from-harm-pramuka">Safe From Harm</a>.</p>
+<h2 id="sifat">Bukan lomba tingkat, bukan kejuaraan</h2>
+<p>Inilah ketentuan yang paling layak diingat. Perkemahan Besar Penggalang bukan lomba tingkat Penggalang dan bukan arena memperebutkan kejuaraan. Jika ada perlombaan sebagai salah satu acara, tujuannya sekadar memberi semangat agar peserta aktif, tanpa mengurangi sifat perkemahan, dan dilakukan sehat serta sportif. Pemberian tanda penghargaan dititikberatkan pada usaha dan keikutsertaan (nilai formal) dalam rangka pembinaan pribadi dan sistem beregu, tanpa mendasarkan pada hasil prestasi, dan tanda penghargaan maupun kenang-kenangan tidak dipakai menentukan kejuaraan. Bandingkan dengan <a href="/bacaan/lomba-tingkat-regu-penggalang">lomba tingkat regu Penggalang</a> yang memang berbentuk kompetisi.</p>
+<h2 id="acara">Menyusun acara</h2>
+<p>Acara disusun dengan tema, perkembangan jasmani dan rohani anak (tidak membosankan, tidak terlalu melelahkan, tidak mengambil alih kegiatan Siaga, Penegak, dan Pandega), serta keadaan tempat. Contohnya dalam dokumen: di pegunungan mendaki gunung; dekat danau atau laut membuat rakit, mendayung, dan berenang; dekat pertanian membersihkan parit dan menanam bibit; dekat hutan gundul melakukan penghijauan; dan di kota mengenal perkembangan teknologi modern. Metodenya belajar sambil bekerja, cerita sebagai pembungkus kegiatan, banyak gerak dan sedikit ceramah, kegiatan sederhana, serta demonstrasi, peninjauan, cerdas tangkas, dan tebak tepat. Penerapan masa kini ada di <a href="/bacaan/perjusa-perkemahan-jumat-sabtu">Perjusa</a> dan <a href="/bacaan/skk-penghijauan-siaga-sampai-pandega">SKK penghijauan</a>.</p>
+<h2 id="organisasi">Panitia dan pembagian tugas</h2>
+<p>Untuk Jambore Nasional, Kwarnas membentuk Panitia Pusat (Panpus Jamnas); tuan rumah membentuk Panitia Penyelenggara (Panra) dan Pembina Perkemahan Induk (Binkemin) yang membawahi pembina perkemahan putri dan putra; kwarda dan kwarcab lain membentuk panitia pengirim yang menyeleksi, merencanakan perjalanan, dan mengusahakan dana. Panpus memberi petunjuk dan bantuan, Panra membangun sarana, memberi layanan logistik, menerima dan mengangkut peserta, serta menarik uang jambore, dan Binkemin bertanggung jawab atas acara dan pendaftaran. Untuk tingkat daerah, cabang, kecamatan, dan perkemahan bersama, anggota panitia diangkat oleh kwarda, kwarcab, koordinator kecamatan, atau pembina gugus depan yang bersangkutan. Anggota panitia boleh dari anggota Gerakan Pramuka maupun pejabat pemerintah, wakil swasta, dan tokoh masyarakat.</p>
+<h2 id="jadwal">Jadwal dan pelaksanaan</h2>
+<p>Frekuensi dalam dokumen: Jambore Nasional empat tahun sekali, daerah tiga tahun, cabang dua tahun, kecamatan setahun sekali, sedangkan PB dan Perkemahan Bersama menurut kebutuhan setempat. Waktu penyelenggaraan hendaknya tidak merugikan peserta dengan memperhatikan hari besar agama, hari besar nasional, libur sekolah, dan musim. Perkemahan harus berpindah-pindah tempat agar memberi pengalaman berbeda dan giliran bagi kwartir lain. Sarana pendukung yang disebut ada sebelas: bumi perkemahan, tempat ibadah, perlengkapan, bahan makanan dan air minum, mandi cuci kakus, pengangkutan dan komunikasi, kesehatan, keamanan, penerangan, kebutuhan sehari-hari, dan lain-lain. Tata tertib perkemahan wajib disusun.</p>
+<h2 id="bendera">Aturan bendera dan tanda</h2>
+<p>Bendera perkemahan tidak boleh lebih besar daripada bendera Gerakan Pramuka di kwartir atau gugus depan penyelenggara, dipasang berdampingan dengan bendera Gerakan Pramuka dan Merah Putih, setinggi bendera Gerakan Pramuka dan di sebelah kirinya dari sisi pembina upacara. Bendera Merah Putih harus lebih tinggi daripada bendera Gerakan Pramuka dan bendera perkemahan. Tanda penghargaan dan kenang-kenangan hanya dipakai pada seragam selama perkemahan dan paling lama satu bulan sesudahnya. Dokumen juga menganjurkan lagu perkemahan dan lencana sesuai lambang.</p>
+<h2 id="join-in">Ikut Serta Berjambore</h2>
+<p>Ketika ada Jambore Internasional atau Nasional, kwartir daerah dapat menyelenggarakan Jambore Daerah dengan acara yang disamakan, khusus bagi Penggalang yang tidak bisa mengikuti. Pola yang sama berlaku turun: Jambore Cabang mengikuti Jambore Daerah, dan Jambore Kecamatan mengikuti Jambore Cabang. Kwartir hendaknya mengumumkan macam kegiatannya seluas-luasnya. Dokumen juga mengatur Jambore Nasional yang dapat diikuti anggota gugus depan luar negeri dan Pramuka negara lain yang diundang, sedangkan keikutsertaan di Jambore luar negeri memerlukan undangan dan persetujuan Kwarnas.</p>
+<h2 id="laporan">Penilaian, laporan, dan dana</h2>
+<p>Tim pengawas dan penilai ditunjuk kwartir, mengambil data dari panitia, peserta, dan pihak lain, dan hasilnya dipakai menyempurnakan perkemahan berikutnya. Laporan tertulis memuat 13 butir dan dikirim ke kwartir, pemberi bantuan, serta Kwarnas, kwarda, dan kwarcab. Dana dipikul bersama peserta dan orang tua, gugus depan dan majelis pembimbing, kwartir, serta sumber tidak mengikat dari pemerintah, swasta, dan masyarakat, dengan laporan keuangan yang terbuka. Panitia juga menyiapkan latihan khusus untuk pembina tentang administrasi, logistik, kesehatan, dan komunikasi.</p>
+<h2 id="praktik">Yang bisa dipakai gugus depan</h2>
+<ul>
+<li>Jadikan tema dan cerita sebagai pembungkus kegiatan, bukan lomba beruntun.</li>
+<li>Buat sistem tanda keikutsertaan yang adil agar semua regu merasa dihargai.</li>
+<li>Susun acara dengan memanfaatkan lingkungan sekitar, misalnya penghijauan atau pembersihan parit.</li>
+<li>Siapkan daftar sebelas sarana dan penilaian risiko sebelum berangkat.</li>
+<li>Pastikan pengaturan bendera mengikuti tata upacara yang berlaku sekarang.</li>
+</ul>
+<p>Daftar ini adalah saran redaksi, bukan isi keputusan Kwarnas.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah Jambore sama dengan Perkemahan Bakti?</h3>
+<p>Tidak. Jambore menitikberatkan persaudaraan, sedangkan Perkemahan Bakti Penggalang menitikberatkan bakti kepada masyarakat dan hanya berlaku tingkat cabang dan kecamatan.</p>
+<h3>Mengapa Jambore tidak boleh jadi arena juara?</h3>
+<p>Menurut dokumen, sifatnya pendidikan dan pembinaan sistem beregu, bukan pencarian prestasi, sehingga penghargaan diberikan atas usaha dan keikutsertaan.</p>
+<h3>Apakah petunjuk ini masih dipakai?</h3>
+<p>Dokumen masih tercantum dalam daftar peraturan Kwarnas. Karena usianya hampir setengah abad, gunakan sebagai rujukan prinsip dan periksa pedoman terbaru panitia Jambore.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Salinan-SK-132-1976-Perkemahan-Besar-Penggalang.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 132/KN/76 tentang Petunjuk Penyelenggaraan Perkemahan Besar Penggalang</a>.</li>
+<li><a href="https://pramuka.or.id/peraturan">Daftar peraturan Kwartir Nasional</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Periksa petunjuk kwartir yang terbaru untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[2],
+      tags: [{ id: "jambore", name: "Jambore" }, { id: "penggalang", name: "Penggalang" }, { id: "perkemahan", name: "perkemahan" }, { id: "perkemahan-bakti", name: "Perkemahan Bakti" }, { id: "jukran-kwarnas", name: "Juknis Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-tanda-penghargaan-juknis",
+      slug: "tanda-penghargaan-gerakan-pramuka-lencana-syarat-dan-tata-cara-juknis-175-2012",
+      permalinkSlug: "tanda-penghargaan-juknis",
+      title: "Tanda Penghargaan Gerakan Pramuka: Lencana, Syarat, dan Tata Cara Pemakaian (Juknis 175/2012)",
+      kind: "artikel",
+      excerpt: "Panduan membaca Petunjuk Penyelenggaraan Tanda Penghargaan Gerakan Pramuka (Keputusan Kwarnas 175/2012): kelompok dan macam, syarat penerima tiap lencana, wewenang, pemakaian di seragam, masa berlaku, dan pencabutan.",
+      thumbnailUrl: "/images/bacaan/tanda-penghargaan-lencana-gerakan-pramuka.jpg",
+      thumbnailAlt: "Papan beludru hijau dengan enam lencana emas bergantung pada pita warna-warni dan plakat Tanda Penghargaan.",
+      content: `<p>Lencana di seragam Pramuka dewasa dan anggota muda bukan sekadar hiasan. Setiap pita warna dan bentuk lencana punya syarat dan wewenang pemberian yang tertulis. Dokumennya adalah Petunjuk Penyelenggaraan Tanda Penghargaan Gerakan Pramuka, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 175 Tahun 2012, ditetapkan di Jakarta pada 21 Desember 2012 oleh Ketua Kwarnas Prof. DR. Dr. H. Azrul Azwar, MPH. Keputusan ini mencabut Keputusan 184.A Tahun 2008. Saya membacanya langsung dari berkas buku petunjuk di situs Kwarnas. Artikel ini merangkum isi pokoknya, sebagai pelengkap penjelasan <a href="/bacaan/tanda-pengenal-pramuka-jenis-fungsi-cara-memahami">tanda pengenal Pramuka</a> dan <a href="/bacaan/sistem-tanda-kecakapan-pramuka">sistem tanda kecakapan</a>.</p>
+<figure><img src="/images/bacaan/tanda-penghargaan-lencana-gerakan-pramuka.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Papan beludru hijau dengan enam lencana emas bergantung pada pita warna-warni dan plakat Tanda Penghargaan."><figcaption>Setiap lencana punya warna pita dan syarat penerima sendiri.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Tanda penghargaan diberikan atas perilaku luhur, kesetiaan, keaktifan, jasa, dan keberanian, kepada anggota muda, anggota dewasa, dan orang dewasa di luar Gerakan Pramuka. Pengusulan dan pemberian mengikuti wewenang berjenjang, dan pemakaian di seragam diatur urutannya.</p></aside>
+<h2 id="tujuan">Tujuan, maksud, dan fungsi</h2>
+<p>Tujuannya meningkatkan prestasi dan pengabdian anggota, meningkatkan kerja dan darma bakti bagi perkembangan kepramukaan, dan memotivasi keteladanan. Maksudnya menghargai kesetiaan, keaktifan, jasa, prestasi kerja, dan darma bakti, serta menanamkan kebanggaan yang mendorong penerima meningkatkan jasanya. Fungsinya ganda: alat pendidikan (menanamkan tanggung jawab dan memotivasi orang lain berbuat kebajikan), dan tanda bahwa Gerakan Pramuka menghargai sumbangan penerimanya.</p>
+<h2 id="kelompok">Lima kelompok tanda yang boleh dikenakan</h2>
+<ol>
+<li>Tanda Penghargaan Gerakan Pramuka (untuk anggota muda, anggota dewasa, dan orang dewasa di luar Gerakan Pramuka).</li>
+<li>Tanda kehormatan dari Negara dan Pemerintah Republik Indonesia, seperti Bintang Mahaputera dan Lencana Karya Satya.</li>
+<li>Tanda kehormatan dari negara lain yang tidak bertentangan dengan kebijakan Pemerintah dan Kwarnas serta peraturan perundang-undangan.</li>
+<li>Tanda penghargaan dari WOSM atau organisasi kepramukaan negara lain, misalnya Bronze Wolf Award, Chairman&rsquo;s Award, dan Pingat Semangat Padi.</li>
+<li>Tanda penghargaan dari organisasi atau badan lain, misalnya donor darah Palang Merah Indonesia dan KONI.</li>
+</ol>
+<h2 id="macam">Macam tanda penghargaan Gerakan Pramuka</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-lencana" tabindex="0">
+<table>
+<caption id="tabel-lencana">Syarat ringkas tiap tanda penghargaan menurut Bab V.</caption>
+<thead><tr><th scope="col">Tanda</th><th scope="col">Untuk</th><th scope="col">Syarat inti</th></tr></thead>
+<tbody>
+<tr><th scope="row">Tanda Penghargaan Kegiatan (Tiska dan Tigor)</th><td>Anggota muda</td><td>Memenuhi syarat panitia dan aktif bertanggung jawab; Tiska untuk kegiatan seperti Pesta Siaga, Jambore, Lomba Tingkat, Raimuna; Tigor untuk Perkemahan Wirakarya</td></tr>
+<tr><th scope="row">Bintang Tahunan</th><td>Anggota muda</td><td>Sudah dilantik (Siaga Mula, Penggalang Ramu, Penegak Bantara, atau Pandega), setia dan patuh selama satu tahun penuh, berlatih, dan berusaha menepati janji dan darma</td></tr>
+<tr><th scope="row">Lencana Pancawarsa</th><td>Anggota dewasa</td><td>Dikukuhkan memegang jabatan, tekun, meningkatkan peserta didik, belajar, dan menaati Tri Satya dan Dasa Darma; per lima tahun hingga 50 tahun atau lebih (Utama)</td></tr>
+<tr><th scope="row">Lencana Karya Bakti</th><td>Anggota (Penegak, Pandega, dan dewasa)</td><td>Terlibat langsung dalam penanggulangan bencana nasional, minimal 14 hari berturut-turut di wilayah bencana</td></tr>
+<tr><th scope="row">Lencana Wiratama</th><td>Anggota</td><td>Keberanian menyelamatkan orang lain secara spontan meski berbahaya, atau mempertahankan kebaikan dan kebenaran yang bermanfaat</td></tr>
+<tr><th scope="row">Lencana Teladan</th><td>Anggota muda</td><td>Sudah mencapai tingkat Pramuka Garuda, bersikap utama dan menjadi contoh, serta berprestasi baik dalam pendidikan formal</td></tr>
+<tr><th scope="row">Lencana Satyawira</th><td>Orang dewasa di luar Gerakan Pramuka</td><td>Berjasa bagi kepramukaan: tiga tingkat Utama, Madya, Pratama menurut kedudukan pimpinan, pengurus, atau penggiat organisasi</td></tr>
+<tr><th scope="row">Lencana Darma Bakti</th><td>Dalam dan luar Gerakan Pramuka</td><td>Menyumbang tenaga, pikiran, dana, atau fasilitas, atau masa bakti minimal 15 tahun atau telah menerima Pancawarsa III</td></tr>
+<tr><th scope="row">Lencana Melati</th><td>Dalam dan luar Gerakan Pramuka</td><td>Jasa lebih besar; anggota aktif sedikitnya 20 tahun atau telah menerima Darma Bakti</td></tr>
+<tr><th scope="row">Lencana Tunas Kencana</th><td>Dalam dan luar Gerakan Pramuka</td><td>Jasa sangat besar; tertinggi; untuk non-anggota dinilai oleh Musyawarah Nasional</td></tr>
+</tbody>
+</table>
+</div>
+<p>Lencana Pancawarsa berjenjang dari I (5 tahun) sampai IX (45 tahun) dan Utama (50 tahun atau lebih). Lencana Satyawira diberikan melalui rekomendasi Rapat Pimpinan Kwarnas atau Majelis Pembimbing Nasional dan diputuskan Ketua Kwarnas dengan piagam dan upacara khusus. Presiden sebagai Ketua Majelis Pembimbing Nasional berhak menerima Lencana Tunas Kencana, dan kepala negara sahabat dapat menerimanya atas usul Ketua Mabinas.</p>
+<h2 id="urutan">Urutan tingkat tanda</h2>
+<p>Untuk menentukan letak di seragam, tingkat tertinggi sampai terendah bagi anggota dewasa adalah Tunas Kencana, Melati, Darma Bakti, Wiratama, Karya Bakti, Satyawira, dan Pancawarsa. Bagi anggota muda: Teladan, Wiratama, Karya Bakti, Bintang Tahunan, lalu Tanda Penghargaan Kegiatan.</p>
+<h2 id="wewenang">Wewenang pengusulan dan pemberian</h2>
+<p>Pengusul Tanda Kegiatan adalah pembina yang bersangkutan melalui panitia. Bintang Tahunan dan Pancawarsa diusulkan pembina gugus depan atau kwartir. Lencana Satyawira, Karya Bakti, Wiratama, Teladan, Darma Bakti, dan Melati diusulkan kwartir yang bersangkutan, sedangkan Tunas Kencana diusulkan Kwartir Nasional. Pemberian dan pencabutan: Tanda Kegiatan oleh pembina melalui panitia; Bintang Tahunan oleh pembina gugus depan; Pancawarsa oleh Kwarda atau Kwarnas; lencana lain oleh Kwartir Nasional; Tunas Kencana oleh Majelis Pembimbing Nasional atau Ketua Kwarnas atas nama Musyawarah Nasional.</p>
+<p>Tata cara: pengusul membuat permintaan tertulis dengan persetujuan ketua kwartir, disertai bukti keikutsertaan untuk tanda kegiatan, bukti satu tahun aktif untuk Bintang Tahunan, dan formulir Tanda Penghargaan Orang Dewasa (TPOD) untuk lencana lain. TPOD dilengkapi riwayat hidup, riwayat pendidikan umum dan kepramukaan, data perilaku atau jasa dengan bukti, dan persetujuan kwartir. Dewan kehormatan meneliti dan memberi pertimbangan untuk menerima, menolak, atau menunda. Pemberian disertai surat keterangan untuk tanda kegiatan dan Bintang Tahunan, serta piagam untuk lencana. Penganugerahan dilakukan dalam upacara: tanda kegiatan saat penutupan kegiatan, Bintang Tahunan pada pembukaan atau penutupan latihan atau ulang tahun gugus depan, dan lencana pada Hari Proklamasi, Hari Pramuka, atau hari besar lain. Kwartir wajib mencatat tanggal dan macam tanda yang diberikan.</p>
+<h2 id="pemakaian">Cara memakai di seragam</h2>
+<ul>
+<li>Tanda Kegiatan dan Bintang Tahunan dipakai di atas saku kanan di atas tanda WOSM (seragam putra). Jika punya lebih dari satu Bintang Tahunan, yang dikenakan adalah yang tertinggi; tanda kegiatan dipakai di atas Bintang Tahunan.</li>
+<li>Lencana pita gantung (Pancawarsa, Satyawira Pratama, Karya Bakti, Wiratama, Darma Bakti) dipakai di atas saku kiri pada seragam upacara, berjajar dari kanan ke kiri maksimum enam, lalu jajaran baru di atasnya. Seragam harian memakai tanda harian, maksimum tiga per jajaran.</li>
+<li>Lencana pita kalung (Tunas Kencana, Melati, Satyawira Utama dan Madya) dikalungkan di leher pada seragam upacara; bila lebih dari satu, yang tertinggi dikenakan.</li>
+<li>Tanda dari pihak lain: lencana Gerakan Pramuka paling bawah, di atasnya lencana kepramukaan dunia dan negara lain, lalu lencana dari negara RI dan negara lain.</li>
+</ul>
+<h2 id="masa">Masa berlaku</h2>
+<p>Tiska dan Tigor hanya berlaku dan boleh dikenakan maksimal enam bulan sejak diserahkan. Bintang Tahunan berlaku sampai pemilik menerima Bintang Tahunan berikutnya pada golongan yang sama. Dari Pancawarsa dikenakan tiga yang terakhir diterima. Tanda lain tidak mempunyai batas waktu kecuali dicabut. Ketentuan enam bulan ini lebih ketat daripada petunjuk Raimuna 1978 yang menyebut sebulan (<a href="/bacaan/raimuna-juknis">Raimuna</a>), sehingga gunakan ketentuan 2012 untuk tanda yang tercakup.</p>
+<h2 id="pencabutan">Pencabutan</h2>
+<p>Pencabutan hanya dilakukan pemegang wewenang bila penerima melanggar Kode Kehormatan Pramuka dan atau dinilai tidak lagi memenuhi persyaratan. Pengusul membuat laporan tertulis melalui dan dengan persetujuan ketua kwartir dengan bukti dan keterangan saksi, pemegang wewenang meminta pertimbangan dewan kehormatan, lalu mencabut dengan surat keputusan dan kwartir mencatat dalam buku. Pengadaan: tanda kegiatan oleh kwartir penyelenggara, Bintang Tahunan oleh kwartir yang bersangkutan, Pancawarsa I sampai IX oleh kwartir daerah, dan lencana lain oleh Kwartir Nasional.</p>
+<h2 id="praktik">Untuk pembina dan pengurus gugus depan</h2>
+<ul>
+<li>Catat tanggal pelantikan dan kehadiran agar Bintang Tahunan dapat dibuktikan.</li>
+<li>Kumpulkan data masa bakti anggota dewasa sehingga Pancawarsa tidak terlewat; lihat <a href="/bacaan/anggota-dewasa-gerakan-pramuka">anggota dewasa Gerakan Pramuka</a>.</li>
+<li>Jangan memakai tanda yang masa berlakunya sudah lewat.</li>
+<li>Dokumentasikan jasa dengan bukti saat mengusulkan lencana, termasuk foto yang dibuat dengan <a href="/bacaan/cek-foto-kegiatan-pramuka">tiga cek foto</a>.</li>
+</ul>
+<p>Saran ini adalah catatan redaksi, bukan isi keputusan Kwarnas.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apa beda Tiska dan Tigor?</h3>
+<p>Tiska untuk keikutsertaan aktif dalam kegiatan seperti Pesta Siaga, Jambore, Lomba Tingkat, dan Raimuna; Tigor untuk keaktifan di <a href="/bacaan/wirakarya-juknis">Perkemahan Wirakarya</a>.</p>
+<h3>Apakah warna alas Bintang Tahunan sama untuk semua golongan?</h3>
+<p>Tidak: hijau untuk Siaga, merah untuk Penggalang, kuning untuk Penegak, dan coklat untuk Pandega.</p>
+<h3>Siapa menilai usulan lencana?</h3>
+<p>Dewan kehormatan meneliti dan memberi pertimbangan kepada pemegang wewenang, yang memutuskan menerima, menolak, atau menunda.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/SK-175-2012-Jukran-Tanda-Penghargaan.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 175 Tahun 2012 tentang Petunjuk Penyelenggaraan Tanda Penghargaan Gerakan Pramuka</a>, Lampiran I dan II.</li>
+<li><a href="https://pramuka.or.id/peraturan">Daftar peraturan Kwartir Nasional</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Periksa pembaruan petunjuk kwartir sebelum mengusulkan atau mengenakan tanda.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "tanda-penghargaan", name: "tanda penghargaan" }, { id: "lencana", name: "lencana" }, { id: "bintang-tahunan", name: "Bintang Tahunan" }, { id: "seragam", name: "seragam" }, { id: "jukran-kwarnas", name: "Juknis Kwarnas" }],
+      isEditorPick: false,
+    },
     ...getUUArticles(categories),
   ];
 }
