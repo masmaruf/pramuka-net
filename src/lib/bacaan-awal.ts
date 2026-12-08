@@ -6255,6 +6255,385 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
       tags: [{ id: "dianpinsat", name: "Dianpinsat" }, { id: "dewan-ambalan", name: "dewan ambalan" }, { id: "pemimpin-sangga", name: "pemimpin sangga" }, { id: "kepemimpinan-penegak", name: "kepemimpinan Penegak" }, { id: "sk-kwarnas", name: "SK Kwarnas" }],
       isEditorPick: false,
     },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-manajemen-risiko-juknis",
+      slug: "kebijakan-manajemen-risiko-gerakan-pramuka-daftar-risiko-dan-cara-memakainya",
+      permalinkSlug: "manajemen-risiko-juknis",
+      title: "Kebijakan Manajemen Risiko Gerakan Pramuka (SK 227/2007): Daftar Risiko, Matriks, dan Cara Memakainya",
+      kind: "artikel",
+      excerpt: "Penjelasan Petunjuk Penyelenggaraan Kebijakan Manajemen Risiko Gerakan Pramuka (Keputusan Kwarnas 227/2007): tanggung jawab, proses penilaian, matriks kecenderungan dan konsekuensi, pilihan tindakan, daftar risiko kwartir, dan cara memakainya di kegiatan.",
+      thumbnailUrl: "/images/bacaan/manajemen-risiko-daftar-risiko-kwartir.jpg",
+      thumbnailAlt: "Papan Daftar Risiko berisi matriks lima kali lima berwarna hijau, kuning, oranye, dan merah di padang rumput.",
+      content: `<p>Hampir setiap pembina pernah mendengar kalimat &ldquo;nilai risikonya dulu&rdquo;, tetapi tidak semua tahu bahwa Gerakan Pramuka punya kebijakan tertulis tentang itu. Kwartir Nasional menetapkan Petunjuk Penyelenggaraan Kebijakan Manajemen Risiko dalam Gerakan Pramuka dengan Keputusan Nomor 227 Tahun 2007 pada 28 November 2007. Dokumen itu, yang saya baca dari berkas resmi Kwarnas (teksnya memakai ejaan &ldquo;resiko&rdquo;), berisi tanggung jawab, proses, tabel penilaian, dan kewajiban kwartir menyimpan daftar risiko. Artikel ini merangkumnya dan menunjukkan cara memakainya pada kegiatan sehari-hari. Untuk contoh penerapan pada kegiatan lapangan, lihat juga <a href="/bacaan/sembilan-sisi-penilaian-risiko-kegiatan-pramuka">sembilan sisi penilaian risiko</a> dan <a href="/bacaan/enam-langkah-penerapan-manajemen-risiko-alam-terbuka">enam langkah manajemen risiko alam terbuka</a>.</p>
+<figure><img src="/images/bacaan/manajemen-risiko-daftar-risiko-kwartir.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Papan Daftar Risiko berisi matriks lima kali lima berwarna hijau, kuning, oranye, dan merah di padang rumput."><figcaption>Matriks kecenderungan dan konsekuensi: dasar menentukan risiko mana yang ditangani lebih dulu.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Risiko tidak dihindari secara membabi buta. Identifikasi, ukur lewat kecenderungan dan konsekuensi, pilih tindakan, tinjau kembali, dan catat dalam daftar risiko. Penilaian risiko dan rencana aksi diperlukan sebelum acara atau kegiatan kaum muda yang baru.</p></aside>
+<h2 id="latar">Latar belakang dan tujuan</h2>
+<p>Menurut bagian menimbang, kepramukaan adalah proses pendidikan di luar sekolah dan keluarga yang dilakukan dalam kegiatan menarik dan menyenangkan di alam terbuka, sehingga menghadapi sejumlah risiko yang menjadi tanggung jawab seluruh anggota. Dokumen ini mengingat rekomendasi lokakarya manajemen risiko dan keselamatan regional Asia-Pasifik 2003 di Singapura. Tujuannya menanggulangi akibat negatif, baik moril maupun materiil, pada kegiatan kecil di gugus depan maupun besar di cabang, daerah, dan nasional. Sasarannya memberi rasa aman bagi pelaksana dan peserta, memberi jaminan kepada peserta, memberi informasi dan dukungan pengaturan keamanan dan keselamatan, serta mengurangi hingga menghapus risiko terhadap nyawa, cedera, material, maupun finansial.</p>
+<h2 id="kebijakan">Isi kebijakan</h2>
+<p>Gerakan Pramuka berkomitmen mengelola risiko dalam pelaksanaan program dan pelayanan. Kebijakan dirancang agar risiko sisa (<em>residual</em>) berada pada tingkat yang dapat diterima dengan kontrol yang efektif. Semua anggota, pembina, pelatih, pengurus, staf, dan majelis pembimbing wajib &ldquo;sadar akan risiko&rdquo;, dan sesi pelatihan reguler yang memuat latihan manajemen risiko harus dilakukan secara teratur sebagai bagian dari pelatihan kepramukaan. Kebijakan dianalisis ulang sekurang-kurangnya sekali setahun.</p>
+<h2 id="tanggung-jawab">Siapa bertanggung jawab atas apa</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-tanggung-risiko" tabindex="0">
+<table>
+<caption id="tabel-tanggung-risiko">Pembagian tanggung jawab menurut Bab III.</caption>
+<thead><tr><th scope="col">Pihak</th><th scope="col">Tanggung jawab utama</th></tr></thead>
+<tbody>
+<tr><th scope="row">Kwartir Nasional</th><td>Mengamati dan mengevaluasi kebijakan, mengkaji ulang, memberi bimbingan, memastikan audit tahunan, dan memastikan minimal satu daftar risiko dikelola di setiap kwartir daerah dan cabang</td></tr>
+<tr><th scope="row">Pengurus</th><td>Mengintegrasikan manajemen risiko dalam perencanaan dan pelaksanaan program, menganggarkan dana, menyediakan pelatihan, berkomunikasi, dan memelihara daftar risiko</td></tr>
+<tr><th scope="row">Pelatih dan pembina</th><td>Mengomunikasikan kebijakan, memastikan anggota sadar prinsipnya, melaksanakan semua aktivitas sesuai kebijakan, dan menerapkan intervensi dan kontrol di area risiko masing-masing</td></tr>
+<tr><th scope="row">Anggota</th><td>Mendukung inisiatif, mengikuti prosedur dari pengelola, dan memberi saran tentang risiko yang perlu perhatian</td></tr>
+</tbody>
+</table>
+</div>
+<p>Perhatikan bahwa &ldquo;pengurus&rdquo; dalam dokumen ini luas: semua pengurus Gerakan Pramuka, relawan atau bukan, termasuk andalan, pelatih, pembina, pimpinan kwartir, koordinator kegiatan, dan pimpinan kontingen.</p>
+<h2 id="proses">Proses empat langkah</h2>
+<p>Proses manajemen risiko terdiri dari penilaian risiko (menetapkan konteks, mengidentifikasi, menganalisis, mengevaluasi) dan proses manajemen (tindakan, pemantauan, kaji ulang, dan komunikasi).</p>
+<ol>
+<li><strong>Menetapkan konteks.</strong> Siapa pihak terkait, bagaimana lingkungan tempat Pramuka berkegiatan, dan apa tujuan kegiatan.</li>
+<li><strong>Mengidentifikasi risiko.</strong> Pertanyaannya: apa yang bisa terjadi, bagaimana, dan mengapa? Gunakan daftar periksa, pengalaman sebelumnya, dan sesi curah pendapat. Risiko yang tidak teridentifikasi tidak akan dianalisis lebih lanjut.</li>
+<li><strong>Menganalisis risiko.</strong> Tentukan penyebab, nilai kecenderungan (seberapa sering atau mungkin), dan nilai konsekuensi (seberapa parah).</li>
+<li><strong>Mengevaluasi risiko.</strong> Putuskan apakah risiko sisa dapat diterima, memakai tabel prioritas.</li>
+</ol>
+<h2 id="matriks">Matriks kecenderungan dan konsekuensi</h2>
+<p>Kecenderungan dibagi lima: hampir pasti, cenderung, mungkin, tidak cenderung, dan jarang. Konsekuensi dibagi lima: tidak signifikan (tanpa luka, kerusakan sangat kecil), minor (hanya butuh pertolongan pertama), moderat (luka yang membutuhkan perawatan medis), mayor (kecelakaan signifikan atau kerugian besar), dan katastropik (ancaman ekstrem pada keberlangsungan organisasi). Gabungan keduanya menghasilkan peringkat.</p>
+<div class="article-table" role="region" aria-labelledby="tabel-matriks-risiko" tabindex="0">
+<table>
+<caption id="tabel-matriks-risiko">Rating dampak risiko (Tabel 3.3). Baris: kecenderungan; kolom: konsekuensi.</caption>
+<thead><tr><th scope="col">Kecenderungan</th><th scope="col">Tidak signifikan</th><th scope="col">Minor</th><th scope="col">Moderat</th><th scope="col">Mayor</th><th scope="col">Katastropik</th></tr></thead>
+<tbody>
+<tr><th scope="row">Hampir pasti</th><td>Signifikan</td><td>Signifikan</td><td>Tinggi</td><td>Tinggi</td><td>Tinggi</td></tr>
+<tr><th scope="row">Cenderung</th><td>Moderat</td><td>Signifikan</td><td>Signifikan</td><td>Tinggi</td><td>Tinggi</td></tr>
+<tr><th scope="row">Mungkin</th><td>Rendah</td><td>Moderat</td><td>Signifikan</td><td>Tinggi</td><td>Tinggi</td></tr>
+<tr><th scope="row">Tidak cenderung</th><td>Rendah</td><td>Rendah</td><td>Moderat</td><td>Signifikan</td><td>Tinggi</td></tr>
+<tr><th scope="row">Jarang</th><td>Rendah</td><td>Rendah</td><td>Moderat</td><td>Signifikan</td><td>Signifikan</td></tr>
+</tbody>
+</table>
+</div>
+<p>Prioritas tindakan (Tabel 3.4): risiko tinggi diatasi segera dan dipantau pimpinan tertinggi; risiko signifikan diatasi setelah yang tinggi dan diawasi tingkat pimpinan; risiko moderat diatasi dengan prosedur rutin oleh pengurus tingkat menengah; risiko rendah dapat diterima tetapi dipantau berkala.</p>
+<h2 id="tindakan">Lima pilihan tindakan</h2>
+<ul>
+<li><strong>Menghindari risiko</strong> dengan tidak meneruskan aktivitas. Dokumen memperingatkan bahwa menghindari secara berlebihan bisa merugikan: orang mengabaikan informasi, gagal mengintervensi, menunda keputusan, atau memilih opsi hanya karena tampak lebih rendah risikonya tanpa menimbang manfaat.</li>
+<li><strong>Mengurangi kecenderungan</strong> lewat kebijakan dan prosedur, audit dan pengawasan, manajemen proyek, penjaminan mutu, pelatihan terstruktur, dan supervisi.</li>
+<li><strong>Mengurangi konsekuensi</strong> lewat perencanaan kemungkinan, pengaturan terstandar, skema pengendalian, dan hubungan masyarakat yang baik dan tepat waktu.</li>
+<li><strong>Memindahkan risiko</strong> dengan kontrak atau asuransi.</li>
+<li><strong>Mempertahankan risiko</strong> yang tersisa, dengan rencana mengelola konsekuensinya.</li>
+</ul>
+<p>Setelah tindakan, lakukan penilaian ulang untuk mengetahui risiko sisa. Bila risiko sisa masih terlalu tinggi dan pengurus tidak siap menerimanya, aktivitas atau fungsi itu harus digugurkan, dan keputusan itu dicatat dalam daftar risiko.</p>
+<h2 id="daftar">Daftar risiko kwartir</h2>
+<p>Setiap kwartir wajib memelihara Daftar Risiko (<em>risk register</em>) yang didukung penilaian risiko dan rencana aksi terdokumentasi. Kategorinya meliputi aktivitas kaum muda, kebijakan dan peraturan, perlindungan anak, manajemen aset dan properti, sumber daya manusia, pelatihan, keuangan dan asuransi, teknologi informasi, perencanaan organisasi dan strategis, penilaian risiko, dan area lain yang sesuai. Kategori perlindungan anak sangat relevan dengan <a href="/bacaan/safe-from-harm-pramuka">Safe From Harm</a>.</p>
+<h2 id="satu-ke-atas">Satu tingkat ke atas, dua tingkat ke bawah</h2>
+<p>Lampiran A memberi pedoman praktis: pertimbangkan setiap masalah dari perspektif &ldquo;satu tingkat ke atas&rdquo; dan &ldquo;dua tingkat ke bawah&rdquo;. Ketua kelompok memikirkan dampak pada kelompok dan individu di dalamnya, sekaligus dampak yang mungkin menimpa organisasi di atasnya. Bila sebuah risiko tinggi, atau berdampak signifikan dengan konsekuensi mayor atau katastropik, kwartir harus segera diberi laporan. Setiap anggota boleh merujuk risiko ke tingkat lebih tinggi tanpa menunggu proses formal. Laporan sebaiknya memuat nama dan kontak pelapor, pengelola yang bertanggung jawab, kejadian atau aktivitas berisiko, sebabnya, peringkat (bila diketahui), tindakan yang direncanakan, dan tanggal rencana penyelesaian.</p>
+<h2 id="kapan">Kapan penilaian risiko wajib dibuat</h2>
+<p>Penilaian risiko dan rencana aksi dipersyaratkan sebelum memulai acara, aktivitas kaum muda, atau fungsi bisnis yang baru; ketika sebuah risiko teridentifikasi dalam aktivitas yang sedang berjalan; dan sesuai kebijakan pengurus untuk aktivitas apa pun yang dipandang berisiko. Bentuknya bisa berupa daftar periksa untuk aktivitas rutin hingga kajian yang lebih kompleks untuk acara besar.</p>
+<h2 id="gudep">Contoh pemakaian di gugus depan</h2>
+<p>Misalkan sebuah Perjusa dengan api unggun. Risiko yang diidentifikasi: percikan mengenai tenda (kecenderungan mungkin, konsekuensi moderat, peringkat signifikan), anak tersesat di malam hari (mungkin, mayor, tinggi), dan alergi makanan (cenderung, moderat, signifikan). Pembina menyusun tindakan: lokasi api yang aman, petugas dan alat pemadam, sistem pasangan (<em>buddy</em>) dan hitung ulang peserta, serta data alergi. Hasil penilaian ulang dicatat, dan peserta diberi tahu. Rancangannya dapat dibandingkan dengan <a href="/bacaan/perjusa-perkemahan-jumat-sabtu">rancangan Perjusa</a> dan <a href="/bacaan/tanggap-kebakaran-pramuka">tanggap kebakaran</a>. Contoh ini ilustrasi redaksi, bukan bagian dari keputusan Kwarnas.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah gugus depan wajib memiliki daftar risiko?</h3>
+<p>Kewajiban tertulis dalam dokumen berlaku bagi kwartir (daerah dan cabang). Namun prinsipnya berlaku untuk semua anggota, dan gugus depan dianjurkan memiliki catatan risiko yang dilaporkan ke kwartir ranting.</p>
+<h3>Bagaimana jika tidak ada ahli?</h3>
+<p>Dokumen menyebut daftar periksa, pengalaman, dan curah pendapat sebagai alat. Libatkan pembina senior, orang tua yang berprofesi relevan, dan petugas setempat seperti puskesmas atau pemadam kebakaran.</p>
+<h3>Apakah kegiatan berisiko tinggi harus dibatalkan?</h3>
+<p>Tidak otomatis. Evaluasi apakah risiko sisa dapat diterima setelah tindakan. Bila tidak dapat diterima, kegiatan digugurkan.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Salinan-SK-227-2007-Manajemen-Risiko.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 227 Tahun 2007 tentang Petunjuk Penyelenggaraan Kebijakan Manajemen Resiko dalam Gerakan Pramuka</a>, Bab I sampai VI dan Lampiran A.</li>
+<li><a href="https://pramuka.or.id/peraturan">Daftar peraturan Kwartir Nasional</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Contoh pemakaian adalah ilustrasi redaksi. Rujuk teks keputusan dan kebijakan kwartir untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "manajemen-risiko", name: "manajemen risiko" }, { id: "daftar-risiko", name: "daftar risiko" }, { id: "jukran-kwarnas", name: "Jukran Kwarnas" }, { id: "keselamatan", name: "keselamatan" }, { id: "kwartir", name: "kwartir" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-humas-juknis",
+      slug: "hubungan-masyarakat-gerakan-pramuka-menurut-juknis-229-2007",
+      permalinkSlug: "humas-juknis",
+      title: "Hubungan Masyarakat Gerakan Pramuka menurut Juknis 229/2007: Tujuan, Khalayak, dan Sebelas Kegiatan",
+      kind: "artikel",
+      excerpt: "Penjelasan Petunjuk Penyelenggaraan Humas Gerakan Pramuka (Keputusan Kwarnas 229/2007): pengertian, tujuan, tiga kelompok khalayak, fungsi dan peran, sebelas kegiatan, pengelolaan oleh Andalan Bidang Humas, dan pendanaan.",
+      thumbnailUrl: "/images/bacaan/humas-kehumasan-gerakan-pramuka.jpg",
+      thumbnailAlt: "Meja dengan kamera, mikrofon, koran, dan buku catatan di bawah umbul-umbul dan papan bertuliskan Humas.",
+      content: `<p>Kehumasan sering dianggap pekerjaan membuat berita dan spanduk. Dokumen resmi Kwartir Nasional memberi gambaran yang lebih luas: humas adalah upaya terencana dan terus-menerus untuk membangun saling pengertian antara Gerakan Pramuka dan masyarakat, ke dalam maupun ke luar, dan pelakunya adalah setiap anggota. Dokumen itu adalah Petunjuk Penyelenggaraan Hubungan Masyarakat Gerakan Pramuka, Keputusan Kwarnas Nomor 229 Tahun 2007 (29 November 2007), yang mencabut petunjuk kehumasan 1995. Saya membacanya dari berkas resmi Kwarnas, dan artikel ini merangkum isinya sebagai pelengkap panduan praktis seperti <a href="/bacaan/humas-gugus-depan-siaran-pers">humas gugus depan dan siaran pers</a> dan <a href="/bacaan/kwartir-dan-media-lokal">kwartir dan media lokal</a>.</p>
+<figure><img src="/images/bacaan/humas-kehumasan-gerakan-pramuka.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Meja dengan kamera, mikrofon, koran, dan buku catatan di bawah umbul-umbul dan papan bertuliskan Humas."><figcaption>Humas bukan hanya publikasi: ia dimulai dari perilaku anggota dan kegiatan yang bermutu.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Tujuan humas adalah membuat masyarakat menerima, peduli, dan mendukung Gerakan Pramuka. Sasarannya mencakup citra baik, hubungan timbal balik, dukungan masyarakat, dan hubungan internal yang harmonis. Kegiatannya jauh lebih luas daripada publikasi.</p></aside>
+<h2 id="pengertian">Pengertian dan tujuan</h2>
+<p>Humas Gerakan Pramuka didefinisikan sebagai upaya, kegiatan, atau proses yang terencana, sistematis, terarah, terus-menerus, dan cermat untuk menciptakan, membina, dan mengembangkan saling pengertian antara Gerakan Pramuka dan masyarakat. Tujuannya menjadikan masyarakat menerima, peduli, dan mendukung Gerakan Pramuka. Sasaran kegiatannya empat: meningkatkan citra baik, terpeliharanya hubungan baik melalui komunikasi timbal balik, meningkatnya dukungan moral, material, dan finansial, serta terpeliharanya hubungan internal dan kerja sama yang dilandasi rasa saling percaya untuk menegakkan jati diri Pramuka.</p>
+<h2 id="khalayak">Tiga kelompok khalayak</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-khalayak" tabindex="0">
+<table>
+<caption id="tabel-khalayak">Sasaran khalayak humas menurut Bab II.</caption>
+<thead><tr><th scope="col">Khalayak</th><th scope="col">Cakupan</th></tr></thead>
+<tbody>
+<tr><th scope="row">Internal</th><td>Anggota Gerakan Pramuka menurut AD/ART</td></tr>
+<tr><th scope="row">Eksternal</th><td>Orang tua atau wali peserta didik, masyarakat umum, pemerintah, perusahaan, ormas, lembaga swadaya masyarakat, dan organisasi terkait</td></tr>
+<tr><th scope="row">Internasional</th><td>WOSM dan kawasan Asia-Pasifiknya, ASARC, organisasi pramuka nasional negara lain, badan internasional, dan perwakilan negara sahabat di Indonesia</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="fungsi">Fungsi dan peran</h2>
+<p>Fungsi humas ada dua. Pertama, menjalin hubungan yang kondusif dan produktif dengan masyarakat lewat komunikasi timbal balik yang terbuka, saling percaya, dan terus-menerus. Kedua, menjadi sumber informasi bagi manajemen dengan mengumpulkan dan menganalisis data tentang sikap dan tanggapan masyarakat secara akurat dan terukur. Perannya adalah alat motivasi untuk membina sikap positif masyarakat, baik ke dalam maupun ke luar. Perhatikan bahwa fungsi kedua mengubah humas dari penyiar menjadi pendengar: kwartir perlu tahu apa yang dipikirkan masyarakat tentang Pramuka.</p>
+<h2 id="kegiatan">Sebelas kegiatan humas</h2>
+<ol>
+<li><strong>Unjuk pribadi anggota:</strong> sikap, disiplin, penampilan, ucapan, kerapian, kebersihan, kejujuran, dan keluhuran sesuai Satya dan Darma.</li>
+<li><strong>Kepramukaan yang berkualitas:</strong> pendidikan di alam terbuka yang memikirkan aspek keselamatan, kesehatan, dan lingkungan.</li>
+<li><strong>Pengabdian masyarakat</strong> yang nyata dan berkesinambungan.</li>
+<li><strong>Penampilan identitas organisasi</strong> secara konsisten.</li>
+<li><strong>Forum tatap muka</strong> dengan masyarakat, termasuk orang tua atau wali.</li>
+<li><strong>Transparansi:</strong> semua kegiatan dilaksanakan transparan dan bertanggung jawab, termasuk administrasi dan keuangan.</li>
+<li><strong>Melibatkan organisasi remaja dan pemuda lain.</strong></li>
+<li><strong>Kerja sama internasional</strong> untuk persaudaraan dan perdamaian dunia.</li>
+<li><strong>Kerja sama dengan instansi pemerintah, ormas, dan LSM.</strong></li>
+<li><strong>Publikasi</strong> lewat media cetak, elektronik, luar ruang, kegiatan seni dan budaya, dan kegiatan diskusi seperti seminar dan lomba karya ilmiah.</li>
+<li><strong>Dukungan (sponsorship)</strong> yang melibatkan masyarakat untuk menumbuhkan rasa memiliki.</li>
+</ol>
+<p>Selain itu ada kegiatan penelitian untuk memperoleh masukan penyusunan strategi menumbuhkan kepedulian dan dukungan masyarakat. Perhatikan urutannya: publikasi baru nomor sepuluh. Dokumen menempatkan perilaku anggota, mutu kegiatan, dan pengabdian di depan, karena itulah bahan baku berita yang baik. Kegiatan lingkungan dan kebencanaan yang menjadi bahan cerita dibahas di <a href="/bacaan/pramuka-peduli-juknis">Pramuka Peduli</a>.</p>
+<h2 id="pengelolaan">Pengelolaan dan pelaku</h2>
+<p>Pengelolaan humas di kwartir dilaksanakan oleh Andalan Bidang Humas yang berminat dan memahami humas, dibantu staf kwartir dan berkoordinasi dengan bidang lain. Pengelolaan mencakup penelitian, perencanaan, pengorganisasian, pelaksanaan, pengendalian, pelaporan, dan evaluasi. Dokumen merekomendasikan agar pelaku humas memiliki akses langsung kepada pimpinan kwartir, dan menyatakan perlunya pendidikan humas untuk meningkatkan mutu pelaksanaannya. Pelaku humas adalah setiap anggota, sedangkan pelaksana di kwartir adalah andalan yang melibatkan pelatih, pembina, dan anggota dewasa.</p>
+<h2 id="dana">Pendanaan</h2>
+<p>Dana humas bersumber dari anggaran belanja kwartir, bantuan majelis pembimbing, bantuan dan anggaran pemerintah, serta sumber dana dan usaha lain yang sah. Hal ini mengingatkan bahwa kehumasan perlu dianggarkan, tidak sekadar mengandalkan inisiatif perorangan.</p>
+<h2 id="praktik">Menerjemahkan ke praktik</h2>
+<ul>
+<li><strong>Mulai dari pendengaran.</strong> Lakukan survei kecil kepada orang tua dan mitra: apa yang mereka ketahui dan harapkan dari Pramuka?</li>
+<li><strong>Petakan khalayak.</strong> Siapa orang tua, sekolah, pemerintah desa, media, dan mitra yang perlu dihubungi rutin?</li>
+<li><strong>Siapkan bahan cerita.</strong> Tiap kegiatan mencatat tiga hal: apa yang terjadi, siapa yang terdampak, dan apa buktinya.</li>
+<li><strong>Patuhi etika.</strong> Lindungi data dan foto anak sesuai <a href="/bacaan/cek-foto-kegiatan-pramuka">tiga cek foto</a> dan <a href="/bacaan/safe-from-harm-pramuka">Safe From Harm</a>.</li>
+<li><strong>Hargai transparansi.</strong> Laporkan penggunaan dana secara terbuka, sebagaimana diminta dokumen.</li>
+<li><strong>Evaluasi.</strong> Ukur jumlah dukungan, mitra baru, dan sikap masyarakat, bukan hanya jumlah tayangan.</li>
+</ul>
+<h2 id="rencana">Rencana humas tahunan yang sederhana</h2>
+<p>Berangkat dari tahapan pengelolaan dalam dokumen (penelitian, perencanaan, pengorganisasian, pelaksanaan, pengendalian, pelaporan, evaluasi), sebuah kwartir atau gugus depan dapat menyusun rencana satu halaman. Kolom pertama berisi khalayak yang disasar, misalnya orang tua, sekolah, pemerintah desa, dan media setempat. Kolom kedua berisi pesan utama yang ingin dipahami masing-masing khalayak. Kolom ketiga berisi kegiatan, misalnya pertemuan orang tua di awal semester, aksi bakti masyarakat, dan laporan tahunan terbuka. Kolom keempat berisi penanggung jawab dan tanggal. Kolom terakhir berisi ukuran keberhasilan. Dengan satu halaman itu, humas tidak lagi bergantung pada ingatan satu orang. Saran ini adalah ilustrasi redaksi untuk menerapkan isi dokumen.</p>
+<h2 id="penelitian">Penelitian tiga pertanyaan</h2>
+<p>Dokumen menyebut kegiatan penelitian untuk mengetahui sikap dan tanggapan masyarakat. Bentuk paling sederhana adalah kuesioner tiga pertanyaan kepada orang tua setiap semester: apa yang paling bermanfaat dari kegiatan Pramuka bagi anak Anda, apa yang masih mengkhawatirkan, dan informasi apa yang ingin Anda dapatkan lebih sering. Ringkas jawabannya dan bahas dalam rapat pengurus. Dengan cara ini humas benar-benar menjalankan fungsinya sebagai sumber informasi bagi pengambilan keputusan manajemen, bukan sekadar corong.</p>
+
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah gugus depan perlu andalan humas?</h3>
+<p>Struktur humas dalam dokumen menyebut andalan di kwartir. Gugus depan dapat menunjuk satu pembina atau pengurus Dewan Ambalan sebagai penanggung jawab informasi, dan berkoordinasi dengan kwartir ranting.</p>
+<h3>Bolehkah menerima sponsor?</h3>
+<p>Dokumen menyebut dukungan (<em>sponsorship</em>) sebagai salah satu kegiatan humas. Namun ada pengecualian yang tegas dalam aturan lain, misalnya larangan sponsor rokok pada <a href="/bacaan/pramuka-anti-tembakau">Gerakan Pramuka Anti Tembakau</a>.</p>
+<h3>Apakah dokumen 2007 masih berlaku?</h3>
+<p>Dokumen itu masih tercantum dalam daftar peraturan Kwarnas. Karena sudah lama, periksa kebijakan komunikasi terbaru dari Kwarnas dan kwartir Anda, terutama untuk media sosial.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/SK-229-2007-Jukran-Humas-Gerakan-Pramuka.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 229 Tahun 2007 tentang Petunjuk Penyelenggaraan Hubungan Masyarakat Gerakan Pramuka</a>, Bab I sampai VII.</li>
+<li><a href="https://pramukajogja.or.id/meruntuhkan-sekat-menjembatani-makna-urgensi-kolaborasi-insan-kehumasan-di-gerakan-pramuka-dengan-ekosistem-media/">Opini tentang kolaborasi kehumasan dan media (PramukaJogja)</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Langkah praktik adalah saran redaksi, bukan bagian dari keputusan Kwarnas.</em></p>`,
+      category: categories[4],
+      tags: [{ id: "humas", name: "humas" }, { id: "kehumasan", name: "kehumasan" }, { id: "komunikasi", name: "komunikasi" }, { id: "jukran-kwarnas", name: "Jukran Kwarnas" }, { id: "kwartir", name: "kwartir" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-gudep-perguruan-tinggi",
+      slug: "gugus-depan-di-kampus-perguruan-tinggi-juklak-180a-2011",
+      permalinkSlug: "gudep-perguruan-tinggi",
+      title: "Gugus Depan di Kampus Perguruan Tinggi: Mabigus, Keanggotaan, dan Program Terpadu (Juklak 180A/2011)",
+      kind: "artikel",
+      excerpt: "Penjelasan Petunjuk Pelaksanaan Gugus Depan yang Berpangkalan di Kampus Perguruan Tinggi (Keputusan Kwarnas 180A/2011): dasar hukum, gudep lengkap dan tidak lengkap, susunan Mabigus, keanggotaan, pengesahan, administrasi, dan kegiatan.",
+      thumbnailUrl: "/images/bacaan/gudep-kampus-perguruan-tinggi.jpg",
+      thumbnailAlt: "Aula berkubah di belakang bangku taman, tenda, bendera, dan papan Gudep Kampus Racana dan Mabigus.",
+      content: `<p>Sebuah Racana di kampus tidak berdiri sendiri. Ia adalah bagian dari gugus depan yang berpangkalan di perguruan tinggi, dengan aturan khusus dalam Petunjuk Pelaksanaan yang ditetapkan Keputusan Kwartir Nasional Nomor 180A Tahun 2011 (18 Oktober 2011). Keputusan itu mencabut petunjuk lama tahun 1982 dan 1987. Saya membaca dokumen tersebut dari salinan yang diunggah kwartir cabang karena berkas di situs Kwarnas saat ini tidak tersedia, dan membandingkannya dengan daftar peraturan di <a href="https://pramuka.or.id/peraturan">pramuka.or.id</a>. Artikel ini merangkum isinya bagi pengurus Racana, pembina, dan pimpinan perguruan tinggi, sebagai pelengkap <a href="/bacaan/orientasi-racana-tanpa-perpeloncoan">orientasi Racana tanpa perpeloncoan</a>.</p>
+<figure><img src="/images/bacaan/gudep-kampus-perguruan-tinggi.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Aula berkubah di belakang bangku taman, tenda, bendera, dan papan Gudep Kampus Racana dan Mabigus."><figcaption>Gugus depan kampus punya struktur, pembimbing, dan jalur pembinaan yang jelas.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Perguruan tinggi dapat membentuk gugus depan berbasis satuan pendidikan. Dokumen mengatur gudep lengkap atau tidak lengkap, Majelis Pembimbing yang diketuai pimpinan kampus, keanggotaan terbuka, pengesahan oleh kwartir cabang, dan program yang terpadu dengan kegiatan akademik.</p></aside>
+<h2 id="dasar">Dasar dan tujuan</h2>
+<p>Dokumen menyebut UU 12/2010 Pasal 21 yang mengenal gugus depan berbasis satuan pendidikan dan berbasis komunitas, sehingga perguruan tinggi dapat membentuknya. Tujuannya membentuk dan mengembangkan karakter bangsa dengan meningkatkan peran perguruan tinggi dalam menjalankan Tridarma di bidang pendidikan, penelitian, dan pengabdian masyarakat melalui pendidikan kepramukaan. Maksudnya menghimpun potensi civitas akademika dan komunitas sekitar kampus, serta memberi kesempatan mahasiswa dan kaum muda di sekelilingnya berkegiatan positif, konstruktif, dan edukatif. Dasar lain dokumen ini mencakup Keputusan Bersama Dirjen Pendidikan Tinggi dan Ketua Kwarnas tahun 1981.</p>
+<h2 id="organisasi">Organisasi gugus depan kampus</h2>
+<ul>
+<li>Pada dasarnya mengikuti Juknis Gugus Depan (Keputusan Kwarnas 231/2007).</li>
+<li>Dihimpun dan dikoordinasikan oleh kwartir cabang.</li>
+<li>Pada tahap awal boleh berupa <strong>gugus depan tidak lengkap</strong>, yaitu hanya memiliki satu atau dua golongan seperti Ambalan Penegak dan atau Racana Pandega. Sebaiknya dikembangkan menjadi <strong>gugus depan lengkap</strong> yang memiliki perindukan Siaga, pasukan Penggalang, Ambalan Penegak, dan Racana Pandega.</li>
+<li>Terdiri atas satu gugus depan putra dan satu putri; bila anggota melebihi ketentuan dibentuk satuan baru, misalnya Racana dengan anggota lebih dari 32 orang membentuk Racana baru. Gudep putra dipimpin pembina putra dan gudep putri pembina putri.</li>
+</ul>
+<h2 id="mabigus">Majelis Pembimbing</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-mabigus-kampus" tabindex="0">
+<table>
+<caption id="tabel-mabigus-kampus">Ketentuan Majelis Pembimbing Gugus Depan (Mabigus) kampus.</caption>
+<thead><tr><th scope="col">Hal</th><th scope="col">Ketentuan</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ketua</th><td>Rektor secara <em>ex-officio</em> pada universitas, ketua pada sekolah tinggi, direktur pada akademi</td></tr>
+<tr><th scope="row">Anggota</th><td>Jajaran pimpinan perguruan tinggi, dewan penyantun, tenaga pengajar, pejabat kemahasiswaan, tenaga administrasi kemahasiswaan, dan tokoh masyarakat; ketua gugus depan secara <em>ex-officio</em></td></tr>
+<tr><th scope="row">Pelantikan</th><td>Dilakukan ketua kwartir cabang</td></tr>
+<tr><th scope="row">Masa bakti</th><td>Sama dengan masa bakti gugus depan, yaitu tiga tahun</td></tr>
+<tr><th scope="row">Rapat</th><td>Sekurang-kurangnya satu kali setahun</td></tr>
+<tr><th scope="row">Penghubung</th><td>Melalui pimpinan kampus, menghubungkan gugus depan dengan Direktorat Jenderal Pendidikan Tinggi</td></tr>
+</tbody>
+</table>
+</div>
+<p>Fungsi majelis pembimbing secara umum dibahas di <a href="/bacaan/majelis-pembimbing-pramuka-mabigus-mabinas">Majelis Pembimbing</a>. Pada kampus, kehadiran pimpinan perguruan tinggi memudahkan pendanaan, izin kegiatan, dan pengakuan akademik, tetapi tetap perlu dijaga agar pembinaan dilakukan oleh pembina yang terlatih.</p>
+<h2 id="pembentukan">Pembentukan dan pengesahan</h2>
+<p>Gugus depan dapat dibentuk atas prakarsa masyarakat setempat, pimpinan perguruan tinggi, tenaga pengajar, orang tua atau mahasiswa, melalui pertemuan atau musyawarah yang mengundang kwartir ranting dan cabang, pimpinan organisasi mahasiswa, rektor atau ketua atau direktur, tenaga pengajar, tokoh masyarakat, dan orang tua. Musyawarah memilih ketua gugus depan dan anggota Mabigus. Setelah struktur, program, pembina, dan peserta didik terbentuk, dalam tiga atau empat bulan ketua Mabigus melapor kepada kwartir cabang (tembusan kwartir ranting) untuk pengesahan. Pengesahan dilakukan kwartir cabang dalam upacara yang dapat dihadiri pejabat dikti, dikbud, kwartir, tokoh masyarakat, dan orang tua.</p>
+<h2 id="anggota">Keanggotaan terbuka</h2>
+<p>Anggota gugus depan kampus terbuka bagi mahasiswa, keluarga tenaga pengajar, keluarga tenaga administrasi, serta anak dan pemuda di sekitar kampus. Calon Siaga dan Penggalang melampirkan surat pernyataan orang tua atau wali yang tidak keberatan. Calon Penegak dan Pandega melampirkan surat pernyataan sendiri bahwa mereka sanggup menjadi anggota secara sukarela tanpa paksaan, atas kemauan dan minat sendiri. Syarat ini sangat relevan dengan orientasi: sukarela berarti tidak ada tekanan atau ancaman bagi yang ingin berhenti, selaras dengan <a href="/bacaan/safe-from-harm-pramuka">Safe From Harm</a>.</p>
+<h2 id="pembinaan">Pembinaan dan pengembangan</h2>
+<p>Pembinaan dilakukan oleh majelis pembimbing dan pengurus kwartir cabang. Inti keanggotaan di kampus adalah Penegak dan Pandega, dengan pola bina diri, bina satuan, dan bina masyarakat. Hubungan pembina dan peserta didik dikatakan seperti kakak dan adik. Pengembangan mencakup lima ranah (spiritual, emosional, sosial, intelektual, fisik), melibatkan Mabigus, pembina, Penegak dan Pandega, Dewan Kerja Ranting dan Cabang, serta cendekiawan dan tokoh masyarakat. Untuk meningkatkan mutu, pembina mengikuti kursus pembina mahir, Penegak dan Pandega mengikuti kursus instruktur muda, sarana seperti sanggar bakti dilengkapi, program dibuat terpadu dengan kebutuhan masyarakat sekitar, dan anggota ikut kegiatan bakti masyarakat. Peta jalur pembinaan Penegak dan Pandega dibahas di <a href="/bacaan/peta-perjalanan-penegak-pandega">peta perjalanan Penegak dan Pandega</a>.</p>
+<h2 id="administrasi">Administrasi dan dana</h2>
+<ul>
+<li>Penerimaan anggota dicatat di buku induk gugus depan. Pindah gugus depan memerlukan surat keterangan yang dilaporkan ke kwartir cabang dan ketua Mabigus.</li>
+<li>Setiap tahun dibuat laporan berkala kepada Mabigus dengan tembusan kwartir daerah, cabang, dan ranting, dan gugus depan mendaftar ulang melalui kwartir ranting ke kwartir cabang.</li>
+<li>Dana berasal dari iuran anggota, bantuan pemerintah atau pemerintah daerah melalui perguruan tinggi, bantuan masyarakat yang tidak mengikat, dan usaha lain yang sah.</li>
+<li>Administrasi lain mengikuti Juknis Gugus Depan; lihat <a href="/bacaan/administrasi-gugus-depan-buku-dan-dokumen-wajib">administrasi gugus depan</a>.</li>
+</ul>
+<h2 id="kegiatan">Kegiatan</h2>
+<p>Program disusun terpadu dengan kegiatan akademik melalui musyawarah dewan racana, dewan ambalan, dan dewan penggalang, dengan persetujuan pembina dan usulan kepada Mabigus. Untuk anggota dewasa tersedia orientasi bagi dosen, anggota majelis, dan karyawan, serta berbagai kursus seperti pembina mahir, pelatih pembina, pamong dan instruktur Saka, kepemimpinan, dan bela negara, serta kursus penunjang seperti kewirausahaan dan ekonomi mikro. Untuk peserta didik, daftar kegiatannya mencakup Pesta Siaga dan Persari bagi Siaga, Dianpinru dan lomba tingkat bagi Penggalang, serta Dianpinsat, Raimuna, Musppanitra, Perkemahan Wirakarya, LPK, KPDK, dan kegiatan bakti bagi Penegak dan Pandega. Contoh kegiatan keterampilan dan bakti antara lain pelestarian lingkungan, penghijauan, SAR, napak tilas, seni budaya, olahraga, pelatihan tanggap bencana, dan pencegahan narkoba.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah Racana dan Unit Kegiatan Mahasiswa Pramuka sama?</h3>
+<p>Dokumen ini membahas gugus depan yang berpangkalan di kampus. Banyak kampus menyebut wadah mahasiswa Pramuka sebagai unit kegiatan mahasiswa. Hubungan keduanya mengikuti kebijakan kampus, tetapi pembinaan kepramukaannya tetap mengacu pada petunjuk ini dan kwartir cabang.</p>
+<h3>Mengapa ada batas 32 anggota?</h3>
+<p>Dokumen ini menyebut contoh bahwa Racana beranggota lebih dari 32 orang dapat membentuk Racana baru. Petunjuk Pola dan Mekanisme Pembinaan Penegak dan Pandega tahun 2013 menyebut racana paling banyak 30 orang, sehingga periksa petunjuk terbaru kwartir Anda.</p>
+<h3>Siapa yang mengesahkan gugus depan kampus?</h3>
+<p>Kwartir cabang setempat, setelah ketua Mabigus melaporkan struktur, program, pembina, dan peserta didik.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://kwarcabkotasalatiga.or.id/wp-content/uploads/2024/09/2011-Juklak-Gudep-Perguruan-Tinggi.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 180A Tahun 2011 tentang Petunjuk Pelaksanaan Gugus Depan Gerakan Pramuka yang Berpangkalan di Kampus Perguruan Tinggi (salinan Kwarcab Kota Salatiga)</a>.</li>
+<li><a href="https://pramuka.or.id/peraturan">Daftar peraturan Kwartir Nasional</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Rujuk teks keputusan dan kebijakan kwartir cabang Anda untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "gudep-perguruan-tinggi", name: "gudep perguruan tinggi" }, { id: "racana", name: "Racana" }, { id: "mabigus", name: "Mabigus" }, { id: "jukran-kwarnas", name: "Juklak Kwarnas" }, { id: "pramuka-kampus", name: "Pramuka kampus" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-peta-penegak-pandega",
+      slug: "peta-perjalanan-penegak-dan-pandega-dari-tamu-ambalan-hingga-garuda",
+      permalinkSlug: "peta-perjalanan-penegak-pandega",
+      title: "Peta Perjalanan Penegak dan Pandega: dari Tamu Ambalan hingga Garuda (Jukran 176/2013)",
+      kind: "artikel",
+      excerpt: "Tahapan pembinaan Penegak dan Pandega menurut Keputusan Kwarnas 176/2013: tamu, calon, bantara, laksana, garuda, ambalan dan racana, dewan, dewan kehormatan, kegiatan, dan catatan perbedaan dengan juknis Garuda 2017.",
+      thumbnailUrl: "/images/bacaan/peta-perjalanan-penegak-pandega.jpg",
+      thumbnailAlt: "Tangga batu lima tingkat dengan papan Tamu, Calon, Bantara, Laksana, dan Garuda menuju lencana Garuda.",
+      content: `<p>Banyak anggota Penegak dan Pandega mengenal tingkatannya dari tanda di seragam, tetapi tidak selalu tahu jalur lengkapnya: siapa yang disebut tamu, berapa lama masa calon, apa hak dan kewajibannya, dan bagaimana kepemimpinan di ambalan atau racana disusun. Jawabannya ada dalam Petunjuk Penyelenggaraan Pola dan Mekanisme Pembinaan Pramuka Penegak dan Pramuka Pandega, Keputusan Kwarnas Nomor 176 Tahun 2013 (21 Oktober 2013), yang mencabut petunjuk tahun 1988. Saya membacanya dari berkas resmi Kwarnas. Artikel ini merangkum jalur itu sebagai peta perjalanan, dengan catatan di mana dokumen ini berbeda dari petunjuk lain yang lebih baru.</p>
+<figure><img src="/images/bacaan/peta-perjalanan-penegak-pandega.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Tangga batu lima tingkat dengan papan Tamu, Calon, Bantara, Laksana, dan Garuda menuju lencana Garuda."><figcaption>Jalur Penegak: tamu, calon, bantara, laksana, lalu Garuda.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Penegak (16 sampai 20 tahun) dan Pandega (21 sampai 25 tahun) dibina dengan Sistem Among melalui tri bina: bina diri, bina satuan, bina masyarakat. Jalurnya bertahap, dengan masa adaptasi, pendampingan kanan dan kiri, kenaikan tingkat lewat SKU, dan syarat Garuda.</p></aside>
+<h2 id="prinsip">Prinsip pembinaan</h2>
+<p>Dokumen menyebut Penegak dan Pandega sebagai kader utama pelanjut misi dan calon pembina serta pemimpin masa depan. Pembinaan mempersiapkan mereka menjadi pemimpin yang bertanggung jawab melalui tri bina. Untuk Penegak, bina diri meningkatkan pengetahuan dan keterampilan, bina satuan mempersiapkan menjadi instruktur keterampilan bagi Siaga dan Penggalang, dan bina masyarakat mempersiapkan menjadi pemimpin di masyarakat. Untuk Pandega, bina satuan berarti menjadi instruktur bagi Siaga, Penggalang, dan Penegak, dan bina masyarakat berarti menjadi pemimpin, penyuluh, pelopor, dan peneliti. Pembinaan di gugus depan dilakukan pembina sebagai pembimbing, penasihat, motivator, dan pengarah; di Saka oleh pamong; dan di kwartir oleh pimpinan kwartir terhadap Dewan Kerja.</p>
+<h2 id="jalur-penegak">Jalur Penegak</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-jalur-penegak" tabindex="0">
+<table>
+<caption id="tabel-jalur-penegak">Mekanisme pembinaan Pramuka Penegak (Lampiran I).</caption>
+<thead><tr><th scope="col">Tahap</th><th scope="col">Ketentuan utama</th></tr></thead>
+<tbody>
+<tr><th scope="row">Tamu ambalan</th><td>Penggalang yang pindah karena usia, atau pemuda 16 sampai 20 tahun yang belum pernah menjadi anggota; mengikuti latihan rutin dan beradaptasi paling lama tiga bulan</td></tr>
+<tr><th scope="row">Calon Penegak</th><td>Menyatakan sanggup menaati peraturan dan adat ambalan serta diterima semua anggota; sedikitnya enam bulan; tidak punya hak suara tetapi punya hak bicara; wajib menyelesaikan SKU Bantara; didampingi dua Penegak sebagai pendamping kanan (moral) dan pendamping kiri (keterampilan)</td></tr>
+<tr><th scope="row">Penegak Bantara</th><td>Telah memenuhi SKU Bantara; dilantik dengan mengucapkan Tri Satya; berlatih membaktikan diri kepada masyarakat; dapat menjadi anggota Saka tanpa meninggalkan gugus depan</td></tr>
+<tr><th scope="row">Penegak Laksana</th><td>Telah memenuhi SKU Laksana; mengucapkan ulang Tri Satya; wajib memimpin kegiatan bakti; membantu latihan Siaga atau Penggalang</td></tr>
+<tr><th scope="row">Penegak Garuda</th><td>Telah menyelesaikan syarat Garuda golongan Penegak, menaati adat ambalan, dan menjadi teladan</td></tr>
+</tbody>
+</table>
+</div>
+<p>Rincian SKU ada di <a href="/bacaan/cara-menyelesaikan-sku-penegak-bantara">cara menyelesaikan SKU Bantara</a>, <a href="/bacaan/cara-menyelesaikan-sku-penegak-laksana">SKU Laksana</a>, dan <a href="/bacaan/penegak-bantara-pramuka">Penegak Bantara</a>.</p>
+<h2 id="jalur-pandega">Jalur Pandega</h2>
+<p>Jalur Pandega paralel. Tamu racana (21 sampai 25 tahun) beradaptasi paling lama tiga bulan. Calon pandega minimal enam bulan, dipersiapkan menjadi pembina yang cakap, jujur, dan bertanggung jawab, wajib menyelesaikan SKU Pandega sambil mempraktikkannya dalam satuan Siaga, Penggalang, atau Penegak, dan didampingi dua Pandega sebagai pendamping kanan dan kiri. Pandega adalah calon yang telah menyelesaikan SKU Pandega, dilantik dalam upacara sederhana disertai pengucapan Tri Satya, wajib mengikuti kegiatan di Saka, dan diharapkan memenuhi SKK Pandega. Pandega terus berlatih lewat pendidikan orang dewasa di dalam dan di luar Gerakan Pramuka, membantu kwartir menambah jumlah pembina, dan membaktikan diri kepada masyarakat. Pandega Garuda diperoleh setelah memenuhi syarat Garuda golongan Pandega.</p>
+<h2 id="organisasi">Ambalan, racana, dan dewan</h2>
+<ul>
+<li><strong>Ambalan Penegak:</strong> 12 sampai 32 orang dalam 3 sampai 4 sangga; sangga beranggota 4 sampai 8 orang yang dibentuk Penegak sendiri dengan nama dari perintis, pencoba, pendobrak, penegas, atau pelaksana.</li>
+<li><strong>Dewan Ambalan:</strong> Pradana (ketua), Kerani (sekretaris), bendahara, pemangku adat (penjaga kode etik ambalan), dan anggota. Tugasnya merancang dan melaksanakan program, mengevaluasi, melapor kepada pembina, merekrut anggota baru, dan membantu sangga mengintegrasikan anggota baru.</li>
+<li><strong>Dewan Kehormatan Penegak:</strong> beranggota yang sudah dilantik, diketuai pemangku adat dan didampingi pembina, memberi rekomendasi kepada ketua gugus depan tentang penghargaan, sanksi atas pelanggaran kode etik ambalan, dan rehabilitasi. Rapatnya formal dengan undangan paling lama seminggu sebelumnya.</li>
+<li><strong>Racana Pandega:</strong> paling banyak 30 orang, dibagi dalam reka (kelompok belajar berdasarkan minat), dipimpin ketua yang dipilih musyawarah; organisasinya mengikuti organisasi di masyarakat, dengan Dewan Racana dan Dewan Kehormatan Pandega.</li>
+</ul>
+<p>Peran sangga dijelaskan di <a href="/bacaan/sangga-pramuka-penegak-pengertian-tugas">sangga Pramuka Penegak</a>. Pelatihan pemimpin satuan ada di <a href="/bacaan/dianpinsat-pimpinan-satuan-penegak">Dianpinsat</a>.</p>
+<h2 id="garuda">Syarat Garuda dan catatan perbedaan</h2>
+<p>Syarat Penegak Garuda dalam dokumen 2013 antara lain: contoh yang baik di gugus depan, rumah, kampus atau sekolah, tempat kerja, dan masyarakat; memahami UUD 1945, UU Gerakan Pramuka, serta AD/ART; menyelesaikan SKU Laksana; memiliki sekurang-kurangnya 10 TKK (5 wajib dan 5 pilihan gugus depan) dengan minimal 3 tingkat Utama dan 5 Madya; sekurang-kurangnya tiga kali mengikuti pertemuan Penegak; dapat memakai komputer dan berkomunikasi dalam bahasa internasional; tergabung dalam satu Saka; dapat menyelenggarakan proyek produktif; menjadi penabung yang rajin; menampilkan kecakapan di depan umum; melakukan kegiatan pembangunan di lingkungan; dan aktif membantu pembina. Syarat Pandega Garuda serupa, ditambah tiga kali merencanakan dan menyelenggarakan kegiatan seperti Pesta Siaga atau perkemahan Penggalang, dan tiga kali membantu atau memimpin kegiatan pembangunan di masyarakat.</p>
+<p><strong>Catatan perbedaan.</strong> Petunjuk Pramuka Garuda yang lebih baru (Keputusan Kwarnas 038/2017) menyebut syarat Penegak Garuda sekurang-kurangnya 9 macam TKK, dengan minimal 2 tingkat Utama dan 3 Madya. Karena angka dalam dua dokumen berbeda, anggaplah petunjuk khusus Garuda yang lebih baru sebagai acuan lebih spesifik, dan tanyakan kepada kwartir cabang sebelum menetapkan target. Pembahasan ada di <a href="/bacaan/penggalang-garuda">Penggalang Garuda</a> yang juga merujuk keputusan yang sama.</p>
+<h2 id="kegiatan">Prinsip dan jenis kegiatan</h2>
+<p>Prinsip kegiatan: dari, oleh, dan untuk Penegak dengan tanggung jawab pembina; berkarakter, dinamis, menantang, dan bermanfaat; serta membangkitkan minat, semangat, keterampilan, dan jiwa wirausaha. Metodenya antara lain permainan, diskusi, ceramah, demonstrasi, lomba, kerja kelompok, penugasan pribadi, perkemahan, dan seminar. Materinya dikemas dalam 4H dari Baden-Powell: <em>health, happiness, helpfulness, handicraft</em>. Kegiatan di gugus depan meliputi keterampilan, kewirausahaan, pelestarian lingkungan, Pramuka Peduli, napak tilas, pengembaraan, forum penegak, dan giat prestasi. Di kwartir tersedia LPK, kursus instruktur, KPDK, bela negara, Raimuna, Perkemahan Wirakarya, Musppanitra, sidang paripurna, pelatihan tanggap bencana, gladian pemimpin satuan, JOTA-JOTI, dan pelatihan SAR. Latihan rutin mingguan diawali upacara, permainan ringan, penanaman nilai dan keterampilan, dan diakhiri kesimpulan; latihan bulanan atau dua atau tiga bulanan dapat berupa hiking, orienteering, survival, pioneering, dan bakti masyarakat.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah Penegak baru langsung punya hak suara?</h3>
+<p>Menurut dokumen, calon Penegak memiliki hak bicara tetapi tidak memiliki hak suara dalam musyawarah. Hak suara melekat pada anggota yang sudah dilantik.</p>
+<h3>Apa fungsi pendamping kanan dan kiri?</h3>
+<p>Pendamping kanan membantu watak dan mental spiritual, sedangkan pendamping kiri membantu keterampilan. Keduanya dari Penegak atau Pandega yang lebih senior.</p>
+<h3>Apakah dokumen ini sudah diganti?</h3>
+<p>Dokumen tercantum dalam daftar peraturan Kwarnas. Periksa pembaruan, termasuk perubahan sistem kecakapan, kepada kwartir Anda.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/SK-176-2013-Jukran-Polmekbin-TD.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 176 Tahun 2013 tentang Petunjuk Penyelenggaraan Pola dan Mekanisme Pembinaan Pramuka Penegak dan Pramuka Pandega</a>.</li>
+<li><a href="https://pramuka.or.id/files/document/SK-038-2017-Jukran-Pramuka-Garuda.pdf">Keputusan Kwarnas 038 Tahun 2017 tentang Petunjuk Penyelenggaraan Pramuka Garuda</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Rujuk teks keputusan dan petunjuk kwartir untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "penegak", name: "Penegak" }, { id: "pandega", name: "Pandega" }, { id: "ambalan", name: "ambalan" }, { id: "racana", name: "Racana" }, { id: "jukran-kwarnas", name: "Jukran Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-pelatihan-kewirausahaan",
+      slug: "pelatihan-dasar-kewirausahaan-gerakan-pramuka-73-jam-enam-modul",
+      permalinkSlug: "pelatihan-kewirausahaan-pramuka",
+      title: "Pelatihan Dasar Kewirausahaan Gerakan Pramuka (SK 142/2004): 73 Jam, Enam Modul, dan Etika Usaha",
+      kind: "artikel",
+      excerpt: "Isi Panduan Pelatihan Dasar Kewirausahaan dalam Gerakan Pramuka (Keputusan Kwarnas 142/2004): tujuan, peserta, kurikulum 73 jam pelajaran, metode, perkemahan, dan saran etika usaha bagi gugus depan masa kini.",
+      thumbnailUrl: "/images/bacaan/pelatihan-dasar-kewirausahaan-pramuka.jpg",
+      thumbnailAlt: "Dua lapak berisi toples hasta karya dan tanaman pot di bawah umbul-umbul, dengan tumpukan koin emas di depannya.",
+      content: `<p>Kewirausahaan hampir selalu muncul di daftar kegiatan Penegak dan Pandega: bazar, kantin sekolah, produk hasta karya, atau usaha dana. Namun jarang ada yang bertanya: apa yang sebenarnya diharapkan Gerakan Pramuka dari pendidikan kewirausahaan? Kwartir Nasional menjawabnya dalam Panduan Pelatihan Dasar Kewirausahaan dalam Gerakan Pramuka, Keputusan Kwarnas Nomor 142 Tahun 2004 (31 Desember 2004). Panduan itu saya baca dari berkas resmi Kwarnas. Isinya berupa kurikulum pelatihan bagi Pandega dan anggota dewasa, bukan resep bisnis, tetapi memberi kerangka yang berguna. Artikel ini merangkumnya dan menambahkan catatan etika usaha untuk gugus depan masa kini.</p>
+<figure><img src="/images/bacaan/pelatihan-dasar-kewirausahaan-pramuka.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Dua lapak berisi toples hasta karya dan tanaman pot di bawah umbul-umbul, dengan tumpukan koin emas di depannya."><figcaption>Kewirausahaan Pramuka: karya, kebun, dan pembukuan yang jujur.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Pelatihan dasar kewirausahaan berlangsung enam hari (empat hari kelas dan dua hari berkemah) dengan 73 jam pelajaran untuk Pandega dan anggota dewasa. Tujuannya menumbuhkan jiwa kewirausahaan dan motivasi mengembangkan potensi diri dan masyarakat.</p></aside>
+<h2 id="dasar">Dasar dan definisi</h2>
+<p>Panduan menimbang bahwa Gerakan Pramuka perlu menyelenggarakan pendidikan kader pembangunan yang berorientasi pada pembinaan sikap kewirausahaan, dan bahwa Instruksi Presiden Nomor 4 Tahun 1995 tentang Gerakan Nasional Memasyarakatkan dan Membudayakan Kewirausahaan perlu ditumbuhkembangkan dalam jajaran Gerakan Pramuka. Kewirausahaan didefinisikan sebagai semangat, sikap, perilaku, dan kemauan seseorang dalam menangani usaha atau kegiatan yang mengarah pada upaya mencari, menciptakan, dan menerapkan cara kerja, teknologi, dan produk baru dengan meningkatkan efisiensi untuk memberikan pelayanan yang lebih baik atau memperoleh manfaat yang lebih besar. Definisi ini menarik karena menekankan pelayanan dan efisiensi, bukan semata laba.</p>
+<h2 id="tujuan">Tujuan dan sasaran</h2>
+<p>Tujuannya menumbuhkan jiwa kewirausahaan dan motivasi mengembangkan potensi yang ada dalam diri sendiri dan masyarakat. Setelah pelatihan, peserta diharapkan mampu menjelaskan apa, mengapa, dan bagaimana kewirausahaan dalam Gerakan Pramuka, menerapkan jiwa kewirausahaan pada diri dan orang lain, menjadi motivator kewirausahaan, melakukan kegiatan nyata yang berhasil guna dan tepat guna, dan mempersiapkan diri untuk pelatihan lanjutan.</p>
+<h2 id="peserta">Peserta dan penyelenggara</h2>
+<p>Peserta adalah anggota dewasa muda (Pramuka Pandega) dan anggota dewasa (pembina, pembantu pembina, pelatih pembina, dan pamong Saka), dengan kelas yang terpisah antara dewasa muda dan dewasa. Penyelenggara adalah kwartir dan pelaksananya Lembaga Pendidikan Kader (Lemdika). Tim pelatih dibentuk oleh kepala Lemdika dan terdiri atas pelatih, pembina, dan pelatih tamu atau instruktur dari instansi terkait.</p>
+<h2 id="kurikulum">Kurikulum 73 jam pelajaran</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-kurikulum-wirausaha" tabindex="0">
+<table>
+<caption id="tabel-kurikulum-wirausaha">Struktur modul Pelatihan Dasar Kewirausahaan.</caption>
+<thead><tr><th scope="col">Modul</th><th scope="col">Isi</th><th scope="col">Jam pelajaran</th></tr></thead>
+<tbody>
+<tr><th scope="row">I. Pengantar</th><td>Upacara pembukaan, orientasi pelatihan, dinamika kelompok</td><td>5</td></tr>
+<tr><th scope="row">II. Penghayatan AD/ART</th><td>AD/ART Gerakan Pramuka</td><td>8</td></tr>
+<tr><th scope="row">III. Inpres 4/1995 dan kewirausahaan</th><td>Penghayatan Inpres (8), kewirausahaan (4), kewirausahaan dalam Gerakan Pramuka (6), keberhasilan dalam bisnis (3)</td><td>21</td></tr>
+<tr><th scope="row">IV. Manajemen</th><td>Dasar manajemen (4), dasar SDM (4), manajemen bisnis (4), Saka sebagai wadah pembinaan kewirausahaan (6)</td><td>18</td></tr>
+<tr><th scope="row">V. Wisata karya</th><td>Peninjauan lapangan ke objek wirausaha</td><td>10</td></tr>
+<tr><th scope="row">VI. Pelengkap</th><td>Rencana tindak lanjut (3), forum terbuka (2), malam gembira (3), evaluasi (2), upacara penutupan (1)</td><td>11</td></tr>
+<tr><th scope="row">Jumlah</th><td></td><td>73</td></tr>
+</tbody>
+</table>
+</div>
+<p>Pelatihan dilaksanakan enam hari: empat hari dalam kelas dan dua hari berkemah, atau dapat paruh waktu sesuai kondisi setempat tanpa mengurangi jam pelajaran. Metodenya diskusi, studi kasus, proyek kelompok, permainan, wisata karya, lokakarya, <em>meta plan</em>, dan kegiatan luar ruang. Prosesnya dimulai dengan pembukaan yang menekankan wawasan kewirausahaan, orientasi, dan dinamika kelompok; dilanjutkan forum pembelajaran interaktif, praktik diskusi, dan peninjauan lapangan; dan ditutup dengan forum terbuka, kesan dan pesan, evaluasi, dan penutupan.</p>
+<h2 id="perkemahan">Perkemahan dua hari</h2>
+<p>Lampiran II mengatur perkemahan pelatihan: dua hari bagi peserta yang telah mengikuti empat hari kelas, dan menjadi persyaratan memperoleh sertifikat. Tujuannya memberi pengetahuan praktis berkemah sebagai kegiatan alam terbuka dan menerapkan keterampilan manajerial dalam mengelola kwartir dan satuan. Perkemahan dipimpin tim pelatih sebagai pembina perkemahan, dengan perkemahan putri dan putra terpisah. Materi mencakup membangun tim, kerja sama, kegiatan kepramukaan, pengembangan keterampilan manajerial dan kepemimpinan, dan materi yang belum tersampaikan di kelas. Peserta merumuskan tata tertib bersama dalam sidang pleno, mengisi formulir evaluasi, dan pada penutupan membongkar kemah, membersihkan lokasi hingga tidak tampak bekas berkemah, dan mengembalikan perlengkapan.</p>
+<h2 id="polmekbin">Kaitan dengan pembinaan Penegak dan Pandega</h2>
+<p>Petunjuk pola pembinaan Penegak dan Pandega (2013) menempatkan kewirausahaan sebagai salah satu jenis kegiatan gugus depan dan menyebut pendekatan peningkatan kemampuan manajerial dan <em>entrepreneur</em> untuk Pandega. Keduanya selaras: pelatihan dasar menyiapkan fasilitator dewasa, sedangkan kegiatan di ambalan dan racana memberi ruang praktik. Gambaran jalur itu ada di <a href="/bacaan/peta-perjalanan-penegak-pandega">peta perjalanan Penegak dan Pandega</a>, dan contoh kegiatan siap pakai di <a href="/bacaan/contoh-kegiatan-kewirausahaan-pramuka-penegak-untuk-sku">kegiatan kewirausahaan untuk SKU Penegak</a>.</p>
+<h2 id="etika">Etika usaha di gugus depan</h2>
+<p>Dokumen 2004 tidak membahas etika usaha secara rinci, sehingga saran berikut adalah catatan redaksi untuk melengkapinya.</p>
+<ul>
+<li><strong>Libatkan anak secara tepat.</strong> Aturan perlindungan anggota melarang melibatkan anggota muda sebagai pekerja anak (<a href="/bacaan/safe-from-harm-pramuka">Safe From Harm</a>, Pasal 12). Kegiatan usaha untuk Penggalang dan Penegak harus bersifat belajar, sukarela, dan tidak mengganggu sekolah.</li>
+<li><strong>Jujur dalam pembukuan.</strong> Catat modal, penjualan, dan sisa dengan terbuka dan laporkan kepada majelis pembimbing, selaras prinsip pengelolaan keuangan di <a href="/bacaan/keuangan-dan-kekayaan-gerakan-pramuka-ad-art">keuangan Gerakan Pramuka</a>.</li>
+<li><strong>Utamakan keamanan produk.</strong> Untuk produk pangan, perhatikan kebersihan dan ketentuan izin yang berlaku, dan tanyakan kepada dinas setempat. Kebiasaan memeriksa kemasan dan label ada di <a href="/bacaan/saka-pom-cek-klik">Cek KLIK</a>.</li>
+<li><strong>Beri pelajaran dari rugi.</strong> Kegagalan kecil yang dianalisis bersama lebih mendidik daripada keuntungan yang tidak dipahami asalnya.</li>
+<li><strong>Pisahkan dana pribadi dan satuan.</strong> Tentukan peruntukan keuntungan sejak awal dan umumkan.</li>
+</ul>
+<h2 id="tindak-lanjut">Rencana tindak lanjut tiga bulan</h2>
+<p>Modul penutup dokumen mewajibkan penyusunan rencana tindak lanjut sebanyak tiga jam pelajaran. Gugus depan yang mengirim pembinanya dapat meminta mereka menyusun rencana tiga bulan yang sederhana: satu kegiatan usaha kecil dengan tujuan belajar, anggaran modal, pembagian tugas antarregu, jadwal penjualan atau pelayanan, pembukuan mingguan, dan evaluasi akhir. Hasil evaluasi dipresentasikan kepada majelis pembimbing dan dijadikan bahan keputusan: dilanjutkan, diperbaiki, atau dihentikan. Kebiasaan menutup siklus seperti ini lebih penting daripada besarnya keuntungan. Rencana ini adalah ilustrasi redaksi untuk menerapkan isi dokumen.</p>
+
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah pelatihan ini masih diselenggarakan?</h3>
+<p>Dokumen tercantum dalam daftar peraturan Kwarnas. Namun sistem pendidikan dan pelatihan telah beberapa kali diperbarui, sehingga tanyakan kepada pusat pendidikan dan pelatihan kwartir tentang jadwal dan format yang berlaku.</p>
+<h3>Apakah Penegak boleh mengikuti pelatihan dasar ini?</h3>
+<p>Menurut dokumen, pesertanya Pandega dan anggota dewasa. Penegak dapat belajar kewirausahaan lewat kegiatan di ambalan dan Saka yang dibimbing pembina.</p>
+<h3>Apa bedanya dengan kegiatan bazar?</h3>
+<p>Bazar adalah kegiatan sesekali. Kewirausahaan dalam dokumen mencakup sikap, manajemen, dan perencanaan tindak lanjut yang berkelanjutan.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Salinan-SK-142-2004-Panduan-Pelatihan-Dasar-Kewirausahaan.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 142 Tahun 2004 tentang Panduan Pelatihan Dasar Kewirausahaan dalam Gerakan Pramuka</a>, Lampiran I dan II.</li>
+<li><a href="https://pramuka.or.id/files/document/SK-176-2013-Jukran-Polmekbin-TD.pdf">Keputusan Kwarnas 176 Tahun 2013 tentang Pola dan Mekanisme Pembinaan Penegak dan Pandega</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Catatan etika usaha adalah saran redaksi, bukan bagian dari keputusan Kwarnas.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "kewirausahaan", name: "kewirausahaan" }, { id: "pelatihan-pembina", name: "pelatihan pembina" }, { id: "pandega", name: "Pandega" }, { id: "jukran-kwarnas", name: "SK Kwarnas" }, { id: "etika-usaha", name: "etika usaha" }],
+      isEditorPick: false,
+    },
     ...getUUArticles(categories),
   ];
 }

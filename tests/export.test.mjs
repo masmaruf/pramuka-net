@@ -282,7 +282,7 @@ test("migrations build an empty database and the editorial import fits into it",
     else await writeFile(sql, previous);
   }
   const { total } = database.prepare("SELECT COUNT(*) AS total FROM contributions WHERE author_id = 'redaksi'").get();
-  assert.equal(total, 84);
+  assert.equal(total, 89);
 });
 
 test("official agenda migration publishes dated events the Event API can serve", async () => {
