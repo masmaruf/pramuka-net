@@ -7380,6 +7380,397 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
       tags: [{ id: "gudep-tergiat", name: "gudep tergiat" }, { id: "penilaian-gudep", name: "penilaian gudep" }, { id: "kwartir", name: "kwartir" }, { id: "penghargaan", name: "penghargaan" }, { id: "jukran-kwarnas", name: "Juknis Kwarnas" }],
       isEditorPick: false,
     },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-pengawasan-juknis",
+      slug: "pengawasan-gerakan-pramuka-menurut-juklak-65-1997-tahap-kertas-kerja-dan-laporan",
+      permalinkSlug: "pengawasan-juknis",
+      title: "Pengawasan Gerakan Pramuka (Juklak 65/1997): Persiapan, Kertas Kerja, Temuan, dan Laporan",
+      kind: "artikel",
+      excerpt: "Ringkasan Petunjuk Pelaksanaan Pengawasan Gerakan Pramuka (Keputusan Kwarnas 65/1997): etika petugas, lima tahap tata kerja, kertas kerja dan kertas data temuan, batas waktu laporan, tindak lanjut, dan cara meminjamnya untuk pemeriksaan internal gugus depan.",
+      thumbnailUrl: "/images/bacaan/pengawasan-daftar-periksa-kwartir.jpg",
+      thumbnailAlt: "Papan Daftar Periksa dengan enam kotak tercentang dan dua belum, di belakang meja berisi buku catatan dan kaca pembesar.",
+      content: `<p>Kata &ldquo;pengawasan&rdquo; sering terdengar menakutkan, seolah-olah hanya mencari kesalahan. Dokumen Kwartir Nasional yang mengaturnya justru menekankan tata cara, etika, dan tindak lanjut. Dokumen itu adalah Petunjuk Pelaksanaan Pengawasan Gerakan Pramuka, Keputusan Kwartir Nasional Nomor 65 Tahun 1997, ditetapkan di Jakarta pada 23 April 1997 oleh Ketua Kwarnas H. Himawan Soetanto, sebagai penjabaran operasional dari Petunjuk Penyelenggaraan Pengawasan (Keputusan 12/1997). Saya membacanya langsung dari berkas resmi Kwarnas. Artikel ini merangkum alur kerjanya dan menunjukkan bagian yang masih berguna bagi pengurus gugus depan yang ingin tertib dalam memeriksa program dan keuangan sendiri.</p>
+<figure><img src="/images/bacaan/pengawasan-daftar-periksa-kwartir.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Papan Daftar Periksa dengan enam kotak tercentang dan dua belum, di belakang meja berisi buku catatan dan kaca pembesar."><figcaption>Pengawasan yang baik berjalan dengan daftar periksa: dari persiapan sampai laporan.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Pengawasan dan pemeriksaan berjalan dalam lima tahap: persiapan, pelaksanaan, pelaporan, tindak lanjut, dan evaluasi. Temuan harus berbasis bukti, ditanggapi pihak yang diperiksa, dan ditindaklanjuti. Petugas terikat Satya dan Darma Pramuka.</p></aside>
+<h2 id="latar">Latar dan pengertian</h2>
+<p>Dokumen menimbang bahwa petunjuk penyelenggaraan pengawasan perlu dijabarkan menjadi petunjuk yang operasional agar persiapan dan pelaksanaan kegiatan pengawasan lebih cermat dan tertib secara teknis maupun administratif. Pengawasan dipandang sebagai fungsi manajemen yang setara dengan perencanaan, pengorganisasian, dan pelaksanaan, karena pengelolaan tenaga, sarana, dan dana pendidikan hanya bisa tertib bila keempat fungsi seimbang. Dalam pengertian dokumen, pengawasan adalah suatu sistem dan verifikasi adalah subsistemnya: pengawasan melakukan pemeriksaan umum atas aspek program, tenaga, dana, dan sarana di pusat dan daerah, sedangkan verifikasi memeriksa aspek keuangan. Pengawasan fungsional pusat dijalankan Biro Pengawasan; pada kwartir cabang bersifat sampel, aspek keuangan di daerah dibatasi pada pemantauan dana bantuan pemerintah yang disalurkan lewat Kwarnas, dan kegiatan nasional yang berlangsung di daerah, misalnya Perkemahan Wirakarya atau kegiatan saka, ikut diperiksa. Pengawasan daerah memeriksa seluruh jajaran di daerah atas nama ketua kwartir daerah, dan keduanya berkoordinasi.</p>
+<h2 id="etika">Etika petugas</h2>
+<p>Bab etika singkat tetapi tegas: etika adalah kumpulan nilai atau norma moral yang menjadi pegangan, dan Gerakan Pramuka sudah memiliki kode kehormatan yang menjadi pegangan setiap anggota. Karena itu Tri Satya dan Dasa Darma menjadi landasan petugas pengawasan dan pemeriksaan. Artinya, kejujuran, kesopanan, dan tanggung jawab menjadi bagian dari prosedur, bukan tambahan. Tema ini sejalan dengan <a href="/bacaan/kode-kehormatan-pramuka-per-golongan">kode kehormatan Pramuka per golongan</a>.</p>
+<h2 id="persiapan">Tahap persiapan</h2>
+<ol>
+<li><strong>Menentukan sasaran, ruang lingkup, dan lokasi.</strong> Sasaran adalah unit kerja dan kegiatan; ruang lingkup adalah fungsi manajemen yang diperiksa dan aspek tenaga, dana, sarana; lokasi adalah tempat unit kerja atau kegiatan.</li>
+<li><strong>Membentuk tim.</strong> Pengawasan fungsional selalu dilakukan oleh tim, minimal ketua, sekretaris, dan anggota, dengan jumlah disesuaikan sasaran untuk menghindari pemborosan.</li>
+<li><strong>Menyusun Program Kerja Pemeriksaan (PKP)</strong> yang memuat sasaran unit, kegiatan, petugas, dan jadwal, sebagai alat pengendali agar pemeriksaan tidak melebar.</li>
+<li><strong>Mengumpulkan dan menelaah data, informasi, dan peraturan:</strong> organisasi, program unit, laporan, kebijakan pimpinan, dan keputusan kwartir. Hasilnya menjadi tolok ukur dan melahirkan daftar pertanyaan atau <em>check list</em>.</li>
+<li><strong>Menentukan waktu</strong> dengan memperhatikan hari efektif (hindari hari libur) dan lama pemeriksaan agar tidak kurang atau berlebih.</li>
+<li><strong>Rapat akhir persiapan</strong> untuk memeriksa ulang PKP, peraturan pendukung, data, instrumen, dan surat tugas pimpinan.</li>
+</ol>
+<h2 id="pelaksanaan">Tahap pelaksanaan</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-pelaksanaan-wasrik" tabindex="0">
+<table>
+<caption id="tabel-pelaksanaan-wasrik">Langkah pelaksanaan menurut butir 9.</caption>
+<thead><tr><th scope="col">Langkah</th><th scope="col">Isi pokok</th></tr></thead>
+<tbody>
+<tr><th scope="row">Temu awal</th><td>Menyerahkan salinan surat tugas, menyampaikan maksud dan jadwal, meminta penjelasan kebijakan pimpinan unit dan keadaan sosial budaya setempat; dipandang sebagai tata krama masuk ke tempat orang lain</td></tr>
+<tr><th scope="row">Pemeriksaan</th><td>Wawancara, observasi lokasi, dan pemeriksaan dokumen; menilai ketaatan pada peraturan; mengumpulkan bukti yang cukup, memenuhi syarat, dan relevan (pernyataan, foto, berita acara, dokumen)</td></tr>
+<tr><th scope="row">Kertas Kerja Pemeriksaan (KKP)</th><td>Dokumentasi pemeriksaan yang teliti, lengkap, jelas, ringkas, mudah dibaca, dan hanya memuat hal yang relevan</td></tr>
+<tr><th scope="row">Kertas Data Temuan (KDT)</th><td>Memuat penyimpangan, bukti, kesimpulan, rekomendasi, tanggapan unit diperiksa; ditandatangani pemeriksa dan pimpinan unit</td></tr>
+<tr><th scope="row">Penelaahan temuan</th><td>Tim mengkaji ulang bukti dan relevansi aturan sebelum KDT dikonfirmasikan</td></tr>
+<tr><th scope="row">Temu akhir</th><td>Melaporkan temuan dan hal positif, meminta tanggapan, dan berterima kasih atas kerja sama</td></tr>
+</tbody>
+</table>
+</div>
+<p>Perhatikan dua hal yang jarang ditemukan di praktik sehari-hari. Pertama, hal-hal positif ikut dilaporkan pada temu akhir. Kedua, KDT tidak berhenti pada tuduhan: ia mensyaratkan bukti, kesimpulan, saran, dan tanggapan pihak yang diperiksa, sehingga penilaian tidak sepihak.</p>
+<h2 id="pelaporan">Pelaporan</h2>
+<p>Laporan Hasil Pemeriksaan (LHP) dibuat tertulis oleh ketua tim, bersumber dari KKP dan KDT, dengan kalimat sederhana, memuat temuan, kesimpulan, dan saran, serta ditulis wajar berdasarkan fakta, bukan anggapan. LHP disampaikan Biro Pengawasan kepada Ketua Kwarnas melalui sekretaris jenderal dengan tembusan kepada andalan urusan pengawasan dan unit yang relevan. Batas waktu: laporan lisan paling lambat satu hari setelah petugas tiba kembali di tempat kerja, dan laporan tertulis paling lambat tujuh hari. Dokumentasinya satu salinan disimpan Biro Pengawasan bersama KKP, semua KDT, dan bukti fisik.</p>
+<h2 id="tindak-lanjut">Tindak lanjut dan evaluasi</h2>
+<p>Dokumen menyatakan tujuan pengawasan hanya tercapai bila laporan ditindaklanjuti. Temuan wajib ditindaklanjuti pimpinan unit sesuai rekomendasi. Pemantauan dilakukan dengan meneliti laporan unit, meneliti jurnal hasil pengawasan dalam periode tertentu, dan memeriksa langsung ke unit saat program monitoring, serta dengan mengingatkan kembali rekomendasi yang belum dijalankan. Rapat evaluasi tim setelah pekerjaan selesai menilai pelaksanaan PKP, instrumen yang dipakai, kendala petugas, dan kesan unit yang diperiksa, sebagai bahan memperbaiki PKP dan instrumen berikutnya. Dokumen menutup dengan catatan bahwa petunjuk teknis pengawasan akan menyusul.</p>
+<h2 id="gudep">Menerapkannya di gugus depan</h2>
+<p>Dokumen ini ditujukan bagi petugas pengawas kwartir, bukan pembina gugus depan. Namun alurnya dapat dipinjam untuk pemeriksaan internal, misalnya sebelum musyawarah atau pelaporan kepada majelis pembimbing. Saran redaksi:</p>
+<ul>
+<li>Tunjuk tim kecil tiga orang: ketua, sekretaris, anggota, dan tentukan sasaran (misalnya keuangan kas gugus depan atau pencapaian SKU).</li>
+<li>Susun daftar periksa dari aturan yang berlaku, antara lain <a href="/bacaan/administrasi-gugus-depan-buku-dan-dokumen-wajib">buku dan dokumen wajib gugus depan</a> dan <a href="/bacaan/keuangan-dan-kekayaan-gerakan-pramuka-ad-art">ketentuan keuangan</a>.</li>
+<li>Kumpulkan bukti (kuitansi, daftar hadir, foto yang aman menurut <a href="/bacaan/cek-foto-kegiatan-pramuka">tiga cek foto</a>) dan catat dalam lembar ringkas.</li>
+<li>Minta tanggapan pengurus sebelum menyimpulkan.</li>
+<li>Buat laporan singkat dengan temuan, saran, dan penanggung jawab tindak lanjut, lalu cek kembali dalam sebulan.</li>
+</ul>
+<p>Pemeriksaan internal ini adalah ilustrasi redaksi, bukan kewajiban dari keputusan Kwarnas. Hubungkan dengan <a href="/bacaan/manajemen-risiko-juknis">manajemen risiko</a> agar temuan memengaruhi perencanaan, dan lihat <a href="/bacaan/gudep-tergiat-juknis">penilaian gugus depan tergiat</a> untuk contoh sistem nilai.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apa beda pengawasan dan verifikasi?</h3>
+<p>Menurut dokumen, pengawasan adalah sistem yang memeriksa program, tenaga, dana, dan sarana; verifikasi adalah subsistem yang memeriksa aspek keuangan.</p>
+<h3>Seberapa cepat laporan harus dibuat?</h3>
+<p>Lisan paling lambat sehari dan tertulis paling lambat tujuh hari setelah petugas kembali.</p>
+<h3>Apakah dokumen ini masih berlaku?</h3>
+<p>Berkasnya masih tercantum dalam daftar peraturan Kwarnas. Karena struktur organisasi telah berubah (misalnya Badan Pemeriksa Keuangan di setiap tingkat), tanyakan kepada kwartir pedoman pengawasan terbaru.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Salinan-SK-065-1997-Pengawasan-Gerakan-Pramuka.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 65 Tahun 1997 tentang Petunjuk Pelaksanaan Pengawasan Gerakan Pramuka</a>.</li>
+<li><a href="https://pramuka.or.id/peraturan">Daftar peraturan Kwartir Nasional</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Periksa petunjuk kwartir yang terbaru untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "pengawasan", name: "pengawasan" }, { id: "pemeriksaan", name: "pemeriksaan" }, { id: "kwartir", name: "kwartir" }, { id: "akuntabilitas", name: "akuntabilitas" }, { id: "jukran-kwarnas", name: "Juklak Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-pokok-organisasi-juknis",
+      slug: "pokok-pokok-organisasi-gerakan-pramuka-menurut-juknis-220-2007-struktur-musyawarah-garis-hubungan",
+      permalinkSlug: "pokok-organisasi-juknis",
+      title: "Pokok-Pokok Organisasi Gerakan Pramuka (SK 220/2007): Struktur, Musyawarah, dan Garis Hubungan",
+      kind: "artikel",
+      excerpt: "Penjelasan Petunjuk Penyelenggaraan Pokok-Pokok Organisasi Gerakan Pramuka (Keputusan Kwarnas 220/2007): tugas pokok, struktur lima tingkat, badan kelengkapan kwartir, susunan pembina gudep, masa musyawarah, dan empat garis hubungan.",
+      thumbnailUrl: "/images/bacaan/pokok-organisasi-struktur-berjenjang.jpg",
+      thumbnailAlt: "Papan struktur berjenjang lima kotak berwarna dari Kwarnas sampai Gugus Depan dengan keterangan masa musyawarah lima dan tiga tahun.",
+      content: `<p>Setiap pengurus kwartir dan pembina gugus depan perlu memahami peta organisasinya sendiri: siapa membina siapa, kapan musyawarah diadakan, siapa yang memilih ketua, dan lewat jalur mana laporan mengalir. Peta itu diringkas dalam Petunjuk Penyelenggaraan Pokok-Pokok Organisasi Gerakan Pramuka, Keputusan Kwartir Nasional Nomor 220 Tahun 2007, ditetapkan di Jakarta pada 23 November 2007 oleh Ketua Kwarnas Prof. DR. Dr. H. Azrul Azwar, MPH, yang mencabut Keputusan 182/2006. Saya membacanya langsung dari berkas resmi di situs Kwarnas. Dokumen ini lahir sebelum UU 12/2010 dan perubahan AD/ART sesudahnya; karena itu artikel ini menandai bagian yang perlu dicek dengan ketentuan terbaru seperti <a href="/bacaan/struktur-organisasi-gerakan-pramuka-ad-art-2023">struktur organisasi menurut AD/ART 2023</a>.</p>
+<figure><img src="/images/bacaan/pokok-organisasi-struktur-berjenjang.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Papan struktur berjenjang lima kotak berwarna dari Kwarnas sampai Gugus Depan dengan keterangan masa musyawarah lima dan tiga tahun."><figcaption>Lima tingkat organisasi dengan musyawarah lima tahun untuk kwartir tinggi dan tiga tahun untuk ranting dan gugus depan.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Gerakan Pramuka dijalankan oleh kwartir (nasional, daerah, cabang, ranting) dan oleh gugus depan serta saka di pangkalan peserta didik. Majelis pembimbing ada di tiap tingkat, musyawarah menjadi lembaga tertinggi, dan hubungan antarpihak diatur dalam empat garis.</p></aside>
+<h2 id="pengertian">Pengertian kunci</h2>
+<p>Dokumen mendefinisikan kepanduan, kepramukaan, Gerakan Pramuka, kaum muda (7 sampai 25 tahun), Prinsip Dasar dan Metode Kepramukaan, kode kehormatan, kwartir, musyawarah, dan satuan: perindukan, pasukan, ambalan, dan racana masing-masing paling banyak 40 orang. Golongan usia: Siaga 7 sampai 10 tahun, Penggalang 11 sampai 15, Penegak 16 sampai 20, dan Pandega 21 sampai 25 tahun. Kwartir adalah pengurus Gerakan Pramuka di tiap tingkat wilayah pemerintahan dari pusat sampai daerah, dan gugus depan adalah kesatuan organik terdepan sebagai wadah penghimpun anggota. Rincian golongan lebih lanjut dibahas di <a href="/bacaan/golongan-pramuka-siaga-penggalang-penegak-pandega">golongan Pramuka</a>.</p>
+<h2 id="tugas">Tugas pokok dan fungsi</h2>
+<p>Tugas pokok: menyelenggarakan kepramukaan bagi kaum muda untuk menumbuhkan tunas bangsa yang lebih baik, bertanggung jawab, mampu membina dan mengisi kemerdekaan, serta membangun dunia yang lebih baik. Pelaksanaannya di tingkat nasional oleh Kwarnas, provinsi oleh Kwarda, kabupaten atau kota oleh Kwarcab, kecamatan oleh Kwarran, dan di wilayah serta pangkalan peserta didik oleh gugus depan dan saka. Fungsinya sebagai lembaga pendidikan nonformal di luar sekolah dan keluarga yang berlandaskan sistem among dan menerapkan prinsip dasar, metode kepramukaan, dan motto.</p>
+<h2 id="struktur">Struktur organisasi</h2>
+<p>Struktur mencakup majelis pembimbing, badan pemeriksa keuangan, kwartir (pimpinan, pimpinan harian, bidang termasuk andalan urusan), koordinator gugus depan, gugus depan dan saka, serta badan kelengkapan kwartir: dewan kehormatan, lembaga pendidikan kader, dewan kerja Penegak dan Pandega, pimpinan saka, pembantu andalan, badan usaha, dan satuan kegiatan; semuanya didukung staf kwartir.</p>
+<div class="article-table" role="region" aria-labelledby="tabel-pokok-org" tabindex="0">
+<table>
+<caption id="tabel-pokok-org">Pengurus, musyawarah, dan ketua majelis pembimbing tiap tingkat.</caption>
+<thead><tr><th scope="col">Tingkat</th><th scope="col">Musyawarah</th><th scope="col">Ketua Majelis Pembimbing</th><th scope="col">Pengesahan pengurus</th></tr></thead>
+<tbody>
+<tr><th scope="row">Nasional</th><td>Munas, 5 tahun</td><td>Presiden</td><td>Dikukuhkan Mabinas, masa bakti 5 tahun</td></tr>
+<tr><th scope="row">Daerah</th><td>Musda, 5 tahun</td><td>Gubernur</td><td>SK Ketua Kwarnas, 5 tahun</td></tr>
+<tr><th scope="row">Cabang</th><td>Mucab, 5 tahun</td><td>Bupati atau Wali Kota</td><td>SK Ketua Kwarda, 5 tahun</td></tr>
+<tr><th scope="row">Ranting</th><td>Musran, 3 tahun</td><td>Camat</td><td>SK Ketua Kwarcab, 3 tahun</td></tr>
+<tr><th scope="row">Gugus depan</th><td>Mugus, 3 tahun</td><td>Dipilih dari anggota Mabigus</td><td>Pembina gudep mengelola kolektif, masa bakti 3 tahun, bertanggung jawab kepada Mugus</td></tr>
+</tbody>
+</table>
+</div>
+<p>Ketua kwartir ditetapkan musyawarah dan dilantik ketua presidium pimpinan musyawarah; pengurus dibentuk lewat tim formatur. Ketua Majelis Pembimbing Saka dijabat pejabat lembaga atau instansi terkait. Peran majelis dijelaskan di <a href="/bacaan/majelis-pembimbing-pramuka-mabigus-mabinas">majelis pembimbing</a>. Badan Pemeriksa Keuangan dibentuk musyawarah, independen, minimal tiga orang dari unsur majelis pembimbing, kwartir, dan kwartir jajaran bawahnya, ditambah staf yang menguasai keuangan, dengan bantuan akuntan publik.</p>
+<h2 id="gudep">Gugus depan, koordinator, dan pembina</h2>
+<ul>
+<li>Gugus depan adalah pangkalan peserta didik; anggota putra dan putri dihimpun dalam gudep terpisah yang berdiri sendiri; anggota penyandang disabilitas dapat membentuk gudep tersendiri.</li>
+<li>Gugus depan lengkap terdiri atas satu perindukan Siaga, satu pasukan Penggalang, satu ambalan Penegak, dan satu racana Pandega.</li>
+<li>Gudep di satu desa atau kelurahan dikoordinasikan Koordinator Gudep yang dipilih dari para ketua gudep dalam musyawarah ranting untuk masa bakti 3 tahun dan secara ex-officio menjadi andalan ranting.</li>
+<li>Gudep dikelola kolektif oleh Pembina Gudep: ketua dibantu pembina satuan dan pembantu pembina satuan, masa bakti 3 tahun.</li>
+<li>Susunan pembina: Siaga satu pembina dan tiga pembantu per perindukan; Penggalang satu pembina dan dua pembantu per pasukan; Penegak satu pembina dan satu pembantu per ambalan; Pandega satu pembina per racana.</li>
+</ul>
+<p>Ketentuan gugus depan di kampus dibahas di <a href="/bacaan/gudep-perguruan-tinggi">gugus depan di kampus</a>, dan penomorannya di <a href="/bacaan/penomoran-gudep-juknis">penomoran kwartir dan gugus depan</a>.</p>
+<h2 id="kelengkapan">Badan kelengkapan kwartir</h2>
+<p>Dewan Kehormatan menilai sikap dan perilaku anggota terkait pelanggaran kode kehormatan dan menilai jasa untuk tanda penghargaan (lihat <a href="/bacaan/tanda-penghargaan-juknis">tanda penghargaan</a>). Lembaga Pendidikan Kader (Lemdika) menyelenggarakan pendidikan kader lewat kursus dan pelatihan serta pendataan. Dewan Kerja Penegak dan Pandega membantu menggerakkan, merencanakan kegiatan, dan menyelenggarakan musyawarah Penegak dan Pandega (lihat <a href="/bacaan/dewan-kerja-pramuka-dkr-dkc-dkd-dkn">dewan kerja Pramuka</a>). Pimpinan saka memberi bimbingan moril, material, finansial, organisatoris, dan teknis serta menyalurkan petunjuk teknis dari tingkat nasional ke ranting. Badan usaha kwartir memanfaatkan sarana untuk mencari dana, dan satuan kegiatan dibentuk sesuai situasi setempat untuk bakti masyarakat dan penyaluran minat. Kwartir ranting tidak membentuk bidang.</p>
+<h2 id="tugas-pengurus">Tugas pengurus kwartir</h2>
+<p>Pola tugasnya serupa di tiap tingkat: memimpin Gerakan Pramuka selama masa bakti; melaksanakan AD/ART dan keputusan musyawarah serta kwartir di atasnya; membina kwartir di bawahnya, gugus depan, dan saka; bekerja sama dengan majelis pembimbing, instansi pemerintah, swasta, dan organisasi masyarakat; melaporkan perkembangan ke tingkat di atas dengan tembusan; menyampaikan laporan pertanggungjawaban kepada musyawarah; dan membuat laporan tahunan termasuk keuangan untuk majelis pembimbing dan rapat kerja. Pembina gudep bertugas memimpin gudep, meningkatkan jumlah dan mutu anggota, mengembangkan organisasi, perlengkapan, dan keuangan, menyelenggarakan pendidikan kepramukaan, memimpin pembina satuan, dan bekerja sama dengan majelis pembimbing, orang tua, dan tokoh masyarakat.</p>
+<h2 id="garis">Empat garis hubungan</h2>
+<ol>
+<li><strong>Garis bimbingan dan bantuan:</strong> dari Presiden, gubernur, bupati atau wali kota, camat, dan tokoh masyarakat selaku ketua majelis pembimbing kepada kwartir dan gugus depan pada tingkatnya.</li>
+<li><strong>Garis pembinaan dan pengendalian:</strong> Kwarnas ke Kwarda, Kwarda ke Kwarcab, Kwarcab ke Kwarran, Kwarran ke koordinator gudep, gudep, dan saka.</li>
+<li><strong>Garis bimbingan teknis:</strong> pimpinan saka dari tingkat nasional ke daerah, cabang, ranting, lalu ke pamong saka, serta koordinator gudep ke gudep.</li>
+<li><strong>Garis perwakilan:</strong> kwartir dan majelis pembimbing, serta pembina gudep dan mabigus, mengirim wakil ke musyawarah.</li>
+</ol>
+<p>Struktur ini membantu menjawab pertanyaan praktis, misalnya ke mana mengirim laporan tahunan gudep (koordinator gudep, kwartir ranting, tembusan kwartir cabang) dan siapa yang memberi petunjuk teknis saka. Untuk gambaran tugas kwartir cabang secara rinci lihat <a href="/bacaan/kwarcab-juknis">organisasi dan tata kerja kwartir cabang</a>.</p>
+<h2 id="catatan">Catatan penting</h2>
+<ul>
+<li>Struktur dan istilah dalam dokumen 2007 telah mengalami penyesuaian pasca UU 12/2010 dan AD/ART terbaru; periksa naskah AD/ART yang berlaku.</li>
+<li>Dokumen menetapkan Kepala Negara sebagai Pramuka Utama dan Presiden sebagai Ketua Mabinas.</li>
+<li>Masa bakti dan penyebutan badan dapat berbeda di AD/ART terbaru, misalnya tentang dewan kehormatan dan badan pemeriksa keuangan.</li>
+</ul>
+<p>Catatan ini adalah saran redaksi, bukan isi keputusan Kwarnas.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Siapa memilih Koordinator Gudep?</h3>
+<p>Para ketua gudep dalam musyawarah ranting, untuk masa bakti 3 tahun, dan statusnya ex-officio sebagai andalan ranting.</p>
+<h3>Berapa kali musyawarah diadakan?</h3>
+<p>Munas, Musda, dan Mucab sekali dalam lima tahun; Musran dan Musyawarah Gugus Depan sekali dalam tiga tahun.</p>
+<h3>Apakah kwartir ranting punya bidang?</h3>
+<p>Tidak. Dokumen menyatakan kwarran tidak membentuk bidang dan hanya membentuk andalan ranting urusan.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Salinan-SK-220-2007-Pokok-Pokok-Organisasi-Gerakan-Pramuka.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 220 Tahun 2007 tentang Petunjuk Penyelenggaraan Pokok-Pokok Organisasi Gerakan Pramuka</a>, Lampiran I dan II.</li>
+<li><a href="https://pramuka.or.id/peraturan">Daftar peraturan Kwartir Nasional</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Periksa AD/ART dan petunjuk kwartir yang terbaru untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "organisasi", name: "organisasi" }, { id: "struktur-organisasi", name: "struktur organisasi" }, { id: "musyawarah", name: "musyawarah" }, { id: "kwartir", name: "kwartir" }, { id: "jukran-kwarnas", name: "Juknis Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-pembina-adi-juknis",
+      slug: "kecakapan-pembina-pramuka-adi-menurut-juklak-019-1996-menulis-buku-lulus-ujian-dan-pelantikan",
+      permalinkSlug: "pembina-adi-juknis",
+      title: "Kecakapan Pembina Pramuka Adi (Juklak 019/1996): Menulis Buku, Pendampingan, Ujian, dan Pelantikan",
+      kind: "artikel",
+      excerpt: "Ringkasan Petunjuk Pelaksanaan Kecakapan Pembina Pramuka Adi (Keputusan Kwarnas 019/1996): tujuan, peserta dan syarat, prosedur tiga topik, waktu enam sampai dua belas bulan, panjang tulisan, tim penguji, dan catatan penerapannya.",
+      thumbnailUrl: "/images/bacaan/pembina-adi-menulis-buku.jpg",
+      thumbnailAlt: "Meja tulis di padang rumput dengan tumpukan buku berwarna, buku terbuka, buku catatan, lentera, dan papan Pembina Adi menulis buku.",
+      content: `<p>Banyak pembina belajar dari kursus, tetapi jalur lain yang jarang diketahui adalah menulis buku. Gerakan Pramuka pernah menetapkan jenjang kecakapan bagi pembina yang berhasil menulis buku untuk memperkaya pustaka Gerakan: Kecakapan Pembina Pramuka Adi. Aturannya ada dalam Petunjuk Pelaksanaan Kecakapan Pembina Pramuka Adi, Keputusan Kwartir Nasional Nomor 019 Tahun 1996. Salinan yang saya baca dari situs Kwarnas memuat dua tanggal: lembar keputusan bertanggal 13 Januari 1997 dan lampiran bertanggal Jakarta, 31 Januari 1996; keduanya ditandatangani Ketua Kwarnas H. Himawan Soetanto. Saya mencatat perbedaan ini apa adanya. Artikel ini merangkum isi dokumen dan menyarankan bagaimana semangatnya bisa dipakai oleh pembina masa kini.</p>
+<figure><img src="/images/bacaan/pembina-adi-menulis-buku.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Meja tulis di padang rumput dengan tumpukan buku berwarna, buku terbuka, buku catatan, lentera, dan papan Pembina Adi menulis buku."><figcaption>Kecakapan Pembina Adi diraih lewat penulisan buku yang dibimbing dan diuji.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Pembina Pramuka Adi adalah pembina yang berhasil menulis buku, lulus ujian tim penguji, dan dilantik Kwartir Nasional. Ia bukan jenjang kursus formal, melainkan jenjang kecakapan. Tulisan minimal 100 halaman kwarto atau 5.000 kata, dengan pendampingan 6 sampai 12 bulan.</p></aside>
+<h2 id="latar">Latar dan tujuan</h2>
+<p>Dokumen menimbang bahwa Gerakan Pramuka perlu mendorong pembina dan pelatih pembina untuk meningkatkan kemampuan, keterampilan, dan pengetahuan, dan bahwa peningkatan itu berdampak positif bagi mutu peserta didik. Untuk menghargai kemahiran anggota dewasa, ditetapkanlah Kecakapan Pembina Pramuka Adi. Pendahuluan menyebut berbagai cara belajar: mengikuti kursus, pertemuan ilmiah, dan kegiatan khas kepramukaan; membaca buku dan majalah; serta menulis buku, gagasan, dan pengalaman lapangan. Penulisan yang diawali pengamatan sederhana, analisis, dan pencarian solusi terbaik diharapkan menjadi acuan bagi pembina lain.</p>
+<p>Sasarannya memberi kesempatan menuangkan kemampuan, gagasan, pengetahuan, dan pengalaman dalam tulisan, serta menanamkan budaya membaca, mengumpulkan bahan dan data, lalu menulis naskah bermutu. Tujuannya meningkatkan mutu anggota dewasa, memberi penghargaan atas usaha meningkatkan diri, dan mengisi koleksi pustaka Gerakan Pramuka.</p>
+<h2 id="pengertian">Apa itu Pembina Pramuka Adi</h2>
+<p>Pembina Pramuka Adi adalah pembina yang telah mencapai suatu kecakapan lewat penulisan buku, dinyatakan lulus oleh tim penguji, dan dilantik Kwartir Nasional. Dokumen menegaskan bahwa kecakapan ini bukan jenjang kursus formal, melainkan jenjang kecakapan bagi pembina. Dengan kata lain, ia berada di luar jalur kursus pembina mahir dan lanjutan yang dibahas di <a href="/program/kursus-pembina">program kursus pembina</a>.</p>
+<h2 id="peserta">Peserta dan syarat</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-adi" tabindex="0">
+<table>
+<caption id="tabel-adi">Peserta, syarat, dan kewajiban menurut Bab III.</caption>
+<thead><tr><th scope="col">Aspek</th><th scope="col">Ketentuan</th></tr></thead>
+<tbody>
+<tr><th scope="row">Peserta</th><td>Pembina Mahir yang masih aktif di gugus depan; pelatih pembina yang masih aktif; anggota dewasa lain yang pernah menjadi pembina gudep dan pernah dilantik sebagai Pembina Mahir</td></tr>
+<tr><th scope="row">Syarat</th><td>Pernah dilantik Pembina Mahir; mengajukan permohonan; mengisi formulir; melunasi biaya pendampingan per semester; membayar uang ujian setelah tulisan dinyatakan layak diuji; bersedia menulis dengan bimbingan tim</td></tr>
+<tr><th scope="row">Kewajiban setelah lulus</th><td>Menyerahkan satu eksemplar buku siap cetak kepada Kwarnas; mengamalkan atau menyebarluaskan hasil tulisannya</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="prosedur">Prosedur penulisan</h2>
+<ol>
+<li>Peserta mengajukan tiga topik dan tiga judul disertai kerangka bahasan singkat.</li>
+<li>Tim memilih satu topik dan judul sebagai tulisan yang disetujui.</li>
+<li>Selama penulisan, peserta mendapat bimbingan, pengarahan, dan konsultasi dari pendamping yang ditunjuk.</li>
+<li>Waktu penulisan dengan bimbingan 6 sampai 12 bulan; lebih dari 12 bulan dianggap tidak berhasil, dan peserta boleh mendaftar kembali dengan prosedur yang sama.</li>
+<li>Hasil tulisan diajukan ke tim penguji setelah mendapat persetujuan pendamping untuk menentukan jadwal ujian.</li>
+</ol>
+<h2 id="teknik">Teknik penulisan</h2>
+<p>Tulisan disajikan secara populer tanpa meninggalkan segi ilmiah agar mudah dipahami semua tingkatan anggota. Isi minimal: pendahuluan (latar belakang, alasan memilih topik, tujuan), tinjauan (data, bahan banding, faktor penghambat dan penunjang), materi (pembahasan, analisis, gagasan), dan penutup (kesimpulan, saran, dan daftar pustaka). Panjang minimal 100 halaman kertas kwarto dengan spasi satu setengah, atau sekitar 5.000 kata. Peserta boleh memakai pedoman penulisan yang lazim di masyarakat bila disetujui pendamping.</p>
+<h2 id="tim">Tim pendamping dan penguji</h2>
+<p>Kwarnas membentuk satu Tim Pendamping dan Penguji lewat keputusan, dengan penasihat, ketua, ketua harian, sekretaris, dan anggota yang dijabat andalan serta pembantu andalan nasional, dibantu staf kwartir. Tugasnya menyelenggarakan kegiatan penulisan, mendampingi peserta, menguji, mengajukan hasil ujian kepada Ketua Kwarnas, dan menetapkan kriteria, bobot, dan penilaian dalam aturan tersendiri. Pada ujian, dua pertiga anggota tim wajib hadir. Keputusan berhasil atau tidak ditentukan oleh lebih dari setengah jumlah penguji. Tulisan siap cetak diserahkan ke Kwarnas untuk disahkan, lalu sertifikat dan atribut diserahkan dalam pelantikan oleh Ketua Kwarnas atau andalan yang ditunjuk. Tim dapat membatasi jumlah peserta per tahun demi menjaga mutu.</p>
+<h2 id="relevansi">Mengapa gagasan ini masih berguna</h2>
+<p>Dokumen 1996 lahir sebelum era blog dan media sosial, tetapi logikanya sederhana: pembina yang menulis akan lebih teliti mengamati, menganalisis, dan membagikan pengalaman. Saran redaksi untuk pembina masa kini, di luar ketentuan dokumen:</p>
+<ul>
+<li>Mulai dengan catatan refleksi setiap selesai latihan: apa yang berhasil, apa yang gagal, dan alasannya.</li>
+<li>Kumpulkan catatan itu menjadi tema, misalnya melatih pemimpin regu atau mengelola kegiatan, seperti yang dicontohkan di <a href="/bacaan/melatih-pemimpin-regu-penggalang">melatih pemimpin regu Penggalang</a>.</li>
+<li>Bagikan di forum pertemuan pembina, misalnya <a href="/bacaan/temu-pembina-pasar-belajar">temu pembina</a>, atau di media lokal (<a href="/bacaan/kwartir-dan-media-lokal">kwartir dan media lokal</a>).</li>
+<li>Pastikan foto dan data anak dalam tulisan aman; lihat <a href="/bacaan/safe-from-harm-pramuka">Safe From Harm</a>.</li>
+<li>Tanyakan kepada kwartir apakah jalur kecakapan Pembina Adi masih dibuka; dokumen ini berasal dari 1996 dan tidak ada jaminan masih diselenggarakan.</li>
+</ul>
+<p>Daftar di atas adalah saran redaksi, bukan isi keputusan Kwarnas.</p>
+<h2 id="contoh-topik">Contoh pemilihan topik</h2>
+<p>Dokumen meminta tiga usulan topik beserta kerangka singkat, tetapi tidak memberi contoh judul. Sebagai gambaran redaksi, topik yang kuat biasanya lahir dari masalah nyata yang berulang di gugus depan: bagaimana mempertahankan anggota Penggalang yang pindah ke Penegak, bagaimana menyusun program latihan yang memanfaatkan lingkungan sekitar sekolah, atau bagaimana mengelola dana gugus depan secara transparan. Setiap usulan sebaiknya memuat pertanyaan inti, data apa yang akan dikumpulkan (misalnya daftar hadir tiga tahun terakhir), dan siapa pembaca yang dituju. Dengan begitu, tim yang memilih satu dari tiga topik dapat menilai mana yang paling bermanfaat bagi Gerakan dan paling realistis diselesaikan dalam batas dua belas bulan. Contoh ini hanya ilustrasi redaksi untuk menjelaskan cara berpikirnya, bukan daftar topik resmi.</p>
+
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah Pembina Adi sama dengan Pembina Mahir?</h3>
+<p>Tidak. Pembina Mahir diperoleh lewat kursus; Pembina Adi adalah jenjang kecakapan lewat penulisan buku dan syaratnya sudah dilantik sebagai Pembina Mahir.</p>
+<h3>Berapa lama batas menulis?</h3>
+<p>Enam sampai dua belas bulan dengan pendampingan; melewati dua belas bulan dianggap tidak berhasil.</p>
+<h3>Apakah jalur ini masih ada?</h3>
+<p>Dokumen masih tercantum dalam daftar peraturan Kwarnas, tetapi pelaksanaan terkini perlu dikonfirmasi kepada Kwarnas.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Salinan-SK-019-1996-Juklak-Kecakapan-Pembina-Pramuka-Adi.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 019 Tahun 1996 tentang Petunjuk Pelaksanaan Kecakapan Pembina Pramuka Adi</a>.</li>
+<li><a href="https://pramuka.or.id/peraturan">Daftar peraturan Kwartir Nasional</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Periksa petunjuk kwartir yang terbaru untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "pembina-adi", name: "Pembina Adi" }, { id: "kecakapan-pembina", name: "kecakapan pembina" }, { id: "menulis", name: "menulis" }, { id: "anggota-dewasa", name: "anggota dewasa" }, { id: "jukran-kwarnas", name: "Juklak Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-korps-pelatih-juknis",
+      slug: "korps-pelatih-pembina-pramuka-menurut-juknis-102-2008-surat-pengangkatan-dan-surat-hak-latih",
+      permalinkSlug: "korps-pelatih-juknis",
+      title: "Korps Pelatih Pembina Pramuka (Juknis 102/2008): Pengurus, Surat Pengangkatan, dan Surat Hak Latih",
+      kind: "artikel",
+      excerpt: "Isi Petunjuk Penyelenggaraan Korps Pelatih (Keputusan Kwarnas 102/2008): tujuan, fungsi, struktur di Lemdika, syarat pengurus dan anggota, Surat Pengangkatan Pelatih, Surat Hak Latih berlaku lima tahun, dan kesejahteraan pelatih.",
+      thumbnailUrl: "/images/bacaan/korps-pelatih-kelas-lemdika.jpg",
+      thumbnailAlt: "Papan tulis Rencana Semester dengan lima bangku peserta menghadapnya dan tiga panji berwarna di samping tenda.",
+      content: `<p>Setiap kursus pembina digerakkan oleh orang yang jarang disorot: para pelatih. Dokumen Kwartir Nasional menyebut mereka &ldquo;jantung Gerakan Pramuka&rdquo; karena dari merekalah lahir kader organisasi, kader pendidikan, dan kader bangsa. Untuk membina mereka dibentuk Korps Pelatih, yang aturannya tertuang dalam Petunjuk Penyelenggaraan Korps Pelatih, Keputusan Kwartir Nasional Nomor 102 Tahun 2008, ditetapkan di Jakarta pada 21 Mei 2008 oleh Ketua Kwarnas Prof. DR. dr. H. Azrul Azwar, MPH. Keputusan ini mencabut Keputusan 169/1996. Saya membacanya langsung dari berkas resmi Kwarnas. Artikel ini merangkum isinya sebagai pelengkap panduan <a href="/program/kursus-pembina">kursus pembina</a> dan <a href="/bacaan/anggota-dewasa-gerakan-pramuka">anggota dewasa Gerakan Pramuka</a>.</p>
+<figure><img src="/images/bacaan/korps-pelatih-kelas-lemdika.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Papan tulis Rencana Semester dengan lima bangku peserta menghadapnya dan tiga panji berwarna di samping tenda."><figcaption>Pelatih menyiapkan kelas, materi, dan kualitas kader di Lemdika.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Korps Pelatih adalah ikatan persaudaraan Pelatih Pembina Pramuka yang berpangkalan di Lemdika. Pelatih diangkat kwartir cabang lewat Surat Pengangkatan Pelatih dan mendapat Surat Hak Latih berupa kartu yang berlaku lima tahun dengan peninjauan setiap tahun.</p></aside>
+<h2 id="latar">Latar dan tujuan</h2>
+<p>Konsiderans menyebut perlunya peningkatan jumlah dan mutu anggota dewasa secara signifikan sebanding dengan jumlah peserta didik, lembaga pendidikan kader di tingkat nasional, daerah, dan cabang yang dilengkapi pelatih berstandar mutu, serta wadah untuk membina kemampuan dan jiwa korsa pelatih. Maksud pembentukan Korps Pelatih adalah menjadikan Lemdika sebagai wadah orang cerdas dan berkemampuan (<em>center of excellence</em>) yang memajukan Gerakan Pramuka lewat pendidikan kader. Tujuannya meningkatkan kualitas pelatih, kesiapsiagaan tim, dan jiwa korsa yang menjaga nama baik dan kehormatannya, sebagai narasumber, nara karya, dan nara teladan. Semboyan persaudaraannya &ldquo;silih asah, silih asih, dan silih asuh&rdquo;.</p>
+<h2 id="istilah">Istilah penting</h2>
+<ul>
+<li><strong>Pelatih Pembina Pramuka</strong> adalah Pembina Mahir yang aktif di gugus depannya, memiliki kualifikasi pelatih, lulus kursus pelatih, dan disahkan lewat Surat Pengangkatan Pelatih oleh kwartir cabangnya.</li>
+<li><strong>Surat Pengangkatan Pelatih (SPL)</strong> adalah surat keputusan kwarcab tentang pengangkatan pelatih.</li>
+<li><strong>Surat Hak Latih (SHL)</strong> adalah tanda kewenangan melatih yang dikeluarkan kwarcab berdasarkan SPL, berbentuk kartu tanda pelatih.</li>
+<li><strong>Lemdika</strong> adalah badan pelaksana pendidikan di tingkat nasional, daerah, dan cabang.</li>
+<li><strong>Kader Gerakan Pramuka</strong> mencakup pembina, pelatih, pamong dan instruktur saka, andalan, dewan kerja, majelis pembimbing, anggota dewasa muda, dan anggota muda.</li>
+</ul>
+<h2 id="fungsi">Fungsi Korps Pelatih</h2>
+<p>Korps Pelatih berfungsi sebagai kelengkapan Lemdika untuk meningkatkan jumlah dan mutu kader; perangkat kerja Lemdika menyelenggarakan pendidikan dan pelatihan bagi anggota Gerakan Pramuka, khususnya anggota dewasa; penebar inovasi dan sumber informasi, data, dan bahan pelatihan; sumber daya peneliti dan pengembang pendidikan latihan kepramukaan dan profesional; pembina jiwa korsa; dan pembina kesejahteraan anggotanya.</p>
+<h2 id="struktur">Struktur dan pengurus</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-korps" tabindex="0">
+<table>
+<caption id="tabel-korps">Ketentuan pengurus dan tim pelatih menurut Bab III.</caption>
+<thead><tr><th scope="col">Hal</th><th scope="col">Ketentuan</th></tr></thead>
+<tbody>
+<tr><th scope="row">Kedudukan</th><td>Di Lemdika; kwartir nasional, daerah, dan cabang masing-masing memiliki Korps Pelatih</td></tr>
+<tr><th scope="row">Pengurus</th><td>Ketua ex-officio Kepala Lemdika, wakil ketua, sekretaris, dan anggota; paling banyak 17 orang, pria dan wanita, mencakup semua golongan kemahiran</td></tr>
+<tr><th scope="row">Syarat pengurus</th><td>Anggota Korps Pelatih cabang yang memiliki SPL dan SHL; aktif sebagai pelatih minimal 3 tahun; izin kwartir; lulus Kursus Pelatih Lanjutan (KPL)</td></tr>
+<tr><th scope="row">Pemilihan</th><td>Dipilih Kalemdika dari anggota di wilayah kerja, lalu disarankan kepada kwartir untuk diangkat, dengan pertimbangan saran senior dan kwartir terkait</td></tr>
+<tr><th scope="row">Masa bakti</th><td>Menyesuaikan masa bakti kwartir; pada pertengahan masa bakti, setengah pengurus sangat dianjurkan diganti</td></tr>
+<tr><th scope="row">Berhenti</th><td>Meninggal, mengundurkan diri, atau melanggar kode etik pelatih</td></tr>
+</tbody>
+</table>
+</div>
+<p>Pengurus membantu Kalemdika memikirkan pembinaan pelatih dan pengelolaan pendidikan anggota dewasa serta dewasa muda, dan bertanggung jawab kepada Kalemdika. Tim Pelatih adalah anggota korps berkualifikasi yang ditugaskan pada kegiatan tertentu, dengan masa bakti mengikuti kegiatan. Tim cabang dipilih dari pelatih cabang terbaik; tim daerah dari pelatih cabang dan daerah terbaik; dan tim nasional dari pelatih cabang, daerah, dan nasional terbaik.</p>
+<h2 id="keanggotaan">Keanggotaan</h2>
+<p>Semua pelatih otomatis menjadi anggota Korps Pelatih yang tergabung di Lemdika masing-masing. Pelatih yang aktif di wilayah kwarcab dan masih memegang SHL adalah anggota korps cabang itu. Syaratnya Pembina Mahir yang lulus kursus pelatih dan aktif membina satuan, serta diangkat kwarcab dengan surat keputusan. Pengangkatan dan pemberhentian dilakukan dengan memberi atau mencabut SPL dan SHL. Keanggotaan berakhir bila meninggal, atas usul lebih dari separuh pengurus, atas permintaan kwarcab asal, atau atas permintaan sendiri.</p>
+<h2 id="spl-shl">SPL dan SHL</h2>
+<p>SPL adalah dasar kewenangan: pemegangnya berwenang menjalankan tugas pelatih di kwarcabnya. Pengangkatan dan pemberhentian dinyatakan dengan surat keputusan kwarcab berdasarkan saran Kalemdika atau ketua pengurus korps. SHL berbentuk kartu tanda pelatih yang berfungsi sebagai tanda anggota korps. Syaratnya Pembina Mahir aktif yang lulus kursus pelatih serta dinilai layak dari segi sikap, kepribadian, pengetahuan, dan keterampilan oleh Kalemdika. SHL tidak berlaku lagi lewat surat keputusan pencabutan SPL. Masa berlaku SHL lima tahun, dan setiap tahun diadakan peninjauan kembali. Kaitan dengan pembina mahir dapat dibaca di <a href="/bacaan/guru-jadi-pembina-pramuka">guru jadi pembina Pramuka</a>.</p>
+<h2 id="kesejahteraan">Kesejahteraan pelatih</h2>
+<p>Untuk menarik minat dan memotivasi pelatih, kwartir diminta memberi kesempatan mengembangkan potensi dan menerapkan teknologi baru, menghargai kecakapan, prestasi, dan kesetiaan, menciptakan suasana persaudaraan dan kebersamaan, serta memperhatikan peningkatan kehidupan sosial ekonomi pelatih. Poin terakhir ini menarik karena menegaskan bahwa kebutuhan pelatih sebagai manusia dewasa, termasuk kesejahteraannya, menjadi tanggung jawab organisasi.</p>
+<h2 id="relevansi">Pelajaran untuk kwartir dan pelatih</h2>
+<ul>
+<li>Dokumentasikan SPL dan SHL dengan tertib agar kewenangan melatih jelas dan dapat dipertanggungjawabkan.</li>
+<li>Terapkan peninjauan tahunan: nilai kembali aktivitas, sikap, dan mutu pelatih sebelum SHL diperpanjang.</li>
+<li>Bergilirkan pengurus korps untuk regenerasi, seperti anjuran pergantian setengah pengurus di tengah masa bakti.</li>
+<li>Bangun jiwa korsa lewat pertemuan rutin berbagi bahan dan pengalaman; lihat contoh pertemuan pembina di <a href="/bacaan/temu-pembina-pasar-belajar">temu pembina</a>.</li>
+<li>Perhatikan perlindungan peserta kursus; pelatih juga perlu memahami <a href="/bacaan/safe-from-harm-pramuka">Safe From Harm</a>.</li>
+</ul>
+<p>Daftar ini adalah saran redaksi, bukan isi keputusan Kwarnas. Sistem diklat Kwarnas telah beberapa kali diperbarui sesudah 2008, sehingga istilah seperti KPL atau Lemdika perlu dicocokkan dengan peraturan terbaru.</p>
+<h2 id="alur-pengangkatan">Alur pengangkatan seorang pelatih</h2>
+<p>Jika dirangkai, jalurnya kira-kira begini: seorang pembina menyelesaikan kursus pembina mahir dan aktif membina gugus depan; ia mengikuti kursus pelatih dan dinilai layak oleh Kalemdika dari segi sikap, kepribadian, pengetahuan, dan keterampilan; kwarcab menerbitkan Surat Pengangkatan Pelatih lalu Surat Hak Latih dalam bentuk kartu; ia otomatis menjadi anggota Korps Pelatih cabang; dan setelah aktif sedikitnya tiga tahun serta lulus kursus pelatih lanjutan, ia memenuhi syarat dipilih sebagai pengurus korps. Setiap tahun hak latihnya ditinjau, dan lima tahun kemudian SHL perlu diperbarui. Urutan ini adalah rangkuman redaksi dari beberapa pasal dokumen untuk memudahkan pembaca membayangkan alurnya, bukan ketentuan tambahan.</p>
+
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Siapa yang mengeluarkan Surat Hak Latih?</h3>
+<p>Kwartir cabang, berdasarkan surat keputusan pengangkatan pelatih.</p>
+<h3>Berapa lama SHL berlaku?</h3>
+<p>Lima tahun, dengan peninjauan kembali setiap tahun.</p>
+<h3>Siapa ketua Korps Pelatih?</h3>
+<p>Kepala Lemdika setempat secara ex-officio.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/SK-102-2008-Jukran-Korps-Pelatih.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 102 Tahun 2008 tentang Petunjuk Penyelenggaraan Korps Pelatih</a>.</li>
+<li><a href="https://pramuka.or.id/peraturan">Daftar peraturan Kwartir Nasional</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Periksa petunjuk kwartir yang terbaru untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "korps-pelatih", name: "Korps Pelatih" }, { id: "pelatih-pembina", name: "pelatih pembina" }, { id: "lemdika", name: "Lemdika" }, { id: "diklat", name: "diklat" }, { id: "jukran-kwarnas", name: "Juknis Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-kwarcab-juknis",
+      slug: "organisasi-dan-tata-kerja-kwartir-cabang-menurut-juknis-223-2007-bidang-rapat-dan-pemekaran",
+      permalinkSlug: "kwarcab-juknis",
+      title: "Organisasi dan Tata Kerja Kwartir Cabang (SK 223/2007): Lima Bidang, Rapat, dan Pemekaran",
+      kind: "artikel",
+      excerpt: "Penjelasan Petunjuk Penyelenggaraan Organisasi dan Tata Kerja Kwartir Cabang (Keputusan Kwarnas 223/2007): tugas pokok, lima bidang andalan, badan kelengkapan, jenis rapat, musyawarah, hubungan kerja, dan syarat kwarcab baru.",
+      thumbnailUrl: "/images/bacaan/kwarcab-kantor-lima-bidang.jpg",
+      thumbnailAlt: "Kantor kayu beratap merah dengan lima panji berwarna di depannya, papan Kwarcab lima bidang, dan tiang bendera Merah Putih.",
+      content: `<p>Kwartir cabang adalah simpul terpenting antara gugus depan dan organisasi di atasnya: di sinilah pelantikan, kursus, dana, dan data bertemu. Dokumen yang menjelaskan cara kerjanya adalah Petunjuk Penyelenggaraan Organisasi dan Tata Kerja Kwartir Cabang Gerakan Pramuka, Keputusan Kwartir Nasional Nomor 223 Tahun 2007, ditetapkan di Jakarta pada 26 November 2007 oleh Ketua Kwarnas Prof. DR. Dr. H. Azrul Azwar, MPH, yang mencabut Keputusan 184/2006. Saya membacanya langsung dari berkas resmi Kwarnas. Artikel ini merangkum isinya bersama catatan penggunaan, sebagai kelanjutan <a href="/bacaan/pokok-organisasi-juknis">pokok-pokok organisasi</a> dan <a href="/bacaan/kwartir-melayani-gugus-depan">kwartir melayani gugus depan</a>.</p>
+<figure><img src="/images/bacaan/kwarcab-kantor-lima-bidang.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Kantor kayu beratap merah dengan lima panji berwarna di depannya, papan Kwarcab lima bidang, dan tiang bendera Merah Putih."><figcaption>Lima bidang andalan cabang: Binamuda, Binawasa, Organisasi dan Hukum, Keuangan dan Usaha, serta Abdimas dan Humas.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Kwarcab adalah lembaga kepemimpinan kolektif di tingkat kabupaten atau kota, bertanggung jawab kepada Musyawarah Cabang. Kerjanya dibagi dalam lima bidang yang diketuai wakil ketua, dibantu badan kelengkapan dan staf.</p></aside>
+<h2 id="tugas">Tugas pokok dan fungsi</h2>
+<p>Kwarcab memimpin dan mengendalikan organisasi dan kegiatan Gerakan Pramuka di kabupaten atau kota. Sepuluh tugasnya: memimpin Gerakan Pramuka di wilayahnya; melaksanakan AD/ART dan keputusan musyawarah dan kwartir di atasnya; membina kwartir ranting, gugus depan, dan saka; bekerja sama dengan majelis pembimbing cabang; bekerja sama dengan instansi pemerintah, swasta, dan organisasi masyarakat; melapor kepada kwarda dengan tembusan Kwarnas; menyampaikan laporan pertanggungjawaban kepada Mucab; membuat laporan tahunan dan keuangan untuk mabicab dan rapat kerja cabang; mengomunikasikan misi dan program lewat media; dan mengoordinasikan kegiatan pengabdian masyarakat. Fungsinya mencakup perencanaan dan pengelolaan informasi, pengembangan pendidikan kepramukaan, pengelolaan kegiatan, pengelolaan personel, logistik, keuangan, usaha dana dan aset, hubungan dengan lembaga luar, serta pengawasan efisiensi dan efektivitas program.</p>
+<h2 id="organisasi">Susunan organisasi</h2>
+<p>Kwarcab bersifat kolektif, terdiri atas andalan cabang (anggota dewasa putra dan putri) untuk masa bakti lima tahun: ketua, wakil ketua, sekretaris, dan anggota. Ketua dan wakil ketua Dewan Kerja Cabang secara ex-officio menjadi andalan cabang. Wakil ketua mengetuai bidang sesuai keahliannya, dan bidang boleh digabung sesuai kebutuhan.</p>
+<div class="article-table" role="region" aria-labelledby="tabel-bidang-kwarcab" tabindex="0">
+<table>
+<caption id="tabel-bidang-kwarcab">Lima bidang dan andalan urusan yang dicontohkan dokumen.</caption>
+<thead><tr><th scope="col">Bidang</th><th scope="col">Fungsi utama</th><th scope="col">Andalan urusan (contoh)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Pembinaan Anggota Muda (Binamuda)</th><td>Merumuskan kebijakan pendidikan kepramukaan anggota muda; merencanakan dan mengawasi Temu Giat Pramuka; memantapkan teknik kepramukaan</td><td>Pembinaan Siaga, Penggalang, Penegak dan Pandega putra dan putri; Pramuka Luar Biasa; Satuan Karya</td></tr>
+<tr><th scope="row">Pembinaan Anggota Dewasa (Binawasa)</th><td>Kebijakan pembinaan anggota dewasa; perencanaan dan pemantauan pendidikan dan pelatihan; kegiatan anggota dewasa</td><td>Rohani; pembinaan anggota dewasa putra dan putri</td></tr>
+<tr><th scope="row">Organisasi dan Hukum</th><td>Kebijakan organisasi dan hukum; penelitian dan pengembangan; pengawasan Renja dan Progja; kebutuhan perangkat kerja staf</td><td>Organisasi dan hukum; perencanaan, penelitian, dan pengembangan</td></tr>
+<tr><th scope="row">Keuangan, Usaha, Sarana, dan Prasarana</th><td>Kebijakan keuangan, usaha dana, sarana; pembinaan unit usaha; pemantauan dana bantuan Kwarnas</td><td>Keuangan; usaha; sarana dan prasarana</td></tr>
+<tr><th scope="row">Pengabdian Masyarakat dan Humas</th><td>Kebijakan abdimas dan humas; informasi dan publikasi; pemantauan kegiatan bakti; media dan dokumentasi</td><td>Pengabdian masyarakat; humas</td></tr>
+</tbody>
+</table>
+</div>
+<p>Contoh fungsi humas dapat dibandingkan dengan <a href="/bacaan/humas-juknis">hubungan masyarakat Gerakan Pramuka</a>.</p>
+<h2 id="peran">Tugas ketua, wakil, dan sekretaris</h2>
+<p>Ketua memimpin dan mengendalikan pelaksanaan tugas, menentukan kebijakan pelaksanaan keputusan Mucab serta pendidikan dan kegiatan sesuai Rencana Kerja dan Program Kerja, dan menjadi pembina hubungan dengan lembaga pemerintah dan swadaya masyarakat. Wakil ketua membantu dan mewakili ketua, mengetuai bidang, dan merumuskan kebijakan. Sekretaris menyelenggarakan pembinaan organisasi, ketatalaksanaan, dan administrasi, sebagai penyaji gagasan, koordinator penyusunan program, serta pembina dan pengendali fungsi staf. Andalan urusan merencanakan, mengawasi, dan melaksanakan program sesuai urusannya dan bertanggung jawab secara kolektif kepada ketua melalui wakil ketua bidang.</p>
+<h2 id="kelengkapan">Badan kelengkapan dan staf</h2>
+<ul>
+<li><strong>Dewan Kehormatan Cabang:</strong> menilai pelanggaran kode kehormatan dan jasa untuk tanda penghargaan.</li>
+<li><strong>Lemdikacab:</strong> menyelenggarakan, mengkaji, dan mengoordinasikan pendidikan dan pelatihan serta mengembangkan perpustakaan; kepalanya ahli pendidikan kepramukaan dan berkedudukan sebagai andalan cabang.</li>
+<li><strong>Dewan Kerja Cabang (DKC):</strong> pelaksana kebijakan kegiatan Penegak dan Pandega termasuk saka, penggerak, dan persemaian kader pimpinan (lihat <a href="/bacaan/dewan-kerja-pramuka-dkr-dkc-dkd-dkn">dewan kerja</a>).</li>
+<li><strong>Pimpinan Saka cabang:</strong> perencana, pembina, dan pelapor kegiatan saka (lihat <a href="/bacaan/satuan-karya-pramuka-saka-ad-art-2023">satuan karya Pramuka</a>).</li>
+<li><strong>Badan Usaha Kwarcab dan satuan kegiatan:</strong> mencari dana dan menyalurkan minat dan bakti masyarakat.</li>
+<li><strong>Staf kwarcab:</strong> karyawan imbalan yang dipimpin sekretaris dan dikoordinasikan kepala sekretariat, dengan seksi yang sejajar bidang.</li>
+</ul>
+<p>Badan Pemeriksa Keuangan Cabang dibentuk Musyawarah Cabang: minimal tiga orang dari unsur mabicab, kwarcab, dan kwarran, ditambah staf berkompetensi keuangan, dan dapat mengangkat konsultan keuangan.</p>
+<h2 id="rapat">Jenis rapat dan musyawarah</h2>
+<ul>
+<li><strong>Rapat Paripurna Andalan:</strong> minimal dua kali setahun untuk menentukan kebijakan.</li>
+<li><strong>Rapat Kerja Cabang (Rakercab):</strong> setahun sekali; peserta semua andalan dan unsur mabicab serta utusan ranting maksimal lima orang; membahas laporan program tahun lalu dan rencana tahun depan.</li>
+<li><strong>Sidang Paripurna DKC:</strong> minimal setahun sekali, diusahakan berdekatan dengan Rakercab.</li>
+<li><strong>Rapat Pimpinan:</strong> minimal sekali sebulan.</li>
+<li><strong>Rapat Bidang, Staf (mingguan), dan Kelembagaan:</strong> sesuai kebutuhan atau mingguan untuk staf.</li>
+<li><strong>Musyawarah Cabang:</strong> lima tahun sekali; peserta utusan cabang tujuh orang (termasuk ketua DKC dan wakil mabicab) dan utusan tiap ranting tujuh orang; ada Mucab Luar Biasa bila mendesak.</li>
+<li><strong>Musppanitera Cabang:</strong> diadakan DKC sebelum Mucab untuk pertanggungjawaban dan pembentukan pengurus baru.</li>
+</ul>
+<h2 id="hubungan">Hubungan kerja</h2>
+<p>Kwarcab bekerja erat dengan mabicab, yang menjadi saluran timbal balik dengan instansi pemerintah dan masyarakat (lihat <a href="/bacaan/majelis-pembimbing-pramuka-mabigus-mabinas">majelis pembimbing</a>). Andalan cabang berwenang meneliti, menelaah, dan menyarankan, tetapi keputusan diambil rapat kwarcab atau rapat paripurna; kebijakan menjadi tanggung jawab kolektif dan keluar menjadi tanggung jawab ketua. Surat ditandatangani pejabat yang ditunjuk ketua, sedangkan keputusan ditandatangani ketua. Kerja sama dengan instansi diatur lewat keputusan atau piagam kerja sama.</p>
+<h2 id="pemekaran">Pemekaran kwarcab</h2>
+<p>Kwarcab baru mengikuti terbentuknya kabupaten atau kota baru. Pengurusnya ditetapkan Musyawarah Cabang yang diselenggarakan atau difasilitasi kwarcab induk, dilaporkan ke kwarda dengan tembusan Kwarnas. Selama belum terbentuk, pembinaan tetap tugas kwarcab induk. Dalam dua tahun, kwarcab baru mengupayakan kantor tetap, Pembina Mahir minimal seperempat jumlah gudep, dan pelatih minimal lima orang. Pembina mahir dan pelatih ini terkait dengan <a href="/bacaan/korps-pelatih-juknis">Korps Pelatih</a>.</p>
+<h2 id="praktik">Catatan untuk gugus depan</h2>
+<ul>
+<li>Hubungi andalan urusan yang tepat: Binamuda untuk kegiatan, Binawasa untuk kursus pembina, Keuangan untuk bantuan.</li>
+<li>Hadiri Rakercab lewat utusan ranting; pastikan masukan gudep sampai ke rapat.</li>
+<li>Siapkan laporan sesuai alur ranting ke cabang, lihat <a href="/bacaan/pokok-organisasi-juknis">pokok-pokok organisasi</a>.</li>
+<li>Dokumen 2007 mendahului UU 12/2010; cek struktur terbaru di <a href="/bacaan/struktur-organisasi-gerakan-pramuka-ad-art-2023">struktur organisasi menurut AD/ART 2023</a>.</li>
+</ul>
+<p>Daftar ini adalah saran redaksi, bukan isi keputusan Kwarnas.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Berapa bidang di kwarcab?</h3>
+<p>Lima, yang boleh digabung sesuai kebutuhan: Binamuda, Binawasa, Organisasi dan Hukum, Keuangan Usaha Sarana dan Prasarana, serta Abdimas dan Humas.</p>
+<h3>Berapa lama masa bakti kwarcab?</h3>
+<p>Lima tahun, dengan Musyawarah Cabang pada akhir masa bakti.</p>
+<h3>Siapa memutuskan kebijakan kwarcab?</h3>
+<p>Rapat kwarcab atau rapat paripurna andalan; andalan secara individu memberi saran.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Salinan-SK-223-2007-Jukran-Kwarcab.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 223 Tahun 2007 tentang Petunjuk Penyelenggaraan Organisasi dan Tata Kerja Kwartir Cabang Gerakan Pramuka</a>, Lampiran I dan II.</li>
+<li><a href="https://pramuka.or.id/peraturan">Daftar peraturan Kwartir Nasional</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Periksa AD/ART dan petunjuk kwartir yang terbaru untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "kwartir-cabang", name: "kwartir cabang" }, { id: "organisasi", name: "organisasi" }, { id: "tata-kerja", name: "tata kerja" }, { id: "andalan", name: "andalan" }, { id: "jukran-kwarnas", name: "Juknis Kwarnas" }],
+      isEditorPick: false,
+    },
     ...getUUArticles(categories),
   ];
 }
