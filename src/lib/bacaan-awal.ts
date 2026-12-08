@@ -4772,6 +4772,327 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
       tags: [{ id: "ai", name: "AI" }, { id: "belajar-sambil-melakukan", name: "belajar sambil melakukan" }, { id: "literasi-digital", name: "literasi digital" }, { id: "pembina-pramuka", name: "pembina Pramuka" }, { id: "metode-kepramukaan", name: "metode kepramukaan" }],
       isEditorPick: false,
     },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-kwartir-melayani-gugus-depan",
+      slug: "kwartir-melayani-gugus-depan-tujuh-pertanyaan-untuk-mengukur-manfaat-pengurus",
+      permalinkSlug: "kwartir-melayani-gugus-depan",
+      title: "Kwartir yang Melayani Gugus Depan: Tujuh Pertanyaan untuk Mengukur Manfaat Pengurus",
+      kind: "artikel",
+      excerpt: "Tujuh pertanyaan berdasarkan AD/ART Gerakan Pramuka 2023 untuk menilai apakah sebuah kwartir benar-benar melayani gugus depan: pembinaan, musyawarah tepat waktu, data, keuangan, Dewan Kerja, dan pengawasan.",
+      thumbnailUrl: "/images/bacaan/kwartir-melayani-gugus-depan.jpg",
+      thumbnailAlt: "Pondok pusat dengan bendera dan jalur tanah menuju enam tenda gugus depan dilihat dari atas.",
+      content: `<p>Kwartir sering dikenal lewat acara besar, surat edaran, dan seragam resmi pengurusnya. Namun bagi pembina di gugus depan, pertanyaan yang lebih praktis adalah sederhana: <em>apa yang kwartir lakukan untuk saya dan anak-anak yang saya bina?</em> Artikel ini menawarkan alat ukur sederhana berupa tujuh pertanyaan yang diturunkan dari Anggaran Dasar dan Anggaran Rumah Tangga (AD/ART) Gerakan Pramuka hasil Musyawarah Nasional XI Tahun 2023. Pertanyaan ini cocok dipakai pengurus kwartir untuk bercermin dan pembina gugus depan untuk memberi masukan yang konstruktif, tanpa menunjuk orang.</p>
+<figure><img src="/images/bacaan/kwartir-melayani-gugus-depan.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Pondok pusat dengan bendera dan jalur tanah menuju enam tenda gugus depan dilihat dari atas."><figcaption>Jalur dari pusat ke gugus depan menunjukkan arah pelayanan kwartir.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Kwartir ada untuk mengelola dan membina gugus depan. Ukur kinerjanya dari layanan yang sampai ke gugus depan, bukan dari jumlah acara atau foto pejabat. Tujuh pertanyaan di bawah dapat dijawab dengan bukti sederhana.</p></aside>
+<h2 id="dasar">Dasar: apa tugas kwartir menurut AD/ART</h2>
+<p>AD Pasal 32 menyebut kwartir sebagai satuan organisasi pengelola Gerakan Pramuka yang dipimpin secara kolektif pada setiap tingkatan wilayah. Kwartir ranting mengoordinasikan gugus depan di tingkat kecamatan, sedangkan kwartir cabang mengoordinasikan kwartir ranting di tingkat kabupaten atau kota. ART Pasal 66 ayat 3 menugasi kwartir cabang melaksanakan pembinaan organisasi kepada kwartir ranting dan gugus depan, dan Pasal 67 ayat 3 menugasi kwartir ranting melaksanakan pembinaan organisasi kepada gugus depan di wilayahnya. Pengurus kwartir dipilih secara demokratis melalui musyawarah dan tidak terikat jabatan publik secara <em>ex-officio</em> (AD Pasal 33).</p>
+<p>Dengan kata lain, tolok ukur utama kwartir bukan kemegahan acaranya, melainkan seberapa baik pembinaan organisasi sampai ke gugus depan. Dari sini kita turunkan tujuh pertanyaan.</p>
+<h2 id="tabel">Tujuh pertanyaan dan dasarnya</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-tujuh-tanya" tabindex="0">
+<table>
+<caption id="tabel-tujuh-tanya">Pertanyaan evaluasi layanan kwartir, dasar AD/ART, dan bukti yang dapat dicek.</caption>
+<thead><tr><th scope="col">No</th><th scope="col">Pertanyaan</th><th scope="col">Dasar</th><th scope="col">Bukti yang dicek</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Apakah gugus depan tahu ke siapa bertanya dan cepat mendapat jawaban?</td><td>ART Pasal 66 dan 67: pembinaan organisasi</td><td>Daftar kontak, rata-rata waktu jawab pertanyaan gugus depan</td></tr>
+<tr><th scope="row">2</th><td>Apakah musyawarah gugus depan berlangsung tepat waktu dengan bantuan kwartir?</td><td>ART Pasal 67 ayat 7: peringatan tertulis dan pendampingan</td><td>Jadwal musyawarah dan surat pengingat</td></tr>
+<tr><th scope="row">3</th><td>Apakah pembina mendapat kesempatan belajar yang terjangkau dan relevan?</td><td>UU 12/2010 Pasal 14 (tenaga pendidik) dan peran kwartir dalam pendidikan</td><td>Jadwal dan biaya kursus, jumlah pembina terlatih</td></tr>
+<tr><th scope="row">4</th><td>Apakah data gugus depan akurat dan mudah diperbarui?</td><td>AD Pasal 45: pusat data dan informasi</td><td>Kesesuaian data kwartir dengan kenyataan di gugus depan</td></tr>
+<tr><th scope="row">5</th><td>Apakah laporan program dan keuangan terbuka bagi yang berhak mengetahuinya?</td><td>ART Pasal 66 ayat 9: laporan tahunan termasuk laporan keuangan; Pasal 59: Lembaga Pemeriksa Keuangan</td><td>Ringkasan laporan dan hasil pemeriksaan keuangan</td></tr>
+<tr><th scope="row">6</th><td>Apakah Pramuka Penegak dan Pandega dilibatkan menyusun kebijakan?</td><td>ART Pasal 63: Dewan Kerja sebagai wadah kaderisasi</td><td>Jadwal rapat dan keputusan yang melibatkan Dewan Kerja</td></tr>
+<tr><th scope="row">7</th><td>Apakah ada pengawasan internal dan ruang menyampaikan keberatan?</td><td>ART Pasal 61 dan 62: Dewan Kehormatan dan Satuan Pengawas Internal</td><td>Laporan pengawasan, mekanisme pengaduan</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="pertanyaan-1-3">Pertanyaan 1 sampai 3: akses, musyawarah, dan belajar</h2>
+<p><strong>Akses.</strong> Gugus depan yang bingung mengurus pengukuhan pengurus, tanda kecakapan, atau undangan kegiatan sering berhenti di tengah jalan. Ukuran sederhananya: siapa kontak yang dapat dihubungi, lewat saluran apa, dan berapa lama jawabannya. Kwartir dapat menyediakan satu nomor atau satu alamat surel layanan yang dipantau bergilir, serta halaman &ldquo;pertanyaan yang sering diajukan&rdquo;.</p>
+<p><strong>Musyawarah tepat waktu.</strong> AD Pasal 48 menetapkan musyawarah gugus depan setiap dua tahun, kwartir ranting setiap tiga tahun, serta cabang, daerah, dan nasional setiap lima tahun. ART Pasal 67 ayat 7 meminta kwartir ranting memberi peringatan tertulis kepada gugus depan minimal tiga bulan sebelum masa bakti berakhir. Jika musyawarah gugus depan tidak terlaksana tiga bulan setelah masa bakti habis, kwartir ranting berkonsultasi dengan majelis pembimbing untuk membentuk <em>caretaker</em> beranggota tiga orang dengan masa tugas tiga bulan. Kwartir yang baik tidak menunggu jatuh tempo: ia membuat kalender musyawarah semua gugus depan dan mengirim pengingat tepat waktu.</p>
+<p><strong>Belajar.</strong> Pembina tidak bisa membina lebih baik daripada bekalnya. Kwartir dapat mengukur berapa pembina di wilayahnya yang sudah mengikuti kursus dasar (KMD) dan lanjutan (KML), berapa biayanya, dan apakah jadwalnya mempertimbangkan guru yang mengajar. Tautan ringkas ada di halaman <a href="/program/kursus-pembina">Program Kursus Pembina</a> dan artikel <a href="/bacaan/guru-jadi-pembina-pramuka">Guru Jadi Pembina Pramuka</a>.</p>
+<h2 id="pertanyaan-4-5">Pertanyaan 4 dan 5: data dan keterbukaan</h2>
+<p>AD Pasal 45 menyebut pusat data dan informasi sebagai bagian integral kwartir yang mengelola data dan melayani informasi, baik di dalam maupun di luar Gerakan Pramuka. Data yang rapi membuat kwartir tahu berapa gugus depan, siapa pembinanya, dan golongan mana yang kekurangan pendamping. Cara uji sederhana: ambil lima gugus depan secara acak, cocokkan data di kwartir dengan keadaan di lapangan, dan hitung selisihnya.</p>
+<p>Soal keuangan, ART Pasal 66 ayat 9 mewajibkan kwartir cabang membuat laporan tahunan termasuk laporan keuangan untuk Rapat Kerja Cabang. ART Pasal 59 menyebut Lembaga Pemeriksa Keuangan (LPK) sebagai badan independen yang mengawasi dan memeriksa keuangan kwartir, dan kwartir wajib memfasilitasi kinerjanya. UU 12/2010 Pasal 44 menambahkan prinsip pengelolaan keuangan yang transparan, tertib, dan akuntabel. Ringkasan satu halaman berisi sumber dana, pengeluaran utama, dan sisa dana, yang dibagikan kepada gugus depan, sudah memenuhi semangat itu. Lihat juga <a href="/bacaan/keuangan-dan-kekayaan-gerakan-pramuka-ad-art">keuangan dan kekayaan Gerakan Pramuka</a>.</p>
+<h2 id="pertanyaan-6-7">Pertanyaan 6 dan 7: kaderisasi dan pengawasan</h2>
+<p>ART Pasal 63 menyebut Dewan Kerja Penegak dan Pandega sebagai wadah pembinaan kaderisasi kepemimpinan masa depan Gerakan Pramuka dan diberi wewenang membantu kwartir menyusun kebijakan serta mengelola kegiatan Penegak dan Pandega, dengan pendampingan andalan dan staf. Ukur dengan data: berapa kali Dewan Kerja terlibat dalam rapat pimpinan, dan apakah ada keputusan yang berasal dari usulan mereka. Penjelasan peran ada di <a href="/bacaan/dewan-kerja-pramuka-dkr-dkc-dkd-dkn">Dewan Kerja Pramuka</a>.</p>
+<p>Untuk pengawasan, Satuan Pengawas Internal (ART Pasal 62) mengawasi pelaksanaan kegiatan sesuai rencana, pelaksanaan prosedur dan peraturan, serta pengadaan barang dan jasa. Kepalanya tidak boleh dijabat pejabat struktural kwartir. Dewan Kehormatan (Pasal 61) memberi pertimbangan atas anugerah dan sanksi. Kwartir yang sehat menyediakan jalur bagi gugus depan untuk menyampaikan keberatan dan memberi jawaban tertulis dalam jangka yang wajar.</p>
+<h2 id="cara-pakai">Cara memakai tujuh pertanyaan</h2>
+<ol>
+<li><strong>Survei lima menit.</strong> Kirim tujuh pertanyaan dalam bentuk skala 1 sampai 4 kepada ketua gugus depan dan pembina satuan. Minta satu kalimat alasan untuk setiap nilai.</li>
+<li><strong>Rapat evaluasi terbuka.</strong> Bacakan ringkasan hasil di rapat kerja, tanpa menyebut nama pribadi. Fokus pada layanan yang perlu dibenahi.</li>
+<li><strong>Pilih tiga perbaikan.</strong> Tetapkan tiga perbaikan dengan penanggung jawab dan tenggat tiga bulan. Terlalu banyak target membuat tidak ada yang selesai.</li>
+<li><strong>Ulangi tiap semester.</strong> Bandingkan hasil dan umumkan perbaikan yang tercapai.</li>
+</ol>
+<h2 id="pengurus">Mengubah cara kerja pengurus</h2>
+<p>Kwartir yang melayani berbeda dari kwartir yang sekadar memerintah. Surat edaran tanpa pendampingan membuat gugus depan merasa diawasi tetapi tidak dibantu. Beberapa kebiasaan sederhana membantu: turun ke gugus depan secara bergilir, mendengarkan pembina sebelum merancang program, menulis surat edaran dengan bahasa yang jelas dan tenggat yang masuk akal, dan menyimpan arsip rapi agar program tidak bergantung pada ingatan satu orang. ART Pasal 48 ayat 7 juga menyebut pengurus kwartir terdiri dari unsur pengurus lama dan pengurus baru. Ketentuan itu mendorong sinambung pengetahuan sekaligus pembaruan. Pembahasannya ada di artikel <a href="/bacaan/pramuka-seumur-hidup">Pramuka Seumur Hidup</a>.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah gugus depan boleh menilai kwartir?</h3>
+<p>AD/ART menempatkan musyawarah sebagai forum tertinggi dan kwartir bertanggung jawab kepadanya. Masukan konstruktif lewat survei, rapat kerja, dan musyawarah adalah jalur yang sah dan sehat.</p>
+<h3>Bagaimana jika kwartir tidak responsif?</h3>
+<p>Naikkan ke kwartir satu tingkat di atas atau ke majelis pembimbing setempat, sebutkan kejadian dengan tanggal dan bukti, dan hindari menyebarkan tuduhan di media sosial sebelum jalur organisasi ditempuh.</p>
+<h3>Apakah pengukuran ini wajib?</h3>
+<p>Tidak. Ini alat bantu redaksi, bukan ketentuan resmi. Kwarnas dan kwartir setempat dapat memiliki format evaluasi sendiri.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramukadiy.or.id/files/document/AD-ART-Gerakan-Pramuka-Munas-2023.pdf">Anggaran Dasar dan Anggaran Rumah Tangga Gerakan Pramuka hasil Musyawarah Nasional XI Tahun 2023</a>, AD Pasal 32, 33, 45, 48 dan ART Pasal 48, 59, 61 sampai 63, 66, 67.</li>
+<li><a href="https://pramuka.or.id/files/document/UU-Gerakan-Pramuka.pdf">Undang-Undang Nomor 12 Tahun 2010 tentang Gerakan Pramuka</a>, Pasal 44.</li>
+<li>Opini tentang pengurus kwartir yang berinovasi, berkarya, dan bermanfaat: <a href="https://pramukajogja.or.id/pengurus-kwartir-gerakan-pramuka-itu-harus-bisa-berinovasi-berkarya-dan-bermanfaat/">PramukaJogja</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Tujuh pertanyaan adalah alat bantu redaksi. Rujuk teks AD/ART dan keputusan kwartir untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "kwartir", name: "kwartir" }, { id: "pengurus-kwartir", name: "pengurus kwartir" }, { id: "ad-art-2023", name: "AD/ART 2023" }, { id: "evaluasi-layanan", name: "evaluasi layanan" }, { id: "gugus-depan", name: "gugus depan" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-pramuka-seumur-hidup",
+      slug: "pramuka-seumur-hidup-peta-peran-dan-serah-terima-pengurus",
+      permalinkSlug: "pramuka-seumur-hidup",
+      title: "Pramuka Seumur Hidup: Peta Peran dan Serah Terima Pengurus yang Tertib",
+      kind: "artikel",
+      excerpt: "Peta peran anggota dewasa setelah Pandega menurut AD/ART 2023: pembina, pelatih, andalan, majelis pembimbing, Gugus Darma, serta kalender serah terima pengurus dan daftar periksa regenerasi.",
+      thumbnailUrl: "/images/bacaan/pramuka-seumur-hidup-peta-peran.jpg",
+      thumbnailAlt: "Jalur berliku dengan papan penanda bernomor menuju bangku di bawah pohon dengan kacu dan lentera.",
+      content: `<p>Banyak orang mengira satu-satunya cara tetap menjadi Pramuka sesudah dewasa adalah dengan menjadi pengurus kwartir. Padahal AD/ART Gerakan Pramuka menyediakan banyak pintu pengabdian, dan sebagian di antaranya tidak memerlukan jabatan struktural sama sekali. Artikel ini menyajikan peta peran bagi anggota dewasa, ditambah kalender serah terima pengurus agar regenerasi berjalan tertib tanpa saling menuding. Sudut pandangnya sederhana: jadilah Pramuka sepanjang hayat, dan pilih peran yang paling berguna pada tahap hidup Anda.</p>
+<figure><img src="/images/bacaan/pramuka-seumur-hidup-peta-peran.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Jalur berliku dengan papan penanda bernomor menuju bangku di bawah pohon dengan kacu dan lentera."><figcaption>Perjalanan seorang Pramuka punya beberapa persinggahan, dan bangku di bawah pohon pun bagian dari pengabdian.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Peran anggota dewasa ada banyak: pembina, pelatih, pamong, instruktur, andalan, tokoh dalam majelis pembimbing, dan anggota Gugus Darma. Regenerasi pengurus berjalan baik bila ada kalender, arsip, dan pendampingan, bukan semata niat baik.</p></aside>
+<h2 id="peta">Peta peran setelah Pandega</h2>
+<p>UU Nomor 12 Tahun 2010 Pasal 14 menyebut tenaga pendidik dalam kepramukaan terdiri atas pembina, pelatih, pamong, dan instruktur, yang disebut anggota dewasa. AD/ART 2023 menambah jalur organisasi: pengurus kwartir yang berstatus andalan, majelis pembimbing, dan Gugus Darma. Tabel berikut merangkum pilihannya.</p>
+<div class="article-table" role="region" aria-labelledby="tabel-peta-peran" tabindex="0">
+<table>
+<caption id="tabel-peta-peran">Pilihan peran anggota dewasa Gerakan Pramuka.</caption>
+<thead><tr><th scope="col">Peran</th><th scope="col">Inti tugas</th><th scope="col">Dasar</th></tr></thead>
+<tbody>
+<tr><th scope="row">Pembina dan pembantu pembina</th><td>Mendampingi satuan di gugus depan secara langsung</td><td>UU 12/2010 Pasal 14; ART Pasal 45</td></tr>
+<tr><th scope="row">Pelatih pembina</th><td>Mengasuh kursus bagi calon pembina dan pembina</td><td>UU 12/2010 Pasal 14; sistem pendidikan dan pelatihan</td></tr>
+<tr><th scope="row">Pamong dan instruktur Saka</th><td>Mengelola dan mengajar di satuan karya</td><td>ART Pasal 53</td></tr>
+<tr><th scope="row">Pengurus kwartir (andalan)</th><td>Mengelola kebijakan dan program kwartir</td><td>AD Pasal 32 dan 33; ART Pasal 48</td></tr>
+<tr><th scope="row">Majelis pembimbing</th><td>Memberi bimbingan moral dan organisatoris, serta dukungan sumber daya</td><td>AD Pasal 39; ART Pasal 52</td></tr>
+<tr><th scope="row">Gugus Darma</th><td>Wadah pengabdian bagi anggota dewasa yang tidak aktif sebagai pengurus atau tenaga pendidik</td><td>ART Pasal 54</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="gugus-darma">Gugus Darma: pintu yang sering terlewat</h2>
+<p>ART Pasal 54 mendefinisikan Gugus Darma Pramuka sebagai satuan organisasi bagi anggota dewasa sebagai wadah pengabdian untuk memajukan Gerakan Pramuka dan berbakti kepada masyarakat, bangsa, dan negara. Ayat 2 menyebut secara jelas bahwa Gugus Darma mewadahi anggota dewasa yang tidak bisa aktif sebagai pengurus atau tenaga pendidik. Ia dapat dibentuk dari bawah oleh sedikitnya 20 orang dewasa yang bersepakat dan melaporkan kepada kwartir untuk disahkan, atau dari atas oleh kwartir. Pengurusnya sedikitnya terdiri atas ketua, sekretaris, dan bendahara, dan dapat dibentuk di tingkat cabang, daerah, dan nasional. Bentuk pengabdiannya luas, misalnya menjadi orang tua asuh gugus depan, mengumpulkan dana, menyelenggarakan pelatihan, atau menulis. Pembahasan lanjutan ada di <a href="/bacaan/gugus-darma-pramuka">Gugus Darma Pramuka</a> dan <a href="/bacaan/anggota-dewasa-gerakan-pramuka">Anggota Dewasa Gerakan Pramuka</a>.</p>
+<h2 id="tokoh">Menjadi tokoh tanpa jabatan</h2>
+<p>Majelis pembimbing kwartir menurut AD Pasal 39 ayat 4 berasal dari unsur pemerintah atau pemerintah daerah, tokoh masyarakat, dan tokoh pramuka. Majelis pembimbing gugus depan, pada ayat 3, berasal dari unsur pimpinan satuan pendidikan atau komunitas, tokoh masyarakat, tokoh pramuka, orang tua peserta didik, dan pembina pramuka. Artinya, pengalaman dan keteladanan seorang Pramuka senior dapat disalurkan sebagai pemberi bimbingan tanpa harus memegang jabatan eksekutif. Peran ini cocok bagi mereka yang ingin tetap dekat dengan gerakan sambil memberi ruang bagi generasi berikutnya.</p>
+<h2 id="regenerasi">Regenerasi menurut AD/ART</h2>
+<p>AD/ART menyiapkan beberapa mekanisme yang mendukung pergantian yang sehat:</p>
+<ul>
+<li><strong>Musyawarah berkala.</strong> AD Pasal 48 menetapkan musyawarah nasional, daerah, dan cabang setiap lima tahun, ranting setiap tiga tahun, dan gugus depan setiap dua tahun.</li>
+<li><strong>Pengurus lama dan baru.</strong> ART Pasal 48 ayat 7 menyatakan pengurus kwartir terdiri dari unsur pengurus lama dan pengurus baru, sehingga ada penerusan pengetahuan sekaligus pembaruan.</li>
+<li><strong>Dewan Kerja.</strong> ART Pasal 63 menempatkan Dewan Kerja Penegak dan Pandega sebagai wadah kaderisasi kepemimpinan masa depan, dan ketua serta wakilnya adalah andalan kwartir secara <em>ex-officio</em>.</li>
+<li><strong>Pergantian antar waktu.</strong> ART Pasal 50 mengatur pergantian pengurus bila berhalangan tetap, mengundurkan diri, atau melanggar kode kehormatan atau disiplin organisasi sesuai sidang Dewan Kehormatan.</li>
+<li><strong>Peringatan dan caretaker.</strong> ART Pasal 64 sampai 67 meminta kwartir di atasnya memberi peringatan tertulis minimal enam bulan sebelum masa bakti berakhir (tiga bulan untuk gugus depan). Bila musyawarah tertunda tiga bulan setelah masa bakti berakhir, dibentuk <em>caretaker</em> dengan masa tugas paling lama tiga bulan.</li>
+</ul>
+<h2 id="kalender">Kalender serah terima 12 bulan</h2>
+<p>Berikut kerangka serah terima yang bisa dipakai kwartir atau gugus depan. Ini saran redaksi, bukan ketentuan resmi.</p>
+<div class="article-table" role="region" aria-labelledby="tabel-kalender-serah" tabindex="0">
+<table>
+<caption id="tabel-kalender-serah">Kalender serah terima menjelang musyawarah.</caption>
+<thead><tr><th scope="col">Waktu</th><th scope="col">Langkah</th></tr></thead>
+<tbody>
+<tr><th scope="row">12 sampai 9 bulan sebelum musyawarah</th><td>Petakan calon penerus dari Dewan Kerja, pembina, dan alumni; mulai ajak mereka mengikuti rapat</td></tr>
+<tr><th scope="row">9 sampai 6 bulan</th><td>Susun arsip: surat keputusan, laporan, data anggota, daftar aset, rekening, kontrak</td></tr>
+<tr><th scope="row">6 bulan</th><td>Kwartir di atasnya mengirim peringatan tertulis; pengurus menetapkan jadwal musyawarah</td></tr>
+<tr><th scope="row">6 sampai 3 bulan</th><td>Laporan pertanggungjawaban disusun; calon pengurus magang pada program berjalan</td></tr>
+<tr><th scope="row">3 sampai 0 bulan</th><td>Musyawarah, pemilihan, pengesahan, pelantikan, serah terima berita acara</td></tr>
+<tr><th scope="row">0 sampai 3 bulan sesudahnya</th><td>Pengurus lama tetap tersedia sebagai penasihat untuk transisi, lalu beralih ke peran baru</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="daftar-periksa">Daftar periksa serah terima</h2>
+<ul>
+<li>Arsip surat keputusan dan keputusan musyawarah terdahulu.</li>
+<li>Daftar anggota, pembina, dan gugus depan yang mutakhir.</li>
+<li>Daftar aset dan kondisi, serta rekening dan akses perbankan sesuai prosedur.</li>
+<li>Daftar program berjalan, penanggung jawab, dan tenggat.</li>
+<li>Kontak mitra: pemerintah, sekolah, sponsor, media.</li>
+<li>Catatan pelajaran: apa yang berhasil, apa yang gagal, dan alasannya.</li>
+</ul>
+<p>Serah terima yang baik membuat penerus tidak mulai dari nol, dan pengurus lama tidak merasa dibuang. Fokusnya adalah keberlanjutan program bagi anak-anak, bukan perebutan kursi.</p>
+<h2 id="pilihan">Memilih peran dengan jujur</h2>
+<p>Beberapa pertanyaan membantu menentukan peran: berapa jam seminggu yang realistis, apakah Anda lebih nyaman bekerja dengan anak-anak, dengan program, atau dengan dana, dan apa yang membuat Anda bersemangat. Jika energi menurun, itu bukan kegagalan. Beralih ke Gugus Darma atau menjadi tokoh dalam majelis pembimbing adalah cara lain berbakti. Sebaliknya, jika terlalu banyak jabatan sekaligus, kualitas pelayanan biasanya turun. Beberapa orang dalam gerakan mengajak untuk memisahkan identitas sebagai Pramuka dari jabatan pengurus, dan gagasan itu sejalan dengan peta peran di atas.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah ada batas masa jabatan pengurus kwartir?</h3>
+<p>Pembahasan dalam artikel ini hanya merujuk pasal yang tertulis dalam AD/ART. Periksa teks lengkap dan petunjuk penyelenggaraan untuk ketentuan masa jabatan yang berlaku, dan tanyakan ke kwartir Anda.</p>
+<h3>Bolehkah anggota dewasa aktif di beberapa peran sekaligus?</h3>
+<p>Peran ganda umum terjadi, misalnya pembina yang juga andalan. Yang perlu dijaga adalah kemampuan menjalankan masing-masing dengan baik dan tidak mengabaikan satuan yang dibina.</p>
+<h3>Bagaimana cara membentuk Gugus Darma?</h3>
+<p>Menurut ART Pasal 54, sedikitnya 20 orang dewasa bersepakat dan melaporkan kepada kwartir untuk pengesahan, atau kwartir mengumpulkan orang dewasa yang berminat. Pengurusnya minimal ketua, sekretaris, dan bendahara.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramukadiy.or.id/files/document/AD-ART-Gerakan-Pramuka-Munas-2023.pdf">AD/ART Gerakan Pramuka hasil Munas XI Tahun 2023</a>, AD Pasal 32, 33, 39, 48 dan ART Pasal 48, 50, 53, 54, 63 sampai 67.</li>
+<li><a href="https://pramuka.or.id/files/document/UU-Gerakan-Pramuka.pdf">UU Nomor 12 Tahun 2010 tentang Gerakan Pramuka</a>, Pasal 14.</li>
+<li>Opini yang mengajak membedakan menjadi Pramuka selamanya dari menjadi pengurus: <a href="https://pramukajogja.or.id/pramuka-itu-saklawase-jadi-pengurus-sakcukupe/">PramukaJogja</a>. Pandangan dalam opini itu milik penulisnya.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Kalender dan daftar periksa adalah saran redaksi. Rujuk teks AD/ART dan keputusan kwartir untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "regenerasi", name: "regenerasi" }, { id: "anggota-dewasa", name: "anggota dewasa" }, { id: "gugus-darma", name: "Gugus Darma" }, { id: "serah-terima", name: "serah terima" }, { id: "ad-art-2023", name: "AD/ART 2023" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-kwartir-dan-media-lokal",
+      slug: "kwartir-dan-media-lokal-membangun-hubungan-sebelum-butuh-pemberitaan",
+      permalinkSlug: "kwartir-dan-media-lokal",
+      title: "Kwartir dan Media Lokal: Membangun Hubungan Sebelum Butuh Pemberitaan",
+      kind: "artikel",
+      excerpt: "Panduan kehumasan kwartir untuk bermitra dengan media lokal: peta media, paket informasi, cara menawarkan berita, kalender editorial, hak jawab dan koreksi, serta komunikasi saat kejadian tidak diinginkan.",
+      thumbnailUrl: "/images/bacaan/kwartir-dan-media-lokal.jpg",
+      thumbnailAlt: "Papan pengumuman bergambar kertas berita dan agenda, megafon merah, dan panji di padang rumput senja.",
+      content: `<p>Banyak kwartir mengirim pemberitaan hanya ketika sebuah acara besar akan atau telah berlangsung. Di waktu lain, nomor kontak humas sunyi dan wartawan lokal tidak tahu siapa yang harus dihubungi. Akibatnya, kegiatan yang sebenarnya bermanfaat sering tidak terdengar, dan ketika terjadi kejadian yang tidak diinginkan, kwartir harus menjelaskan diri kepada media yang belum mengenalnya. Artikel ini membahas kehumasan di tingkat kwartir: cara membangun hubungan yang jujur dengan media lokal sebelum Anda membutuhkannya, dan cara berkomunikasi ketika keadaan sulit. Tulisan ini melengkapi artikel <a href="/bacaan/humas-gugus-depan-siaran-pers">humas gugus depan dan siaran pers</a> yang berfokus pada satu gugus depan.</p>
+<figure><img src="/images/bacaan/kwartir-dan-media-lokal.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Papan pengumuman bergambar kertas berita dan agenda, megafon merah, dan panji di padang rumput senja."><figcaption>Informasi yang tertata memudahkan media dan masyarakat memahami kegiatan.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Humas kwartir adalah penghubung, bukan penjaga gerbang. Siapkan paket informasi dan daftar kontak media lebih dulu, tawarkan cerita yang berpusat pada dampak, hormati hak jawab, dan lindungi data anak dalam situasi apa pun.</p></aside>
+<h2 id="mandat">Mandat kehumasan di kwartir</h2>
+<p>AD Pasal 45 menyebut pusat data dan informasi sebagai bagian integral kwartir yang berfungsi mengelola data dan melayani informasi baik di dalam maupun di luar lingkungan Gerakan Pramuka. Pasal 66 ayat 5 dan Pasal 67 ayat 5 ART juga menugasi kwartir cabang dan ranting menjalin hubungan dan kerja sama dengan masyarakat setempat, instansi pemerintah, dan pihak swasta yang sejalan dengan tujuan Gerakan Pramuka. Media lokal termasuk bagian dari masyarakat setempat. Dengan demikian, kehumasan bukan pekerjaan sampingan, melainkan bagian dari tugas kwartir menjelaskan pendidikan kepramukaan kepada publik.</p>
+<h2 id="peta-media">Langkah 1: Peta media lokal</h2>
+<p>Mulailah dengan daftar sederhana, diperbarui dua kali setahun. Catat nama media (portal berita, radio, kanal komunitas, buletin sekolah, kanal resmi pemerintah daerah), nama kontak, topik yang biasa diliput, jam tenggat, dan cara pengiriman yang disukai. Tambahkan juga pegiat media di komunitas Pramuka sendiri. Simpan sebagai berkas bersama pengurus dan tunjuk satu orang yang memperbaruinya.</p>
+<h2 id="paket">Langkah 2: Paket informasi kwartir</h2>
+<p>Paket informasi (<em>media kit</em>) mempersingkat pekerjaan wartawan dan mengurangi salah kutip. Isinya:</p>
+<ul>
+<li>Profil satu halaman: apa itu kwartir, wilayah kerja, jumlah gugus depan dan anggota (angka agregat), program unggulan.</li>
+<li>Lembar fakta: nama dan jabatan resmi pengurus dengan ejaan yang benar, satu juru bicara, dan satu cadangan.</li>
+<li>Foto resmi pengurus dan logo, dengan izin penggunaan.</li>
+<li>Pedoman penyebutan istilah: Gerakan Pramuka, gugus depan, kwartir, Siaga, Penggalang, Penegak, Pandega.</li>
+<li>Kontak dan jam layanan, serta tautan ke halaman berita resmi.</li>
+</ul>
+<h2 id="menawarkan">Langkah 3: Menawarkan cerita yang layak</h2>
+<p>Wartawan menimbang apakah cerita Anda penting bagi pembacanya. Cerita yang berpusat pada dampak lebih menarik daripada daftar pejabat yang hadir. Gunakan tiga kalimat penawaran: <em>apa yang terjadi, siapa yang terdampak, dan mengapa pembaca peduli</em>. Contoh: &ldquo;Regu Penggalang dari lima gugus depan di kecamatan ini membuat peta rawan banjir sederhana bersama warga. Peta itu memudahkan keluarga mengetahui jalur aman. Kami dapat memfasilitasi wawancara dan peliputan pada hari Sabtu.&rdquo; (Contoh ini fiktif.)</p>
+<div class="article-table" role="region" aria-labelledby="tabel-media-saluran" tabindex="0">
+<table>
+<caption id="tabel-media-saluran">Menyesuaikan bahan dengan saluran.</caption>
+<thead><tr><th scope="col">Kebutuhan</th><th scope="col">Saluran yang cocok</th><th scope="col">Bahan</th></tr></thead>
+<tbody>
+<tr><th scope="row">Kegiatan besar yang bernilai berita</th><td>Portal berita lokal, radio</td><td>Siaran pers, foto, narasumber</td></tr>
+<tr><th scope="row">Kabar rutin untuk anggota</th><td>Kanal resmi kwartir, grup pembina</td><td>Ringkasan pendek, tautan lengkap</td></tr>
+<tr><th scope="row">Cerita pembelajaran anak</th><td>Buletin sekolah, kanal komunitas</td><td>Cerita reflektif dengan izin orang tua</td></tr>
+<tr><th scope="row">Pengumuman pendaftaran atau kursus</th><td>Kanal resmi, papan pengumuman</td><td>Syarat, jadwal, biaya, kontak</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="kalender">Langkah 4: Kalender editorial kwartir</h2>
+<p>Pasangkan kegiatan dalam setahun dengan peluang pemberitaan: Hari Pramuka, perkemahan, kursus pembina, peringatan hari nasional, dan bakti masyarakat. Beri tanda kegiatan yang perlu persiapan dua minggu sebelumnya (undangan media, narasumber, izin foto). Dengan kalender, kwartir tidak lagi reaktif, dan anggota merasa kegiatan mereka ditampilkan secara adil.</p>
+<h2 id="etika">Etika, hak jawab, dan perlindungan anak</h2>
+<p>UU 12/2010 Pasal 38 huruf d menyatakan setiap peserta didik berhak mendapat perlindungan selama mengikuti kegiatan kepramukaan. Dalam pemberitaan, itu berarti: tidak membuka identitas anak tanpa izin orang tua, tidak memberi akses wartawan ke tempat anak berganti pakaian atau beristirahat, dan tidak mempublikasikan data yang memudahkan pelacakan anak. Rujukan ada di <a href="/bacaan/cek-foto-kegiatan-pramuka">tiga cek foto kegiatan</a> dan <a href="/bacaan/aturan-smart-keamanan-internet-pramuka">aturan SMART keamanan internet</a>.</p>
+<p>Sebagai penyedia informasi, kwartir juga perlu menghargai prinsip pers, termasuk mekanisme hak jawab dan hak koreksi yang dikenal dalam hukum pers. Bila ada pemberitaan yang keliru, hubungi redaksi secara tertulis dengan fakta dan bukti, mintalah koreksi dengan sopan, dan hindari menyerang pribadi wartawan di media sosial.</p>
+<h2 id="krisis">Bila terjadi kejadian yang tidak diinginkan</h2>
+<p>Kecelakaan atau pelanggaran dalam kegiatan menguji kehumasan. Prinsip dasarnya:</p>
+<ol>
+<li><strong>Utamakan keselamatan dan keluarga.</strong> Pastikan anak aman dan keluarga dihubungi lebih dulu, sebelum menjawab media.</li>
+<li><strong>Satu juru bicara.</strong> Hanya satu orang yang berbicara atas nama kwartir. Anggota lain meneruskan pertanyaan kepadanya.</li>
+<li><strong>Sampaikan fakta yang sudah terverifikasi.</strong> Apa yang terjadi, tindakan yang sudah diambil, dan kapan kabar berikutnya. Jangan menebak penyebab.</li>
+<li><strong>Tunjukkan empati.</strong> Ungkapkan keprihatinan tanpa menyalahkan pihak mana pun sebelum ada pemeriksaan.</li>
+<li><strong>Lindungi data anak.</strong> Jangan menyebut nama, sekolah, atau alamat anak tanpa izin keluarga dan kewenangan.</li>
+<li><strong>Dokumentasikan dan evaluasi.</strong> Catat kronologi, lalu tinjau prosedur keselamatan. Rujukan: <a href="/bacaan/enam-langkah-penerapan-manajemen-risiko-alam-terbuka">enam langkah manajemen risiko alam terbuka</a>.</li>
+</ol>
+<h2 id="mengukur">Mengukur hasil</h2>
+<p>Ukuran sederhana: jumlah media yang menayangkan berita kwartir, apakah informasi akurat, berapa kali media menghubungi kwartir untuk narasumber, dan umpan balik gugus depan tentang seberapa terwakili mereka. Jangan menilai hanya dari jumlah tayangan. Satu liputan yang menjangkau orang tua yang tepat lebih berharga daripada puluhan unggahan yang tidak dibaca.</p>
+<p>Biasakan juga tinjauan tiga bulanan yang singkat: apa yang sudah kami tawarkan, apa yang ditayangkan, apa yang salah kutip, dan siapa narasumber yang paling siap. Catatan itu menjadi bahan serah terima ketika humas berganti, sehingga hubungan dengan media tidak putus bersama orangnya. Kirim pula ucapan terima kasih singkat kepada wartawan yang meliput dengan akurat. Hubungan yang dibangun dengan sopan dan konsisten biasanya lebih tahan lama daripada hubungan yang hanya muncul menjelang acara.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah kwartir perlu membayar media agar diberitakan?</h3>
+<p>Tidak perlu. Berita yang bernilai dapat ditayangkan tanpa bayaran. Bila ada kerja sama berbayar, tandai sebagai iklan atau advertorial dan catat dalam laporan keuangan secara transparan.</p>
+<h3>Bagaimana jika wartawan meminta foto anak?</h3>
+<p>Berikan hanya foto yang sudah memiliki izin orang tua, atau foto tanpa wajah. Jelaskan alasan perlindungan anak kepada wartawan, dan tawarkan alternatif seperti foto kegiatan dari belakang atau tangan anak yang sedang bekerja.</p>
+<h3>Siapa yang cocok menjadi humas kwartir?</h3>
+<p>Anggota dewasa yang komunikatif, rapi mencatat, dan dipercaya pengurus, ditambah Pramuka Penegak atau Pandega dari Dewan Kerja sebagai pencatat dan pengelola media sosial.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramukadiy.or.id/files/document/AD-ART-Gerakan-Pramuka-Munas-2023.pdf">AD/ART Gerakan Pramuka hasil Munas XI Tahun 2023</a>, AD Pasal 45 dan ART Pasal 57, 66, 67.</li>
+<li><a href="https://pramuka.or.id/files/document/UU-Gerakan-Pramuka.pdf">UU Nomor 12 Tahun 2010 tentang Gerakan Pramuka</a>, Pasal 38.</li>
+<li>Opini tentang kolaborasi kehumasan Gerakan Pramuka dengan ekosistem media: <a href="https://pramukajogja.or.id/meruntuhkan-sekat-menjembatani-makna-urgensi-kolaborasi-insan-kehumasan-di-gerakan-pramuka-dengan-ekosistem-media/">PramukaJogja</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net sebagai panduan praktis. Contoh penawaran berita memakai kejadian fiktif.</em></p>`,
+      category: categories[4],
+      tags: [{ id: "humas-kwartir", name: "humas kwartir" }, { id: "media-lokal", name: "media lokal" }, { id: "siaran-pers", name: "siaran pers" }, { id: "komunikasi-krisis", name: "komunikasi krisis" }, { id: "perlindungan-anak", name: "perlindungan anak" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-proyek-hijau-90-hari",
+      slug: "proyek-hijau-90-hari-pramuka-santri-ukur-sampah-air-pohon",
+      permalinkSlug: "proyek-hijau-90-hari-pramuka",
+      title: "Proyek Hijau 90 Hari untuk Pramuka Santri dan Sekolah: Mengukur Sampah, Air, dan Pohon",
+      kind: "artikel",
+      excerpt: "Rancangan proyek lingkungan 90 hari untuk gugus depan di pesantren atau sekolah: enam indikator terukur (sampah, air, listrik, sisa makanan, plastik, pohon), jadwal 13 minggu, lembar data, dan catatan keselamatan.",
+      thumbnailUrl: "/images/bacaan/pramuka-santri-aksi-hijau-pesantren.jpg",
+      thumbnailAlt: "Bedengan sayur, tong air hujan, tempat kompos, dan aula berkubah di kejauhan pada pagi hari.",
+      content: `<p>Menjaga lingkungan hidup termasuk tujuan Gerakan Pramuka, tetapi di banyak gugus depan ia berhenti sebagai ajakan: bersih-bersih sekali setahun, tanam pohon saat peringatan hari tertentu, lalu selesai. Artikel ini menawarkan rancangan proyek hijau 90 hari yang berbasis pengukuran sederhana, cocok untuk pesantren, madrasah, sekolah, atau komunitas. Gagasan intinya: tentukan satu masalah, ukur sebelum dan sesudah, dan libatkan semua regu. Kerangka yang menjadikan kepedulian lingkungan sebagai amanah moral dipakai banyak pesantren, dan Pramuka Santri dapat menjadikannya latihan nyata.</p>
+<figure><img src="/images/bacaan/pramuka-santri-aksi-hijau-pesantren.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Bedengan sayur, tong air hujan, tempat kompos, dan aula berkubah di kejauhan pada pagi hari."><figcaption>Bedengan, kompos, dan air hujan: tiga titik awal proyek hijau.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Pilih satu atau dua indikator, ukur selama satu minggu sebagai garis dasar, jalankan perbaikan selama 90 hari, lalu bandingkan. Lingkungan berubah ketika kebiasaan berubah, dan kebiasaan berubah ketika ada angka yang dilihat bersama.</p></aside>
+<h2 id="dasar">Dasar: lingkungan dalam kepramukaan</h2>
+<p>UU Nomor 12 Tahun 2010 Pasal 4 menyatakan Gerakan Pramuka bertujuan membentuk Pramuka yang antara lain berjiwa patriotik, disiplin, dan memiliki kecakapan hidup sebagai kader bangsa dalam menjaga dan membangun NKRI, mengamalkan Pancasila, serta melestarikan lingkungan hidup. Darma Pramuka kedua menyatakan Pramuka itu cinta alam dan kasih sayang sesama manusia (Pasal 6 ayat 5). Nilai kepramukaan Pasal 8 mencakup kecintaan pada alam dan sesama manusia serta hemat, cermat, dan bersahaja. Semua itu dapat diterjemahkan menjadi tindakan terukur. Pembahasan umum ada di <a href="/bacaan/aksi-lingkungan-pramuka">aksi lingkungan Pramuka</a> dan <a href="/bacaan/pramuka-santri-memadukan-kepramukaan-nilai-pesantren">Pramuka Santri</a>.</p>
+<h2 id="indikator">Enam indikator yang mudah diukur</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-indikator-hijau" tabindex="0">
+<table>
+<caption id="tabel-indikator-hijau">Indikator, cara mengukur, dan contoh perbaikan.</caption>
+<thead><tr><th scope="col">Indikator</th><th scope="col">Cara mengukur</th><th scope="col">Contoh perbaikan</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sampah</th><td>Timbang sampah terpilah (organik, plastik, kertas, residu) per minggu dengan sarung tangan dan timbangan dapur atau gantung</td><td>Pemilahan di sumber, bank sampah, kompos organik</td></tr>
+<tr><th scope="row">Plastik sekali pakai</th><td>Hitung jumlah botol, gelas, dan kantong yang masuk ke tempat sampah</td><td>Botol isi ulang, wadah makan sendiri</td></tr>
+<tr><th scope="row">Air</th><td>Catat angka meter air awal dan akhir minggu, atau perkirakan dengan ember ukuran tetap</td><td>Perbaiki keran bocor, tampung air hujan untuk menyiram</td></tr>
+<tr><th scope="row">Listrik</th><td>Catat angka meter listrik awal dan akhir minggu pada area yang dipantau</td><td>Matikan peralatan, ganti lampu hemat energi</td></tr>
+<tr><th scope="row">Sisa makanan</th><td>Timbang sisa makanan setelah makan bersama</td><td>Porsi sesuai kebutuhan, kompos sisa</td></tr>
+<tr><th scope="row">Pohon dan tanaman</th><td>Hitung jumlah ditanam dan jumlah yang hidup setelah 90 hari</td><td>Pilih jenis lokal, jadwal siram, penanggung jawab per regu</td></tr>
+</tbody>
+</table>
+</div>
+<p>Pilih satu atau dua indikator saja pada percobaan pertama. Banyak proyek gagal karena terlalu ambisius.</p>
+<h2 id="jadwal">Jadwal 13 minggu</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-jadwal-hijau" tabindex="0">
+<table>
+<caption id="tabel-jadwal-hijau">Rencana proyek hijau 90 hari.</caption>
+<thead><tr><th scope="col">Minggu</th><th scope="col">Kegiatan</th><th scope="col">Hasil</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Pemetaan masalah dan pemilihan indikator; bagi tugas per regu</td><td>Satu halaman rencana</td></tr>
+<tr><th scope="row">2</th><td>Garis dasar: ukur indikator terpilih satu minggu penuh</td><td>Lembar data minggu 0</td></tr>
+<tr><th scope="row">3 sampai 4</th><td>Pelatihan singkat: memilah, menimbang, mencatat, menjaga keselamatan</td><td>Anggota regu siap menjadi pencatat</td></tr>
+<tr><th scope="row">5 sampai 9</th><td>Pelaksanaan perbaikan; ukur setiap minggu</td><td>Grafik sederhana yang dipasang di papan</td></tr>
+<tr><th scope="row">10</th><td>Evaluasi tengah: apa yang berhasil dan apa yang macet</td><td>Penyesuaian target</td></tr>
+<tr><th scope="row">11 sampai 12</th><td>Pelaksanaan lanjutan dan ajakan kepada keluarga atau masyarakat sekitar</td><td>Kegiatan berbagi</td></tr>
+<tr><th scope="row">13</th><td>Ukur akhir, bandingkan, rayakan, dan tetapkan kebiasaan yang dipertahankan</td><td>Laporan dan rencana lanjutan</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="peran">Pembagian peran antarregu</h2>
+<p>Bagi regu menurut indikator sehingga tiap regu memiliki tanggung jawab yang jelas: regu pencatat sampah, regu penjaga air dan listrik, regu kebun dan pohon, dan regu komunikasi yang membuat poster, papan grafik, dan laporan. Putar peran tiap beberapa minggu agar semua anggota merasakan pekerjaan yang berbeda. Pembina menjadi pendamping dan penjaga keselamatan, sesuai semangat sistem among.</p>
+<h2 id="keselamatan">Catatan keselamatan dan kesehatan</h2>
+<ul>
+<li><strong>Sampah:</strong> pakai sarung tangan dan alas kaki tertutup, jangan menyentuh benda tajam, pecahan kaca, atau limbah medis dan kimia. Pilah hanya sampah rumah tangga biasa. Cuci tangan dengan sabun setelahnya.</li>
+<li><strong>Penampung air hujan:</strong> tutup rapat dan kuras berkala agar tidak menjadi tempat jentik nyamuk. Jaga agar anak kecil tidak jatuh ke dalam wadah.</li>
+<li><strong>Kompos:</strong> gunakan sisa makanan nabati, hindari daging dan produk susu yang menimbulkan bau dan hewan pengganggu, dan jaga kelembapan.</li>
+<li><strong>Kerja kebun:</strong> pakai topi, bawa air minum, batasi kerja di bawah terik matahari, dan awasi penggunaan alat seperti cangkul.</li>
+<li><strong>Pupuk dan pestisida kimia:</strong> jangan dipakai oleh anak. Pilih cara alami dengan pendampingan orang dewasa.</li>
+</ul>
+<h2 id="contoh">Contoh target realistis</h2>
+<p>Target berikut hanya ilustrasi dan harus disesuaikan dengan kondisi masing-masing tempat. Di sebuah pesantren atau sekolah, regu dapat menargetkan penurunan jumlah botol plastik sekali pakai dalam 90 hari, atau pemilahan sampah organik yang diolah menjadi kompos untuk bedengan, atau penanaman dan perawatan bibit pohon dengan tingkat hidup yang dicatat. Hal yang diukur tidak harus besar. Satu bedengan yang rutin disiram lebih berharga daripada seratus bibit yang ditanam lalu ditinggalkan. Panduan kebun kecil ada di <a href="/bacaan/kebun-regu-pramuka-pot-lahan-kecil">kebun regu: pot dan lahan kecil</a>, sedangkan syarat kecakapan terkait ada di <a href="/bacaan/skk-penghijauan-siaga-sampai-pandega">SKK Penghijauan</a>.</p>
+<h2 id="makna">Dari angka ke makna</h2>
+<p>Di banyak pesantren, menjaga bumi dipahami sebagai amanah dan bagian dari akhlak. Pembina dapat menyambungkan pengukuran dengan diskusi nilai: mengapa kita tidak boros, apa tanggung jawab kita terhadap lingkungan sekitar, dan bagaimana kebiasaan kecil menjadi bentuk pengabdian. Ajak guru agama atau tokoh pesantren memberi pandangan dari tradisinya. Namun proyek tetap dapat diikuti anak dari latar belakang apa pun, karena tujuan utamanya adalah perubahan kebiasaan yang bermanfaat.</p>
+<h2 id="laporan">Melaporkan hasil</h2>
+<p>Susun laporan satu halaman berisi indikator, angka awal dan akhir, tiga kegiatan utama, tantangan, dan rencana lanjutan. Sertakan foto sebelum dan sesudah tanpa wajah anak yang tidak memiliki izin orang tua. Kirim ke majelis pembimbing, kwartir ranting, dan orang tua. Bila memungkinkan, tulis cerita singkat untuk kanal sekolah mengikuti <a href="/bacaan/humas-gugus-depan-siaran-pers">panduan humas gugus depan</a>.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah proyek ini cocok untuk Siaga?</h3>
+<p>Cocok dengan penyesuaian: Siaga ikut menyiram tanaman, memilah sampah dengan pendampingan penuh, dan menggambar hasil. Penimbangan dan pencatatan sebaiknya dikerjakan Penggalang ke atas.</p>
+<h3>Bagaimana jika tidak ada lahan?</h3>
+<p>Mulai dari pot, botol bekas, atau tanaman gantung, dan fokus pada indikator sampah, plastik, atau air yang tidak memerlukan lahan.</p>
+<h3>Bagaimana mempertahankan kebiasaan setelah 90 hari?</h3>
+<p>Tetapkan petugas piket tetap, tempel grafik di tempat yang sering dilihat, dan jadikan hasil sebagai bagian dari kegiatan rutin gugus depan, misalnya pemeriksaan bulanan.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/UU-Gerakan-Pramuka.pdf">UU Nomor 12 Tahun 2010 tentang Gerakan Pramuka</a>, Pasal 4, 6, dan 8.</li>
+<li>Opini tentang Pramuka Santri dan ekoteologi, ditayangkan ulang dari Kementerian Agama: <a href="https://pramukajogja.or.id/pramuka-santri-dan-jalan-ekoteologi-merawat-bumi/">PramukaJogja</a>. Pandangan dalam opini itu milik penulisnya.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net sebagai panduan praktis. Target dan jadwal adalah saran redaksi yang perlu disesuaikan dengan kondisi setempat.</em></p>`,
+      category: categories[3],
+      tags: [{ id: "proyek-hijau", name: "proyek hijau" }, { id: "pramuka-santri", name: "Pramuka Santri" }, { id: "lingkungan-hidup", name: "lingkungan hidup" }, { id: "pengelolaan-sampah", name: "pengelolaan sampah" }, { id: "kebun-sekolah", name: "kebun sekolah" }],
+      isEditorPick: false,
+    },
     ...getUUArticles(categories),
   ];
 }
