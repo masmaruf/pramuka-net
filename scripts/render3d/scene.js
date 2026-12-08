@@ -1153,6 +1153,30 @@ function render(ctx, cam, o) {
   return renderer;
 }
 
+/* padang rumput standar untuk adegan papan/tenda; palet: "senja" atau "pagi" */
+function meadow(seed, palette = "senja") {
+  const ctx = createCtx(seed);
+  ctx.heightAt = terrainHeight(seed * 0.23, 28, 3);
+  if (palette === "pagi") {
+    makeSky(ctx, { top: "#3f78b8", mid: "#a9cfe8", bot: "#f6e8c6", sunDir: [0.5, 0.22, -0.8], sunCol: "#ffd9a0", sunPow: 1.0 });
+    setupLight(ctx, { fog: "#d9e6e6", fogDensity: 0.014, hemi: ["#a8c4e6", "#6d8a46", 0.7], sun: ["#ffe2b0", 3.0, [18, 14, -14]], shadowSize: 28 });
+  } else {
+    makeSky(ctx, { top: "#35568f", mid: "#f1a46a", bot: "#fcd9a2", sunDir: [-0.5, 0.12, -0.8], sunCol: "#ffb36b", sunPow: 1.1 });
+    setupLight(ctx, { fog: "#efba8a", fogDensity: 0.015, hemi: ["#8fa8d6", "#6d7e44", 0.6], sun: ["#ffb674", 3.0, [-20, 11, -14]], shadowSize: 28 });
+  }
+  makeTerrain(ctx, { colorAt: (c, x, y, z) => { const n = fbm(x * 0.12, z * 0.12, 5); c.set("#587f3e").lerp(col("#7c9a47"), n).multiplyScalar(0.85 + fbm(x * 0.7, z * 0.7, 9) * 0.3); } });
+  scatterGrass(ctx, { count: 9000, radius: 26, colors: ["#67943a", "#7fa545", "#557f33", "#9fb552"] });
+  scatterFlowers(ctx, { count: 260, radius: 22, colors: ["#ffe27a", "#ffffff", "#ff9bb0"] });
+  scatterForest(ctx, { count: 400, minR: 22, maxR: 76, exclude: (x, z) => z > 8 });
+  return ctx;
+}
+function placeSign(ctx, { x, z, rotY = 0, ...o }) {
+  const sb = makeSignBoard(o), hold = new THREE.Group(), w = o.w || 2.6;
+  [-1, 1].forEach((s) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 1.9, 7), new THREE.MeshStandardMaterial({ color: "#6b4a2c", roughness: 0.9 })); p.position.set(s * (w / 2 - 0.3), 0.95, 0); hold.add(p); });
+  sb.position.set(0, 1.9, 0.1); hold.add(sb); hold.position.set(x, ctx.heightAt(x, z), z); hold.rotation.y = rotY; shadowAll(hold); ctx.scene.add(hold);
+  return hold;
+}
+
 /* ---------- adegan ---------- */
 const scenes = {
   /* Lomba Tingkat regu: perkemahan pagi dengan menara dan tenda regu */
@@ -2299,6 +2323,92 @@ const scenes = {
     const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 600);
     cam.position.set(0, 2.8, 9.4); cam.lookAt(0, 2.2, -1.5);
     return { ctx, cam, o: { exposure: 1.02, bloom: [0.55, 0.8, 0.82], tilt: [0.52, 0.16, 10], highTint: "#ffbf80", shadowTint: "#2a3f6e", vignette: 0.55 } };
+  },
+
+  /* Kwarran: papan pengumuman ranting dengan tenda gugus depan kecamatan */
+  "kwarran-papan-ranting"() {
+    const ctx = meadow(201, "senja");
+    const nb = makeNoticeBoard(["KWARRAN", "KORGUDEP", "DKR", "SAKA", "MUSRAN", "LAPORAN"]); nb.position.set(0, ctx.heightAt(0, -2), -2); ctx.scene.add(nb);
+    makeTent(ctx, { x: -8.5, z: -5, rotY: 0.35, color: "#2f7fb5", w: 2.8, l: 3.2, h: 1.9 });
+    makeTent(ctx, { x: 8.5, z: -5, rotY: -0.35, color: "#d9772a", w: 2.8, l: 3.2, h: 1.9 });
+    makeTent(ctx, { x: 12.5, z: -9, rotY: -0.6, color: "#4b8a45", w: 2.8, l: 3.2, h: 1.9 });
+    placeSign(ctx, { x: 4.6, z: -0.6, rotY: -0.2, title: "KWARRAN", sub: "satu kecamatan, banyak gudep", dir: 1, w: 3.8, h: 1.0, base: "#e0b04a", seed: 430 });
+    makeLanternPost(ctx, { x: -5.0, z: 1.2, height: 3.0, power: 16, scale: 1.1 });
+    makeFlagPole(ctx, { x: -6.5, z: -3, height: 5.2, flag: true, flagW: 1.8 });
+    const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 600);
+    cam.position.set(0, 2.8, 9.4); cam.lookAt(0, 2.2, -1.5);
+    return { ctx, cam, o: { exposure: 1.02, bloom: [0.55, 0.8, 0.82], tilt: [0.52, 0.16, 10], highTint: "#ffbf80", shadowTint: "#2a3f6e", vignette: 0.55 } };
+  },
+
+  /* SPPP: tiga papan petunjuk (Renstra, Renja, Progja) dan meja peta dengan kompas */
+  "sppp-tiga-tahap-perencanaan"() {
+    const ctx = meadow(203, "pagi");
+    placeSign(ctx, { x: -5.2, z: -6.5, rotY: 0.3, title: "RENSTRA", sub: "arah lima tahun, disahkan Munas", dir: 1, w: 3.8, h: 1.0, base: "#e0b04a", seed: 440 });
+    placeSign(ctx, { x: 0.2, z: -3.8, rotY: 0.05, title: "RENJA", sub: "rencana kerja, disahkan Rakernas", dir: 1, w: 3.8, h: 1.0, base: "#7fb4d6", seed: 441 });
+    placeSign(ctx, { x: 5.4, z: -1.0, rotY: -0.3, title: "PROGJA", sub: "satu tahun anggaran", dir: 1, w: 3.8, h: 1.0, base: "#9bc57a", seed: 442 });
+    const tb = makeCampTable(3.6, 2.2, 1.1); tb.position.set(-3.6, ctx.heightAt(-3.6, 2.4), 2.4); tb.rotation.y = 0.25; ctx.scene.add(tb);
+    const top = ctx.heightAt(-3.6, 2.4) + 1.12;
+    const map = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.7), new THREE.MeshStandardMaterial({ map: makeMapTexture(), roughness: 0.9 })); map.rotation.x = -Math.PI / 2; map.rotation.z = 0.25; map.position.set(-3.6, top + 0.01, 2.4); map.receiveShadow = true; ctx.scene.add(map);
+    const cp = makeCompass(); cp.scale.setScalar(0.8); cp.position.set(-2.9, top + 0.07, 2.7); ctx.scene.add(cp);
+    const nbk = makeNotebook(); nbk.scale.setScalar(0.4); nbk.position.set(-4.5, top, 2.2); nbk.rotation.y = 0.5; ctx.scene.add(nbk);
+    makeFlagPole(ctx, { x: 9.5, z: -7, height: 6.4, flag: true, flagW: 2.0 });
+    const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 600);
+    cam.position.set(0.5, 3.2, 10.2); cam.lookAt(0.2, 1.7, -2.0);
+    return { ctx, cam, o: { exposure: 1.05, bloom: [0.3, 0.7, 0.9], tilt: [0.55, 0.16, 9], highTint: "#fff0cc", shadowTint: "#2b5686", vignette: 0.45, sat: 1.1 } };
+  },
+
+  /* KPPD: empat hari kelas dan tiga hari kemah: papan tulis, meja laptop, tenda, ransel */
+  "kppd-kelas-dan-kemah"() {
+    const ctx = meadow(205, "pagi");
+    const cb = makeChalkboard(); cb.position.set(-3.6, ctx.heightAt(-3.6, -3.2), -3.2); cb.rotation.y = 0.2; ctx.scene.add(cb);
+    const tb = makeCampTable(3.6, 2.0, 1.1); tb.position.set(3.4, ctx.heightAt(3.4, 0.2), 0.2); tb.rotation.y = -0.15; ctx.scene.add(tb);
+    const top = ctx.heightAt(3.4, 0.2) + 1.12;
+    const lp = makeLaptop(); lp.scale.setScalar(0.9); lp.position.set(3.0, top, 0.2); lp.rotation.y = -0.35; ctx.scene.add(lp);
+    const nbk = makeNotebook(); nbk.scale.setScalar(0.4); nbk.position.set(4.3, top, 0.4); nbk.rotation.y = 0.3; ctx.scene.add(nbk);
+    makeTent(ctx, { x: 8.8, z: -6.5, rotY: -0.45, color: "#d9772a", w: 2.8, l: 3.2, h: 1.9 });
+    makeTent(ctx, { x: 12.2, z: -3.5, rotY: -0.7, color: "#2f7fb5", w: 2.8, l: 3.2, h: 1.9 });
+    [["#3b6d8f", -0.6, 3.2], ["#b2452b", 0.4, 3.6], ["#4a7d3b", 1.3, 3.3]].forEach(([c, x, z], i) => { const b = makeBackpack(c); b.scale.setScalar(0.7); b.position.set(x - 2.4, ctx.heightAt(x - 2.4, z), z); b.rotation.y = 0.5 - i * 0.6; ctx.scene.add(b); });
+    placeSign(ctx, { x: -0.2, z: -7.2, rotY: 0.05, title: "KPPD", sub: "4 hari kelas, 3 hari kemah", dir: 1, w: 3.8, h: 1.0, base: "#e0b04a", seed: 450 });
+    const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 600);
+    cam.position.set(0.5, 3.0, 10.0); cam.lookAt(1.5, 1.7, -1.5);
+    return { ctx, cam, o: { exposure: 1.05, bloom: [0.3, 0.7, 0.9], tilt: [0.55, 0.16, 9], highTint: "#fff0cc", shadowTint: "#2b5686", vignette: 0.45, sat: 1.1 } };
+  },
+
+  /* Pusdiklatnas: gedung pusat pendidikan, tumpukan buku kurikulum, papan nama */
+  "pusdiklatnas-gedung-kurikulum"() {
+    const ctx = meadow(207, "senja");
+    { const hall = new THREE.Group(), wallM = new THREE.MeshStandardMaterial({ color: "#efe6d2", roughness: 0.9 }), roofM = new THREE.MeshStandardMaterial({ color: "#a8412f", roughness: 0.7 });
+      const body = new THREE.Mesh(new THREE.BoxGeometry(13, 3.8, 5.5), wallM); body.position.y = 1.9; hall.add(body);
+      const rs = new THREE.Shape(); rs.moveTo(-3.2, 0); rs.lineTo(3.2, 0); rs.lineTo(0, 2.2); rs.closePath();
+      const roof = new THREE.Mesh(new THREE.ExtrudeGeometry(rs, { depth: 14, bevelEnabled: false }), roofM); roof.rotation.y = Math.PI / 2; roof.position.set(-7, 3.8, 0); hall.add(roof);
+      for (let i = 0; i < 5; i++) { const w = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.5, 0.06), new THREE.MeshBasicMaterial({ color: "#3a4a52" })); w.position.set(-5 + i * 2.5, 2.2, 2.78); hall.add(w); }
+      const door = new THREE.Mesh(new THREE.BoxGeometry(1.3, 2.2, 0.08), new THREE.MeshStandardMaterial({ color: "#6b4a2c", roughness: 0.8 })); door.position.set(0, 1.1, 2.78); hall.add(door);
+      hall.position.set(0, ctx.heightAt(0, -11), -11); shadowAll(hall); ctx.scene.add(hall); }
+    [-7.5, 7.5].forEach((x) => makeFlagPole(ctx, { x, z: -5, height: 6.4, flag: true, flagW: 2.0 }));
+    placeSign(ctx, { x: 0, z: -3.4, rotY: 0, title: "PUSDIKLATNAS", sub: "kurikulum, standar, diklat", dir: 1, w: 4.2, h: 1.0, base: "#e0b04a", seed: 460 });
+    const tb = makeCampTable(3.4, 2.0, 1.1); tb.position.set(-3.6, ctx.heightAt(-3.6, 2.4), 2.4); tb.rotation.y = 0.2; ctx.scene.add(tb);
+    const top = ctx.heightAt(-3.6, 2.4) + 1.12;
+    [["#8a2d2d", 0], ["#2d5b8a", 1], ["#3b7a45", 2], ["#c9973c", 3]].forEach(([c, i]) => { const bk = makeBook(1.1, 0.8, 0.16, c); bk.position.set(-4.2 + (i % 2) * 0.1, top + 0.08 + i * 0.17, 2.3); bk.rotation.y = 0.15 * (i - 1.5); ctx.scene.add(bk); });
+    const ob = makeOpenBook(); ob.scale.setScalar(0.5); ob.position.set(-2.8, top, 2.6); ob.rotation.y = 0.3; ctx.scene.add(ob);
+    const cb = makeChalkboard(); cb.scale.setScalar(0.85); cb.position.set(4.8, ctx.heightAt(4.8, 1.2), 1.2); cb.rotation.y = -0.35; ctx.scene.add(cb);
+    const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 600);
+    cam.position.set(0, 3.2, 11.0); cam.lookAt(0, 2.3, -3.0);
+    return { ctx, cam, o: { exposure: 1.02, bloom: [0.55, 0.8, 0.82], tilt: [0.52, 0.16, 10], highTint: "#ffbf80", shadowTint: "#2a3f6e", vignette: 0.55 } };
+  },
+
+  /* Mabi: lima panji bertingkat (Mabinas sampai Mabigus) dan meja musyawarah */
+  "mabi-panji-bertingkat"() {
+    const ctx = meadow(209, "pagi");
+    [["#c2271d", 1.25], ["#2f7fb5", 1.1], ["#e0b04a", 0.95], ["#4b8a45", 0.8], ["#8a5ab5", 0.65]].forEach(([c, s], i) => { const x = -7.2 + i * 3.6, ps = makePennantStaff(c); ps.scale.setScalar(s); ps.position.set(x, ctx.heightAt(x, -5.5), -5.5); ps.rotation.y = -0.2; ctx.scene.add(ps); });
+    placeSign(ctx, { x: 0, z: -2.2, rotY: 0, title: "MABI", sub: "bimbing, bantu, konsultasi", dir: 1, w: 4.0, h: 1.0, base: "#e0b04a", seed: 470 });
+    const tb = makeCampTable(4.4, 2.2, 1.1); tb.position.set(0, ctx.heightAt(0, 3.2), 3.2); ctx.scene.add(tb);
+    const top = ctx.heightAt(0, 3.2) + 1.12;
+    const nbk = makeNotebook(); nbk.scale.setScalar(0.4); nbk.position.set(-1.0, top, 3.2); nbk.rotation.y = 0.2; ctx.scene.add(nbk);
+    const jr = makeJar("#7fc4e8"); jr.scale.setScalar(1.1); jr.position.set(1.2, top, 3.3); ctx.scene.add(jr);
+    [-1.5, 0, 1.5].forEach((x) => { const st = makeStool(); st.position.set(x, ctx.heightAt(x, 5.0), 5.0); ctx.scene.add(st); });
+    const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 600);
+    cam.position.set(0, 3.2, 11.0); cam.lookAt(0, 1.9, -1.5);
+    return { ctx, cam, o: { exposure: 1.05, bloom: [0.3, 0.7, 0.9], tilt: [0.55, 0.16, 9], highTint: "#fff0cc", shadowTint: "#2b5686", vignette: 0.45, sat: 1.1 } };
   },
 
 };
