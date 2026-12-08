@@ -6998,6 +6998,388 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
       tags: [{ id: "tanda-penghargaan", name: "tanda penghargaan" }, { id: "lencana", name: "lencana" }, { id: "bintang-tahunan", name: "Bintang Tahunan" }, { id: "seragam", name: "seragam" }, { id: "jukran-kwarnas", name: "Juknis Kwarnas" }],
       isEditorPick: false,
     },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-upacara-juknis",
+      slug: "upacara-dalam-gerakan-pramuka-menurut-juknis-178-1979-barisan-petugas-dan-jenis",
+      permalinkSlug: "upacara-juknis",
+      title: "Upacara dalam Gerakan Pramuka (Juknis 178/1979): Bentuk Barisan, Petugas, dan Enam Jenis Upacara",
+      kind: "artikel",
+      excerpt: "Ringkasan Petunjuk Penyelenggaraan Upacara di dalam Gerakan Pramuka (Keputusan Kwarnas 178/1979): tujuan, bentuk barisan tiap golongan, petugas, urutan pengibaran, upacara pelantikan dan kenaikan tingkat, serta catatan penerapan masa kini.",
+      thumbnailUrl: "/images/bacaan/upacara-tiga-bentuk-barisan.jpg",
+      thumbnailAlt: "Tiga formasi kerucut di padang rumput: lingkaran, setengah lingkaran, dan garis lurus, dengan tiang bendera Merah Putih di belakang papan Upacara.",
+      content: `<p>Setiap latihan Pramuka dibuka dan ditutup dengan upacara, tetapi jarang ada yang bertanya mengapa Siaga berbaris melingkar, Penggalang berbentuk setengah lingkaran, dan Penegak berbaris lurus. Jawabannya ada di Petunjuk Penyelenggaraan Upacara di dalam Gerakan Pramuka, Keputusan Kwartir Nasional Gerakan Pramuka Nomor 178 Tahun 1979, yang ditetapkan di Jakarta pada 27 Oktober 1979 oleh Ketua Kwarnas Letjen TNI (Purn) Mashudi. Saya membacanya langsung dari berkas resmi di situs Kwarnas. Naskahnya berusia lebih dari empat dekade, tetapi logika pendidikan di baliknya masih berguna bagi pembina yang ingin upacara tidak sekadar rutinitas.</p>
+<figure><img src="/images/bacaan/upacara-tiga-bentuk-barisan.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Tiga formasi kerucut di padang rumput: lingkaran, setengah lingkaran, dan garis lurus, dengan tiang bendera Merah Putih di belakang papan Upacara."><figcaption>Bentuk barisan menyesuaikan perkembangan jiwa: melingkar untuk Siaga, angkare untuk Penggalang, bersaf untuk Penegak dan Pandega.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Upacara adalah alat pendidikan untuk melatih disiplin, tenggang rasa, tanggung jawab, kesadaran nasional, dan ketakwaan. Setiap upacara wajib memuat pengibaran Merah Putih, pembacaan Pancasila, pembacaan Kode Kehormatan, dan doa, dengan bentuk barisan yang disesuaikan golongan.</p></aside>
+<h2 id="tujuan">Mengapa upacara diatur</h2>
+<p>Bagian menimbang menyebut dua alasan: upacara adalah alat pendidikan untuk membiasakan tertib dan menanamkan cinta tanah air, disiplin, gotong royong, tanggung jawab, dan takwa; dan upacara dalam Gerakan Pramuka belum diatur seragam sehingga belum berfungsi optimal. Karena itu petunjuk ini bertujuan menertibkan, melancarkan, dan mengembangkan pelaksanaan upacara sehingga tercapai keseragaman. Sasarannya tujuh: cinta tanah air, bangsa, dan agama; tanggung jawab dan disiplin pribadi; tertib dalam hidup sehari-hari; jiwa gotong royong dan percaya kepada orang lain; dapat memimpin dan dipimpin; dapat melaksanakan upacara dengan khidmat dan tertib; serta meningkatnya ketakwaan.</p>
+<h2 id="barisan">Bentuk barisan tiap golongan</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-barisan" tabindex="0">
+<table>
+<caption id="tabel-barisan">Bentuk barisan upacara menurut Pt. 7 dan kode kehormatan yang dibacakan.</caption>
+<thead><tr><th scope="col">Golongan</th><th scope="col">Bentuk barisan</th><th scope="col">Alasan dalam dokumen</th><th scope="col">Kode kehormatan</th></tr></thead>
+<tbody>
+<tr><th scope="row">Siaga</th><td>Lingkaran</td><td>Perhatian dan perkembangan jiwa masih terpusat pada orang tua atau pembina</td><td>Dwidarma</td></tr>
+<tr><th scope="row">Penggalang</th><td>Angkare</td><td>Perhatian dan perkembangan jiwa mulai terbuka</td><td>Dasadarma</td></tr>
+<tr><th scope="row">Penegak dan Pandega</th><td>Bersaf</td><td>Perhatian dan perkembangan jiwa sudah terbuka luas</td><td>Dasadarma</td></tr>
+</tbody>
+</table>
+</div>
+<p>Bila peserta terdiri atas dua golongan atau lebih, bentuk barisan ditentukan pimpinan atau pengatur upacara sesuai keadaan setempat. Pada pembacaan Dwidarma dan Dasadarma peserta tidak memberi hormat; penghormatan dilakukan saat mengucapkan Dwisatya atau Trisatya. Doa dilakukan dengan menundukkan kepala, dan seluruh rangkaian dilaksanakan dengan khidmat. Perbedaan kode kehormatan per golongan dijelaskan di <a href="/bacaan/kode-kehormatan-pramuka-per-golongan">kode kehormatan Pramuka per golongan</a>.</p>
+<h2 id="unsur-wajib">Empat unsur wajib dan enam jenis upacara</h2>
+<p>Setiap upacara dalam Gerakan Pramuka harus memuat pengibaran Sang Merah Putih, pembacaan Pancasila, pembacaan Kode Kehormatan Pramuka, dan doa. Untuk upacara di luar Gerakan Pramuka, pelaksanaan mengikuti ketentuan penyelenggaranya. Jenis upacara ada enam: upacara umum, pembukaan atau penutupan latihan, pelantikan, kenaikan tingkat, pindah golongan, dan meninggalkan ambalan atau racana. Tempatnya boleh di dalam ruangan atau lapangan.</p>
+<h2 id="petugas">Siapa bertugas apa</h2>
+<ul>
+<li><strong>Pembina Upacara</strong> menerima penghormatan, mengesahkan dan boleh mengubah rencana acara sesuai situasi, serta dapat melimpahkan wewenang kepada pemimpin upacara.</li>
+<li><strong>Pemimpin Upacara</strong> memimpin penghormatan kepada pembina upacara, menjaga ketertiban peserta, dan bertanggung jawab kepada pembina upacara.</li>
+<li><strong>Pengatur Upacara (protokol)</strong> menyusun rencana, mengendalikan jalannya upacara, dan mengajukan rencana untuk disahkan.</li>
+<li><strong>Pembawa Acara</strong> membaca acara dan, dalam keadaan terpaksa, mengambil kebijakan dengan persetujuan pengatur.</li>
+<li><strong>Pengibar Bendera</strong> mengibarkan dan menurunkan Merah Putih sesuai ketentuan, dan petugas lain mengerjakan sisa tugas seperti pembaca Dasadarma atau pemimpin lagu.</li>
+</ul>
+<h2 id="pengibaran">Urutan pengibaran dan penurunan</h2>
+<p>Dokumen memuat 15 langkah pengibaran: pasukan disiapkan pemimpin upacara; pembina menempati tempat; penghormatan kepada pembina; laporan siap dimulai; petugas mengikatkan bendera dan menyatakan &ldquo;Bendera siap&rdquo;; aba-aba hormat sampai bendera tiba di puncak (boleh diiringi Indonesia Raya); aba-aba tegak; petugas mundur tiga langkah dan memberi hormat; mengheningkan cipta dan berdoa; pembacaan Pancasila; amanat pembina; laporan selesai; penghormatan kepada pembina; pembina meninggalkan tempat; dan pembubaran. Penurunan bendera mengikuti pola serupa, dan bendera dilipat serta dibawa ke tempat semula tanpa balik kanan. Untuk berkabung, bendera dinaikkan lebih dulu ke puncak lalu diturunkan sampai setengah tiang, dan penurunannya juga melalui puncak tiang. Saat laporan, pemimpin upacara menghormat sebelum melapor di awal, tetapi pada laporan penutup langsung melapor lalu memberi hormat. Mengheningkan cipta dilakukan dengan topi tetap dipakai, dan jika ada aubade, lagu dinyanyikan setelah pembina berada di mimbar lain.</p>
+<h2 id="siaga">Upacara di perindukan Siaga</h2>
+<p>Barung terbaik diminta menyiapkan perlengkapan dan memimpin upacara pembukaan. Pemimpin upacara memanggil anggota membentuk lingkaran besar mengelilingi standar bendera; pembina siaga dijemput dan berdiri di tengah. Pembina membaca Pancasila yang ditirukan anggota, pemimpin upacara membaca Dwidarma, lalu ada pengumuman dan doa. Pelantikan Calon Siaga menjadi Siaga Mula dilakukan setelah upacara pembukaan pada hari latihan biasa: ada tanya jawab syarat kecakapan umum, Dwisatya dituntun pembina sambil memegang Merah Putih, penyematan tanda dengan nasihat, lalu ucapan selamat. Pindah ke golongan Penggalang dilakukan pada usia 11 tahun, dan pembina menjelaskan bahwa perpindahan itu bukan karena kecakapan tetapi karena usia.</p>
+<h2 id="penggalang">Upacara di pasukan Penggalang</h2>
+<p>Pratama memeriksa kerapian anggota, mengumpulkan regu dalam angkare, mengecek petugas upacara, menjemput pembina, lalu menyerahkan pasukan setelah memimpin penghormatan. Regu petugas menyiapkan perlengkapan, dan regu petugas upacara latihan berikutnya diumumkan saat penutupan. Dalam pelantikan Penggalang Ramu, calon secara sukarela mengucapkan Trisatya dengan tangan kanan memegang ujung Sang Merah Putih yang ditempelkan di dada kiri, sementara anggota pasukan menghormat. Kenaikan tingkat ke Rakit atau Terap diulang dengan Trisatya serta pelepasan tanda lama dan penyematan tanda baru. Pindah ke Penegak dilakukan pada usia 16 tahun, juga dengan penjelasan bahwa alasannya usia dan perkembangan jiwa. Peserta dapat menyiapkan upacara ini bersama <a href="/bacaan/perjusa-perkemahan-jumat-sabtu">Perjusa</a> atau <a href="/bacaan/penggalang-garuda">jalur Penggalang Garuda</a>.</p>
+<h2 id="penegak">Upacara di ambalan Penegak dan Racana Pandega</h2>
+<p>Di ambalan, Sangga Kerja menyiapkan perlengkapan, Pradana mengumpulkan anggota bersaf, pemimpin sangga melapor, dan pembina dijemput. Pembina atau pembina upacara membaca Pancasila. Penutupan memuat renungan atau sandi ambalan. Jenis upacara khusus ambalan ada sembilan: pembukaan, penutupan, penerimaan tamu, penerimaan calon, pelantikan, kenaikan tingkat, pemberian TKK, pindah ke racana, dan pelepasan. Penerimaan calon dilakukan dengan tanya jawab tentang keadaan pribadi tamu, lalu ambalan bermusyawarah. Pelantikan Calon Penegak menjadi Bantara tidak boleh dihadiri calon penegak lain; calon diantar pendamping kanan dan kiri, pembina meminta penjelasan tentang watak dan kecakapannya, dan setelah Trisatya, calon menyematkan sendiri tanda Bantara. Pelepasan Penegak yang akan terjun ke masyarakat dilakukan informal di luar pertemuan rutin, ditutup dengan ramah tamah dan rantai persaudaraan. Upacara di Racana Pandega mengikuti aspirasi Pandega atas dasar ketentuan ambalan. Jalur lengkapnya ada di <a href="/bacaan/peta-perjalanan-penegak-pandega">peta perjalanan Penegak dan Pandega</a>.</p>
+<h2 id="variasi">Keanekaragaman yang dibolehkan</h2>
+<p>Dokumen mendorong pembina membuat variasi agar anggota tidak bosan, asalkan tidak mengurangi prinsip yang tercantum dan tetap menjaga kekhidmatan. Upacara yang tidak diatur diserahkan kepada kebijaksanaan pembina. Prinsip ini bisa dipakai untuk upacara tematik, misalnya peringatan Hari Pramuka, sambil tetap memuat empat unsur wajib.</p>
+<h2 id="praktik">Catatan penerapan masa kini</h2>
+<ul>
+<li>Dokumen 1979 memakai sebutan lama seperti Dwidarma dan Dasadarma; rujuk teks Satya dan Darma yang berlaku saat ini di <a href="/bacaan/kode-kehormatan-metode-belajar-kepramukaan-uu-12-2010">kode kehormatan menurut UU 12/2010</a>.</li>
+<li>Aturan seragam upacara dan tata penghormatan terkini dibahas di <a href="/bacaan/pakaian-seragam-pramuka-aturan">pakaian seragam Pramuka</a>; periksa pula tata upacara bendera yang ditetapkan pemerintah.</li>
+<li>Gunakan pelantikan dan kenaikan tingkat sebagai momen pendidikan, bukan hanya seremoni: tanya jawab SKU di depan teman dipakai untuk memastikan anak benar-benar memahami.</li>
+<li>Rancang peran petugas bergilir agar semua regu atau sangga mendapat kesempatan memimpin.</li>
+</ul>
+<p>Daftar di atas adalah saran redaksi, bukan isi keputusan Kwarnas.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Mengapa Siaga berbaris melingkar?</h3>
+<p>Menurut dokumen, perhatian dan perkembangan jiwa Siaga masih terpusat pada orang tua atau pembina, sehingga lingkaran dengan pembina di tengah dianggap sesuai.</p>
+<h3>Apakah peserta memberi hormat saat membaca Dasadarma?</h3>
+<p>Tidak. Menurut dokumen, penghormatan dilakukan pada saat pengucapan Dwisatya atau Trisatya.</p>
+<h3>Apakah dokumen ini masih berlaku?</h3>
+<p>Berkasnya masih tercantum dalam daftar peraturan Kwarnas. Karena usianya, periksa pedoman terbaru dari kwartir Anda, terutama untuk istilah dan seragam.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Salinan-SK-178-1979-Upacara-dalam-Gerakan-Pramuka.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 178 Tahun 1979 tentang Petunjuk Penyelenggaraan Upacara di dalam Gerakan Pramuka</a>.</li>
+<li><a href="https://pramuka.or.id/peraturan">Daftar peraturan Kwartir Nasional</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Periksa petunjuk kwartir yang terbaru untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "upacara", name: "upacara" }, { id: "barisan", name: "barisan" }, { id: "pelantikan", name: "pelantikan" }, { id: "sistem-among", name: "sistem among" }, { id: "jukran-kwarnas", name: "Juknis Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-penomoran-gudep-juknis",
+      slug: "sistem-penomoran-kwartir-dan-gugus-depan-menurut-juknis-50-2003-cara-membaca-nomor",
+      permalinkSlug: "penomoran-gudep-juknis",
+      title: "Sistem Penomoran Kwartir dan Gugus Depan (SK 50/2003): Cara Membaca dan Menetapkan Nomor Gudep",
+      kind: "artikel",
+      excerpt: "Penjelasan Keputusan Kwarnas 50/2003 tentang Sistem Penomoran Kwartir dan Gugusdepan: panjang digit tiap tingkat, siapa yang menetapkan, ganjil untuk putra dan genap untuk putri, nomor gudep di luar negeri, pemekaran, dan penggunaan di lengan seragam.",
+      thumbnailUrl: "/images/bacaan/penomoran-kwartir-gudep-rantai-nomor.jpg",
+      thumbnailAlt: "Empat papan petunjuk bernomor 09, 0912, 091204, dan 04-017 pada tiang yang makin tinggi, dengan tiang bendera dan tenda di belakangnya.",
+      content: `<p>Pernahkah Anda memperhatikan deretan angka pada lengan kanan seragam Pramuka, di bawah nomor kwartir cabang? Angka itu bukan hiasan: ia adalah alamat gugus depan yang disusun menurut sistem tertentu. Aturannya tertulis dalam Keputusan Kwartir Nasional Gerakan Pramuka Nomor 50 Tahun 2003 tentang Sistem Penomoran Kwartir dan Gugusdepan, ditandatangani Ketua Kwarnas H. A. Rivai Harahap (lampiran bertanggal 29 Mei 2003). Saya membaca teks resminya dari situs Kwarnas. Artikel ini menjelaskan cara membaca dan menetapkan nomor, dan di mana aturan lama berbeda dari keadaan sekarang.</p>
+<figure><img src="/images/bacaan/penomoran-kwartir-gudep-rantai-nomor.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Empat papan petunjuk bernomor 09, 0912, 091204, dan 04-017 pada tiang yang makin tinggi, dengan tiang bendera dan tenda di belakangnya."><figcaption>Nomor menjadi makin panjang ke bawah: kwarda, kwarcab, kwarran, lalu gugus depan.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Kwarda dua digit, kwarcab empat digit, kwarran enam digit, dan gudep lima digit (dua digit kwarran, garis pemisah, tiga digit urut). Gudep putra bernomor ganjil dan putri genap. Nomor dipakai dalam perekaman data, surat-menyurat, dan atribut lengan.</p></aside>
+<h2 id="latar">Latar belakang</h2>
+<p>Keputusan ini lahir karena pemekaran kwarda dan kwarcab telah mengubah jumlah dan komposisi nomor kode kwartir, dan agar tertib administrasi tercapai. Ia mencabut ketentuan penomoran gudep dalam Keputusan 44/1998 (lampiran II, bab III, butir 3) dan ketentuan di Keputusan 5/1989 tentang Tanda Satuan (bab IV, butir 11), serta memberi masa transisi satu tahun bagi kwartir dan gugus depan. Dasarnya mencakup AD/ART, Keputusan 187/1983 tentang pokok sistem administrasi umum, Keputusan 5/1989, dan Keputusan 44/1998.</p>
+<h2 id="struktur">Struktur nomor tiap tingkat</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-nomor" tabindex="0">
+<table>
+<caption id="tabel-nomor">Panjang dan komposisi nomor kode menurut Bab II dan III.</caption>
+<thead><tr><th scope="col">Tingkat</th><th scope="col">Digit</th><th scope="col">Susunan</th><th scope="col">Contoh ilustrasi</th></tr></thead>
+<tbody>
+<tr><th scope="row">Kwartir Daerah</th><td>2</td><td>Urutan yang ditetapkan Kwarnas</td><td>09</td></tr>
+<tr><th scope="row">Kwartir Cabang</th><td>4</td><td>Kode kwarda + dua digit urutan kwarcab</td><td>0912</td></tr>
+<tr><th scope="row">Kwartir Ranting</th><td>6</td><td>Kode kwarda + kode kwarcab + dua digit urutan kwarran</td><td>091204</td></tr>
+<tr><th scope="row">Gugus depan</th><td>5</td><td>Dua digit nomor kwarran, garis pemisah, tiga digit urutan gudep dalam kecamatan</td><td>04-017</td></tr>
+</tbody>
+</table>
+</div>
+<p>Contoh pada kolom terakhir adalah ilustrasi redaksi untuk membantu membaca, bukan nomor kwartir sebenarnya. Dalam contoh itu, 09 adalah kwarda, 12 kwarcab di dalamnya, 04 kwarran di dalamnya, dan 017 gugus depan dalam kecamatan tersebut.</p>
+<h2 id="wewenang">Siapa menetapkan nomor</h2>
+<ul>
+<li>Kwarnas menetapkan nomor kwarda dan nomor gugus depan Gerakan Pramuka di luar negeri.</li>
+<li>Kwarda menetapkan nomor kwarcab dalam wilayahnya.</li>
+<li>Kwarcab menetapkan nomor kwarran dan nomor gugus depan dalam wilayahnya.</li>
+</ul>
+<p>Pembagian ini mengikuti jenjang organisasi yang dijelaskan di <a href="/bacaan/struktur-organisasi-gerakan-pramuka-gugus-depan-kwartir">struktur organisasi gugus depan dan kwartir</a> dan <a href="/bacaan/kwartir-melayani-gugus-depan">kwartir melayani gugus depan</a>.</p>
+<h2 id="ganjil-genap">Ganjil untuk putra, genap untuk putri</h2>
+<p>Nomor kode untuk gugus depan putra dan putri dibedakan: nomor ganjil untuk gudep putra, dan nomor genap untuk gudep putri. Karena itu satu sekolah yang memiliki gudep putra dan putri akan memegang dua nomor yang berurutan atau berbeda satu, tergantung urutan penetapan kwarcab. Ketentuan putra dan putri terpisah ini sejalan dengan ketentuan dasar gugus depan; lihat pula <a href="/bacaan/gudep-perguruan-tinggi">gugus depan di kampus</a> yang masih mengikuti pola satu gudep putra dan satu putri.</p>
+<h2 id="luar-negeri">Gugus depan di luar negeri</h2>
+<p>Gugus depan di perwakilan RI di luar negeri dibina langsung Kwarnas. Nomornya tiga digit: satu digit kode wilayah dan dua digit nomor urut dalam benua. Kode wilayah dalam dokumen: 1 Afrika, 2 Arab, 3 Asia-Pasifik, 4 Eurasia, 5 Eropa, dan 6 Amerika. Untuk atribut lengan baju kanan, dipakai lima digit: dua digit nomor kode Kwarnas, garis pemisah, dan tiga digit nomor gudep.</p>
+<h2 id="pemekaran">Saat terjadi pemekaran</h2>
+<p>Jika kwarda dibentuk lewat pemekaran, nomornya ditetapkan Kwarnas; kwarda lama dan baru lalu menata nomor kwarcab dalam wilayah masing-masing. Jika kwarcab dimekarkan, nomor kwarcab baru ditetapkan kwarda, dan kwarcab menata nomor kwarran dan gudep dalam jajarannya. Prinsipnya: yang menetapkan selalu pihak satu tingkat di atas.</p>
+<h2 id="penggunaan">Untuk apa nomor dipakai</h2>
+<p>Nomor kode secara keseluruhan dipakai dalam semua perekaman data tentang kwartir dan satuan. Nomor kode kwartir juga dipakai dalam penomoran surat-menyurat sesuai sistem administrasi kwartir. Nomor gudep lima digit dipakai sebagai atribut identifikasi satuan pada lengan baju kanan, di bawah nomor kwarcab. Atribut lain dijelaskan di <a href="/bacaan/tanda-pengenal-pramuka-jenis-fungsi-cara-memahami">tanda pengenal Pramuka</a> dan <a href="/bacaan/atribut-gerakan-pramuka-lambang-bendera-panji-himne-seragam-uu">atribut Gerakan Pramuka</a>.</p>
+<h2 id="daftar">Daftar kode kwarda tahun 2003</h2>
+<p>Lampiran memuat 31 kode, dari 00 untuk Kwarnas, 01 Nanggroe Aceh Darussalam, 02 Sumatera Utara, 03 Sumatera Barat, 04 Riau, 05 Sumatera Selatan, 06 Jambi, 07 Bengkulu, 08 Lampung, 09 Jawa Barat, 10 DKI Jakarta, 11 Jawa Tengah, 12 DI Yogyakarta, 13 Jawa Timur, 14 Kalimantan Barat, 15 Kalimantan Tengah, 16 Kalimantan Selatan, 17 Kalimantan Timur, 18 Sulawesi Utara, 19 Sulawesi Tengah, 20 Sulawesi Tenggara, 21 Sulawesi Selatan, 22 Bali, 23 Nusa Tenggara Barat, 24 Nusa Tenggara Timur, 25 Maluku, 26 Papua, 27 Banten, 28 Gorontalo, 29 Bangka Belitung, sampai 30 Maluku Utara. Daftar ini adalah keadaan tahun 2003. Provinsi baru yang terbentuk sesudahnya tidak ada dalam daftar, sehingga kode kwarda terbaru perlu dicek ke Kwarnas atau kwarda setempat.</p>
+<h2 id="praktik">Praktik bagi pengurus gudep</h2>
+<ul>
+<li>Pastikan nomor gudep yang tertera di surat keputusan pengesahan sama dengan yang dipakai pada atribut dan formulir pendataan.</li>
+<li>Saat mengisi data keanggotaan, tulis nomor lengkap dengan garis pemisah agar tidak tertukar dengan gudep sekecamatan.</li>
+<li>Kalau gudep pindah wilayah kecamatan atau kwarcab dimekarkan, tanyakan apakah nomor perlu ditata ulang.</li>
+<li>Simpan arsip nomor di buku induk; lihat <a href="/bacaan/administrasi-gugus-depan-buku-dan-dokumen-wajib">administrasi gugus depan</a>.</li>
+</ul>
+<p>Daftar ini adalah saran redaksi, bukan isi keputusan Kwarnas.</p>
+<h2 id="contoh-baca">Latihan membaca nomor</h2>
+<p>Bayangkan sebuah surat dari kwartir bernomor kode 091204. Dua digit pertama (09) menunjukkan kwarda, dua digit berikutnya (12) kwarcab di dalam kwarda itu, dan dua digit terakhir (04) kwarran di dalam kwarcab itu. Gugus depan di kwarran tersebut kemudian diberi nomor 04 diikuti garis pemisah dan tiga digit urutan, misalnya 04-017 untuk gudep putra dan 04-018 untuk gudep putri. Dengan begitu, hanya dengan melihat lengan baju, orang dapat mengetahui bahwa pemakainya berasal dari gugus depan tertentu di kwarran tertentu. Ini juga membantu pendataan: dua gudep di kwarcab berbeda boleh sama-sama memakai nomor 04-017 karena yang membedakan adalah nomor kwarcab di atasnya. Contoh ini hanyalah ilustrasi redaksi untuk memudahkan pemahaman aturan, bukan data kwartir sebenarnya.</p>
+
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Mengapa gudep putra selalu ganjil?</h3>
+<p>Itu ketentuan pasal 2: nomor ganjil untuk gudep putra dan genap untuk putri, agar jenis gugus depan terbaca dari nomornya.</p>
+<h3>Siapa yang berhak mengubah nomor gudep?</h3>
+<p>Kwarcab, karena nomor kwarran dan gudep ditetapkan kwarcab untuk wilayahnya.</p>
+<h3>Apakah aturan 2003 masih dipakai?</h3>
+<p>Keputusan ini masih tercantum dalam daftar peraturan Kwarnas. Karena ada pemekaran dan kebijakan administrasi yang lebih baru, konfirmasikan format terkini ke kwarcab Anda.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Salinan-SK-050-2003-Jukran-Sistem-Penomoran-Kwartir-dan-Gudep.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 50 Tahun 2003 tentang Sistem Penomoran Kwartir dan Gugusdepan</a>, Lampiran I dan daftar nomor kode kwartir.</li>
+<li><a href="https://pramuka.or.id/peraturan">Daftar peraturan Kwartir Nasional</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Contoh nomor adalah ilustrasi redaksi. Periksa ke kwartir untuk nomor resmi.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "penomoran-gudep", name: "penomoran gudep" }, { id: "kwartir", name: "kwartir" }, { id: "administrasi", name: "administrasi" }, { id: "atribut", name: "atribut seragam" }, { id: "jukran-kwarnas", name: "Juknis Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-ppbn-juknis",
+      slug: "pendidikan-pendahuluan-bela-negara-dalam-gerakan-pramuka-menurut-pedoman-28-1996",
+      permalinkSlug: "ppbn-pramuka-juknis",
+      title: "Pendidikan Pendahuluan Bela Negara dalam Gerakan Pramuka (Pedoman 28/1996): Peran, Materi, dan Contoh Kegiatan",
+      kind: "artikel",
+      excerpt: "Ringkasan Pedoman Pelaksanaan PPBN dalam Gerakan Pramuka (Keputusan Kwarnas 28/1996): pengertian, enam ciri sasaran, lima peran anggota, materi, metode, contoh kegiatan per golongan, serta catatan bahwa kemampuan awal bela negara tidak bersifat militer.",
+      thumbnailUrl: "/images/bacaan/ppbn-halang-rintang-bela-negara.jpg",
+      thumbnailAlt: "Lintasan halang rintang dengan simpai berwarna, kerucut slalom, tali pembatas, tiang Merah Putih, dan papan Bela Negara.",
+      content: `<p>Istilah bela negara sering terdengar tegas, bahkan militeristik, padahal dokumen resmi Kwartir Nasional tentangnya menegaskan hal sebaliknya: kemampuan awal bela negara bagi Pramuka bersifat psikis dan jasmani, &ldquo;tidak bersifat latihan kemiliteran&rdquo;. Dokumen itu adalah Pedoman Pelaksanaan Pendidikan Pendahuluan Bela Negara (PPBN) dalam Gerakan Pramuka, Keputusan Kwartir Nasional Nomor 028 Tahun 1996, ditetapkan di Jakarta pada 26 Februari 1996 oleh Ketua Kwarnas Letjen TNI (Purn) H. Himawan Soetanto. Saya membacanya langsung dari berkas resmi Kwarnas. Naskahnya mencerminkan konteks 1990-an, sehingga beberapa rujukannya sudah usang; tetapi struktur gagasannya tentang peran, materi, dan evaluasi masih relevan sebagai kerangka program kepramukaan.</p>
+<figure><img src="/images/bacaan/ppbn-halang-rintang-bela-negara.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Lintasan halang rintang dengan simpai berwarna, kerucut slalom, tali pembatas, tiang Merah Putih, dan papan Bela Negara."><figcaption>Kemampuan awal bela negara dilatihkan lewat ketangkasan, disiplin, dan kerja sama, bukan latihan militer.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> PPBN tidak menambah materi baru, melainkan meningkatkan intensitas dan kesadaran dalam kegiatan kepramukaan yang sudah ada. Ciri hasilnya: cinta tanah air, sadar berbangsa dan bernegara, yakin akan Pancasila, rela berkorban, dan memiliki kemampuan awal bela negara.</p></aside>
+<h2 id="dasar">Dasar dan pengertian</h2>
+<p>Dokumen mengacu pada UU 20/1982 jo UU 1/1988 tentang pertahanan keamanan negara, UU 2/1989 tentang Sistem Pendidikan Nasional, serta keputusan bersama Kwarnas dengan Menteri Pertahanan Keamanan tahun 1986 dan 1988. PPBN didefinisikan sebagai pendidikan dasar bela negara untuk menumbuhkan kecintaan pada tanah air, kesadaran berbangsa dan bernegara, keyakinan akan kesaktian Pancasila, kerelaan berkorban, serta kemampuan awal bela negara. PPBN dalam Gerakan Pramuka disebut sebagai salah satu pelaksanaan PPBN di lingkungan pendidikan luar sekolah. Beberapa peraturan yang disebut (UU 20/1982, UU 2/1989, dan penataran P-4) telah digantikan atau dicabut sesudah 1996, sehingga pedoman ini perlu dibaca bersama rujukan hukum terbaru.</p>
+<h2 id="ciri">Enam ciri sasaran</h2>
+<ol>
+<li><strong>Cinta tanah air:</strong> mengenal dan mencintai wilayah nasional sehingga waspada dan siap membelanya.</li>
+<li><strong>Sadar berbangsa Indonesia:</strong> membina kerukunan dan persatuan, mencintai budaya bangsa, dan mengutamakan kepentingan bangsa di atas pribadi, keluarga, dan golongan.</li>
+<li><strong>Sadar bernegara Indonesia:</strong> menghormati Merah Putih, Indonesia Raya, lambang Garuda Pancasila, kepala negara, dan menaati peraturan.</li>
+<li><strong>Yakin akan kesaktian Pancasila</strong> sebagai ideologi negara.</li>
+<li><strong>Rela berkorban</strong> waktu, tenaga, pikiran, dan harta untuk kepentingan umum.</li>
+<li><strong>Kemampuan awal bela negara:</strong> secara psikis disiplin, ulet, kerja keras, tahan uji, pantang menyerah; secara jasmani sehat dan terampil, tanpa latihan kemiliteran.</li>
+</ol>
+<h2 id="peran">Lima peran anggota Gerakan Pramuka</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-peran-ppbn" tabindex="0">
+<table>
+<caption id="tabel-peran-ppbn">Peran anggota dalam PPBN menurut Bab III dan contoh dari dokumen.</caption>
+<thead><tr><th scope="col">Peran</th><th scope="col">Contoh kegiatan dalam dokumen</th></tr></thead>
+<tbody>
+<tr><th scope="row">Motivator</th><td>Mengajak melihat keindahan alam, mempelajari struktur pemerintah dan pahlawan nasional, menyanyikan lagu daerah, kegiatan bakti, latihan disiplin dan halang rintang</td></tr>
+<tr><th scope="row">Inovator</th><td>Lomba melukis, mengarang, mencipta lagu dan tarian, merancang permainan, hasta karya, kaligrafi</td></tr>
+<tr><th scope="row">Penyuluh</th><td>Memberi penyuluhan formal atau lewat obrolan dan tulisan, disesuaikan momentum seperti Hari Proklamasi, Hari Pendidikan, Hari Lingkungan Hidup</td></tr>
+<tr><th scope="row">Pemberi contoh</th><td>Pelajar yang tekun, pembina yang jujur dan disiplin, anggota dewasa yang bertanggung jawab di tempat kerja</td></tr>
+<tr><th scope="row">Penggerak masyarakat</th><td>Pelestarian alam, mendukung program pemerintah, bakti sosial, Perkemahan Wirakarya, menumbuhkan disiplin dan kewiraswastaan</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="materi">Materi tanpa menambah beban</h2>
+<p>Dokumen menegaskan materi PPBN pada dasarnya sudah termasuk materi pendidikan kepramukaan, hanya intensitasnya berbeda; karena itu PPBN disampaikan terintegrasi. Peningkatan dilakukan dengan mematangkan perencanaan dan memantapkan pelaksanaan, bukan menambah beban. Lima kelompok materi dirinci: ketakwaan (diambil dari ajaran agama masing-masing), kecintaan pada tanah air (wawasan nusantara, sejarah dan budaya, kesenian, bela diri tradisional seperti pencak silat, bahasa Indonesia, permainan tradisional, kegiatan bakti, kerajinan, masakan daerah, tanaman obat), kesadaran berbangsa dan bernegara (UUD, hukum, lingkungan, narkoba, lambang negara, upacara adat), keyakinan akan Pancasila, dan kerelaan berkorban lewat pertolongan pada kecelakaan atau bencana serta bumbung kemanusiaan. Kemampuan awal bela negara secara jasmani dilatihkan lewat olahraga, halang rintang, gladi tangguh, latihan indera, kegiatan perkemahan, baris-berbaris, tata upacara, penjelajahan, PPPK, SAR, siskamling, kegiatan air, dan pemadam kebakaran.</p>
+<h2 id="metode">Metode</h2>
+<p>Metode pokok: edukatif, persuasif (mengajak, bukan memaksa), pragmatis, dan andragogi untuk orang dewasa (dengan dasar bahwa orang dewasa mau belajar bila perlu, sudah punya pengalaman, dan tidak mau digurui). Bagi peserta didik dipakai prinsip dasar dan metode kepramukaan: kesukarelaan, kode kehormatan, sistem beregu, tanda kecakapan, satuan putra dan putri terpisah, penyesuaian perkembangan, kegiatan menarik yang mendidik (cerita pembungkus, nyanyian, variasi), swadaya, dan keprasahajaan. Metode latihan lain: lomba tanpa merugikan orang lain, pangkalan, bermain peran, peragaan, kerja kelompok, dan sistem among. Penjelasan sistem among ada di <a href="/bacaan/sistem-among-pramuka">sistem among</a>.</p>
+<h2 id="contoh">Contoh kegiatan dari dokumen</h2>
+<ul>
+<li><strong>Siaga:</strong> permainan menyusun dan mewarnai gambar Garuda Pancasila secara lomba barung; membuat pesawat kertas; permainan salam dan jabat tangan.</li>
+<li><strong>Penggalang:</strong> menyanyikan dan menjelaskan lagu daerah (didahului latihan Indonesia Raya dari bait I sampai III); lomba memasak nasi, sayur, lauk, dan minuman; menanam tanaman buah.</li>
+<li><strong>Penegak:</strong> karya tulis tentang pengamalan Pancasila; mengelola tanaman produktif bersama ahli; kunjungan ke museum daerah.</li>
+</ul>
+<p>Beberapa contoh ini beririsan dengan kegiatan masa kini: kunjungan museum dibahas di <a href="/bacaan/jelajah-sejarah-cagar-budaya">jelajah sejarah cagar budaya</a>, penanaman di <a href="/bacaan/skk-penghijauan-siaga-sampai-pandega">SKK penghijauan</a>, dan bakti di <a href="/bacaan/wirakarya-juknis">Perkemahan Wirakarya</a>.</p>
+<h2 id="evaluasi">Pengawasan dan evaluasi</h2>
+<p>Pengawasan berarti memantau, menyelia, dan menilai, &ldquo;bukan mencari kesalahan&rdquo;. Tolok ukur keberhasilan untuk pembina: teladan yang baik, menaati aturan, mendidik ke arah baik, meningkatkan persatuan, dan hidup sederhana; untuk anggota: sukarela, saling membantu, menjaga persatuan dan kebersihan, disiplin, dan meningkatkan pengetahuan. Evaluasi memakai angket tanpa identitas, cerdas cermat, karya tulis, dan pengamatan pembina. Laporan tertulis mencatat keberhasilan dan hambatan.</p>
+<h2 id="catatan">Catatan kritis untuk pembina</h2>
+<ul>
+<li>Dokumen memuat dua versi usia Penegak dan Pandega (16 sampai 20 dan 21 sampai 25 pada definisi; 16 sampai 21 dan 22 sampai 25 pada bab pola). Keputusan Kwarnas 64/1997 menegaskan penggolongan 7 sampai 10, 11 sampai 15, 16 sampai 20, dan 21 sampai 25 tahun.</li>
+<li>Contoh yang memakai P-4 dan Klompencapir tidak berlaku lagi; ganti dengan nilai Pancasila dan program desa masa kini.</li>
+<li>Pastikan latihan fisik aman: lihat <a href="/bacaan/manajemen-risiko-juknis">manajemen risiko</a> dan <a href="/bacaan/safe-from-harm-pramuka">Safe From Harm</a>.</li>
+</ul>
+<p>Catatan ini adalah saran redaksi, bukan isi keputusan Kwarnas.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah PPBN berarti latihan militer?</h3>
+<p>Tidak. Dokumen menyatakan kemampuan awal bela negara secara fisik tidak bersifat latihan kemiliteran dan lebih diutamakan pada pembentukan sikap dan watak.</p>
+<h3>Perlukah membuat mata pelajaran PPBN baru di gugus depan?</h3>
+<p>Tidak. Pedoman meminta PPBN diintegrasikan ke latihan yang sudah ada dengan meningkatkan intensitasnya.</p>
+<h3>Siapa pembinanya?</h3>
+<p>Subyek pembinaan adalah pembina, pelatih, dan anggota dewasa, terutama yang pernah mengikuti penataran PPBN, sedangkan obyek pembinaan mencakup semua anggota.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Salinan-SK-028-1996-Pedoman-PPBN.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 028 Tahun 1996 tentang Pedoman Pelaksanaan Pendidikan Pendahuluan Bela Negara dalam Gerakan Pramuka</a>.</li>
+<li><a href="https://pramuka.or.id/files/document/Salinan-SK-064-1997-Penggolongan-Pesdik-Berdasarkan-Usia.pdf">Keputusan Kwarnas 64 Tahun 1997 tentang Penggolongan Peserta Didik Berdasarkan Usia</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Periksa petunjuk kwartir yang terbaru untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "bela-negara", name: "bela negara" }, { id: "ppbn", name: "PPBN" }, { id: "pancasila", name: "Pancasila" }, { id: "halang-rintang", name: "halang rintang" }, { id: "jukran-kwarnas", name: "Juknis Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-pelestarian-lingkungan-juknis",
+      slug: "pramuka-peduli-pelestarian-lingkungan-hidup-juknis-107-2017-tujuh-m-dan-enam-gerakan-aksi",
+      permalinkSlug: "pelestarian-lingkungan-juknis",
+      title: "Pramuka Peduli Pelestarian Lingkungan Hidup (Juknis 107/2017): Tujuh M, KAASP, dan Enam Gerakan Aksi",
+      kind: "artikel",
+      excerpt: "Panduan membaca Juknis Pramuka Peduli Pelestarian Lingkungan Hidup (Keputusan Kwarnas 107/2017): prinsip 7M, kerangka KAASP, pelatihan tematik tiap golongan, enam fokus gerakan aksi, indikator, monitoring, dan TKK Lingkungan Hidup.",
+      thumbnailUrl: "/images/bacaan/pelestarian-lingkungan-pilah-sampah-bibit.jpg",
+      thumbnailAlt: "Tiga tempat sampah terpilah hijau, kuning, dan biru, komposter, tong air hujan, bedeng sayur, bibit dalam pot, dan penyiram di bawah papan Lingkungan.",
+      content: `<p>Banyak gugus depan sudah menanam pohon atau memilah sampah, tetapi jarang punya kerangka yang jelas: apa yang dilatihkan pada Siaga dan apa pada Pandega, bagaimana mengukur hasil, dan apa bedanya pelatihan dengan aksi. Kerangka itu tersedia dalam Petunjuk Teknis Pramuka Peduli Pelestarian Lingkungan Hidup, Keputusan Kwartir Nasional Nomor 107 Tahun 2017, yang ditetapkan di Jakarta pada 31 Maret 2017 oleh Ketua Kwarnas Dr. Adhyaksa Dault, S.H., M.Si. Saya membaca buku petunjuk itu langsung dari situs Kwarnas. Artikel ini merangkum isinya dan menyambungkannya dengan panduan program lingkungan lain di Pramuka.net, seperti <a href="/bacaan/gudep-ramah-lingkungan">gugus depan ramah lingkungan</a> dan <a href="/bacaan/aksi-lingkungan-pramuka">aksi lingkungan Pramuka</a>.</p>
+<figure><img src="/images/bacaan/pelestarian-lingkungan-pilah-sampah-bibit.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Tiga tempat sampah terpilah hijau, kuning, dan biru, komposter, tong air hujan, bedeng sayur, bibit dalam pot, dan penyiram di bawah papan Lingkungan."><figcaption>Pelatihan dan aksi saling melengkapi: pilah sampah, kompos, tanam bibit, hemat air.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Program ini menekankan pendidikan lingkungan hidup yang memadukan pengetahuan, kepedulian, sikap, keterampilan, dan partisipasi (KAASP), dijalankan lewat pelatihan tematik per golongan dan gerakan aksi dalam enam fokus, dengan prinsip 7M, partisipatif, dan berkelanjutan.</p></aside>
+<h2 id="latar">Latar dan tujuan</h2>
+<p>Konsiderans menyebut penyusutan lahan hutan akibat pertumbuhan penduduk dan potensi besar Gerakan Pramuka untuk menjaga, memelihara, dan mengelola lingkungan. Pendahuluan menggambarkan kerusakan daratan, pesisir, dan laut: pencemaran tanah dan sungai, kesulitan air bersih, hilangnya mangrove, abrasi, pemboman terumbu karang, dan perubahan iklim. Tujuannya memberi pedoman bagi kwartir dan satuan dalam pendidikan lingkungan hidup dan gerakan aksi. Dasar hukumnya antara lain UU 12/2010 tentang Gerakan Pramuka, UU 32/2009 tentang perlindungan dan pengelolaan lingkungan hidup, UU 18/2008 tentang pengelolaan sampah, UU 41/1999 tentang kehutanan, dan UU 5/1990 tentang konservasi keanekaragaman hayati. Dokumen juga memuat glosarium panjang, dari ekosistem, konservasi, bank sampah, hingga bioenergi dan mikrohidro.</p>
+<h2 id="prinsip">Prinsip 7M, partisipatif, dan berkelanjutan</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-7m" tabindex="0">
+<table>
+<caption id="tabel-7m">Tujuh prinsip dalam Bab II.</caption>
+<thead><tr><th scope="col">Prinsip</th><th scope="col">Maknanya</th></tr></thead>
+<tbody>
+<tr><th scope="row">Mudah</th><td>Praktis dilakukan siapa saja dan kapan saja, menyertakan masyarakat</td></tr>
+<tr><th scope="row">Mendidik</th><td>Mengandung pendidikan nyata, termasuk keterampilan dasar hidup</td></tr>
+<tr><th scope="row">Manfaat</th><td>Manfaat langsung terasa bagi masyarakat dan Pramuka</td></tr>
+<tr><th scope="row">Murah</th><td>Memakai media dan barang yang ada dengan biaya serendah mungkin</td></tr>
+<tr><th scope="row">Massal</th><td>Melibatkan masyarakat luas dengan asas gotong royong</td></tr>
+<tr><th scope="row">Mitra kerja</th><td>Melibatkan pemerintah, swasta, dan organisasi untuk dukungan teknis dan finansial</td></tr>
+<tr><th scope="row">Media massa</th><td>Melibatkan media untuk menyebarkan informasi dan meningkatkan kepedulian</td></tr>
+</tbody>
+</table>
+</div>
+<p>Selain itu program harus partisipatif (seluruh elemen Gerakan Pramuka aktif) dan berkelanjutan (terencana dan terus-menerus). Strateginya mengutamakan swadana dan swakelola di gugus depan, kwartir, dewan kerja, saka, dan komunitas Pramuka; memperkuat kapasitas lewat pelatihan; membangun kemitraan; dan memberi dukungan konsultasi, konsolidasi, pendampingan, dan supervisi. Prinsip mitra dan media sejalan dengan <a href="/bacaan/humas-juknis">hubungan masyarakat Gerakan Pramuka</a>.</p>
+<h2 id="kaasp">Kerangka KAASP</h2>
+<p>Pendidikan lingkungan hidup (PLH) dalam dokumen memadukan pengetahuan (<em>knowledge</em>), kesadaran (<em>awareness</em>), sikap (<em>attitude</em>), keterampilan (<em>skill</em>), dan partisipasi (<em>participation</em>). Tabel penjelasannya menekankan bahwa tanpa perubahan sikap dari dalam diri, pengetahuan dan keahlian tidak berarti banyak, dan bahwa gerakan individu saja tidak cukup sehingga harus ada dorongan melibatkan semua pihak. Kerangka ini berguna sebagai daftar periksa saat merancang sesi: apakah ada bagian yang membangkitkan rasa ingin tahu, memberi informasi, mengubah kebiasaan, melatih keterampilan, dan mengajak orang lain bergerak?</p>
+<h2 id="pelatihan">Pelatihan tematik per golongan</h2>
+<p>Pelatihan diintegrasikan dalam latihan mingguan atau latihan khusus untuk mencapai TKU dan TKK serta pengetahuan lingkungan. Enam tema: air, sampah, energi, pangan, keanekaragaman hayati, dan kesehatan serta sanitasi. Contoh pada tiap golongan:</p>
+<ul>
+<li><strong>Siaga:</strong> mematikan keran saat tidak dipakai, menampung air kumur, memakai air bekas untuk menyiram, membawa tempat makan dan minum sendiri, membuat kompos dengan komposter yang tersedia, daur ulang sederhana tanpa alat tajam, mengenal makanan lokal, serta cuci tangan yang baik.</li>
+<li><strong>Penggalang:</strong> membuat lubang resapan biopori, kompos sistem takakura, daur ulang dengan menganyam, menghitung penggunaan listrik, mengenali makanan berbahaya (misalnya uji boraks dengan kertas kunyit), pembibitan mangrove dan sayur, serta bioindikator invertebrata untuk kualitas air sungai.</li>
+<li><strong>Penegak:</strong> penampungan air hujan, kompos cair, daur ulang skala usaha kecil, bank sampah, audit energi gugus depan, briket dari sampah pertanian, memilih produk ramah lingkungan, proyek wisata edukasi, pencegahan kebakaran hutan dengan sekat bakar, dan terasering lahan gundul.</li>
+<li><strong>Pandega:</strong> proyek percontohan bersama masyarakat seperti embung dan penampung air hujan di daerah kering, menginisiasi bank sampah di dekat gudep atau sanggar, dan penyelamatan satwa atau tanaman langka.</li>
+<li><strong>Anggota dewasa:</strong> pelatihan konsep dan metode PLH, konservasi air dan limbah, sistem 3R, bank sampah, biota pesisir, mitigasi dan adaptasi perubahan iklim (panel surya, bioenergi, mikrohidro), pengendalian kebakaran hutan, ekowisata, dan pengetahuan lokal.</li>
+</ul>
+<p>Bandingkan dengan SKK dan TKK di <a href="/bacaan/skk-penghijauan-siaga-sampai-pandega">SKK penghijauan Siaga sampai Pandega</a>.</p>
+<h2 id="aksi">Enam fokus gerakan aksi</h2>
+<p>Aksi adalah tindakan nyata yang berulang, bukan acara sekali. Enam fokusnya: (1) konservasi, mencakup keanekaragaman hayati, tanah dan air, rehabilitasi lahan kritis, dan kawasan lindung; (2) pengendalian pencemaran air, pesisir, lahan (misalnya mengumpulkan minyak jelantah), dan udara (bersepeda atau jalan kaki); (3) mitigasi dan adaptasi perubahan iklim, termasuk car free day, hemat energi, transportasi hijau, dan kampung iklim; (4) sanitasi dan higienis, seperti cuci tangan, memberantas jentik, dan bebas rokok (lihat <a href="/bacaan/pramuka-anti-tembakau">Gerakan Pramuka Anti Tembakau</a>); (5) ketahanan pangan, seperti makan buah dan pangan lokal serta pertanian organik; dan (6) konsumsi berkelanjutan, termasuk fesyen ramah lingkungan dan waktu luang yang sehat. Contoh aksi di lapangan ada di <a href="/bacaan/proyek-hijau-90-hari-pramuka">proyek hijau 90 hari</a>.</p>
+<h2 id="mekanisme">Mekanisme, indikator, dan anggaran</h2>
+<p>Mekanisme mengikuti tahapan umum: perencanaan (peserta, materi, tempat, anggaran), pelaksanaan (administrasi, persiapan, jadwal, upacara pembukaan dan penutupan), dan pelaporan kepada instansi terkait. Indikator keberhasilan antara lain pendidikan lingkungan masuk ke rencana kerja kwartir, adanya pelatihan dan kegiatan tematik di tingkat kwartir, saka, dan gudep, tersedianya fasilitator, keterlibatan di tingkat nasional hingga internasional, serta pencapaian TKK Lingkungan Hidup kualifikasi Purwa, Madya, dan Utama. Dana berasal dari swadaya melalui bumbung kemanusiaan, anggaran kwartir, pemerintah, swasta, dan kerja sama tidak mengikat.</p>
+<h2 id="monitoring">Pelaporan, monitoring, dan evaluasi</h2>
+<p>Setiap kegiatan dilaporkan ke kwartir di atasnya dengan foto pendukung dan tembusan kepada pihak terkait; laporan keuangan terpisah. Monitoring dilakukan periodik, minimal tiga bulan sekali. Evaluasi mencakup proses (perencanaan, pelaksanaan, pengendalian), hasil (termasuk faktor pendukung dan penghambat), dan dampak terhadap citra Gerakan Pramuka. Untuk foto, ingat <a href="/bacaan/cek-foto-kegiatan-pramuka">tiga cek foto</a> sebelum dipublikasikan. Atribut kegiatan (topi, kaos, slayer, lencana) boleh dibuat asal tidak bertentangan dengan ketentuan seragam; penghargaan dapat berupa Tiska, Tigor, atau piagam.</p>
+<h2 id="praktik">Memulai di gugus depan</h2>
+<ul>
+<li>Pilih satu tema dari enam, misalnya sampah, dan tetapkan target tiga bulan.</li>
+<li>Catat kondisi awal (misalnya berat sampah per latihan) agar dampak terukur.</li>
+<li>Libatkan mitra dan orang tua sesuai prinsip massal dan mitra kerja.</li>
+<li>Pasang keamanan: sarung tangan, alat pelindung, dan pengawasan saat kerja lapangan; lihat <a href="/bacaan/sembilan-sisi-penilaian-risiko-kegiatan-pramuka">sembilan sisi penilaian risiko</a>.</li>
+<li>Arahkan hasil ke TKK Lingkungan Hidup sehingga ada pengakuan bagi anggota.</li>
+</ul>
+<p>Daftar ini adalah saran redaksi, bukan isi keputusan Kwarnas.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apa beda pelatihan dan aksi?</h3>
+<p>Pelatihan mengembangkan kemampuan; aksi adalah tindakan nyata langsung untuk memperbaiki, melindungi, dan mengelola lingkungan, dan sebaiknya rutin.</p>
+<h3>Apakah Siaga boleh mendaur ulang dengan gunting?</h3>
+<p>Dokumen menyebut pelatihan daur ulang Siaga tanpa alat tajam seperti gunting, pisau, atau alat jahit.</p>
+<h3>Seberapa sering monitoring?</h3>
+<p>Minimal tiga bulan sekali secara periodik.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/SK-107-2017-Juknis-Pramuka-Peduli-Pelestarian-Lingkungan-Hidup.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 107 Tahun 2017 tentang Petunjuk Teknis Pramuka Peduli Pelestarian Lingkungan Hidup</a>.</li>
+<li><a href="https://pramuka.or.id/peraturan">Daftar peraturan Kwartir Nasional</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Periksa petunjuk kwartir yang terbaru untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[3],
+      tags: [{ id: "pelestarian-lingkungan", name: "pelestarian lingkungan" }, { id: "pendidikan-lingkungan", name: "pendidikan lingkungan" }, { id: "pramuka-peduli", name: "Pramuka Peduli" }, { id: "bank-sampah", name: "bank sampah" }, { id: "jukran-kwarnas", name: "Juknis Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-gudep-tergiat-juknis",
+      slug: "penilaian-kwartir-dan-gugus-depan-tergiat-menurut-juknis-55-1984-bobot-dan-tata-cara",
+      permalinkSlug: "gudep-tergiat-juknis",
+      title: "Penilaian Kwartir dan Gugus Depan Tergiat (Juknis 55/1984): Bobot Nilai, Tata Cara, dan Umbul-umbul",
+      kind: "artikel",
+      excerpt: "Isi Petunjuk Penyelenggaraan Penilaian Kwartir/Gugusdepan Gerakan Pramuka Tergiat (Keputusan Kwarnas 55/1984): tingkat penilaian, kriteria, kegiatan yang dinilai, bobot angka, tim penilai, dan pelajaran untuk pengelolaan gugus depan masa kini.",
+      thumbnailUrl: "/images/bacaan/gudep-tergiat-podium-umbul-umbul.jpg",
+      thumbnailAlt: "Podium bernomor satu, dua, dan tiga dengan tiga umbul-umbul emas, perak, dan perunggu di bawah rentang bendera segitiga saat senja.",
+      content: `<p>Siapa yang berhak disebut gugus depan tergiat, dan bagaimana menentukannya secara adil? Pertanyaan ini dijawab Kwartir Nasional lewat Petunjuk Penyelenggaraan Penilaian Kwartir/Gugusdepan Gerakan Pramuka Tergiat, Keputusan Nomor 055 Tahun 1984, ditetapkan di Jakarta pada 28 April 1984 oleh Ketua Kwarnas Letjen TNI (Purn) Mashudi. Saya membacanya langsung dari berkas resmi Kwarnas. Dokumen ini lebih tua dari sebagian besar anggota yang kini aktif, dan telah disusul petunjuk lain yang tercantum dalam daftar peraturan (Keputusan 179/2013, yang tidak saya baca). Tetapi sistem bobotnya menarik sebagai contoh bagaimana organisasi menilai mutu pembinaan dengan cara yang terukur.</p>
+<figure><img src="/images/bacaan/gudep-tergiat-podium-umbul-umbul.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Podium bernomor satu, dua, dan tiga dengan tiga umbul-umbul emas, perak, dan perunggu di bawah rentang bendera segitiga saat senja."><figcaption>Tergiat I, II, dan III: penghargaan umbul-umbul dan piagam bagi kwartir dan gugus depan berprestasi.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Penilaian dilakukan berjenjang, dimulai dari gugus depan: gudep dinilai kwarran, kwarran dinilai kwarcab, kwarcab dinilai kwarda, dan kwarda dinilai kwarnas. Penilaian memakai data laporan, bobot angka per kegiatan, persentase pencapaian anggota, dan penilaian kualitatif untuk administrasi.</p></aside>
+<h2 id="tujuan">Tujuan dan penghargaan</h2>
+<p>Dokumen bertujuan memberi dorongan agar kwartir dan gugus depan meningkatkan semangat, kemampuan, dan prestasi kerja demi mutu peserta didik, dengan memberikan tanda penghargaan kepada kwartir atau gugus depan tergiat I, II, dan III di tiap jajaran. Bentuknya umbul-umbul dan piagam Gerakan Pramuka untuk peringkat I, serta piagam untuk peringkat II dan III. Pemberian disertai surat keputusan kwartir yang menilai. Kwarnas memberi penghargaan kepada kwarda tergiat pada akhir masa bakti, saat Musyawarah Nasional; kwarda memberi penghargaan kepada kwarcab tergiat setiap tahun pada peringatan Hari Pramuka; penghargaan bagi kwarran dan gugus depan diatur kwarda dan kwarcab masing-masing.</p>
+<h2 id="jenjang">Siapa menilai siapa</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-jenjang-nilai" tabindex="0">
+<table>
+<caption id="tabel-jenjang-nilai">Jenjang penilaian menurut Pt. 8.</caption>
+<thead><tr><th scope="col">Yang dinilai</th><th scope="col">Penilai</th><th scope="col">Keterangan</th></tr></thead>
+<tbody>
+<tr><th scope="row">Gugus depan</th><td>Kwarran, lalu Kwarcab untuk tingkat cabang</td><td>Kwarran mengajukan gudep yang mencapai nilai tergiat I, II, dan III</td></tr>
+<tr><th scope="row">Kwartir ranting</th><td>Kwarcab</td><td>Menetapkan kwarran tergiat I, II, dan III</td></tr>
+<tr><th scope="row">Kwartir cabang</th><td>Kwarda</td><td>Menetapkan kwarcab tergiat I, II, dan III</td></tr>
+<tr><th scope="row">Kwartir daerah</th><td>Kwarnas</td><td>Hasil diumumkan di Musyawarah Nasional</td></tr>
+</tbody>
+</table>
+</div>
+<p>Dokumen menegaskan prinsip bahwa penilaian pertama-tama ditujukan kepada gugus depan: jika gugus depan baik, kwartir di atasnya dapat dinilai baik. Hal ini sejalan dengan peran kwartir yang dibahas di <a href="/bacaan/kwartir-melayani-gugus-depan">kwartir melayani gugus depan</a>.</p>
+<h2 id="sasaran">Sasaran dan kriteria dasar</h2>
+<p>Sasaran penilaian: pelaksanaan kegiatan dan prestasi kerja dalam bidang teknik kepramukaan termasuk pendidikan; bidang kegiatan operasional termasuk saka dan hubungan masyarakat; bidang administrasi, keuangan, dan usaha; pengembangan keanggotaan dan potensi termasuk pendataan; hubungan kerja dengan majelis pembimbing; serta swadaya pembangunan dan pemeliharaan sarana fisik. Prestasi kwartir dinilai dari pembinaan organisasi, pengelolaan, perkembangan gugus depan dalam jumlah dan mutu, serta jumlah dan mutu pembina dan pelatih. Prestasi gugus depan dinilai dari pelaksanaan petunjuk gugus depan, terutama pencapaian TKK wajib dan Pramuka Garuda. Pendidikan moral Pancasila dinilai lebih pada pembentukan sikap dan perilaku melalui TKK, bukan sekadar pengetahuan. Setiap kwartir dan gugus depan harus mampu menyusun program kerja tahunan dan melaksanakan kerja sama dengan instansi pemerintah dan badan lain. Kegiatan yang dibiayai kwartir tertentu tetapi dilaksanakan jajaran di bawahnya dihitung untuk kwartir yang memiliki program dan dananya.</p>
+<h2 id="kegiatan-gudep">Kegiatan gugus depan yang dinilai</h2>
+<ol>
+<li>Musyawarah gugus depan (setahun sekali)</li>
+<li>Pesta Siaga</li>
+<li>Perkemahan S, G, T, dan D</li>
+<li>Lomba Tingkat Regu Penggalang</li>
+<li>Gladian Pimpinan Regu</li>
+<li>Kegiatan keluar: wisata ke museum dan benda bersejarah, pengembaraan, napak tilas</li>
+<li>Peringatan hari besar nasional dan agama</li>
+<li>Kegiatan bersama gugus depan lain dan anjangsana</li>
+<li>Kegiatan menabung</li>
+</ol>
+<p>Perkembangan gudep dinilai dari pencapaian SKU dan TKU, SKK dan TKK, serta Pramuka Garuda, ditambah ketertiban administrasi umum dan keuangan serta keberhasilan usaha dana. Beberapa kegiatan ini punya panduan di Pramuka.net: <a href="/bacaan/pesta-siaga-rancangan-sehari">Pesta Siaga</a>, <a href="/bacaan/lomba-tingkat-regu-penggalang">lomba tingkat</a>, <a href="/bacaan/penggalang-garuda">Penggalang Garuda</a>, dan <a href="/bacaan/jelajah-sejarah-cagar-budaya">jelajah sejarah</a>.</p>
+<h2 id="bobot">Sistem bobot nilai</h2>
+<p>Ada tiga macam bobot. Pertama, bobot per kegiatan: kegiatan yang hanya sekali selama masa bakti (musyawarah, Musppanitera, Jambore, Raimuna, PW, Lomba Tingkat) bernilai 100; kegiatan yang bisa lebih dari sekali (Dianpinru, Dianpinsat, Pesta Siaga, Karang Pamitran, LPK, kursus) bernilai 50; kegiatan yang sering dilakukan (peringatan hari besar, kegiatan ke luar, kegiatan bersama gudep lain) bernilai 10; kegiatan gudep seperti perkemahan S/G/T/D dan bakti masyarakat bernilai 25. Frekuensi mengalikan bobot, misalnya tiga kali dinilai tiga kali bobot, dan kegiatan yang tidak dilaksanakan bernilai nol. Kedua, bobot persentase: pencapaian SKU, TKK wajib, Pramuka Garuda, dan menabung dinilai persentase anggota yang mencapai dibanding jumlah Siaga, Penggalang, Penegak, dan Pandega, sehingga 50 persen bernilai 50; pembinaan saka dinilai dari persentase anggota saka terhadap Penegak dan Pandega. Ketiga, bobot kualitatif sebagai pelengkap untuk pembinaan organisasi, pengelolaan, administrasi, keuangan, swadaya sarana, usaha, dan kemampuan menyusun program kerja: baik 80, cukup 70, sedang 60, dan kurang 50.</p>
+<h2 id="tata-cara">Tata cara dan tim penilai</h2>
+<p>Penilaian dilakukan setiap tahun berdasarkan laporan pendataan keanggotaan dan potensi, laporan pendidikan dan kegiatan, serta laporan pelaksanaan program kerja tahunan. Dokumen menyebut sejumlah formulir pendataan (model 01/PP untuk gugus depan, model 02 A dan B untuk kwartir, model 01/Diklat dan 02/GP untuk laporan kursus dan kegiatan, dan model 05 untuk administrasi personal). Laporan harus nyata, lengkap, dan tepat waktu. Kwarran meneliti dan menyusun peringkat gudep dari nomor 1 sampai terakhir, lalu kwarcab menentukan gudep dan kwarran tergiat, dan seterusnya sampai Kwarnas. Tim penilai dibentuk di tingkat nasional, daerah, dan cabang oleh Kwarnas, kwarda, dan kwarcab, dan beranggotakan unsur teknik kepramukaan, kegiatan operasional, administrasi dan usaha, baik andalan maupun staf. Pelaksanaan kegiatan yang dinilai dimulai pada April 1984, dan penilaian hasil dimulai pada akhir Maret 1985.</p>
+<h2 id="pelajaran">Pelajaran untuk pengelolaan gugus depan</h2>
+<ul>
+<li><strong>Ukuran jelas mengubah perilaku.</strong> Karena kegiatan dihitung frekuensi dan persentase pencapaian anggotanya, gudep terdorong mencatat dan menuntaskan SKU dan TKK, bukan hanya mengadakan acara.</li>
+<li><strong>Kualitas ikut dinilai.</strong> Dokumen meminta pendidikan moral dinilai dari sikap, bukan hafalan, dan administrasi dinilai kualitatif.</li>
+<li><strong>Relasi dengan majelis pembimbing dihitung.</strong> Ini selaras dengan <a href="/bacaan/majelis-pembimbing-pramuka-mabigus-mabinas">peran majelis pembimbing</a>.</li>
+<li><strong>Data adalah dasar.</strong> Pendataan rutin menjadi syarat; lihat <a href="/bacaan/administrasi-gugus-depan-buku-dan-dokumen-wajib">administrasi gugus depan</a>.</li>
+<li><strong>Penghargaan perlu transparan.</strong> Aturan pemberian dan pencabutan penghargaan masa kini ada di <a href="/bacaan/tanda-penghargaan-juknis">tanda penghargaan Gerakan Pramuka</a>.</li>
+</ul>
+<p>Poin pelajaran adalah saran redaksi, bukan isi keputusan Kwarnas. Hati-hati menjadikan bobot 1984 sebagai patokan baku sekarang: beberapa kegiatan yang disebut (misalnya Musppanitera) jarang dipakai, dan metode penilaian modern dapat berbeda.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Siapa pertama kali dinilai?</h3>
+<p>Gugus depan, oleh kwarran. Hasilnya menjadi dasar bagi penilaian tingkat di atasnya.</p>
+<h3>Apa hadiah untuk tergiat I?</h3>
+<p>Umbul-umbul dan piagam Gerakan Pramuka; peringkat II dan III menerima piagam.</p>
+<h3>Apakah dokumen ini masih dipakai?</h3>
+<p>Dokumen 1984 masih ada dalam daftar peraturan Kwarnas, bersama Keputusan 179/2013 tentang penilaian kwartir dan gudep tergiat. Karena itu, minta versi terbaru dari kwarcab Anda sebelum memakai angka bobotnya.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Jukran-Penilaian-Kwartir-Gudep-Tergiat.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 055 Tahun 1984 tentang Petunjuk Penyelenggaraan Penilaian Kwartir/Gugusdepan Gerakan Pramuka Tergiat</a>.</li>
+<li><a href="https://pramuka.or.id/peraturan">Daftar peraturan Kwartir Nasional</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Periksa petunjuk kwartir yang terbaru untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "gudep-tergiat", name: "gudep tergiat" }, { id: "penilaian-gudep", name: "penilaian gudep" }, { id: "kwartir", name: "kwartir" }, { id: "penghargaan", name: "penghargaan" }, { id: "jukran-kwarnas", name: "Juknis Kwarnas" }],
+      isEditorPick: false,
+    },
     ...getUUArticles(categories),
   ];
 }
