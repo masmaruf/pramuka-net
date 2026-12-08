@@ -5491,6 +5491,401 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
       tags: [{ id: "relawan", name: "relawan" }, { id: "pembina", name: "pembina" }, { id: "pengakuan", name: "pengakuan" }, { id: "regenerasi", name: "regenerasi" }, { id: "hari-relawan", name: "Hari Relawan Internasional" }],
       isEditorPick: false,
     },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-pesta-siaga",
+      slug: "pesta-siaga-rancangan-pertemuan-sehari-untuk-pramuka-siaga",
+      permalinkSlug: "pesta-siaga-rancangan-sehari",
+      title: "Pesta Siaga: Rancangan Pertemuan Sehari yang Menyenangkan dan Aman untuk Pramuka Siaga",
+      kind: "artikel",
+      excerpt: "Rancangan Pesta Siaga satu hari untuk anak 7 sampai 10 tahun: tujuan belajar, jadwal, pos permainan, rasio pendamping, penjemputan, kesehatan, dan hubungannya dengan syarat Siaga Garuda.",
+      thumbnailUrl: "/images/bacaan/pesta-siaga-sehari-pramuka-siaga.jpg",
+      thumbnailAlt: "Lapangan rumput dengan umbul-umbul warna-warni, empat pos bernomor, dan lingkaran permainan berwarna di tanah.",
+      content: `<p>Pesta Siaga adalah pertemuan sehari bagi Pramuka Siaga, biasanya diadakan di bumi perkemahan atau lapangan terbuka dengan beberapa pos permainan. Pemberitaan dari Bantul, misalnya, menyebut 35 Pramuka Siaga kelas 3 dan 4 sebuah sekolah dasar di Yogyakarta mengikuti Pesta Siaga di Bumi Perkemahan Lembah Sorory, Imogiri, pada akhir November 2026. Artikel ini tidak mengulang berita itu. Ia menyusun kerangka perencanaan untuk pembina yang ingin mengadakan acara serupa dengan memperhatikan kebutuhan anak berusia sekitar tujuh sampai sepuluh tahun: bermain, aman, dan pulang dengan cerita yang bisa mereka ceritakan sendiri kepada orang tua.</p>
+<figure><img src="/images/bacaan/pesta-siaga-sehari-pramuka-siaga.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Lapangan rumput dengan umbul-umbul warna-warni, empat pos bernomor, dan lingkaran permainan berwarna di tanah."><figcaption>Pesta Siaga: pos permainan dan suasana pesta untuk anak-anak kecil.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Anak Siaga belajar lewat bermain dalam kelompok kecil. Rancang acara pendek dengan jeda yang cukup, pendamping yang banyak, dan prosedur penjemputan yang jelas. Setiap pos mengajarkan satu hal sederhana.</p></aside>
+<h2 id="mengapa">Mengapa acara satu hari</h2>
+<p>Anak Siaga masih belajar berpisah dari orang tua, mengikuti aturan kelompok, dan merawat diri. Acara satu hari mengurangi kecemasan berpisah dan memudahkan pengawasan. Petunjuk penyelenggaraan Pramuka Garuda (Keputusan Kwarnas 038 Tahun 2017) mencantumkan, di antara syarat Pramuka Siaga Garuda, bahwa calon pernah mengikuti Pertemuan Pramuka Siaga di kwartirnya dan pernah mengikuti Perkemahan Satu Hari (Persari). Artinya, pengalaman acara sehari memang dipandang sebagai bagian dari jalur pembelajaran Siaga. Ringkasan syarat Siaga Garuda ada di <a href="/bacaan/pramuka-siaga-garuda">Pramuka Siaga Garuda</a>.</p>
+<h2 id="tujuan">Tentukan satu tujuan</h2>
+<p>Pilih satu tujuan yang dapat diamati, misalnya: setiap anak dapat memperkenalkan diri di depan kelompoknya, mencuci tangan dengan benar sebelum makan, dan bekerja sama menyelesaikan satu tantangan. Tujuan sederhana mencegah acara berubah menjadi daftar permainan tanpa makna. Sambungkan dengan SKU Siaga yang sedang dikerjakan, seperti pada <a href="/bacaan/sku-siaga-bantu">SKU Siaga Bantu</a> dan <a href="/bacaan/sku-siaga-tata">SKU Siaga Tata</a>, serta kebiasaan mengamalkan Dwi Satya dan Dwi Darma yang dibahas di <a href="/bacaan/latihan-pramuka-siaga-mengamalkan-dwi-satya-dwidarma">latihan Pramuka Siaga</a>.</p>
+<h2 id="jadwal">Contoh jadwal lima jam</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-jadwal-pesta-siaga" tabindex="0">
+<table>
+<caption id="tabel-jadwal-pesta-siaga">Contoh jadwal Pesta Siaga satu hari. Sesuaikan dengan cuaca dan jumlah peserta.</caption>
+<thead><tr><th scope="col">Waktu</th><th scope="col">Kegiatan</th><th scope="col">Catatan</th></tr></thead>
+<tbody>
+<tr><th scope="row">07.30</th><td>Kedatangan, registrasi, kartu nama, dan pembagian barung kecil</td><td>Orang tua menyerahkan data alergi dan nomor kontak</td></tr>
+<tr><th scope="row">08.00</th><td>Upacara pembukaan singkat, tepuk, dan lagu</td><td>Jangan lebih dari 15 menit</td></tr>
+<tr><th scope="row">08.30</th><td>Pos 1 dan 2 dengan rotasi</td><td>Minum air setelah tiap pos</td></tr>
+<tr><th scope="row">09.45</th><td>Istirahat, jajan sehat, toilet</td><td>Pendamping menghitung anak</td></tr>
+<tr><th scope="row">10.15</th><td>Pos 3 dan 4 dengan rotasi</td><td>Pilih tempat teduh bila matahari terik</td></tr>
+<tr><th scope="row">11.30</th><td>Makan siang, cerita, dan refleksi bergambar</td><td>Anak menggambar bagian yang paling disukai</td></tr>
+<tr><th scope="row">12.30</th><td>Penutupan dan penjemputan</td><td>Serah terima anak hanya kepada penjemput yang terdaftar</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="pos">Pos permainan yang mengajarkan sesuatu</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-pos-siaga" tabindex="0">
+<table>
+<caption id="tabel-pos-siaga">Contoh pos dan hal yang dipelajari anak.</caption>
+<thead><tr><th scope="col">Pos</th><th scope="col">Permainan</th><th scope="col">Yang dipelajari</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Sehat</th><td>Estafet cuci tangan dengan sabun dan lagu</td><td>Kebiasaan bersih</td></tr>
+<tr><th scope="row">2. Cekatan</th><td>Melompati lingkaran dan membawa bola dengan sendok</td><td>Ketangkasan dan sabar</td></tr>
+<tr><th scope="row">3. Alam</th><td>Mencari tiga benda alam dan menceritakannya</td><td>Mengamati dan mencintai alam</td></tr>
+<tr><th scope="row">4. Kerja sama</th><td>Membawa kain berisi bola bersama-sama</td><td>Berbagi dan saling menolong</td></tr>
+</tbody>
+</table>
+</div>
+<p>Permainan harus tanpa benda tajam, tanpa memanjat tinggi, dan tanpa kompetisi yang membuat anak menangis. Beri nilai pada usaha, bukan pada kemenangan. Pos Alam dapat dikaitkan dengan <a href="/bacaan/skk-penjelajah-pencari-jejak">SKK Penjelajah</a>, dan pos Sehat dengan latihan kebersihan pada SKU.</p>
+<h2 id="pendamping">Pendamping dan pengawasan</h2>
+<p>Anak seusia ini membutuhkan pengawasan lebih rapat daripada Penggalang. Tidak ada angka tunggal yang dikutip di sini. Tetapkan rasio pendamping berdasarkan ketentuan kwartir, jumlah peserta, dan hasil penilaian risiko, dan pastikan setiap barung memiliki satu orang dewasa yang ditugaskan. Beri anak kartu nama dan gelang atau stiker dengan nomor kontak pendamping. Siapkan prosedur anak hilang: berhenti, kumpulkan yang lain, hitung ulang, cari di sekitar, dan laporkan kepada panitia, tanpa membuat anak yang ditemukan merasa dimarahi. Pendamping putri sebaiknya ada untuk anak putri, sesuai prinsip perlindungan peserta didik dalam UU 12/2010 Pasal 38 huruf d.</p>
+<h2 id="kesehatan">Kesehatan, cuaca, dan makanan</h2>
+<ul>
+<li>Minta orang tua menyampaikan alergi, penyakit bawaan, dan obat yang rutin diminum. Simpan datanya secara rahasia.</li>
+<li>Sediakan air minum yang cukup, tempat teduh, topi, dan kesempatan buang air kecil sebelum dan sesudah tiap pos.</li>
+<li>Pilih makanan sederhana, matang, dan tertutup. Hindari kacang atau bahan alergen bila ada anak yang alergi.</li>
+<li>Siapkan kotak P3K dan petugas yang tahu cara memakainya. Rujukan latihan ada di <a href="/bacaan/siaga-menghadapi-kecelakaan">Siaga menghadapi kecelakaan</a>.</li>
+<li>Siapkan rencana cuaca: tempat berlindung bila hujan dan petir.</li>
+</ul>
+<h2 id="refleksi">Refleksi yang ramah anak</h2>
+<p>Anak Siaga belum terbiasa menjelaskan perasaan dengan kata-kata. Beri mereka kertas dan krayon untuk menggambar &ldquo;bagian yang paling seru&rdquo; dan &ldquo;bagian yang agak sulit&rdquo;. Pendamping lalu bertanya satu pertanyaan sederhana: apa yang kamu lakukan di sana? Jawaban anak memberi informasi bagi pembina tentang apa yang dipelajari dan apa yang perlu diubah.</p>
+<h2 id="orang-tua">Melibatkan orang tua</h2>
+<p>Kirim surat pemberitahuan satu minggu sebelumnya berisi tujuan, jadwal, perlengkapan, dan nomor kontak. Setelah acara, kirim ringkasan singkat dan beberapa foto yang aman, dengan izin dan tanpa data identitas yang berlebihan. Rujukan etika dokumentasi ada di <a href="/bacaan/cek-foto-kegiatan-pramuka">tiga cek foto kegiatan Pramuka</a>.</p>
+<h2 id="perlengkapan">Perlengkapan dan tata area</h2>
+<p>Bagi area menjadi zona yang mudah dikenali: zona kedatangan, zona pos, zona istirahat, dan zona toilet serta cuci tangan. Tandai dengan warna agar anak kecil mudah mengingat, misalnya pos satu dengan umbul-umbul kuning. Siapkan tikar atau terpal untuk tempat duduk, tong sampah yang jelas, dan satu meja panitia sebagai pusat informasi. Pembina membawa daftar peserta, nomor kontak orang tua, dan kotak P3K. Hindari menaruh peralatan di jalur anak berlari, dan periksa lapangan dari paku, batu tajam, dan sampah kaca sebelum anak datang. Bila ada pohon besar atau selokan, beri pembatas sederhana. Jangan lupa menyiapkan pakaian ganti cadangan karena anak Siaga mudah basah dan kotor.</p>
+
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah Pesta Siaga harus di bumi perkemahan?</h3>
+<p>Tidak. Halaman sekolah atau taman juga dapat dipakai asal aman dan mendapat izin.</p>
+<h3>Apakah Pesta Siaga sama dengan Persari?</h3>
+<p>Keduanya adalah acara sehari bagi Siaga, tetapi namanya dipakai berbeda oleh penyelenggaranya. Petunjuk Kwarnas menyebut Pertemuan Pramuka Siaga di kwartir dan Perkemahan Satu Hari sebagai dua hal yang berbeda dalam syarat Siaga Garuda. Tanyakan kwartir setempat bagaimana mereka menyelenggarakannya.</p>
+<h3>Bagaimana jika anak menangis ingin pulang?</h3>
+<p>Tenangkan, ajak duduk di tempat teduh, hubungi orang tua bila perlu, dan jangan memaksa. Pengalaman yang baik lebih penting daripada menyelesaikan semua pos.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/SK-038-2017-Jukran-Pramuka-Garuda.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 038 Tahun 2017 tentang Petunjuk Penyelenggaraan Pramuka Garuda</a>, syarat Pramuka Siaga Garuda.</li>
+<li><a href="https://pramuka.or.id/files/document/UU-Gerakan-Pramuka.pdf">UU Nomor 12 Tahun 2010 tentang Gerakan Pramuka</a>, Pasal 38.</li>
+<li>Contoh pemberitaan Pesta Siaga: <a href="https://pramukajogja.or.id/sd-prawirotaman-gelar-pesta-siaga-di-buper-lembah-sorory-tanamkan-kebersamaan-dan-karakter-juara/">PramukaJogja</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Jadwal dan permainan adalah saran redaksi. Tanyakan kwartir setempat untuk ketentuan resmi dan rasio pendamping.</em></p>`,
+      category: categories[2],
+      tags: [{ id: "pesta-siaga", name: "Pesta Siaga" }, { id: "siaga", name: "Pramuka Siaga" }, { id: "persari", name: "Persari" }, { id: "permainan-edukatif", name: "permainan edukatif" }, { id: "keselamatan-anak", name: "keselamatan anak" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-orientasi-racana",
+      slug: "orientasi-anggota-baru-racana-aman-tanpa-perpeloncoan",
+      permalinkSlug: "orientasi-racana-tanpa-perpeloncoan",
+      title: "Orientasi Anggota Baru Racana: Rancangan yang Mendidik, Aman, dan Tanpa Perpeloncoan",
+      kind: "artikel",
+      excerpt: "Panduan merancang orientasi calon anggota Racana di perguruan tinggi: tujuan belajar, tahapan dari pra-orientasi hingga pelantikan, batas perlakuan yang aman, jalur pelaporan, dan hubungannya dengan Permendikbudristek 55 Tahun 2024.",
+      thumbnailUrl: "/images/bacaan/orientasi-racana-aman-tanpa-perpeloncoan.jpg",
+      thumbnailAlt: "Papan pengumuman bertuliskan Aturan, Jadwal, Kontak, Lapor, Etika, dan P3K di depan tenda kubah dan ransel.",
+      content: `<p>Setiap awal semester, Racana di banyak perguruan tinggi menerima calon anggota baru. Kegiatan orientasi biasanya berlangsung dua hari satu malam: pos-pos materi, permainan, mendirikan tenda, api unggun, pentas seni, dan pelantikan. Pemberitaan dari Yogyakarta, misalnya, menggambarkan orientasi calon anggota Racana yang didahului pra-orientasi satu minggu sebelumnya dan dilanjutkan pelantikan angkatan ke-44 sebuah Racana. Pola ini wajar dan dapat berjalan baik. Namun ketika format orientasi berubah menjadi tekanan, bentakan, atau hukuman, risiko bagi peserta menjadi nyata. Artikel ini menawarkan rancangan orientasi yang mendidik, dengan batas perlakuan yang jelas dan sejalan dengan peraturan yang berlaku di perguruan tinggi.</p>
+<figure><img src="/images/bacaan/orientasi-racana-aman-tanpa-perpeloncoan.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Papan pengumuman bertuliskan Aturan, Jadwal, Kontak, Lapor, Etika, dan P3K di depan tenda kubah dan ransel."><figcaption>Aturan, jadwal, kontak, dan jalur lapor ditempel sebelum orientasi dimulai.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Orientasi bertujuan memperkenalkan, bukan menguji ketahanan mental. Tetapkan aturan tertulis, larang kekerasan fisik dan psikis serta perundungan, sediakan jalur pelaporan, dan evaluasi bersama.</p></aside>
+<h2 id="dasar">Dasar yang perlu diketahui</h2>
+<p>Peraturan Menteri Pendidikan, Kebudayaan, Riset, dan Teknologi Nomor 55 Tahun 2024 tentang Pencegahan dan Penanganan Kekerasan di Lingkungan Perguruan Tinggi mendefinisikan kekerasan sebagai setiap perbuatan, dengan atau tanpa kekuatan fisik, yang menimbulkan bahaya bagi badan atau nyawa, mengakibatkan penderitaan fisik, seksual, atau psikologis, dan merampas kemerdekaan, termasuk menjadikan orang pingsan atau tidak berdaya. Pasal 7 menyebut bentuknya: kekerasan fisik, kekerasan psikis, perundungan, kekerasan seksual, diskriminasi dan intoleransi, serta kebijakan yang mengandung kekerasan, yang dapat dilakukan langsung atau lewat media elektronik. Pasal 6 menugaskan warga kampus, pimpinan, dan mitra untuk mencegah, melaksanakan kebijakan, dan melaporkan dugaan kekerasan kepada satuan tugas, perguruan tinggi, dan/atau kementerian. Tanyakan kepada bagian kemahasiswaan atau satuan tugas di kampus Anda bagaimana peraturan itu diterapkan pada kegiatan unit kegiatan mahasiswa.</p>
+<p>Di sisi kepramukaan, UU 12/2010 Pasal 38 huruf d menyatakan peserta didik berhak mendapat perlindungan selama mengikuti kegiatan kepramukaan. Penegak dan Pandega adalah peserta didik, bukan bahan latihan senior.</p>
+<h2 id="tujuan">Mulai dari tujuan belajar</h2>
+<p>Tentukan apa yang harus dipahami anggota baru setelah orientasi: sejarah dan nilai Gerakan Pramuka, struktur Racana dan Dewan Kerja, kecakapan dasar (tali, tenda, peta, P3K), dan budaya kerja sama. Jadikan setiap sesi punya tujuan tertulis dan penilaian. Bila sebuah kegiatan tidak dapat dijelaskan manfaat belajarnya, hapus dari jadwal. Kaitkan dengan pendidikan Penegak dan Pandega, termasuk kepemimpinan dan pengabdian, yang dibahas di <a href="/bacaan/golongan-pramuka-siaga-penggalang-penegak-pandega">golongan Pramuka</a>.</p>
+<h2 id="tahapan">Tahapan dari pra-orientasi sampai pelantikan</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-tahapan-racana" tabindex="0">
+<table>
+<caption id="tabel-tahapan-racana">Contoh tahapan orientasi calon anggota Racana.</caption>
+<thead><tr><th scope="col">Tahap</th><th scope="col">Isi</th><th scope="col">Pengaman</th></tr></thead>
+<tbody>
+<tr><th scope="row">Pra-orientasi</th><td>Perkenalan, penjelasan aturan, kuesioner kesehatan, pembagian tugas</td><td>Persetujuan tertulis calon, kontak darurat, kebebasan menarik diri</td></tr>
+<tr><th scope="row">Hari pertama</th><td>Pos materi, permainan kerja sama, mendirikan tenda, api unggun, pentas seni</td><td>Pendamping dewasa, petugas P3K, aturan jam istirahat</td></tr>
+<tr><th scope="row">Malam</th><td>Refleksi, kegiatan tenang, jaga bergilir</td><td>Tidak ada kegiatan memaksa, tidur cukup</td></tr>
+<tr><th scope="row">Hari kedua</th><td>Penilaian praktik, pelantikan, penutupan</td><td>Kriteria jelas, umpan balik tertulis</td></tr>
+<tr><th scope="row">Pasca-orientasi</th><td>Evaluasi anonim, pendampingan anggota baru</td><td>Tindak lanjut atas keluhan</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="batas">Batas perlakuan</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-batas-racana" tabindex="0">
+<table>
+<caption id="tabel-batas-racana">Praktik yang dianjurkan dan yang harus dihindari.</caption>
+<thead><tr><th scope="col">Dianjurkan</th><th scope="col">Dihindari</th></tr></thead>
+<tbody>
+<tr><td>Instruksi yang jelas dan sopan</td><td>Bentakan, makian, atau merendahkan</td></tr>
+<tr><td>Tantangan fisik yang sesuai kondisi dan diawasi</td><td>Hukuman fisik, push-up massal, kurang tidur yang disengaja</td></tr>
+<tr><td>Tugas kelompok yang bermanfaat</td><td>Mempermalukan di depan umum atau lewat media sosial</td></tr>
+<tr><td>Hak menolak dan beristirahat bila sakit</td><td>Memaksa tetap ikut saat sakit atau cedera</td></tr>
+<tr><td>Kontak dan jalur lapor yang terbuka</td><td>Ancaman terhadap yang melapor</td></tr>
+<tr><td>Makanan dan minuman yang cukup</td><td>Menahan makanan atau air sebagai hukuman</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="peran">Peran senior, pembina, dan pimpinan kampus</h2>
+<p>Panitia, yang di beberapa Racana disebut Reka Kerja, perlu memahami bahwa mereka memegang tanggung jawab keselamatan. Dampingi dengan pembina atau pembimbing yang hadir selama kegiatan, bukan hanya menandatangani izin. Libatkan Dewan Kerja dalam penyusunan jadwal, dan tunjuk satu orang sebagai petugas perlindungan yang menerima laporan. Simpan daftar nomor satuan tugas kampus dan layanan darurat di papan pengumuman. Rujukan peran Dewan Kerja ada di <a href="/bacaan/dewan-kerja-pramuka-dkr-dkc-dkd-dkn">Dewan Kerja Pramuka</a>.</p>
+<h2 id="lapor">Jalur pelaporan</h2>
+<p>Setiap peserta harus tahu ke mana melapor bila merasa dirugikan: pendamping, ketua panitia, pembina, satuan tugas kampus, atau layanan resmi perguruan tinggi. Tegaskan bahwa laporan tidak akan membuat pelapor dikucilkan. Tindak lanjut harus dilakukan serius dan tidak dilakukan sebagai urusan internal belaka bila menyangkut kekerasan.</p>
+<h2 id="kesehatan">Kesehatan dan keselamatan fisik</h2>
+<p>Minta calon mengisi kuesioner kesehatan dan menjamin kerahasiaan datanya. Sediakan air minum, makanan, tempat teduh, dan jam tidur yang cukup. Pastikan kegiatan malam tidak melibatkan area berbahaya, jauh dari sungai dan tebing, dan selalu didampingi. Siapkan alat P3K dan rencana evakuasi, seperti pada <a href="/bacaan/manajemen-risiko-giat-orienteering-pembina">manajemen risiko kegiatan lapangan</a>.</p>
+<h2 id="evaluasi">Evaluasi anonim</h2>
+<p>Sepekan setelah orientasi, bagikan survei anonim berisi tiga pertanyaan: apa yang paling bermanfaat, apa yang membuat Anda tidak nyaman, dan apa yang perlu diubah. Bahas hasilnya terbuka dengan panitia, dan umumkan perubahan yang akan dilakukan. Evaluasi seperti ini membangun budaya yang sehat dan membuat angkatan berikutnya tidak mengulang kesalahan yang sama.</p>
+<h2 id="pengalaman">Pengalaman yang ingin dibangun</h2>
+<p>Orientasi yang baik membuat anggota baru merasa diterima, bukan diuji sampai menyerah. Ukurannya bukan seberapa lelah peserta, melainkan apakah setelah kegiatan mereka mengenal teman, memahami apa yang akan dikerjakan di Racana, dan ingin kembali. Angkatan yang pernah mengalami perlakuan keras sering mewariskannya karena merasa itulah cara menjadi anggota sejati. Putuskan rantai itu dengan menuliskan cerita angkatan: apa yang kita pelajari, siapa yang menolong kita, dan bagaimana kita ingin menyambut anggota berikutnya. Cerita seperti ini membuat tradisi positif lebih kuat daripada tradisi yang bergantung pada rasa takut.</p>
+
+<h2 id="mentor">Pendampingan setelah pelantikan</h2>
+<p>Pelantikan bukan garis akhir. Tetapkan seorang kakak pendamping untuk setiap kelompok kecil anggota baru, dengan tugas menanyakan kabar, menjelaskan jadwal latihan, dan memastikan tidak ada yang tertinggal. Adakan pertemuan singkat tiap bulan selama satu semester untuk membahas kesulitan membagi waktu antara kuliah dan kegiatan. Anggota yang aktif dan merasa dihargai sejak awal biasanya bertahan sampai tugas akhir, dan menjadi kader yang menyiapkan orientasi berikutnya dengan cara yang lebih baik.</p>
+
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah tantangan fisik boleh ada dalam orientasi?</h3>
+<p>Boleh, bila sesuai dengan tujuan belajar, diawasi, memperhatikan kondisi peserta, dan tidak merendahkan. Contohnya jelajah dengan peta atau membangun pionering bersama.</p>
+<h3>Bagaimana jika senior merasa &ldquo;dulu juga begitu&rdquo;?</h3>
+<p>Kebiasaan lama tidak menjadi alasan. Peraturan yang berlaku dan hak peserta didik menjadi acuan. Tunjukkan bahwa kecakapan dan persaudaraan dapat dibangun tanpa kekerasan.</p>
+<h3>Siapa yang bertanggung jawab bila terjadi cedera?</h3>
+<p>Tanggung jawab bersama antara panitia, pembina, dan pimpinan kegiatan. Karena itu, dokumentasikan perizinan, pengawasan, dan prosedur darurat sebelum acara dimulai.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://peraturan.go.id/files/permendikbudristek-no-55-tahun-2024.pdf">Peraturan Menteri Pendidikan, Kebudayaan, Riset, dan Teknologi Nomor 55 Tahun 2024 tentang Pencegahan dan Penanganan Kekerasan di Lingkungan Perguruan Tinggi</a>, Pasal 1, 6, dan 7.</li>
+<li><a href="https://pramuka.or.id/files/document/UU-Gerakan-Pramuka.pdf">UU Nomor 12 Tahun 2010 tentang Gerakan Pramuka</a>, Pasal 38.</li>
+<li>Contoh pemberitaan orientasi calon anggota Racana: <a href="https://pramukajogja.or.id/pramuka-uad-gelar-orientasi-dan-pelantikan-anggota-baru-cetak-generasi-yang-siap-berkontribusi-nyata-untuk-masyarakat/">PramukaJogja</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Tabel dan tahapan adalah saran redaksi, bukan penafsiran hukum. Untuk penerapan peraturan pada unit kegiatan mahasiswa, rujuk perguruan tinggi Anda.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "racana", name: "Racana" }, { id: "orientasi", name: "orientasi" }, { id: "perundungan", name: "perundungan" }, { id: "pramuka-kampus", name: "Pramuka kampus" }, { id: "perlindungan", name: "perlindungan" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-temu-pembina",
+      slug: "temu-pembina-merancang-pertemuan-pembina-yang-benar-benar-bermanfaat",
+      permalinkSlug: "temu-pembina-pasar-belajar",
+      title: "Temu Pembina: Merancang Pertemuan Pembina yang Benar-Benar Bermanfaat",
+      kind: "artikel",
+      excerpt: "Rancangan pertemuan pembina dengan format pasar belajar: survei kebutuhan, jadwal setengah hari, narasumber sebaya, komitmen 30 hari, dan ukuran keberhasilan, dengan contoh Karang Pamitran di Gunungkidul.",
+      thumbnailUrl: "/images/bacaan/temu-pembina-pasar-belajar.jpg",
+      thumbnailAlt: "Tiga lapak kayu bertuliskan Praktik, Diskusi, dan Jejaring di bawah umbul-umbul warna-warni.",
+      content: `<p>Pertemuan pembina sering berakhir sebagai deretan sambutan, foto bersama, dan makan siang. Peserta pulang dengan perasaan hangat tetapi tanpa satu kebiasaan baru untuk dibawa ke gugus depan. Padahal pertemuan semacam ini adalah salah satu cara termurah untuk meningkatkan mutu pembinaan. Kwartir Cabang Gunungkidul, misalnya, bekerja sama dengan sebuah perguruan tinggi menggelar Karang Pamitran 2026 di Patuk pada 28 November 2026, pertemuan untuk para pembina yang diniatkan sebagai tempat berbagi pengalaman, mempererat persaudaraan, dan meningkatkan wawasan serta keterampilan agar pembinaan di gugus depan aktif, kreatif, edukatif, dan menyenangkan. Artikel ini menawarkan cara merancang pertemuan seperti itu agar hasilnya terasa di latihan mingguan.</p>
+<figure><img src="/images/bacaan/temu-pembina-pasar-belajar.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Tiga lapak kayu bertuliskan Praktik, Diskusi, dan Jejaring di bawah umbul-umbul warna-warni."><figcaption>Format pasar belajar: peserta berpindah antar lapak, bukan duduk mendengarkan.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Mulailah dari kebutuhan pembina, bukan dari susunan acara. Pakai format pasar belajar dengan narasumber sebaya, akhiri dengan komitmen kecil yang dapat dipraktikkan dalam 30 hari, dan ukur hasilnya.</p></aside>
+<h2 id="dasar">Mengapa pertemuan pembina penting</h2>
+<p>UU 12/2010 menyebut tenaga pendidik kepramukaan terdiri dari pembina, pelatih, pamong, dan instruktur. Pembina mendampingi anak setiap minggu, sering tanpa kesempatan bertemu pembina lain. Pertemuan memberi ruang untuk bertukar cara, mengatasi kesulitan, dan merasa tidak sendirian. Hal ini sejalan dengan kebutuhan relawan akan belajar dan kebersamaan yang dibahas di <a href="/bacaan/merawat-relawan-pembina">merawat relawan pembina</a>.</p>
+<h2 id="survei">Langkah 1: Survei kebutuhan</h2>
+<p>Dua minggu sebelumnya, kirim formulir pendek kepada pembina: tiga kesulitan terbesar di latihan, tiga topik yang ingin dipelajari, dan satu keterampilan yang dapat mereka bagikan. Hasilnya menentukan lapak dan narasumber. Kwartir yang melayani gugus depan menanyakan kebutuhan sebelum menyusun program, seperti pada <a href="/bacaan/kwartir-melayani-gugus-depan">tujuh pertanyaan evaluasi layanan kwartir</a>.</p>
+<h2 id="format">Langkah 2: Format pasar belajar</h2>
+<p>Alih-alih satu ruangan dengan satu pembicara, siapkan beberapa lapak berjalan paralel dan biarkan peserta berpindah dalam kelompok kecil. Setiap lapak dipandu pembina yang berpengalaman pada topik itu.</p>
+<div class="article-table" role="region" aria-labelledby="tabel-lapak-pembina" tabindex="0">
+<table>
+<caption id="tabel-lapak-pembina">Contoh lapak dan hasil yang diharapkan.</caption>
+<thead><tr><th scope="col">Lapak</th><th scope="col">Kegiatan</th><th scope="col">Hasil yang dibawa pulang</th></tr></thead>
+<tbody>
+<tr><th scope="row">Praktik</th><td>Mencoba satu permainan atau keterampilan, misalnya pionering atau navigasi</td><td>Satu kegiatan siap dipakai</td></tr>
+<tr><th scope="row">Diskusi</th><td>Membahas satu kasus nyata: anak sulit diatur, absensi, kekurangan pembina</td><td>Tiga cara mencoba</td></tr>
+<tr><th scope="row">Jejaring</th><td>Bertukar kontak, membentuk kelompok belajar per kecamatan atau golongan</td><td>Daftar kontak dan jadwal temu berikutnya</td></tr>
+<tr><th scope="row">Administrasi</th><td>Menyederhanakan catatan latihan dan SKU</td><td>Satu format yang rapi</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="jadwal">Langkah 3: Jadwal setengah hari</h2>
+<ul>
+<li><strong>08.00:</strong> Registrasi dan sapaan hangat. Beri nama di kartu dan tempat duduk campuran lintas gugus depan.</li>
+<li><strong>08.30:</strong> Pembukaan singkat, 15 menit, tanpa sambutan panjang.</li>
+<li><strong>08.45:</strong> Putaran lapak pertama dan kedua, masing-masing 40 menit.</li>
+<li><strong>10.30:</strong> Istirahat dan jejaring.</li>
+<li><strong>11.00:</strong> Putaran lapak ketiga dan keempat.</li>
+<li><strong>12.30:</strong> Refleksi bersama: satu hal yang akan saya coba dalam 30 hari.</li>
+<li><strong>13.00:</strong> Penutupan, makan siang, dan foto bersama.</li>
+</ul>
+<h2 id="narasumber">Narasumber sebaya dan dukungan perguruan tinggi</h2>
+<p>Pembina yang baru berhasil mengatasi masalah sering menjadi narasumber terbaik karena ceritanya konkret. Undang juga dosen atau mahasiswa pendidikan, pelatih kursus, dan anggota Racana setempat. Kerja sama dengan perguruan tinggi, seperti pada contoh Karang Pamitran di atas, membantu soal tempat dan narasumber. Tautkan dengan jalur belajar formal di <a href="/program/kursus-pembina">Program Kursus Pembina</a> dan dukung guru yang baru menjadi pembina seperti pada <a href="/bacaan/guru-jadi-pembina-pramuka">guru jadi pembina Pramuka</a>.</p>
+<h2 id="komitmen">Langkah 4: Komitmen 30 hari</h2>
+<p>Minta setiap peserta menulis satu kebiasaan kecil yang akan dicoba dalam 30 hari, misalnya mengganti satu bagian latihan dengan permainan baru atau mengajak seorang orang tua menjadi pendamping. Simpan kartunya dan kirim pengingat pada hari ke-14 dan hari ke-30. Tanyakan apa yang berhasil dan apa kendalanya. Panduan program latihan dapat dilihat di <a href="/bacaan/program-latihan-mingguan-penggalang">program latihan mingguan Penggalang</a>.</p>
+<h2 id="inklusif">Membuat pertemuan inklusif</h2>
+<ul>
+<li>Pilih tempat yang mudah dijangkau, dengan toilet dan ruang ibadah.</li>
+<li>Jadwalkan di akhir pekan atau waktu yang tidak menyulitkan guru dan pekerja.</li>
+<li>Sediakan konsumsi sederhana dan akomodasi bagi pembina berkebutuhan khusus.</li>
+<li>Jaga biaya terjangkau dan transparan, termasuk sumber pendanaannya.</li>
+</ul>
+<h2 id="ukur">Mengukur keberhasilan</h2>
+<p>Ukuran sederhana: berapa persen peserta yang menyelesaikan komitmen 30 hari, berapa kelompok belajar yang terbentuk, berapa pembina yang mengikuti kursus setelahnya, dan bagaimana penilaian peserta terhadap manfaat acara pada skala 1 sampai 4. Jangan hanya menghitung jumlah hadir. Laporkan hasilnya kepada pengurus dan peserta, dan gunakan untuk merancang pertemuan berikutnya.</p>
+<h2 id="biaya">Biaya, tempat, dan kemitraan</h2>
+<p>Pertemuan pembina tidak harus mahal. Pertimbangkan tiga sumber dukungan: tempat dari sekolah, perguruan tinggi, atau pengelola wisata edukasi yang bersedia menjadi mitra; narasumber dari pembina senior, pelatih kursus, dan dosen; serta konsumsi dari patungan peserta atau dukungan orang tua dan mitra. Catat semua pemasukan dan pengeluaran dalam laporan sederhana, dan bagikan kepada peserta. Keterbukaan seperti ini sesuai prinsip pengelolaan keuangan yang transparan dan akuntabel yang diatur untuk Gerakan Pramuka, sebagaimana dibahas di <a href="/bacaan/keuangan-dan-kekayaan-gerakan-pramuka-ad-art">keuangan dan kekayaan Gerakan Pramuka</a>.</p>
+<p>Bila pertemuan dilakukan di tempat wisata edukasi, bicarakan sejak awal soal tiket masuk, fasilitas ibadah, parkir, dan lokasi yang teduh untuk lapak. Siapkan juga rencana cadangan bila hujan: aula, tenda besar, atau jadwal yang dipadatkan. Kirim peta lokasi dan jadwal kepada peserta dua hari sebelumnya, dan sediakan petugas di pintu masuk untuk mengarahkan. Pertemuan yang terasa rapi sejak pintu masuk membuat peserta lebih siap belajar.</p>
+<h2 id="tindak-lanjut">Tindak lanjut setelah pertemuan</h2>
+<p>Nilai sebuah pertemuan terlihat pada tiga bulan setelahnya. Bentuk kelompok belajar kecil per kecamatan atau golongan yang bertemu sebulan sekali selama satu jam, bergilir di gugus depan anggotanya. Setiap pertemuan membahas satu masalah dari latihan dan satu praktik baik. Tunjuk satu koordinator dari kelompok itu dan dokumentasikan hasilnya dalam catatan satu halaman. Dengan cara ini, pertemuan tahunan tidak berhenti sebagai acara, tetapi menjadi awal komunitas belajar yang hidup.</p>
+
+<h2 id="peserta-baru">Menyambut pembina baru</h2>
+<p>Pertemuan juga kesempatan menyambut pembina yang baru bergabung. Sediakan meja sapa, kartu perkenalan, dan pendamping yang mengajak mereka berkeliling lapak. Pembina baru sering merasa canggung di antara yang sudah lama saling kenal. Pasangkan mereka dengan pembina berpengalaman selama acara, dan beri tugas kecil agar merasa dibutuhkan, misalnya menjadi pencatat di salah satu lapak. Sambutan hangat pada hari pertama sering menentukan apakah seorang relawan baru akan kembali.</p>
+
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah pertemuan harus dihadiri pejabat?</h3>
+<p>Tidak. Kehadiran pengurus berguna untuk mendengar langsung, tetapi sambutan panjang dapat mengurangi waktu belajar. Batasi sambutan dan beri panggung bagi pembina.</p>
+<h3>Bagaimana jika dananya terbatas?</h3>
+<p>Gunakan halaman sekolah atau aula, minta peserta membawa bekal, dan manfaatkan narasumber sebaya. Pasar belajar tidak memerlukan alat mahal.</p>
+<h3>Apakah nama pertemuan harus Karang Pamitran?</h3>
+<p>Tidak. Nama itu dipakai di beberapa kwartir untuk pertemuan pembina. Kwartir Anda dapat memakai nama lain yang dipahami pembina setempat.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/UU-Gerakan-Pramuka.pdf">UU Nomor 12 Tahun 2010 tentang Gerakan Pramuka</a>, ketentuan tentang tenaga pendidik.</li>
+<li>Contoh pemberitaan Karang Pamitran Kwarcab Gunungkidul: <a href="https://pramukajogja.or.id/kolaborasi-dengan-umy-kwarcab-gunungkidul-gelar-karang-pamitran-2026-di-hermoyo-edupark/">PramukaJogja</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Format dan jadwal adalah saran redaksi untuk dikembangkan sesuai kondisi kwartir masing-masing.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "temu-pembina", name: "temu pembina" }, { id: "karang-pamitran", name: "Karang Pamitran" }, { id: "pasar-belajar", name: "pasar belajar" }, { id: "pembina-pramuka", name: "pembina Pramuka" }, { id: "kwartir", name: "kwartir" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-saka-pom-cek-klik",
+      slug: "cek-klik-literasi-obat-dan-makanan-jajanan-sekolah-lewat-saka-pom",
+      permalinkSlug: "saka-pom-cek-klik",
+      title: "Cek KLIK: Literasi Obat dan Makanan bagi Pramuka lewat Permainan dan Saka POM",
+      kind: "artikel",
+      excerpt: "Empat langkah Cek KLIK dari BPOM (Kemasan, Label, Izin edar, Kedaluwarsa) dan cara mengajarkannya kepada Pramuka lewat engklek, congklak, dan pos latihan, dengan catatan keselamatan dan peran Saka POM.",
+      thumbnailUrl: "/images/bacaan/saka-pom-cek-klik-jajanan.jpg",
+      thumbnailAlt: "Meja berisi kemasan jajanan dan kaca pembesar di depan empat papan K, L, I, K, dengan petak engklek di tanah.",
+      content: `<p>Anak dan remaja adalah pembeli jajanan, minuman, dan kadang obat bebas tanpa selalu memeriksa apa yang mereka beli. Kebiasaan memeriksa produk sebelum membeli dapat ditanamkan lewat kepramukaan. Badan Pengawas Obat dan Makanan (BPOM) memiliki pesan ringkas yang mudah diingat, yaitu Cek KLIK: Cek Kemasan, Cek Label, Cek Izin Edar, dan Cek Kedaluwarsa. Sebuah sharing session antara Balai Besar POM di Yogyakarta dan Gorontalo mengenai pembinaan Satuan Karya Pramuka Pengawas Obat dan Makanan (Saka POM) memperlihatkan bahwa edukasi ini bisa dikemas dengan permainan tradisional seperti engklek dan congklak. Artikel ini mengubah gagasan itu menjadi rancangan latihan yang dapat dipakai gugus depan.</p>
+<figure><img src="/images/bacaan/saka-pom-cek-klik-jajanan.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Meja berisi kemasan jajanan dan kaca pembesar di depan empat papan K, L, I, K, dengan petak engklek di tanah."><figcaption>Cek KLIK: kemasan, label, izin edar, dan kedaluwarsa.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Ajarkan empat kebiasaan sebelum membeli: periksa kemasan, baca label, cek izin edar, dan cek tanggal kedaluwarsa. Jadikan latihan berupa permainan, dan tekankan bahwa Pramuka tidak menguji atau mengobati, tetapi belajar memilih dengan cermat dan melapor bila menemukan masalah.</p></aside>
+<h2 id="klik">Empat langkah Cek KLIK</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-cek-klik" tabindex="0">
+<table>
+<caption id="tabel-cek-klik">Empat langkah Cek KLIK dan contoh pertanyaan pemeriksaan.</caption>
+<thead><tr><th scope="col">Huruf</th><th scope="col">Langkah</th><th scope="col">Pertanyaan sederhana</th></tr></thead>
+<tbody>
+<tr><th scope="row">K</th><td>Cek Kemasan</td><td>Apakah kemasan utuh, tidak rusak, tidak berlubang, tidak menggembung, dan tidak berkarat atau bocor?</td></tr>
+<tr><th scope="row">L</th><td>Cek Label</td><td>Apakah ada nama produk, komposisi, nama dan alamat produsen, serta petunjuk penggunaan atau penyimpanan yang terbaca jelas?</td></tr>
+<tr><th scope="row">I</th><td>Cek Izin Edar</td><td>Apakah ada nomor izin edar, dan apakah nomor itu sesuai ketika dicari di layanan resmi BPOM?</td></tr>
+<tr><th scope="row">K</th><td>Cek Kedaluwarsa</td><td>Apakah tanggal kedaluwarsa masih berlaku dan terbaca jelas?</td></tr>
+</tbody>
+</table>
+</div>
+<p>Nama empat langkah itu bersumber dari infografis resmi BPOM. Pertanyaan rinci di kolom ketiga adalah penjabaran redaksi untuk keperluan latihan. Untuk daftar persyaratan label dan jenis izin edar yang berlaku pada produk tertentu, rujuk penjelasan BPOM. BPOM menyediakan layanan pengecekan produk di situs resminya (CekBPOM) dan kanal pengaduan, sehingga anak dapat dilatih memakai sumber resmi, bukan sekadar menebak.</p>
+<h2 id="engklek">Engklek Cek KLIK</h2>
+<p>Gambar petak engklek di tanah atau lantai dengan kapur. Setiap petak berisi satu pertanyaan atau gambar kemasan. Anak melompat sesuai urutan, dan di tiap petak ia menjawab pertanyaan: &ldquo;Apa yang kamu periksa pada kemasan ini?&rdquo; atau &ldquo;Di mana letak tanggal kedaluwarsa?&rdquo; Anak yang berhasil menjawab lanjut melompat. Mereka yang bingung dibantu temannya, sehingga permainan melatih kerja sama dan bukan hanya menang. Pos serupa dapat memakai congklak dengan kartu pertanyaan di tiap lubang.</p>
+<h2 id="pos">Pos latihan dengan kemasan kosong</h2>
+<ol>
+<li><strong>Siapkan kemasan.</strong> Kumpulkan kemasan kosong yang bersih: sebagian dengan label lengkap, sebagian sengaja dipalsukan oleh pembina, misalnya tanpa tanggal kedaluwarsa atau tanpa nomor izin. Jangan memakai produk yang berisi dan dapat dikonsumsi.</li>
+<li><strong>Kerja kelompok.</strong> Setiap regu memeriksa lima kemasan menggunakan lembar Cek KLIK, lalu menandai mana yang aman dibeli dan mana yang tidak.</li>
+<li><strong>Kaca pembesar.</strong> Beri kaca pembesar untuk membaca huruf kecil. Anak menyadari bahwa informasi penting sering ditulis kecil.</li>
+<li><strong>Debat singkat.</strong> Bahas dilema: bagaimana jika produk murah tetapi labelnya tidak lengkap? Siapa yang dapat kita beri tahu?</li>
+<li><strong>Refleksi.</strong> Setiap anak menyebutkan satu kebiasaan baru yang akan dilakukan saat berbelanja.</li>
+</ol>
+<h2 id="jajanan">Jajanan tanpa kemasan</h2>
+<p>Tidak semua jajanan memiliki kemasan berlabel. Untuk makanan yang dijual segar, ajarkan pemeriksaan kebersihan: tempat tertutup, penjual mencuci tangan, makanan matang, air bersih, dan peralatan yang bersih. Latih anak untuk menolak makanan yang berbau atau berubah warna dan memberi tahu orang dewasa. Batasi kegiatan pada observasi dan diskusi, bukan menilai penjual secara pribadi.</p>
+<h2 id="saka">Peran Saka POM dan kemitraan</h2>
+<p>Saka POM adalah satuan karya yang membina anggota Pramuka dalam pengawasan obat dan makanan, biasanya bekerja sama dengan BPOM setempat. Ketentuan umum tentang Saka dibahas di <a href="/bacaan/satuan-karya-pramuka-saka-ad-art-2023">satuan karya Pramuka (Saka)</a> dan pedoman pembinaan di <a href="/bacaan/revitalisasi-saka-tujuan-pembinaan-anggota-saka">revitalisasi Saka</a>. Gugus depan yang belum memiliki Saka POM dapat mengundang petugas BPOM atau anggota Saka POM terdekat untuk berbagi di acara latihan, dengan syarat permohonan resmi kepada instansi dan jadwal yang jelas.</p>
+<h2 id="batas">Batas yang perlu dijaga</h2>
+<ul>
+<li>Pramuka bukan tenaga medis. Jangan memberi saran dosis obat atau mendiagnosis penyakit. Arahkan pertanyaan kesehatan kepada tenaga kesehatan.</li>
+<li>Jangan mengajak anak membeli obat sendiri atau mencoba produk yang belum jelas. Gunakan kemasan kosong untuk latihan.</li>
+<li>Jangan menuduh penjual atau produsen tertentu secara terbuka. Bila menemukan produk bermasalah, catat dan laporkan kepada orang dewasa atau kanal resmi.</li>
+<li>Perhatikan keamanan data: jangan membagikan foto anak yang sedang berbelanja di media sosial tanpa izin orang tua.</li>
+</ul>
+<h2 id="ukur">Mengukur hasil</h2>
+<p>Setelah dua bulan, minta anak menunjukkan satu produk yang pernah mereka periksa di rumah dan ceritakan hasilnya. Hitung berapa anak yang dapat menyebut empat langkah Cek KLIK tanpa membaca. Dokumentasikan hasil sebagai bagian dari kegiatan bakti atau pendidikan konsumen di gugus depan.</p>
+<h2 id="contoh-pos">Contoh pos lengkap untuk satu pertemuan</h2>
+<p>Berikut contoh rangkaian pos berdurasi sekitar 20 menit per pos untuk Penggalang atau Penegak. Pos pertama mengajak peserta mencocokkan empat kartu langkah Cek KLIK dengan gambar kemasan. Pos kedua meminta regu mengurutkan lima kemasan dari yang paling aman hingga paling meragukan beserta alasannya. Pos ketiga memakai engklek: setiap petak berisi satu pertanyaan tentang label, dan peserta yang melompat harus menyebut jawabannya. Pos keempat berupa kuis kilat tentang kebiasaan membeli jajanan, misalnya apa yang dilakukan bila kemasan menggembung. Pos terakhir adalah poster: regu membuat slogan yang mudah diingat tentang Cek KLIK dan menempelkannya di papan gugus depan.</p>
+<p>Beri penilaian berdasarkan proses: apakah regu membaca label dengan teliti, apakah semua anggota berpendapat, dan apakah mereka dapat menjelaskan alasan. Hindari memberi hadiah makanan ringan dalam permainan edukasi tentang jajanan. Gunakan stiker, kartu bintang, atau lencana kegiatan sebagai penghargaan agar pesan yang disampaikan konsisten.</p>
+<h2 id="keluarga">Membawa pesan ke rumah</h2>
+<p>Pesan Cek KLIK paling efektif bila dipraktikkan keluarga. Bagikan kartu kecil berisi empat langkah untuk ditempel di lemari dapur, dan beri tugas sederhana: periksa tiga kemasan di rumah bersama orang tua dan ceritakan hasilnya pada latihan berikutnya. Anak yang menjadi pengingat bagi keluarganya memperoleh rasa percaya diri, dan orang tua ikut belajar. Lakukan dengan nada ajakan, bukan menyalahkan orang tua, dan hindari meminta anak membuang barang di rumah tanpa pembicaraan.</p>
+
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah semua produk wajib memiliki izin edar BPOM?</h3>
+<p>Ketentuan berbeda menurut jenis produk. Rujuk penjelasan BPOM untuk produk tertentu dan jangan menyimpulkan sendiri dari label saja.</p>
+<h3>Apakah Cek KLIK hanya untuk makanan?</h3>
+<p>Infografis BPOM menyebut produk obat dan makanan. Untuk Pramuka kecil, mulailah dari jajanan dan minuman yang paling sering mereka beli.</p>
+<h3>Bagaimana jika menemukan produk yang mencurigakan?</h3>
+<p>Jangan dikonsumsi, simpan kemasannya, beri tahu orang dewasa, dan laporkan melalui kanal pengaduan resmi BPOM atau kepada pengelola tempat penjualan.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://www.pom.go.id/katabpom/infografis/cek-klik">Badan Pengawas Obat dan Makanan: infografis Cek KLIK</a>.</li>
+<li>Contoh pembinaan Saka POM melalui permainan tradisional: <a href="https://pramukajogja.or.id/bbpom-yogyakarta-pelajari-praktik-baik-saka-pom-gorontalo-perkuat-pembinaan-generasi-muda/">PramukaJogja</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net sebagai informasi umum dan bukan nasihat medis. Pertanyaan pemeriksaan dan rancangan permainan adalah saran redaksi.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "saka-pom", name: "Saka POM" }, { id: "cek-klik", name: "Cek KLIK" }, { id: "bpom", name: "BPOM" }, { id: "literasi-konsumen", name: "literasi konsumen" }, { id: "permainan-tradisional", name: "permainan tradisional" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-jelajah-sejarah",
+      slug: "jelajah-sejarah-pramuka-etika-cagar-budaya-dan-keselamatan-gua",
+      permalinkSlug: "jelajah-sejarah-cagar-budaya",
+      title: "Jelajah Sejarah bagi Pramuka: Etika Cagar Budaya dan Keselamatan di Situs dan Gua",
+      kind: "artikel",
+      excerpt: "Rancangan kegiatan jelajah sejarah (history hunting) bagi Pramuka: persiapan, lembar pengamatan, aturan UU Cagar Budaya 11/2010 tentang larangan merusak dan kewajiban melapor temuan, serta keselamatan di gua dan situs.",
+      thumbnailUrl: "/images/bacaan/jelajah-sejarah-cagar-budaya-pramuka.jpg",
+      thumbnailAlt: "Candi batu bertingkat dengan pagar tali dan papan Cagar Budaya dilindungi undang-undang di pagi berkabut.",
+      content: `<p>Menjelajahi tempat bersejarah adalah salah satu cara belajar yang paling disukai Pramuka Penegak dan Pandega: berjalan, mengamati, mencatat, dan bercerita. Racana sebuah universitas Islam di Yogyakarta, misalnya, menyelenggarakan penjelajahan bertajuk History Hunting di kawasan wisata alam dan sejarah sebuah gua di Bantul pada akhir November 2026, memadukan penelusuran jejak sejarah dengan pengenalan kekayaan alam. Kegiatan seperti ini bernilai pendidikan tinggi, tetapi juga membawa dua tanggung jawab: melindungi peninggalan yang kita kunjungi dan menjaga keselamatan peserta. Artikel ini merangkum prinsip yang perlu diketahui pembina dan pemimpin regu sebelum membawa regu ke situs bersejarah.</p>
+<figure><img src="/images/bacaan/jelajah-sejarah-cagar-budaya-pramuka.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Candi batu bertingkat dengan pagar tali dan papan Cagar Budaya dilindungi undang-undang di pagi berkabut."><figcaption>Lihat, catat, dan jangan menyentuh apa yang dilindungi.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Jelajah sejarah belajar lewat mengamati, bukan mengambil. Ikuti aturan pengelola, jangan merusak atau memindahkan apa pun, laporkan temuan baru kepada pihak berwenang, dan jangan memasuki gua tanpa pemandu dan perlengkapan yang sesuai.</p></aside>
+<h2 id="cagar-budaya">Apa itu cagar budaya</h2>
+<p>Undang-Undang Nomor 11 Tahun 2010 tentang Cagar Budaya mendefinisikan Cagar Budaya sebagai warisan budaya bersifat kebendaan, berupa benda, bangunan, struktur, situs, dan kawasan di darat dan/atau di air, yang perlu dilestarikan karena memiliki nilai penting bagi sejarah, ilmu pengetahuan, pendidikan, agama, dan/atau kebudayaan melalui proses penetapan. Pasal 5 menyebut kriteria benda, bangunan, atau struktur yang dapat diusulkan: berusia 50 tahun atau lebih, mewakili masa gaya paling singkat 50 tahun, memiliki arti khusus bagi sejarah, ilmu pengetahuan, pendidikan, agama, dan/atau kebudayaan, serta memiliki nilai budaya bagi penguatan kepribadian bangsa. Karena status cagar budaya diperoleh melalui penetapan, jangan menyatakan suatu tempat &ldquo;sudah ditetapkan&rdquo; tanpa memeriksa ke dinas kebudayaan atau pengelola setempat.</p>
+<h2 id="aturan">Aturan yang berlaku bagi pengunjung</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-uu-cagar" tabindex="0">
+<table>
+<caption id="tabel-uu-cagar">Ketentuan UU 11/2010 yang relevan bagi kegiatan jelajah.</caption>
+<thead><tr><th scope="col">Pasal</th><th scope="col">Isi</th><th scope="col">Artinya bagi regu</th></tr></thead>
+<tbody>
+<tr><th scope="row">23 ayat 1</th><td>Penemu benda, bangunan, struktur, atau lokasi yang diduga cagar budaya wajib melaporkannya kepada instansi yang berwenang di bidang kebudayaan, kepolisian, dan/atau instansi terkait paling lama 30 hari sejak ditemukan</td><td>Bila menemukan benda tua di lapangan, jangan membawanya pulang; foto dari jauh, catat lokasi, dan laporkan</td></tr>
+<tr><th scope="row">56 dan 63</th><td>Setiap orang dapat berperan serta melakukan pelindungan dan pengamanan cagar budaya</td><td>Pramuka dapat menjadi penjaga: membersihkan dengan izin, memberi tahu pengelola bila ada kerusakan</td></tr>
+<tr><th scope="row">66 ayat 1 dan 2</th><td>Setiap orang dilarang merusak atau mencuri cagar budaya, seluruh maupun bagiannya</td><td>Dilarang mencoret, memanjat bangunan, mencongkel batu, dan mengambil serpihan</td></tr>
+<tr><th scope="row">72 ayat 3</th><td>Pemanfaatan zona dapat untuk tujuan rekreatif, edukatif, apresiatif, dan/atau religi</td><td>Kegiatan edukatif diperbolehkan sesuai zonasi dan aturan pengelola</td></tr>
+</tbody>
+</table>
+</div>
+<p>Undang-undang juga memuat ketentuan pidana bagi pelanggar. Artikel ini tidak merinci sanksi, karena tujuan utamanya adalah mengajak kita menghormati warisan sejarah. Bila ragu, bertanya kepada pengelola lebih aman daripada mengambil tindakan sendiri.</p>
+<h2 id="persiapan">Persiapan sebelum berangkat</h2>
+<ol>
+<li><strong>Izin dan pemandu.</strong> Hubungi pengelola atau juru pelihara, sampaikan tujuan pendidikan, jumlah peserta, dan waktu. Mintalah pemandu setempat.</li>
+<li><strong>Riset awal.</strong> Setiap regu mencari tahu sejarah tempat itu dari buku, laman resmi, atau museum, lalu menyusun tiga pertanyaan untuk dijawab di lapangan.</li>
+<li><strong>Lembar pengamatan.</strong> Siapkan lembar berisi kolom: nama tempat, ciri bangunan, bahan, kondisi, kegiatan masyarakat sekitar, dan hal yang masih menjadi pertanyaan.</li>
+<li><strong>Perlengkapan.</strong> Air minum, topi, sepatu tertutup, buku catatan, pensil, P3K, dan penerangan pribadi bila ada area gelap.</li>
+<li><strong>Izin foto.</strong> Tanyakan aturan memotret, terutama di dalam bangunan, dan hormati tempat ibadah atau tempat yang dianggap sakral.</li>
+</ol>
+<h2 id="di-lapangan">Perilaku di lapangan</h2>
+<ul>
+<li>Berjalan di jalur yang ditentukan dan jangan melewati pagar atau tali pembatas.</li>
+<li>Jangan memanjat, menyandar, atau menyentuh relief dan permukaan batu yang rapuh.</li>
+<li>Jangan membuang sampah, menyalakan api, atau menempelkan stiker dan coretan.</li>
+<li>Bicara dengan hormat kepada juru pelihara dan warga. Mereka adalah sumber belajar yang berharga.</li>
+<li>Bawa pulang hanya foto, catatan, dan cerita.</li>
+</ul>
+<h2 id="gua">Keselamatan di gua dan lorong</h2>
+<p>Gua dan lorong menarik tetapi berisiko: licin, gelap, sempit, kadang tergenang, dan dapat menimbulkan kecemasan. Beberapa prinsip umum: masuk hanya bila pengelola mengizinkan dan ada pemandu yang berpengalaman; ikuti jalur yang disediakan; gunakan alas kaki yang tidak licin, penerangan kepala dengan cadangan, dan bila diwajibkan, helm; batasi jumlah per kelompok dan hitung peserta saat masuk dan keluar; hindari kegiatan bila hujan deras atau ada risiko banjir bandang; jangan masuk sendirian; dan jangan mengganggu satwa seperti kelelawar. Peserta yang takut ruang sempit atau memiliki kondisi kesehatan tertentu berhak tidak ikut. Penilaian risiko dapat mengikuti <a href="/bacaan/manajemen-risiko-giat-orienteering-pembina">manajemen risiko kegiatan lapangan</a> dan <a href="/bacaan/sembilan-sisi-penilaian-risiko-kegiatan-pramuka">sembilan sisi penilaian risiko</a>.</p>
+<h2 id="belajar">Dari pengamatan ke pembelajaran</h2>
+<p>Setelah kegiatan, minta setiap regu menyusun satu halaman cerita: apa yang kami lihat, apa yang kami pelajari, apa yang masih kami pertanyakan, dan apa yang dapat kami lakukan untuk melindungi tempat itu. Hasilnya dapat dibagikan kepada pengelola atau dijadikan bahan di kanal gugus depan dengan memperhatikan <a href="/bacaan/menulis-cerita-latihan">cara menulis cerita latihan</a>. Penjelajahan dengan peta dan kompas dibahas di <a href="/bacaan/pelaksanaan-latihan-orienteering-teknik-kompas-peta-lapangan">latihan orienteering</a>, sedangkan makna pelestarian budaya dapat dihubungkan dengan <a href="/bacaan/hari-pramuka-14-agustus-sejarah-panji">sejarah Hari Pramuka</a> dan nilai-nilai Dasa Darma.</p>
+<h2 id="peran-regu">Peran dalam regu</h2>
+<p>Bagikan peran agar semua terlibat: pemandu waktu yang mencatat jadwal dan jumlah peserta, pencatat yang mengisi lembar pengamatan, juru gambar yang membuat sketsa denah, juru wawancara yang bertanya kepada juru pelihara, dan penjaga keselamatan yang memastikan regu tidak keluar dari jalur. Putar peran pada kunjungan berikutnya. Dengan peran yang jelas, anak yang pendiam pun memiliki kontribusi, dan kegiatan tidak hanya dikuasai peserta yang paling aktif. Pembina berfungsi sebagai pendamping yang bertanya, bukan penjelas tunggal.</p>
+<h2 id="dokumentasi">Dokumentasi yang bertanggung jawab</h2>
+<p>Foto dan video membantu belajar, tetapi dapat pula merugikan situs bila dilakukan sembarangan. Jangan memakai lampu kilat pada lukisan atau relief yang rapuh bila dilarang, jangan menaruh peralatan di atas batu, dan jangan meminta peserta berpose di bagian bangunan yang dilarang dipanjat. Minta izin sebelum memotret orang, dan lindungi identitas anak sesuai panduan di <a href="/bacaan/cek-foto-kegiatan-pramuka">tiga cek foto kegiatan Pramuka</a>. Saat membagikan hasil, sebutkan nama tempat dan sumber informasi dengan benar agar pembaca tidak memperoleh keterangan yang keliru.</p>
+
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Bolehkah membawa pulang batu kecil sebagai kenang-kenangan?</h3>
+<p>Tidak. Mengambil bagian dari cagar budaya dilarang menurut Pasal 66. Bahkan bila tempatnya belum ditetapkan, mengambil benda dari situs dapat merusak konteks yang penting bagi penelitian.</p>
+<h3>Bagaimana jika menemukan pecahan keramik atau benda tua?</h3>
+<p>Jangan dibawa. Foto dari jauh, catat lokasi dan waktu, dan laporkan kepada dinas kebudayaan, kepolisian, atau pengelola dalam 30 hari menurut Pasal 23.</p>
+<h3>Apakah anak Siaga boleh ikut jelajah sejarah?</h3>
+<p>Boleh dalam bentuk kunjungan singkat ke museum atau situs ramah anak dengan pendampingan penuh. Gua dan medan sulit lebih cocok untuk Penegak dan Pandega.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://peraturan.bpk.go.id/Download/27798/UU%20Nomor%2011%20Tahun%202010.pdf">Undang-Undang Nomor 11 Tahun 2010 tentang Cagar Budaya</a>, Pasal 1, 5, 23, 56, 63, 66, dan 72.</li>
+<li>Contoh kegiatan penjelajahan sejarah oleh Racana: <a href="https://pramukajogja.or.id/pramuka-uin-jogja-sukses-gelar-history-hunting-2-di-gua-cerme-telusuri-jejak-sejarah-dan-kekayaan-alam/">PramukaJogja</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net sebagai panduan pendidikan dan bukan nasihat hukum. Prinsip keselamatan gua adalah panduan umum; ikuti aturan pengelola dan pemandu setempat.</em></p>`,
+      category: categories[0],
+      tags: [{ id: "jelajah-sejarah", name: "jelajah sejarah" }, { id: "cagar-budaya", name: "cagar budaya" }, { id: "racana", name: "Racana" }, { id: "keselamatan-gua", name: "keselamatan gua" }, { id: "penegak-pandega", name: "Penegak dan Pandega" }],
+      isEditorPick: false,
+    },
     ...getUUArticles(categories),
   ];
 }
