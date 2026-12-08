@@ -7771,6 +7771,388 @@ Untuk evaluasi setelah Persami, tanyakan tiga hal: apakah jadwal berjalan sesuai
       tags: [{ id: "kwartir-cabang", name: "kwartir cabang" }, { id: "organisasi", name: "organisasi" }, { id: "tata-kerja", name: "tata kerja" }, { id: "andalan", name: "andalan" }, { id: "jukran-kwarnas", name: "Juknis Kwarnas" }],
       isEditorPick: false,
     },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-gudep-juknis",
+      slug: "gugus-depan-menurut-juknis-231-2007-pangkalan-satuan-pembina-musyawarah-dan-perekrutan",
+      permalinkSlug: "gudep-juknis",
+      title: "Gugus Depan menurut Juknis 231/2007: Pangkalan, Satuan, Pembina, Musyawarah, dan Perekrutan",
+      kind: "artikel",
+      excerpt: "Panduan membaca Petunjuk Penyelenggaraan Gugusdepan Gerakan Pramuka (Keputusan Kwarnas 231/2007): tugas pokok, jenis pangkalan, ukuran satuan, syarat usia pembina, cara membentuk gudep, Musyawarah Gugusdepan, dan perekrutan pembina dan peserta didik.",
+      thumbnailUrl: "/images/bacaan/gudep-papan-nama-satuan.jpg",
+      thumbnailAlt: "Papan nama Gugus Depan dengan nomor 04-017, empat tenda satuan berwarna di sisinya, dan tiang bendera Merah Putih.",
+      content: `<p>Gugus depan adalah tempat Pramuka sehari-hari berlatih, tetapi aturan lengkap tentang cara membentuk, memimpin, dan mengelolanya jarang dibaca utuh. Aturannya ada dalam Petunjuk Penyelenggaraan Gugusdepan Gerakan Pramuka, Keputusan Kwartir Nasional Nomor 231 Tahun 2007, ditetapkan di Jakarta pada 30 November 2007 oleh Ketua Kwarnas Prof. DR. Dr. H. Azrul Azwar, MPH. Keputusan ini mencabut Keputusan 137/1987. Saya membacanya langsung dari berkas resmi Kwarnas; naskahnya panjang (tiga lampiran), sehingga topik tertentu saya bahas dalam artikel terpisah: <a href="/bacaan/gudep-inklusif-juknis">gudep inklusif</a>, <a href="/bacaan/dewan-satuan-juknis">dewan satuan</a>, dan <a href="/bacaan/keuangan-gudep-juknis">keuangan dan identitas gudep</a>. Dokumen ini lebih tua dari UU 12/2010, sehingga ketentuan terbaru perlu dibaca bersama <a href="/bacaan/gugus-depan-ad-art-2023">gugus depan menurut AD/ART 2023</a>.</p>
+<figure><img src="/images/bacaan/gudep-papan-nama-satuan.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Papan nama Gugus Depan dengan nomor 04-017, empat tenda satuan berwarna di sisinya, dan tiang bendera Merah Putih."><figcaption>Gugus depan: pangkalan peserta didik, dengan nama dan nomor yang disahkan kwartir cabang.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Gugus depan adalah kesatuan organik terdepan yang menghimpun anggota muda dan dewasa muda. Ia dibentuk atas prakarsa masyarakat, terpisah putra dan putri, dikelola kolektif oleh pembina gudep, dan bertanggung jawab kepada Musyawarah Gugusdepan tiga tahun sekali.</p></aside>
+<h2 id="tugas">Tujuan, tugas pokok, dan fungsi</h2>
+<p>Gudep dibentuk untuk membina dan mengembangkan sumber daya kaum muda lewat kepramukaan agar menjadi warga negara berkualitas yang memberi sumbangan positif bagi kesejahteraan dan kedamaian masyarakat lokal, nasional, dan internasional. Tugas pokoknya: menghimpun kaum muda, menyelenggarakan kepramukaan yang bersendikan sistem among, memelihara kelangsungan pembinaan, mengoordinasikan kegiatan semua golongan, dan menyelenggarakan administrasi. Fungsinya sebagai wadah pembinaan kaum muda, tempat pengabdian anggota dewasa, dan tempat pengelolaan administrasi, keuangan, sarana, serta prasarana. Peran gudep sebagai &ldquo;ujung tombak&rdquo; mencakup memasyarakatkan Gerakan Pramuka, menjalin kerja sama dengan instansi dan organisasi, bermitra dengan organisasi kaum muda lain, dan memupuk kepeloporan serta pengabdian masyarakat.</p>
+<h2 id="pangkalan">Di mana gudep boleh berpangkalan</h2>
+<ul>
+<li>Lembaga pendidikan umum dan agama: sekolah, kampus, asrama, pesantren, masjid, gereja, vihara.</li>
+<li>Kelurahan atau desa dan RW.</li>
+<li>Instansi pemerintah dan swasta, termasuk kompleks perumahan pegawainya.</li>
+<li>Perwakilan RI di luar negeri.</li>
+</ul>
+<p>Gudep di tempat-tempat itu disebut gudep wilayah. Aturan lain: tiap gudep wajib menerima kaum muda di sekitar pangkalannya sehingga gudep lengkap memungkinkan terbentuk; tidak boleh membedakan suku, ras, golongan, dan agama dalam menerima anggota; anggota putra dan putri dihimpun dalam gudep terpisah yang masing-masing berdiri sendiri; dan setiap anggota hanya terdaftar pada satu gudep. Gudep dalam negeri dihimpun dalam ranting satu kecamatan, kecuali gudep di kampus yang dibina kwarcab (lihat <a href="/bacaan/gudep-perguruan-tinggi">gudep di kampus</a>). Gudep di luar negeri dibimbing kepala perwakilan RI sebagai ketua mabigus di bawah Kwarnas dan bekerja sama dengan organisasi kepanduan setempat. Warga negara asing di Indonesia boleh mendirikan gudep bagi bangsanya dengan memberi tahu Kwarnas melalui kwarda. Gudep boleh memakai nama pahlawan, tokoh, tempat bersejarah, atau benda langit yang memotivasi, didaftarkan ke kwarcab bersama pendaftaran untuk mendapat pengesahan dan nomor; nomor gudep putra ganjil dan putri genap (lihat <a href="/bacaan/penomoran-gudep-juknis">penomoran gudep</a>).</p>
+<h2 id="satuan">Satuan dan ukurannya</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-satuan-gudep" tabindex="0">
+<table>
+<caption id="tabel-satuan-gudep">Ukuran ideal satuan dan syarat pembina menurut Bab III dan IV.</caption>
+<thead><tr><th scope="col">Satuan</th><th scope="col">Ukuran ideal</th><th scope="col">Kelompok kecil</th><th scope="col">Usia minimal pembina (pembantu)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Perindukan Siaga</th><td>18 sampai 24 anak</td><td>3 sampai 4 barung, ideal 6 anak; anggota barung diubah tiap 1 sampai 2 bulan</td><td>21 tahun (17 tahun)</td></tr>
+<tr><th scope="row">Pasukan Penggalang</th><td>24 sampai 32 anak</td><td>3 sampai 4 regu, 6 sampai 8 anak; keanggotaan tetap</td><td>21 tahun (20 tahun)</td></tr>
+<tr><th scope="row">Ambalan Penegak</th><td>12 sampai 32 orang</td><td>3 sampai 4 sangga, 4 sampai 8 orang</td><td>25 tahun (23 tahun)</td></tr>
+<tr><th scope="row">Racana Pandega</th><td>paling banyak 30 orang</td><td>tidak dibagi; Sangga Kerja sementara</td><td>28 tahun (konsultan ahli bila perlu)</td></tr>
+</tbody>
+</table>
+</div>
+<p>Beberapa detail menarik: regu putra memakai nama binatang dan regu putri nama bunga atau tumbuhan; bendera regu berukuran 25 x 35 cm pada tongkat setinggi 160 cm; sangga memakai nama seperti Perintis, Pencoba, Pendobrak, Penegas, dan Pelaksana atau nama lain pilihan mereka. Pembina putra Penggalang, Penegak, dan Pandega putra harus pria, dan untuk putri harus wanita; pada Siaga, satuan putra boleh dibina pembina putri tetapi tidak sebaliknya. Dokumen memuat selisih kecil: bagan lampiran II menulis ambalan 16 sampai 30 orang dan tim pembina Penggalang dengan dua pembantu, sedangkan teks utama menulis 12 sampai 32 dan tiga pembantu. Ukuran lain untuk Racana dan peran sangga dibahas di <a href="/bacaan/peta-perjalanan-penegak-pandega">peta perjalanan Penegak dan Pandega</a> dan <a href="/bacaan/sangga-pramuka-penegak-pengertian-tugas">sangga Pramuka Penegak</a>.</p>
+<h2 id="pembina">Pembina gudep dan tim pembina satuan</h2>
+<p>Gudep dikelola kolektif oleh pembina gudep yang dipimpin ketua gudep. Ketua dipilih Musyawarah Gugusdepan dari para pembina, dapat dipilih kembali dengan masa bakti diupayakan maksimal dua periode berturut-turut, boleh merangkap pembina satuan, dan secara ex-officio anggota mabigus. Tugas pembina gudep antara lain mengelola gudep, meningkatkan jumlah dan mutu anggota, memastikan program berjalan sesuai ketentuan dengan memperhatikan keamanan, menjadikan semua anggota insan kehumasan, menilai dan melatih pembina, mengusulkan penghargaan, mengelola organisasi dan keuangan, bekerja sama dengan mabigus, orang tua, dan tokoh masyarakat, serta membuat laporan tahunan kepada kwartir ranting dengan tembusan ketua mabigus dan kwarcab. Setiap satuan memiliki tim pembina yang idealnya multigenerasi: anggota yang usianya tidak jauh dari peserta didik bercampur dengan yang lebih berpengalaman, agar kegiatan dinamis dan hubungan horizontal terjaga. Pembina berhubungan dengan peserta didik memakai sistem among dan dipanggil Bunda atau Yanda (Pembina Siaga), Bucik atau Pakcik (pembantu Siaga), dan Kak untuk golongan lain; lihat <a href="/bacaan/sistem-among-pramuka">sistem among</a>.</p>
+<h2 id="membentuk">Membentuk gugus depan</h2>
+<ol>
+<li><strong>Prakarsa dan pertemuan.</strong> Atas prakarsa masyarakat, kepala sekolah, pimpinan perguruan tinggi, atau instansi, diadakan pertemuan dengan orang tua dan tokoh masyarakat, dengan wakil kwarran dan kwarcab diundang menjelaskan.</li>
+<li><strong>Empat unsur pokok:</strong> calon peserta didik berizin orang tua, orang dewasa yang sanggup menjadi pembina, orang dewasa yang sanggup menjadi mabigus, dan fasilitas latihan.</li>
+<li><strong>Musyawarah pertama</strong> memilih ketua gudep dan ketua mabigus; mabigus disusun ketua mabigus bersama ketua gudep, dengan upaya keseimbangan pria dan wanita.</li>
+<li><strong>Gudep persiapan:</strong> ketua gudep menyusun pembina satuan dan menghimpun anak serta pemuda dalam perindukan, pasukan, ambalan, dan racana, lalu mendaftarkan diri ke kwarran dan kwarcab untuk ditinjau kelayakannya.</li>
+<li><strong>Peresmian:</strong> setelah layak, gudep diresmikan dalam upacara dengan mengundang orang tua, tokoh, pejabat, dan gudep sekitar, lalu menerima nomor dan tanda pengesahan.</li>
+</ol>
+<p>Peran mabigus yang meliputi bimbingan moril, organisatoris, material, dan finansial dibahas di <a href="/bacaan/majelis-pembimbing-pramuka-mabigus-mabinas">majelis pembimbing</a>. Mabigus bersidang minimal enam bulan sekali.</p>
+<h2 id="mugus">Musyawarah Gugusdepan</h2>
+<p>Musyawarah Gugusdepan (Mugus) adalah pemegang kekuasaan tertinggi di gudep, diadakan tiga tahun sekali, dengan Mugus Luar Biasa bila mendesak. Sah jika dihadiri minimal dua pertiga utusan. Pesertanya: ketua gudep, pembina satuan dan pembantu, perwakilan mabigus, perwakilan Dewan Penegak dan Dewan Pandega, masing-masing satu suara. Bahan tertulis disiapkan ketua gudep minimal dua minggu sebelumnya, dan nama calon ketua gudep serta anggota Badan Pemeriksa Keuangan disampaikan paling lambat tiga minggu sebelumnya. Calon ketua adalah pembina satuan, pembantu pembina, dan ketua yang akan berakhir masa baktinya. Acara pokok: laporan pertanggungjawaban termasuk keuangan (didahulukan), penetapan rencana kerja dan visi misi, pemilihan ketua, dan pelantikan. Keputusan diupayakan lewat musyawarah untuk mufakat; bila tidak, pemungutan suara lisan atau tertulis rahasia dengan syarat lebih dari setengah suara hadir. Pimpinan sidang adalah presidium berjumlah ganjil, dan keputusan tidak boleh bertentangan dengan AD/ART serta keputusan musyawarah dan kwartir di atasnya.</p>
+<h2 id="rekrut">Perekrutan</h2>
+<p><strong>Pembina.</strong> Sepuluh syarat dalam dokumen: teladan pribadi, mampu bekerja sama, menyetujui AD/ART, dapat berkomunikasi dengan kaum muda dan dewasa, berkomitmen tinggi, reputasi dan integritas baik, peduli anak, punya waktu, suka kegiatan alam terbuka, dan mau belajar. Sumbernya anggota dewasa muda, orang tua peserta didik, guru atau dosen, tokoh masyarakat, pengusaha, dan pandu purna bakti. Prosesnya: menyusun daftar, menunjuk tim dan pewawancara, wawancara, mengundang yang berhasil melihat latihan, asimilasi dengan pendamping, lalu didaftarkan ke kwarcab untuk mengikuti kursus orientasi dan diangkat. Lihat juga <a href="/bacaan/guru-jadi-pembina-pramuka">guru jadi pembina Pramuka</a>.</p>
+<p><strong>Peserta didik.</strong> Perekrutan bisa oleh peserta didik sendiri (&ldquo;mencari teman baru&rdquo;) dengan syarat berminat sukarela dan izin orang tua, lewat Dewan Satuan; bila belum memenuhi jumlah ideal, orang dewasa membantu mencari. Calon Siaga dan Penggalang diterima dewan, dikenalkan sebagai calon, lalu menetap di barung atau regu yang ditentukan dewan. Calon Penegak dan Pandega menjadi tamu ambalan atau racana selama satu bulan, mengikuti sebagian kegiatan, lalu mengajukan permintaan tertulis menjadi calon, dan diterima dalam upacara dengan dua pendamping: pendamping kiri membimbing teknis dan pendamping kanan mengawasi mental dan membimbing ke arah baik. Pendekatannya mengajak bermain bersama dan melihat latihan, sejalan dengan <a href="/bacaan/orientasi-racana-tanpa-perpeloncoan">orientasi tanpa perpeloncoan</a>.</p>
+<h2 id="laporan">Laporan dan pendaftaran ulang</h2>
+<p>Gudep melapor berkala kepada kwarran dengan tembusan kwarcab; setiap Oktober melaporkan jumlah anggota per golongan serta jumlah pembina dan anggota mabigus ke kwarran dengan tembusan kwarcab, kwarda, dan Kwarnas; setiap Januari mendaftar ulang dengan laporan tahunan lewat kwarran ke kwarcab, lalu menerima Tanda Pendaftaran Ulang. Kebutuhan buku administrasi dibahas di <a href="/bacaan/administrasi-gugus-depan-buku-dan-dokumen-wajib">administrasi gugus depan</a>.</p>
+<h2 id="catatan">Catatan penerapan</h2>
+<ul>
+<li>Dokumen 2007 menyebut Pandega sebagai anggota dewasa muda dan memakai istilah yang bergeser pada AD/ART terbaru; gunakan sebagai penjelasan teknis, bukan istilah baku terbaru.</li>
+<li>Ukuran ideal bukan batas keras; jika peminat banyak, buka perindukan atau pasukan baru.</li>
+<li>Siapkan musyawarah gudep dengan jadwal tiga tahunan dan simpan notulen.</li>
+<li>Terapkan ketentuan perlindungan anggota saat merekrut dan menugaskan pembina: <a href="/bacaan/safe-from-harm-pramuka">Safe From Harm</a>.</li>
+</ul>
+<p>Catatan ini adalah saran redaksi, bukan isi keputusan Kwarnas.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Bolehkah satu anak masuk dua gudep?</h3>
+<p>Tidak. Dokumen menyatakan setiap anggota muda dan dewasa muda hanya terdaftar pada satu gudep.</p>
+<h3>Berapa lama masa bakti ketua gudep?</h3>
+<p>Satu masa bakti (tiga tahun, sesuai Mugus), dapat dipilih kembali; diupayakan maksimal dua periode berturut-turut.</p>
+<h3>Siapa yang mengesahkan gudep baru?</h3>
+<p>Kwarcab, setelah gudep persiapan mendaftar ke kwarran dan kwarcab dan dinilai layak; peresmian dilakukan dalam upacara.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Salinan-SK-231-2007-Jukran-Gugusdepan.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 231 Tahun 2007 tentang Petunjuk Penyelenggaraan Gugusdepan Gerakan Pramuka</a>, Lampiran I sampai III.</li>
+<li><a href="https://pramuka.or.id/peraturan">Daftar peraturan Kwartir Nasional</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Periksa AD/ART dan petunjuk kwartir yang terbaru untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "gugus-depan", name: "gugus depan" }, { id: "pembina-gudep", name: "pembina gudep" }, { id: "musyawarah-gudep", name: "Musyawarah Gugusdepan" }, { id: "perekrutan", name: "perekrutan" }, { id: "jukran-kwarnas", name: "Juknis Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-gudep-inklusif-juknis",
+      slug: "gudep-pramuka-luar-biasa-terpadu-dan-inklusif-menurut-juknis-231-2007",
+      permalinkSlug: "gudep-inklusif-juknis",
+      title: "Gudep Pramuka Luar Biasa, Terpadu, dan Inklusif menurut Juknis 231/2007: Cara Mewadahi Anak Berkebutuhan Khusus",
+      kind: "artikel",
+      excerpt: "Penjelasan tiga bentuk gugus depan bagi anak berkebutuhan khusus menurut Keputusan Kwarnas 231/2007: Gudep Pramuka Luar Biasa, Gudep Terpadu, dan Gudep Inklusif, lengkap dengan syarat penerimaan, SKU, pembina, dan catatan penerapan masa kini.",
+      thumbnailUrl: "/images/bacaan/gudep-inklusif-pramuka-luar-biasa.jpg",
+      thumbnailAlt: "Kursi roda di samping jalur miring kayu menuju dek, dengan papan Inklusif, tenda, dan rentang bendera segitiga.",
+      content: `<p>Pramuka terbuka bagi semua anak, termasuk anak penyandang disabilitas atau berkebutuhan khusus. Pertanyaannya, bagaimana gugus depan mewadahi mereka? Petunjuk Penyelenggaraan Gugusdepan Gerakan Pramuka, Keputusan Kwartir Nasional Nomor 231 Tahun 2007 (30 November 2007), menyediakan tiga bentuk: Gudep Pramuka Luar Biasa, Gudep Terpadu, dan Gudep Inklusif. Saya membacanya langsung dari berkas resmi Kwarnas. Dokumen memakai istilah zamannya, misalnya &ldquo;cacat&rdquo; dan &ldquo;penyandang cacat&rdquo;; di artikel ini saya mengutip istilah itu hanya bila merujuk teks, dan memakai &ldquo;disabilitas&rdquo; atau &ldquo;berkebutuhan khusus&rdquo; untuk uraian redaksi. Rangkaian ketentuan umum gugus depan dibahas di <a href="/bacaan/gudep-juknis">gugus depan menurut Juknis 231/2007</a>.</p>
+<figure><img src="/images/bacaan/gudep-inklusif-pramuka-luar-biasa.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Kursi roda di samping jalur miring kayu menuju dek, dengan papan Inklusif, tenda, dan rentang bendera segitiga."><figcaption>Mewadahi semua anak berarti menyiapkan jalur, pembina, dan SKU yang sesuai.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Dokumen menyatakan gudep wajib menerima kaum muda di sekitar pangkalannya tanpa membedakan suku, ras, golongan, dan agama. Untuk anak berkebutuhan khusus tersedia tiga bentuk: Gudep Pramuka Luar Biasa, Gudep Terpadu, dan Gudep Inklusif, dengan syarat, SKU, dan pembina yang berbeda.</p></aside>
+<h2 id="dasar">Dasar dan definisi</h2>
+<p>Ketentuan umum pembentukan gudep menyebut bahwa untuk memenuhi hak dan mewadahi kaum muda berkebutuhan khusus yang berminat pada kepramukaan, dibentuk tiga jenis gudep. Pengertian Pramuka Luar Biasa (PLB) adalah anggota yang menyandang cacat secara fisik, mental, sosial, atau emosi sehingga memerlukan pembinaan dan pelayanan khusus. Pedoman pembinaan PLB berasal dari Keputusan Kwarnas 272/1993; dokumen 2007 menjadikan SKU Pramuka Luar Biasa sebagai acuan untuk gudep luar biasa. Cakupan usianya sama dengan golongan lain: Siaga, Penggalang, Penegak, dan Pandega.</p>
+<h2 id="tiga-bentuk">Tiga bentuk gudep</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-inklusif" tabindex="0">
+<table>
+<caption id="tabel-inklusif">Perbandingan tiga bentuk gudep bagi anak berkebutuhan khusus.</caption>
+<thead><tr><th scope="col">Aspek</th><th scope="col">Gudep Pramuka Luar Biasa</th><th scope="col">Gudep Terpadu</th><th scope="col">Gudep Inklusif</th></tr></thead>
+<tbody>
+<tr><th scope="row">Anggota</th><td>Seluruh anggotanya berkebutuhan khusus (gabungan atau satu jenis)</td><td>Gudep biasa dengan sebagian anggota berkebutuhan khusus yang disabilitasnya tidak berat</td><td>Gudep biasa dengan sebagian anggota yang mengalami gangguan fisik, emosi, perilaku, dan sosial; semua dapat diterima</td></tr>
+<tr><th scope="row">SKU</th><td>SKU Pramuka Luar Biasa, disesuaikan tiap jenis</td><td>SKU Pramuka biasa tanpa penyederhanaan materi</td><td>SKU yang disesuaikan dengan kemampuan dan jenis disabilitas</td></tr>
+<tr><th scope="row">Pembina</th><td>Guru di sekolah itu sesuai keahlian</td><td>Pembina biasa</td><td>Pembina biasa</td></tr>
+<tr><th scope="row">Laporan</th><td>Mengikuti gudep luar biasa</td><td>Hak dan kewajiban sama dengan Pramuka biasa</td><td>Laporan pencapaian dibuat tersendiri</td></tr>
+<tr><th scope="row">Konsultasi</th><td>Pembina memahami sekolah luar biasa</td><td>Konsultasi dengan sekolah luar biasa terdekat bila kesulitan</td><td>Konsultasi dengan sekolah luar biasa terdekat bila kesulitan</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="plb">Gudep Pramuka Luar Biasa</h2>
+<p>Gudep ini menghimpun anggota berkebutuhan khusus yang mengalami gangguan fisik, emosi, perilaku, dan sosial. Ada dua variasi: gudep dengan semua jenis disabilitas (misalnya tunanetra, tunarungu, tunagrahita, tunadaksa, tunalaras dalam satu gudep) dan gudep dengan satu jenis saja, mengikuti sekolah yang melayani satu jenis, seperti SLB A untuk tunanetra atau SLB B untuk tunarungu. Sekolah dasar luar biasa biasanya mendidik beberapa jenis sekaligus. Dokumen menyatakan SKU yang dipakai adalah SKU PLB dari Keputusan 272/1993, disesuaikan tiap jenis disabilitas, dan pembinanya guru yang mengajar di sekolah itu sesuai spesialisasi.</p>
+<h2 id="terpadu">Gudep Terpadu</h2>
+<p>Gudep terpadu adalah gudep biasa yang sebagian anggotanya adalah Pramuka berkebutuhan khusus. Pertimbangan penerimaan: tunanetra, tunadaksa, tunalaras, dan tunarungu diterima secara selektif, artinya disabilitasnya tidak berat; mampu mengikuti kegiatan umum dengan SKU biasa; tidak ada penyederhanaan materi; mampu berkomunikasi secara wajar; orang tua mengizinkan; anak berminat; memiliki hak dan kewajiban sama dengan Pramuka biasa; pembinanya pembina biasa; dan bila ada kesulitan, berkonsultasi dengan SLB terdekat.</p>
+<h2 id="inklusif">Gudep Inklusif</h2>
+<p>Gudep inklusif juga gudep biasa, tetapi dengan penerimaan yang lebih luas: semua penyandang disabilitas dapat diterima. Syaratnya kesiapan gudep, izin orang tua, dan minat anak. SKU yang dijadikan pedoman disesuaikan dengan kemampuan dan jenis disabilitas, laporan pencapaian dibuat tersendiri, pembinanya pembina biasa, dan konsultasi dengan SLB terdekat bila ada kesulitan. Perbedaan penting dengan terpadu adalah bahwa pada inklusif materi dan SKU boleh disesuaikan; pada terpadu justru tidak disederhanakan.</p>
+<h2 id="administrasi">Catatan administrasi</h2>
+<p>Buku registrasi peserta didik wajib memuat data tambahan: bagi peserta penyandang cacat dicantumkan jenis kecacatannya. Catatan ini membantu pembina menyesuaikan kegiatan, tetapi data tersebut sensitif; perlakukan sesuai ketentuan perlindungan anggota dan privasi, antara lain <a href="/bacaan/safe-from-harm-pramuka">Safe From Harm</a>. Data diperlukan juga untuk laporan kekuatan anggota per tahun ke kwarran dan kwarcab.</p>
+<h2 id="praktik">Menerapkan di gugus depan</h2>
+<ul>
+<li><strong>Mulai dari percakapan.</strong> Bicarakan dengan orang tua kebutuhan dan batas anak sebelum latihan pertama, dan dapatkan izin tertulis sesuai dokumen.</li>
+<li><strong>Siapkan lingkungan.</strong> Periksa lokasi latihan: jalur miring, toilet, pencahayaan, dan alat bantu komunikasi.</li>
+<li><strong>Libatkan sekolah luar biasa.</strong> Dokumen menyarankan konsultasi dengan SLB terdekat; tawarkan pembina bertemu guru pendamping.</li>
+<li><strong>Beri tugas bermakna.</strong> Dalam sistem beregu, tiap anak punya peran; sesuaikan dengan kemampuan dan bukan dengan belas kasihan.</li>
+<li><strong>Cek keamanan.</strong> Susun penilaian risiko tambahan untuk kegiatan alam terbuka (<a href="/bacaan/sembilan-sisi-penilaian-risiko-kegiatan-pramuka">sembilan sisi penilaian risiko</a>).</li>
+<li><strong>Pantau kemajuan.</strong> Catat capaian SKU yang disesuaikan dan rayakan lewat upacara kenaikan tingkat.</li>
+</ul>
+<p>Daftar ini adalah saran redaksi, bukan isi keputusan Kwarnas. Dokumen 2007 mendahului pengaturan hak penyandang disabilitas yang lebih baru di tingkat nasional, sehingga bahasa dan standar aksesibilitas perlu disesuaikan dengan ketentuan yang berlaku sekarang.</p>
+<h2 id="memilih">Memilih bentuk yang tepat</h2>
+<p>Dokumen tidak memerintahkan satu bentuk tertentu, sehingga pilihan bergantung pada keadaan. Gudep luar biasa lazim berdiri di sekolah luar biasa karena pembinanya guru di sekolah itu dan SKU-nya khusus. Gudep terpadu cocok untuk gudep sekolah umum yang menerima anak dengan hambatan ringan dan ingin tetap memakai SKU biasa tanpa penyederhanaan. Gudep inklusif cocok bila gudep siap menyesuaikan SKU dan laporan, termasuk untuk anak dengan hambatan lebih berat atau gangguan perilaku. Dalam praktik, gudep dapat memulai dari bentuk terpadu lalu bergerak ke inklusif setelah pembinanya terlatih dan orang tua serta teman sebaya mendukung. Urutan ini adalah pertimbangan redaksi, bukan ketentuan dokumen, dan sebaiknya dikonsultasikan dengan kwarcab serta guru pendamping anak.</p>
+
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apakah gudep boleh menolak anak berkebutuhan khusus?</h3>
+<p>Dokumen mewajibkan gudep menerima kaum muda di sekitar pangkalannya tanpa membedakan suku, ras, golongan, dan agama, serta menyediakan bentuk gudep yang mewadahi anak berkebutuhan khusus. Kesiapan gudep dan izin orang tua menjadi bagian pertimbangan pada bentuk terpadu dan inklusif.</p>
+<h3>Siapa pembina anak berkebutuhan khusus?</h3>
+<p>Pada gudep luar biasa, guru di sekolah tersebut; pada terpadu dan inklusif, pembina biasa dengan konsultasi ke SLB terdekat.</p>
+<h3>Apakah SKU dibedakan?</h3>
+<p>Ya pada gudep luar biasa dan inklusif (SKU disesuaikan); tidak pada gudep terpadu (SKU biasa tanpa penyederhanaan).</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Salinan-SK-231-2007-Jukran-Gugusdepan.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 231 Tahun 2007 tentang Petunjuk Penyelenggaraan Gugusdepan Gerakan Pramuka</a>, Bab III butir 1.</li>
+<li><a href="https://pramuka.or.id/peraturan">Daftar peraturan Kwartir Nasional</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Periksa petunjuk kwartir yang terbaru dan konsultasikan dengan ahli pendidikan khusus untuk penerapan.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "inklusif", name: "inklusif" }, { id: "pramuka-luar-biasa", name: "Pramuka Luar Biasa" }, { id: "disabilitas", name: "disabilitas" }, { id: "gugus-depan", name: "gugus depan" }, { id: "jukran-kwarnas", name: "Juknis Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-dewan-satuan-juknis",
+      slug: "dewan-satuan-dan-majelis-penggalang-menurut-juknis-231-2007-dewan-siaga-regu-ambalan-racana",
+      permalinkSlug: "dewan-satuan-juknis",
+      title: "Dewan Satuan menurut Juknis 231/2007: Dewan Siaga, Dewan Regu, Majelis Penggalang, Dewan Ambalan, dan Dewan Racana",
+      kind: "artikel",
+      excerpt: "Penjelasan sistem dewan dalam Keputusan Kwarnas 231/2007: susunan dan tugas Dewan Siaga, Dewan Regu, Dewan Penggalang, Majelis Penggalang, Dewan Penegak, Dewan Pandega, dewan kehormatan tiap golongan, dan aturan pertemuan formal.",
+      thumbnailUrl: "/images/bacaan/dewan-satuan-musyawarah-pramuka.jpg",
+      thumbnailAlt: "Meja dengan buku catatan dan buku terbuka dikelilingi bangku kayu di bawah papan Dewan keputusan bersama, di tengah lentera senja.",
+      content: `<p>Salah satu ciri khas kepramukaan yang sering terlewat adalah bahwa anak ikut memutuskan. Petunjuk Penyelenggaraan Gugusdepan, Keputusan Kwartir Nasional Nomor 231 Tahun 2007 (30 November 2007), merinci wadah keputusan itu pada setiap golongan: dewan, majelis, dan dewan kehormatan. Saya membacanya langsung dari berkas resmi Kwarnas. Artikel ini merangkum susunan dan tugas masing-masing, sebagai pelengkap <a href="/bacaan/gudep-juknis">gugus depan menurut Juknis 231/2007</a>, <a href="/bacaan/melatih-pemimpin-regu-penggalang">melatih pemimpin regu Penggalang</a>, dan <a href="/bacaan/latihan-musyawarah-ambalan-untuk-sku-penegak">latihan musyawarah ambalan</a>.</p>
+<figure><img src="/images/bacaan/dewan-satuan-musyawarah-pramuka.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Meja dengan buku catatan dan buku terbuka dikelilingi bangku kayu di bawah papan Dewan keputusan bersama, di tengah lentera senja."><figcaption>Dewan melatih anak memimpin, berbicara, dan mengambil keputusan.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Setiap golongan punya dewan yang dipimpin peserta didik sendiri untuk merancang dan mengevaluasi kegiatan. Pembina hadir sebagai penasihat dan pengarah, dengan hak mengambil keputusan terakhir hanya pada hal yang membahayakan peserta didik. Pertemuan dewan bersifat formal.</p></aside>
+<h2 id="mengapa">Mengapa ada dewan</h2>
+<p>Dokumen menjelaskan tujuan dewan: memenuhi hak anak, melatih kepemimpinan, kebersamaan, dan demokrasi, serta mengikutsertakan peserta didik dalam pengambilan keputusan. Hubungan pembina dan peserta didik berbasis sistem among: pembina secara bertahap menyerahkan pimpinan kegiatan sebanyak mungkin kepada peserta didik dan memberi dorongan secara kemitraan. Untuk Penegak, pembina wajib menyerahkan penyelenggaraan kegiatan, termasuk tata tertib, tata usaha, dan keuangan, dengan sikap <em>tut wuri handayani</em> tanpa melepaskan pengawasan yang wajar. Dasar filosofinya ada di <a href="/bacaan/sistem-among-pramuka">sistem among</a>.</p>
+<h2 id="ringkas">Ringkasan dewan tiap golongan</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-dewan" tabindex="0">
+<table>
+<caption id="tabel-dewan">Dewan, ketua, dan frekuensi rapat menurut Bab IV.</caption>
+<thead><tr><th scope="col">Golongan</th><th scope="col">Wadah</th><th scope="col">Ketua dan susunan</th><th scope="col">Rapat dan masa bakti</th></tr></thead>
+<tbody>
+<tr><th scope="row">Siaga</th><td>Dewan Siaga</td><td>Seluruh anggota perindukan; ketuanya Sulung (pemimpin barung utama)</td><td>Minimal tiga bulan sekali</td></tr>
+<tr><th scope="row">Penggalang</th><td>Dewan Regu; Dewan Penggalang; Dewan Kehormatan; Majelis Penggalang</td><td>Dewan Penggalang diketuai Pratama; Majelis diketuai anggota yang dipilih langsung</td><td>Dewan Penggalang sebulan sekali, ketua 6 bulan; Majelis minimal enam bulan sekali</td></tr>
+<tr><th scope="row">Penegak</th><td>Dewan Penegak; Dewan Kehormatan Penegak</td><td>Pradana, Pemangku Adat, Kerani, Bendahara, dan anggota</td><td>Minimal tiga bulan sekali; ketua satu tahun</td></tr>
+<tr><th scope="row">Pandega</th><td>Dewan Pandega; Dewan Kehormatan Pandega</td><td>Ketua, Pemangku Adat, Sekretaris, Bendahara, anggota</td><td>Minimal tiga bulan sekali; ketua satu tahun</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="siaga">Dewan Siaga</h2>
+<p>Dewan Siaga beranggotakan seluruh anggota perindukan, diketuai Sulung. Acaranya memilih kegiatan yang diusulkan Pembina Siaga, mengurus dan mengatur kegiatan, menjalankan keputusan, termasuk pemberian penghargaan. Pertemuan formal: undangan disampaikan seminggu sebelumnya dengan masalah yang akan dibahas, peserta berseragam, tempat ditentukan lebih dulu, dan ada upacara pembukaan dan penutupan.</p>
+<h2 id="regu">Dewan Regu dan Dewan Penggalang</h2>
+<p>Dewan Regu adalah wadah pengembangan kepemimpinan, kebersamaan, dan demokrasi dalam satu regu. Susunannya: pemimpin regu, wakil, penulis, bendahara, perlengkapan, kegiatan, juru masak, dan perawatan (boleh disederhanakan sesuai jumlah). Tugasnya menyusun dan menyetujui kegiatan regu, mengevaluasi, memilih Pinru, menetapkan tugas dan menilai kinerja, mengelola sumber daya, dan mengadakan pertemuan sesuai kebutuhan.</p>
+<p>Dewan Penggalang terdiri atas Pratama (pemimpin regu utama), para pemimpin regu, wakil pemimpin regu, pembina, dan pembantu pembina, dikoordinasikan pembina pasukan. Rapat sebulan sekali; ketuanya Pratama dengan masa bakti enam bulan dan dapat dipilih kembali maksimal dua kali berturut-turut; penulis dan bendahara bergilir. Tugasnya mengurus program pasukan, mengevaluasi, mendukung regu mengintegrasikan anggota baru, menyelenggarakan pemilihan Pratama, merekrut anggota regu baru, dan menyiapkan bahan Majelis Penggalang. Dalam rapat, pembina dan pembantunya sebagai penasihat, pengarah, dan pembimbing, serta berhak mengambil keputusan terakhir dalam hal yang dinilai membahayakan peserta didik.</p>
+<h2 id="kehormatan-penggalang">Dewan Kehormatan Penggalang</h2>
+<p>Beranggotakan pemimpin regu utama, para pemimpin regu, pembina, dan pembantu pembina. Ketua dan wakilnya adalah pembina dan pembantunya; sekretaris salah satu pemimpin regu. Menentukan pelantikan, pemberian TKK dan tanda penghargaan, pelantikan pemimpin regu dan pratama, tindakan atas pelanggaran kode kehormatan, dan rehabilitasi. Anggota yang dianggap melanggar diberi kesempatan membela diri sebelum tindakan diambil, dan hasil putusan dilaporkan kepada pembina gudep. Ini selaras dengan <a href="/bacaan/kode-kehormatan-pramuka-per-golongan">kode kehormatan per golongan</a>.</p>
+<h2 id="majelis">Majelis Penggalang</h2>
+<p>Majelis Penggalang beranggotakan seluruh anggota pasukan sebagai individu, bukan atas nama regu. Diketuai seorang Penggalang yang dipilih langsung seluruh anggota di awal pertemuan dengan dipandu Pratama, ketua memilih sekretarisnya. Tugasnya: menyusun aturan yang mengikat seluruh anggota, menetapkan sasaran tahunan yang diajukan ke pembina pasukan lalu pembina gudep sebagai bagian rencana gudep, serta membahas dan menyetujui kegiatan bersama dan kalender yang diajukan Dewan Penggalang. Bertemu minimal enam bulan sekali; pembina dan pembantu punya hak bicara tetapi tidak memiliki hak suara.</p>
+<h2 id="penegak-pandega">Dewan Penegak, Dewan Pandega, dan dewan kehormatannya</h2>
+<p>Dewan Penegak (Dewan Ambalan) dipimpin Pradana dengan Pemangku Adat, Kerani, Bendahara, dan anggota dari pemimpin dan wakil pemimpin sangga. Ketua bermasa bakti satu tahun dan sidang minimal tiga bulan sekali. Tugasnya merancang dan melaksanakan program, mengevaluasi, merekrut anggota baru, dan membantu sangga mengintegrasikan anggota baru. Pembina Penegak dipilih Dewan Penegak di antara para pembina Penegak. Dewan Kehormatan Penegak beranggotakan anggota ambalan yang sudah dilantik dan diketuai Pemangku Adat, dengan pembina sebagai penasihat; ia menentukan pelantikan, penghargaan, tindakan atas pelanggaran kode kehormatan, dan rehabilitasi.</p>
+<p>Dewan Pandega beranggotakan ketua, Pemangku Adat, sekretaris, bendahara, dan anggota yang dipilih anggota racana. Tugasnya merancang dan mengatur kegiatan, mengevaluasi, merekrut, mengidentifikasi dan mengelola dana, serta melapor kepada pembina gudep; pembina bertindak sebagai konsultan. Untuk Pandega, dokumen menyebut masa bakti ketua satu tahun dan, di pasal yang sama, masa bakti dewan tiga tahun; keduanya tertulis sehingga pengurus perlu menanyakan interpretasi kepada kwartir. Dewan Kehormatan Pandega diketuai Pemangku Adat dan pembina bertindak sebagai konsultan. Untuk peran sangga, lihat <a href="/bacaan/sangga-pramuka-penegak-pengertian-tugas">sangga Pramuka Penegak</a>.</p>
+<h2 id="formal">Aturan pertemuan formal</h2>
+<p>Hampir semua pertemuan dewan dan dewan kehormatan bersifat formal: undangan seminggu sebelumnya dengan pokok bahasan, peserta berseragam, tempat ditentukan terlebih dulu, dan ada upacara pembukaan dan penutupan. Kebiasaan ini mengajarkan tata cara rapat yang sesungguhnya, yang kelak berguna dalam organisasi dan pekerjaan.</p>
+<h2 id="praktik">Menerapkan di gugus depan</h2>
+<ul>
+<li>Jadwalkan Dewan dan Majelis dalam kalender gudep (misalnya Dewan Penggalang tiap bulan, Majelis tiap semester).</li>
+<li>Latih notulen: setiap rapat dewan menghasilkan catatan keputusan yang diumumkan ke anggota.</li>
+<li>Beri peran bergilir (penulis, bendahara) agar semua anak memimpin.</li>
+<li>Pastikan pembina tidak mengambil alih; gunakan hak keputusan terakhir hanya untuk keselamatan.</li>
+<li>Sediakan ruang bagi suara anak yang pendiam, misalnya dengan pemungutan suara rahasia untuk hal sensitif.</li>
+</ul>
+<p>Daftar ini adalah saran redaksi, bukan isi keputusan Kwarnas.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Siapa yang memilih Pratama?</h3>
+<p>Dewan Penggalang menyelenggarakan pemilihan Pratama; pelantikan pemimpin regu dan Pratama ditentukan Dewan Kehormatan Penggalang.</p>
+<h3>Apakah pembina punya suara di Majelis Penggalang?</h3>
+<p>Tidak. Pembina dan pembantu memiliki hak bicara tetapi tidak memiliki hak suara.</p>
+<h3>Berapa lama masa bakti Pradana?</h3>
+<p>Satu tahun menurut dokumen.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Salinan-SK-231-2007-Jukran-Gugusdepan.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 231 Tahun 2007 tentang Petunjuk Penyelenggaraan Gugusdepan Gerakan Pramuka</a>, Bab IV.</li>
+<li><a href="https://pramuka.or.id/peraturan">Daftar peraturan Kwartir Nasional</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Periksa petunjuk kwartir yang terbaru untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "dewan-satuan", name: "dewan satuan" }, { id: "kepemimpinan-anak", name: "kepemimpinan anak" }, { id: "sistem-among", name: "sistem among" }, { id: "musyawarah", name: "musyawarah" }, { id: "jukran-kwarnas", name: "Juknis Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-keuangan-gudep-juknis",
+      slug: "keuangan-iuran-dan-identitas-gugus-depan-menurut-juknis-231-2007-dan-sk-49-1987",
+      permalinkSlug: "keuangan-gudep-juknis",
+      title: "Keuangan, Iuran, dan Identitas Gugus Depan (Juknis 231/2007 dan SK 49/1987): Kas, Bank, Papan Nama, Bendera, Stempel",
+      kind: "artikel",
+      excerpt: "Ringkasan aturan keuangan gugus depan dalam Keputusan Kwarnas 231/2007 dan iuran anggota dalam SK 49/1987: prosedur bank dan kuitansi, usaha dana, laporan bulanan, pemeriksaan tahunan, serta ukuran papan nama, bendera, dan stempel gudep.",
+      thumbnailUrl: "/images/bacaan/keuangan-gudep-kas-iuran.jpg",
+      thumbnailAlt: "Meja berisi brankas, tumpukan koin emas, toples, dan buku catatan, dengan papan Keuangan catat simpan di bank laporkan.",
+      content: `<p>Uang gugus depan sering menjadi sumber masalah karena dicampur dengan uang pribadi, tidak dicatat, atau tidak dilaporkan. Dokumen Kwartir Nasional mengaturnya cukup rinci. Bagian keuangan terdapat dalam Petunjuk Penyelenggaraan Gugusdepan, Keputusan Kwarnas Nomor 231 Tahun 2007 (30 November 2007), sedangkan aturan iuran ada dalam Keputusan Kwarnas Nomor 049 Tahun 1987 (30 April 1987, Letjen TNI (Purn) Mashudi) yang menyempurnakan Keputusan 148/1979. Saya membaca keduanya langsung dari berkas resmi Kwarnas. Artikel ini merangkum aturan itu, ditambah ketentuan identitas gudep: papan nama, bendera, dan stempel. Konteks gudep secara umum ada di <a href="/bacaan/gudep-juknis">gugus depan menurut Juknis 231/2007</a>.</p>
+<figure><img src="/images/bacaan/keuangan-gudep-kas-iuran.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Meja berisi brankas, tumpukan koin emas, toples, dan buku catatan, dengan papan Keuangan catat simpan di bank laporkan."><figcaption>Prinsipnya: semua uang masuk bank, setiap transaksi punya kuitansi, dan laporan dibuat setiap bulan.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Uang gudep disimpan di bank, hanya kas kecil yang tunai; pengambilan dana disetujui ketua gudep dan ditandatangani minimal dua pembina gudep; kuitansi dibuat rangkap dua; bendahara melapor bulanan; dan akhir tahun diperiksa Badan Pemeriksa Keuangan Gudep. Dana harus jelas dan halal.</p></aside>
+<h2 id="sumber-dana">Sumber penghasilan gudep</h2>
+<ul>
+<li>Iuran anggota, yang besarnya ditentukan Musyawarah Gugusdepan.</li>
+<li>Bantuan pemerintah.</li>
+<li>Bantuan masyarakat yang tidak mengikat.</li>
+<li>Sumber lain yang tidak bertentangan dengan perundang-undangan, AD, dan ART.</li>
+</ul>
+<p>Satuan boleh mendapat dana dari gudep, majelis pembimbing, orang tua, dan sponsor lain melalui gudep untuk kepentingan operasional, dan semua dicatat lengkap, termasuk kuitansi serta tanda terima.</p>
+<h2 id="iuran">Iuran anggota</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-iuran" tabindex="0">
+<table>
+<caption id="tabel-iuran">Alur iuran menurut SK 49/1987 dan Juknis 231/2007.</caption>
+<thead><tr><th scope="col">Pembayar</th><th scope="col">Dibayarkan kepada</th><th scope="col">Besar dan waktu ditetapkan oleh</th></tr></thead>
+<tbody>
+<tr><th scope="row">Peserta didik</th><td>Gugus depan</td><td>Musyawarah di jajaran masing-masing</td></tr>
+<tr><th scope="row">Anggota dewasa</th><td>Kwartir atau satuannya</td><td>Musyawarah di jajaran masing-masing</td></tr>
+<tr><th scope="row">Gugus depan</th><td>Kwartir ranting</td><td>Musyawarah Ranting</td></tr>
+<tr><th scope="row">Kwartir ranting</th><td>Kwartir cabang</td><td>Musyawarah Cabang</td></tr>
+<tr><th scope="row">Kwartir cabang</th><td>Kwartir daerah</td><td>Musyawarah Daerah</td></tr>
+<tr><th scope="row">Kwartir daerah</th><td>Tidak membayar kepada Kwarnas</td><td>-</td></tr>
+</tbody>
+</table>
+</div>
+<p>Keputusan 1987 menimbang bahwa iuran adalah alat pendidikan untuk menumbuhkan kesadaran berorganisasi, tanggung jawab, dan disiplin, selain sumber dana. Ia juga menyatakan Iuran Tahunan Anggota Gerakan Pramuka (Itapram) menurut Keputusan 148/1979 tidak berlaku lagi, dan bahwa iuran yang dibayar di kwartir atau satuan dipakai untuk kegiatan kwartir atau satuan itu. Juknis 2007 menambah bahwa pramuka, pembina, dan anggota mabigus wajib membayar iuran bulanan ke gudep, dan gudep wajib membayar iuran bulanan ke kwarran. Besaran iuran ditetapkan musyawarah, sehingga harus dibicarakan terbuka dengan orang tua; jangan sampai iuran menghalangi anak ikut serta. Aspek keuangan organisasi yang lebih luas dibahas di <a href="/bacaan/keuangan-dan-kekayaan-gerakan-pramuka-ad-art">keuangan dan kekayaan Gerakan Pramuka</a>.</p>
+<h2 id="prosedur">Prosedur keuangan yang ketat</h2>
+<ol>
+<li>Semua penerimaan dimasukkan ke rekening bank pada kesempatan pertama.</li>
+<li>Semua uang disimpan di bank; hanya kas kecil yang tunai.</li>
+<li>Semua dana lewat bank, dan pengambilan atas persetujuan ketua gudep yang ditandatangani sedikitnya dua anggota pembina gudep yang ditentukan.</li>
+<li>Tanda terima atau kuitansi dibuat rangkap dua pada setiap penerimaan dan pengeluaran, dan disimpan.</li>
+<li>Satuan, ketua gudep, dan mabi boleh mengelola rekening sendiri: perindukan oleh pembina perindukan, pasukan oleh Dewan Penggalang, ambalan oleh Dewan Ambalan, racana oleh Dewan Racana, dengan pengawasan ketua gudep.</li>
+<li>Pemeriksaan setiap akhir tahun terhadap semua dana gudep dan satuan oleh Badan Pemeriksa Keuangan Gudep, bila perlu dibantu auditor independen.</li>
+<li>Bendahara membuat laporan bulanan kepada ketua gudep pada setiap akhir bulan.</li>
+</ol>
+<p>Laporan pertanggungjawaban keuangan selama masa bakti dibuat ketua gudep dengan bantuan ahli administrasi keuangan, diteliti dan disahkan Badan Pemeriksa Keuangan Gudep sebelum diajukan ke Mugus, dan diselesaikan lebih dulu daripada acara lain. Prinsip pemeriksaan serupa dibahas di <a href="/bacaan/pengawasan-juknis">pengawasan Gerakan Pramuka</a>. Dokumen juga menegaskan bahwa uang yang dikelola gudep haruslah uang yang jelas dan halal.</p>
+<h2 id="usaha-dana">Usaha dana</h2>
+<p>Dokumen memberi panduan etika. Usaha dana bukan pelatihan meminta-minta; ia pendekatan yang baik kepada pihak yang dimintai bantuan. Langkahnya: mengidentifikasi sumber dana; memastikan alasan kebutuhan cukup kuat (orang merespons kebutuhan nyata, sehingga kemukakan sejarah keberhasilan Gerakan Pramuka dan manfaat dana, misalnya untuk jambore atau lomba tingkat); mengumpulkan dana dengan meminta, dengan memperhatikan siapa yang meminta dan bagaimana caranya; dan mengucapkan terima kasih serta menyampaikan informasi penggunaan dana. Ucapan terima kasih disebut sebagai proses terpenting. Untuk contoh kegiatan usaha bagi Penegak, lihat <a href="/bacaan/contoh-kegiatan-kewirausahaan-pramuka-penegak-untuk-sku">kegiatan kewirausahaan Penegak</a>.</p>
+<h2 id="identitas">Papan nama, bendera, dan stempel gudep</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-identitas" tabindex="0">
+<table>
+<caption id="tabel-identitas">Ketentuan Bab IX dan Lampiran III.</caption>
+<thead><tr><th scope="col">Benda</th><th scope="col">Ketentuan</th></tr></thead>
+<tbody>
+<tr><th scope="row">Papan nama</th><td>Persegi panjang 150 x 60 cm dari kayu, seng, atau bahan lain; bidang lambang berdasar hijau muda dengan lambang hitam, bidang huruf berdasar coklat muda dengan huruf hitam</td></tr>
+<tr><th scope="row">Bendera</th><td>135 x 90 cm, dasar putih, lambang Gerakan Pramuka merah di tengah menghadap tiang; dua jalur merah atas dan bawah selebar sepersepuluh lebar bendera; jalur merah di tepi tiang selebar seperdelapan panjang dengan tulisan nama kwartir dan nomor gudep</td></tr>
+<tr><th scope="row">Stempel</th><td>Persegi panjang bersudut lengkung, garis luar 32 x 44 mm, garis dalam 29 x 41 mm; lambang di tengah menghadap kiri; tulisan kapital Gerakan Pramuka, Gugusdepan, nama kwarcab atau wilayah, dan nomor gudep</td></tr>
+<tr><th scope="row">Bendera regu</th><td>25 x 35 cm bergambar sesuai nama regu pada tongkat setinggi 160 cm</td></tr>
+</tbody>
+</table>
+</div>
+<p>Nomor gudep yang tertera pada papan nama dan stempel mengikuti sistem di <a href="/bacaan/penomoran-gudep-juknis">penomoran kwartir dan gugus depan</a>. Aturan lambang dan tata bendera yang lebih umum ada di <a href="/bacaan/atribut-gerakan-pramuka-lambang-bendera-panji-himne-seragam-uu">atribut Gerakan Pramuka</a>.</p>
+<h2 id="praktik">Tips penerapan</h2>
+<ul>
+<li>Buka rekening atas nama gudep, bukan pribadi, dan tetapkan minimal dua penanda tangan dari pembina gudep.</li>
+<li>Siapkan buku kas sederhana dengan kolom tanggal, uraian, penerimaan, pengeluaran, dan saldo, dan cocokkan dengan kuitansi tiap bulan.</li>
+<li>Umumkan laporan keuangan di Mugus dan kepada mabigus; ini menumbuhkan kepercayaan orang tua.</li>
+<li>Jika menerima sponsor, pastikan tidak bertentangan dengan aturan, misalnya larangan sponsor rokok dalam <a href="/bacaan/pramuka-anti-tembakau">Gerakan Pramuka Anti Tembakau</a>.</li>
+<li>Pasang papan nama sesuai ukuran standar agar mudah dikenali masyarakat.</li>
+</ul>
+<p>Tips ini adalah saran redaksi, bukan isi keputusan Kwarnas. Dokumen 1987 dan 2007 mendahului peraturan keuangan dan pajak yang terbaru; konsultasikan dengan kwarcab bila gudep mengelola dana besar.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Boleh menyimpan uang tunai di rumah bendahara?</h3>
+<p>Dokumen menyatakan semua uang disimpan di bank dan hanya kas kecil yang tunai.</p>
+<h3>Siapa yang menetapkan besar iuran?</h3>
+<p>Musyawarah di jajaran masing-masing; untuk iuran peserta didik di gudep, Musyawarah Gugusdepan.</p>
+<h3>Berapa ukuran papan nama gudep?</h3>
+<p>150 x 60 cm, dengan bidang lambang hijau muda dan bidang huruf coklat muda.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Salinan-SK-231-2007-Jukran-Gugusdepan.pdf">Keputusan Kwarnas Nomor 231 Tahun 2007 tentang Petunjuk Penyelenggaraan Gugusdepan Gerakan Pramuka</a>, Bab VIII dan IX.</li>
+<li><a href="https://pramuka.or.id/files/document/SK-049-1987-Iuran-Anggota-Gerakan-Pramuka.pdf">Keputusan Kwarnas Nomor 049 Tahun 1987 tentang Penyempurnaan Iuran Anggota Gerakan Pramuka</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Periksa petunjuk kwartir yang terbaru untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[6],
+      tags: [{ id: "keuangan-gudep", name: "keuangan gudep" }, { id: "iuran", name: "iuran" }, { id: "usaha-dana", name: "usaha dana" }, { id: "papan-nama", name: "papan nama" }, { id: "jukran-kwarnas", name: "Juknis Kwarnas" }],
+      isEditorPick: false,
+    },
+    {
+      ...editorial,
+      createdAt: "2026-12-08",
+      publishedAt: "2026-12-08",
+      id: "redaksi-tanda-satuan-juknis",
+      slug: "tanda-satuan-gerakan-pramuka-menurut-juknis-5-1989-lencana-wilayah-pita-nomor-dan-tanda-regu",
+      permalinkSlug: "tanda-satuan-juknis",
+      title: "Tanda Satuan Gerakan Pramuka (Juknis 5/1989): Lencana Wilayah, Pita Nomor, Tanda Regu, dan Tanda Saka",
+      kind: "artikel",
+      excerpt: "Penjelasan Petunjuk Penyelenggaraan Tanda Satuan Gerakan Pramuka (Keputusan Kwarnas 5/1989): lima kelompok tanda, ukuran dan warna, penempatan di lengan seragam, wewenang pemberian dan penarikan, dan perbedaan dengan aturan nomor gudep 2003.",
+      thumbnailUrl: "/images/bacaan/tanda-satuan-lengan-seragam.jpg",
+      thumbnailAlt: "Papan lengan seragam berisi pita wilayah, pita nomor, lencana wilayah di lengan kanan, serta tanda barung, regu, sangga, dan saka di lengan kiri.",
+      content: `<p>Tanda-tanda kecil di lengan seragam Pramuka menyimpan banyak informasi: dari kota mana pemakainya, gugus depan mana, regu atau sangga apa, bahkan Saka apa. Aturannya tertulis dalam Petunjuk Penyelenggaraan Tanda Satuan Gerakan Pramuka, Keputusan Kwartir Nasional Nomor 005 Tahun 1989, ditetapkan di Jakarta pada 9 Januari 1989 oleh Ketua Kwarnas Letjen TNI (Purn) Mashudi. Saya membacanya langsung dari berkas resmi Kwarnas. Dokumen ini lebih tua dan sebagian ketentuannya sudah diganti, terutama format nomor, sehingga artikel ini menandai bagian yang perlu dicek dengan aturan terbaru. Gambaran tanda lain dibahas di <a href="/bacaan/tanda-pengenal-pramuka-jenis-fungsi-cara-memahami">tanda pengenal Pramuka</a> dan <a href="/bacaan/pakaian-seragam-pramuka-aturan">pakaian seragam Pramuka</a>.</p>
+<figure><img src="/images/bacaan/tanda-satuan-lengan-seragam.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Papan lengan seragam berisi pita wilayah, pita nomor, lencana wilayah di lengan kanan, serta tanda barung, regu, sangga, dan saka di lengan kiri."><figcaption>Lengan kanan menunjukkan wilayah dan nomor; lengan kiri menunjukkan satuan terkecil dan saka.</figcaption></figure>
+<aside class="article-note" aria-label="Ringkasan"><p><strong>Intinya:</strong> Tanda satuan menunjukkan satuan atau kwartir tempat seorang anggota tergabung. Fungsinya mengenali satuan, menanamkan jiwa kesatuan dan tanggung jawab, serta tanda pengakuan keanggotaan. Dipakai hanya selama pemakainya masih bertugas di satuan itu.</p></aside>
+<h2 id="fungsi">Maksud dan fungsi</h2>
+<p>Dasarnya adalah prinsip dasar metodik kepramukaan: sistem beregu dan sistem satuan terpisah. Karena satuan dibentuk dari yang terkecil di gugus depan sampai tingkat nasional, diperlukan tanda untuk membedakannya. Tujuannya menanamkan jiwa kesatuan di antara rekan satu satuan atau kwartir, dan kesadaran untuk menjaga nama baik serta ikut mencapai keberhasilan rencana kerja satuan. Fungsi tanda satuan: alat mengenal satuan atau kwartir; alat pendidikan untuk menanamkan rasa tanggung jawab atas keadaan dan kemajuan satuan; serta tanda pengakuan bahwa seorang anggota sah menjadi anggota satuan itu.</p>
+<h2 id="kelompok">Lima kelompok tanda</h2>
+<div class="article-table" role="region" aria-labelledby="tabel-tanda-satuan" tabindex="0">
+<table>
+<caption id="tabel-tanda-satuan">Kelompok, bentuk, dan letak tanda satuan menurut Bab III sampai V.</caption>
+<thead><tr><th scope="col">Tanda</th><th scope="col">Bentuk dan ukuran</th><th scope="col">Letak</th></tr></thead>
+<tbody>
+<tr><th scope="row">Lencana wilayah</th><td>Perisai 6 cm lebar dan 8 cm tinggi; tingkat nasional hitam bergambar Garuda Pancasila bertuliskan INDONESIA; tingkat daerah berciri daerah, maksimal empat warna di luar putih, nama daerah warna merah</td><td>Tengah lengan kanan, di bawah pita wilayah dan pita nomor</td></tr>
+<tr><th scope="row">Pita wilayah</th><td>Persegi panjang melengkung, tinggi 1,5 cm (maks. 2 cm untuk dua baris), dasar putih tulisan merah; berisi KWARTIR NASIONAL atau MABINAS, KWARTIR DAERAH atau MABIDA, atau nama wilayah cabang</td><td>Bagian atas lengan kanan, sekitar 1,5 cm di bawah jahitan lengan</td></tr>
+<tr><th scope="row">Pita nomor</th><td>Persegi panjang 1,5 x 3 cm, dasar putih angka merah; dua angka kode ranting diikuti nomor urut gudep</td><td>Di bawah pita wilayah</td></tr>
+<tr><th scope="row">Tanda satuan terkecil</th><td>Barung segitiga sama sisi 4 cm polos; regu persegi 4 cm bergambar binatang (putra) atau bunga (putri); sangga persegi 4 cm; reka persegi 4 cm dasar coklat muda</td><td>Bagian atas lengan kiri</td></tr>
+<tr><th scope="row">Tanda Saka dan krida</th><td>Saka segi lima beraturan sisi 5 cm berbingkai 2 mm; krida persegi 4 cm</td><td>Saka di tengah lengan kiri sekitar 7 cm dari jahitan; krida di bawahnya</td></tr>
+</tbody>
+</table>
+</div>
+<p>Tidak ada lencana wilayah untuk tingkat cabang, ranting, dan gugus depan, agar lencana tidak terlalu banyak. Tidak ada pita wilayah tingkat ranting dan gugus depan. Nama wilayah cabang ditulis lengkap tanpa kata seperti Daerah Tingkat II, Kotamadya, atau nomor kwartir; untuk kabupaten dan kota yang namanya sama boleh dipakai singkatan KAB dan KODYA.</p>
+<h2 id="nomor">Tentang pita nomor: aturan 1989 dan 2003</h2>
+<p>Menurut dokumen 1989, pita nomor memuat dua angka kode ranting (01, 02, dan seterusnya) diikuti dua angka atau lebih: 00 untuk andalan, majelis pembimbing, dan staf kwartir ranting; dan 01, 02, seterusnya untuk nomor urut gudep serta majelis pembimbing gudep. Gudep putra ganjil dan putri genap; nomor diatur kwarcab; andalan, staf kwartir, pamong saka, dan majelis pembimbing di cabang, daerah, dan nasional tidak memakai pita nomor. Perhatikan bahwa Keputusan Kwarnas 50/2003 secara tegas mencabut ketentuan butir 11 bab IV dokumen 1989 ini dan menggantinya dengan format lima digit (dua digit kwarran, garis pemisah, tiga digit gudep). Karena itu untuk nomor gunakan <a href="/bacaan/penomoran-gudep-juknis">penomoran kwartir dan gugus depan</a>, bukan dokumen 1989.</p>
+<h2 id="warna">Warna dan gambar</h2>
+<ul>
+<li><strong>Barung:</strong> segitiga polos berwarna pilihan anggota barung, diutamakan warna Garuda Pancasila (merah, putih, kuning, hijau, hitam).</li>
+<li><strong>Regu Penggalang:</strong> gambar binatang atau siluetnya untuk regu putra dan bunga atau siluetnya untuk regu putri; warna sederhana, indah, menarik.</li>
+<li><strong>Sangga Penegak:</strong> nama tahap perjuangan (Perintis, Pencoba, Penegas, Pendobrak, Pelaksana), angka romawi hitam di atas kuning, siluet bunga hitam di atas kuning untuk sangga putri, atau gambar ciptaan sendiri.</li>
+<li><strong>Reka Pandega:</strong> serupa sangga dengan dasar coklat muda.</li>
+<li><strong>Tanda Saka dan krida:</strong> gambar, tulisan, dan warna ditetapkan keputusan tersendiri; lambang tunas kelapa tidak boleh diubah; maksimal empat warna di luar putih. Tanda saka yang disebut dokumen mencakup Bhayangkara, Dirgantara, Bahari, Tarunabumi, Wanabakti, Bakti Husada, dan Kencana (lihat <a href="/bacaan/satuan-karya-pramuka-saka-ad-art-2023">satuan karya Pramuka</a>).</li>
+</ul>
+<h2 id="pemberian">Pemberian, pemakaian, dan penarikan</h2>
+<p>Lencana wilayah, pita wilayah, dan pita nomor diberikan saat seseorang dilantik menjadi anggota; tanda satuan terkecil diberikan ketika diterima dalam satuan itu; tanda saka diberikan saat diterima sebagai anggota Saka. Pemberiannya dilakukan dengan upacara (lihat <a href="/bacaan/upacara-juknis">upacara dalam Gerakan Pramuka</a>). Tanda dipakai pada saat melakukan tugas sebagai anggota satuan itu dan disertai tanggung jawab menjaga nama baik. Seseorang tidak boleh memakai tanda satuan bila sudah tidak terlibat. Yang berhak memberi dan menarik kembali adalah pimpinan satuan yang bersangkutan. Penarikan hanya bila anggota mengundurkan diri, tidak lagi aktif, atau pimpinan menyatakan tidak dibenarkan memakai sementara atau selamanya berdasarkan pertimbangan dewan kehormatan satuan. Pengaturan, pengadaan, dan perubahan tanda satuan ada pada Kwartir Nasional, yang dapat melimpahkan wewenang pengadaan secara tertulis.</p>
+<h2 id="praktik">Catatan penerapan</h2>
+<ul>
+<li>Dokumen 1989 mendahului Keputusan 174/2012 tentang Pakaian Seragam; ukuran dan letak tanda terbaru perlu dicek di sana atau kepada kwartir.</li>
+<li>Pemakaian tanda satuan terkecil bisa menjadi momen pendidikan: regu menentukan nama dan gambarnya sendiri melalui <a href="/bacaan/dewan-satuan-juknis">dewan satuan</a>.</li>
+<li>Beri tahu anggota bahwa tanda dikembalikan jika berhenti menjadi anggota satuan.</li>
+<li>Pastikan tanda Saka dan lencana lain mengikuti ketentuan <a href="/bacaan/tanda-penghargaan-juknis">tanda penghargaan</a> sehingga tidak tercampur.</li>
+</ul>
+<p>Catatan ini adalah saran redaksi, bukan isi keputusan Kwarnas.</p>
+<h2 id="faq">Pertanyaan yang sering diajukan</h2>
+<h3>Apa beda pita wilayah dan lencana wilayah?</h3>
+<p>Pita wilayah berisi tulisan nama wilayah (cabang) atau tingkat kwartir; lencana wilayah berbentuk perisai yang menggambarkan ciri daerah atau lambang nasional.</p>
+<h3>Siapa berhak mencabut tanda satuan?</h3>
+<p>Pimpinan satuan yang bersangkutan, berdasarkan alasan yang ditetapkan dokumen dan pertimbangan dewan kehormatan satuan.</p>
+<h3>Apakah format nomor 1989 masih dipakai?</h3>
+<p>Tidak untuk nomor gudep: Keputusan 50/2003 mencabut ketentuan itu dan menetapkan format lima digit yang baru.</p>
+<h2 id="sumber">Sumber dan bacaan lanjutan</h2>
+<ul>
+<li><a href="https://pramuka.or.id/files/document/Salinan-SK-005-1989-Tanda-Satuan-Gerakan-Pramuka.pdf">Keputusan Kwartir Nasional Gerakan Pramuka Nomor 005 Tahun 1989 tentang Petunjuk Penyelenggaraan Tanda Satuan Gerakan Pramuka</a>.</li>
+<li><a href="https://pramuka.or.id/peraturan">Daftar peraturan Kwartir Nasional</a>.</li>
+</ul>
+<p><em>Disusun oleh Redaksi Pramuka.net. Periksa petunjuk seragam dan atribut kwartir yang terbaru untuk ketentuan yang mengikat.</em></p>`,
+      category: categories[1],
+      tags: [{ id: "tanda-satuan", name: "tanda satuan" }, { id: "seragam", name: "seragam" }, { id: "tanda-regu", name: "tanda regu" }, { id: "pita-nomor", name: "pita nomor" }, { id: "jukran-kwarnas", name: "Juknis Kwarnas" }],
+      isEditorPick: false,
+    },
     ...getUUArticles(categories),
   ];
 }
