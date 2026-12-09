@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Heart, Bookmark, Send, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -22,6 +23,7 @@ function timeAgo(dateStr: string): string {
 
 export function ArticleInteractions({ slug }: { slug: string }) {
   const { user, isLoading } = useAuth();
+  const pathname = usePathname();
   const { bookmarks, setBookmark, loading } = useActivity();
   const [snapshot, setSnapshot] = useState<{ key: string; data: ArticleActivity } | null>(null);
   const [commentText, setCommentText] = useState("");
@@ -122,7 +124,7 @@ export function ArticleInteractions({ slug }: { slug: string }) {
             </Button>
           </form>
         ) : !isLoading && (
-          <p className="mb-5 text-sm text-muted-foreground"><Link href="/login" className="font-medium text-primary underline">Masuk</Link> untuk menulis komentar.</p>
+          <p className="mb-5 text-sm text-muted-foreground"><Link href={`/login?next=${encodeURIComponent(pathname)}`} className="font-medium text-primary underline">Masuk</Link> untuk menulis komentar.</p>
         )}
 
         {activity ? (

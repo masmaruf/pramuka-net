@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { CheckCircle2, Circle } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth-context";
@@ -11,6 +12,7 @@ const completionClass = "h-auto min-h-11 max-w-full gap-2 rounded-full px-4 py-2
 
 export function MarkCompleteButton({ slug }: { slug: string }) {
   const { user, isLoading } = useAuth();
+  const pathname = usePathname();
   const { completed, setProgress, loading } = useActivity();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -19,7 +21,7 @@ export function MarkCompleteButton({ slug }: { slug: string }) {
 
   if (!user) {
     return (
-      <Link href="/login" className={buttonVariants({ variant: "outline", className: completionClass })}>
+      <Link href={`/login?next=${encodeURIComponent(pathname)}`} className={buttonVariants({ variant: "outline", className: completionClass })}>
         <Circle aria-hidden="true" className="size-4" />
         Masuk untuk menandai selesai dibaca
       </Link>
