@@ -10,6 +10,7 @@ import type { Article } from "@/lib/types";
 import { getInitials } from "@/lib/utils";
 import { extractPlainHeadings, isPlainHeading, plainHeadingId } from "@/lib/plain-headings";
 import { articleDetails, siteLogo, siteUrl } from "@/lib/article-meta";
+import { WidgetKirim, WidgetPilihan } from "@/components/magazine/sidebar";
 import { RelatedArticles } from "./related-articles";
 import type { ReactNode } from "react";
 import { ArticleInteractions } from "./article-interactions";
@@ -122,11 +123,11 @@ export function StaticArticle({ article }: { article: Article }) {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd).replace(/</g, "\\u003c") }} />
       <ReadingProgress />
-      <div className="mx-auto mb-5 max-w-4xl">
+      <div className="mb-5 max-w-4xl">
         <Link
           href={channel.href}
           className="inline-flex min-h-11 items-center gap-2 rounded-full border bg-card px-4 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -135,7 +136,7 @@ export function StaticArticle({ article }: { article: Article }) {
           Kembali ke {channel.label}
         </Link>
       </div>
-      <nav aria-label="Jejak navigasi" className="mx-auto mb-7 max-w-4xl">
+      <nav aria-label="Jejak navigasi" className="mb-7 max-w-4xl">
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
           <li><Link href="/" className="hover:underline">Beranda</Link></li>
           <li aria-hidden="true">/</li>
@@ -146,7 +147,7 @@ export function StaticArticle({ article }: { article: Article }) {
       </nav>
 
       <article>
-        <header className="mx-auto mb-8 max-w-4xl border-t-2 border-primary pt-6 sm:pt-8">
+        <header className="mb-8 max-w-4xl border-t-2 border-primary pt-6 sm:pt-8">
           <div className="mb-4 flex flex-wrap items-center gap-2">
             {kind && <Badge>{ARTICLE_KIND_LABELS[kind]}</Badge>}
             <Link href={topicHref} className="rounded-full hover:underline">
@@ -154,7 +155,7 @@ export function StaticArticle({ article }: { article: Article }) {
             </Link>
             {article.isEditorPick && <Badge className="bg-accent text-accent-foreground">Editor Pick</Badge>}
           </div>
-          <h1 className="max-w-[24ch] text-3xl leading-tight font-bold break-words sm:text-5xl lg:text-6xl">
+          <h1 className="max-w-[24ch] text-3xl leading-tight font-extrabold break-words text-balance sm:text-5xl">
             {article.title}
           </h1>
           <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-muted-foreground sm:text-xl">{article.excerpt}</p>
@@ -183,72 +184,79 @@ export function StaticArticle({ article }: { article: Article }) {
           </div>
         </header>
 
-        {thumbnailUrl && (
-          <div className="mx-auto mb-8 max-w-4xl sm:mb-12">
-            {thumbnailWidth && thumbnailHeight ? (
-              <Image
-                src={thumbnailUrl}
-                alt={thumbnailAlt ?? ""}
-                width={thumbnailWidth}
-                height={thumbnailHeight}
-                className="h-auto w-full rounded-xl"
-                unoptimized
-                loading="eager"
-                fetchPriority="high"
-              />
-            ) : (
-              <div className="relative aspect-video overflow-hidden rounded-xl">
-                <Image
-                  src={thumbnailUrl}
-                  alt={thumbnailAlt ?? ""}
-                  fill
-                  className="object-cover"
-                  unoptimized
-                  loading="eager"
-                  fetchPriority="high"
-                />
+        <div className="flex flex-col gap-x-12 gap-y-8 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr]">
+          <div className="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+            {thumbnailUrl && (
+              <div className="mb-8">
+                {thumbnailWidth && thumbnailHeight ? (
+                  <Image
+                    src={thumbnailUrl}
+                    alt={thumbnailAlt ?? ""}
+                    width={thumbnailWidth}
+                    height={thumbnailHeight}
+                    className="h-auto w-full rounded-xl"
+                    unoptimized
+                    loading="eager"
+                    fetchPriority="high"
+                  />
+                ) : (
+                  <div className="relative aspect-video overflow-hidden rounded-xl">
+                    <Image
+                      src={thumbnailUrl}
+                      alt={thumbnailAlt ?? ""}
+                      fill
+                      className="object-cover"
+                      unoptimized
+                      loading="eager"
+                      fetchPriority="high"
+                    />
+                  </div>
+                )}
               </div>
             )}
-          </div>
-        )}
-
-        <div className={hasToc ? "article-layout article-layout-with-toc" : "article-layout"}>
-          {hasToc && (
-            <details className="article-toc rounded-xl border bg-card p-4 text-sm text-card-foreground">
-              <summary className="min-h-11 py-2.5 font-heading font-bold">
-                <span>Daftar isi artikel</span>
-                <span className="ms-2 text-xs font-normal text-muted-foreground">{sections.length} bagian</span>
-              </summary>
-              <nav aria-label="Daftar isi artikel" className="mt-3">
-                <ol className="list-decimal space-y-1 ps-5 marker:text-muted-foreground">
-                  {sections.map(({ id, title }) => (
-                    <li key={id}>
-                      {isPlainText ? (
-                        <a href={`#${id}`} className="block rounded-sm py-2.5 leading-snug text-muted-foreground underline decoration-border underline-offset-4 hover:text-primary">{title}</a>
-                      ) : (
-                        <a href={`#${id}`} className="block rounded-sm py-2.5 leading-snug text-muted-foreground underline decoration-border underline-offset-4 hover:text-primary" dangerouslySetInnerHTML={{ __html: title }} />
-                      )}
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            </details>
-          )}
-          <div className="min-w-0">
-            {isPlainText ? (
-              <div className="article-body">
-                <PlainTextBody content={article.content} />
+            <div className="max-w-[68ch] text-[1.0625rem]">
+              {isPlainText ? (
+                <div className="article-body">
+                  <PlainTextBody content={article.content} />
+                </div>
+              ) : (
+                <div className="article-body" dangerouslySetInnerHTML={{ __html: article.content }} />
+              )}
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t pt-5">
+                <div className="flex flex-wrap gap-2">
+                  {article.tags.map((tag) => <Badge key={tag.id} variant="outline">#{tag.name}</Badge>)}
+                </div>
+                <ArticleShare url={url} title={article.title} />
               </div>
-            ) : (
-              <div className="article-body" dangerouslySetInnerHTML={{ __html: article.content }} />
-            )}
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t pt-5">
-              <div className="flex flex-wrap gap-2">
-                {article.tags.map((tag) => <Badge key={tag.id} variant="outline">#{tag.name}</Badge>)}
-              </div>
-              <ArticleShare url={url} title={article.title} />
+              <ArticleInteractions slug={article.slug} />
             </div>
-            <ArticleInteractions slug={article.slug} />
+          </div>
+          {hasToc && (
+            <div className="order-first lg:order-none lg:col-start-2 lg:row-start-1">
+              <details className="article-toc rounded-xl border bg-card p-4 text-sm text-card-foreground">
+                <summary className="min-h-11 py-2.5 font-heading font-bold">
+                  <span>Daftar isi artikel</span>
+                  <span className="ms-2 text-xs font-normal text-muted-foreground">{sections.length} bagian</span>
+                </summary>
+                <nav aria-label="Daftar isi artikel" className="mt-3">
+                  <ol className="list-decimal space-y-1 ps-5 marker:text-muted-foreground">
+                    {sections.map(({ id, title }) => (
+                      <li key={id}>
+                        {isPlainText ? (
+                          <a href={`#${id}`} className="block rounded-sm py-2.5 leading-snug text-muted-foreground underline decoration-border underline-offset-4 hover:text-primary">{title}</a>
+                        ) : (
+                          <a href={`#${id}`} className="block rounded-sm py-2.5 leading-snug text-muted-foreground underline decoration-border underline-offset-4 hover:text-primary" dangerouslySetInnerHTML={{ __html: title }} />
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              </details>
+            </div>
+          )}
+          <div className="order-last space-y-8 lg:order-none lg:col-start-2 lg:row-start-2">
+            <WidgetPilihan rows={3} />
+            <WidgetKirim />
           </div>
         </div>
       </article>

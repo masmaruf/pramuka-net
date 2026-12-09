@@ -63,8 +63,8 @@ function useListing<T extends Contribution>(path: string, scope: string | null) 
   };
 }
 
-export function usePublicArticles(channel?: "materi" | "bacaan" | "bacaan-terbaru") {
-  const query = channel === "bacaan-terbaru" ? "?kanal=bacaan&ringkas=1" : channel ? `?kanal=${channel}` : "";
+export function usePublicArticles(channel?: "materi" | "bacaan") {
+  const query = channel ? `?kanal=${channel}` : "";
   return useListing<Contribution>(`/api/articles${query}`, "public");
 }
 

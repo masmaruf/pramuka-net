@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { ArticleInteractions } from "@/components/article/article-interactions";
 import { ArticleShare } from "@/components/article/article-share";
 import { RelatedArticles } from "@/components/article/related-articles";
+import { WidgetKirim, WidgetPilihan } from "@/components/magazine/sidebar";
 import { MarkCompleteButton } from "@/components/article/mark-complete-button";
 import { ReadingProgress } from "@/components/article/reading-progress";
 import { Badge } from "@/components/ui/badge";
@@ -80,19 +82,31 @@ export function ContributionReader() {
   );
   if (!article) return null;
 
+  // Kolom samping disediakan HTML server (#article-aside-extra); widget dinamis dimasukkan lewat portal.
+  const aside = document.getElementById("article-aside-extra");
+
   return (
-    <div className="mx-auto max-w-4xl px-4 pb-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
       <ReadingProgress />
-      {article.tags.length > 0 && (
-        <ul aria-label="Tag artikel" className="mb-6 flex flex-wrap gap-2">
-          {article.tags.map((tag) => <li key={tag.id}><Badge variant="secondary">{tag.name}</Badge></li>)}
-        </ul>
+      {aside && createPortal(
+        <>
+          <WidgetPilihan exclude={article.permalinkSlug ?? article.slug} rows={3} />
+          <WidgetKirim />
+        </>,
+        aside,
       )}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t pt-6">
-        <MarkCompleteButton slug={article.slug} />
-        <ArticleShare url={new URL(articleHref(article), "https://www.pramuka.net").href} title={article.title} />
+      <div className="max-w-[68ch] lg:ml-20">
+        {article.tags.length > 0 && (
+          <ul aria-label="Tag artikel" className="mb-6 flex flex-wrap gap-2">
+            {article.tags.map((tag) => <li key={tag.id}><Badge variant="secondary">{tag.name}</Badge></li>)}
+          </ul>
+        )}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t pt-6">
+          <MarkCompleteButton slug={article.slug} />
+          <ArticleShare url={new URL(articleHref(article), "https://www.pramuka.net").href} title={article.title} />
+        </div>
+        <ArticleInteractions slug={article.slug} />
       </div>
-      <ArticleInteractions slug={article.slug} />
       <RelatedArticles article={article} channelLabel={isBacaanKind(article.kind) ? "Bacaan" : "Materi"} />
     </div>
   );

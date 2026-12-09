@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { articles, bacaanAwal, mergeArticles, programs } from "@/lib/data";
+import { articles, bacaanAwal, categories, mergeArticles, programs } from "@/lib/data";
 import { articleHref } from "@/lib/article-url";
 import { siteUrl } from "@/lib/article-meta";
 
@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     ...staticPages.map((path) => ({ url: new URL(path, siteUrl).href })),
     ...programs.map(({ slug }) => ({ url: new URL(`/program/${slug}`, siteUrl).href })),
+    ...categories.map(({ slug }) => ({ url: new URL(`/topik/${slug}`, siteUrl).href })),
   ];
   const content = new Map<string, MetadataRoute.Sitemap[number]>();
   for (const article of mergeArticles(bacaanAwal, articles)) {

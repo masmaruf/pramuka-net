@@ -159,14 +159,6 @@
   background-image: linear-gradient(to top, color-mix(in oklab, var(--accent) 28%, transparent) 38%, transparent 38%);
 }
 
-.article-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 68ch);
-  justify-content: center;
-  gap: 2rem;
-  font-size: 1.0625rem;
-}
-
 .article-toc summary {
   cursor: pointer;
   font-weight: 700;
@@ -188,20 +180,12 @@
   outline-offset: 2px;
 }
 
+/* Di desktop daftar isi berada di kolom samping dan selalu terlihat; di ponsel ia
+   terlipat. Browser tanpa ::details-content tetap memakai perilaku terlipat. */
 @media (min-width: 64rem) {
-  .article-layout-with-toc {
-    grid-template-columns: minmax(0, 14rem) minmax(0, 68ch);
-    column-gap: 2.5rem;
-  }
-
-  /* Hanya saat daftar isi punya kolom sendiri; di tata letak satu kolom
-     (artikel Bacaan) posisi sticky membuatnya menindih teks. */
-  .article-layout-with-toc > .article-toc {
-    position: sticky;
-    top: calc(var(--site-header-height) + 1.5rem);
-    align-self: start;
-    max-height: calc(100dvh - var(--site-header-height) - 3rem);
-    overflow-y: auto;
+  .article-toc::details-content {
+    content-visibility: visible;
+    display: block;
   }
 }
 
@@ -220,10 +204,6 @@
 }
 
 @media (max-width: 40rem) {
-  .article-layout {
-    font-size: 1.0625rem;
-  }
-
   .article-body {
     line-height: 1.8;
   }
