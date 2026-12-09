@@ -3,6 +3,15 @@ import type { ReactNode } from "react";
 import { BookOpen } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+/**
+ * Sampul Materi bawaan (`/images/covers/cover-*.jpg`, 1280 px) punya varian `-640.jpg`
+ * untuk kartu dan thumbnail kecil. Sampul hero (preload) dan sumber lain tetap memakai berkasnya.
+ */
+function cardSrc(src: string, preload: boolean) {
+  if (preload) return src;
+  return src.replace(/^(\/images\/covers\/cover-[a-z0-9-]+?)\.jpg$/, "$1-640.jpg");
+}
+
 export function ArticleThumbnail({
   src,
   compact = false,
@@ -29,7 +38,7 @@ export function ArticleThumbnail({
     >
       {src ? (
         <Image
-          src={src}
+          src={cardSrc(src, preload)}
           alt=""
           fill
           unoptimized
