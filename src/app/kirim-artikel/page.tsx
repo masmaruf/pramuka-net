@@ -52,8 +52,11 @@ function KirimArtikelContent() {
   const editId = useSearchParams().get("edit");
 
   useEffect(() => {
-    if (!isLoading && !user) router.replace("/login");
-  }, [user, isLoading, router]);
+    if (!isLoading && !user) {
+      const back = editId === null ? "/kirim-artikel" : `/kirim-artikel?edit=${encodeURIComponent(editId)}`;
+      router.replace(`/login?next=${encodeURIComponent(back)}`);
+    }
+  }, [user, isLoading, router, editId]);
 
   if (!user) return <LoadingSubmission />;
   return editId === null

@@ -10,8 +10,20 @@ import { useAuth } from "@/lib/auth-context";
 import { useGoogleAccount } from "@/lib/google-account";
 import { AuthDivider, GoogleSignInButton } from "@/components/account/google-sign-in-button";
 
+/** Hanya jalur internal yang boleh jadi tujuan setelah masuk; selain itu kembali ke Profil. */
+function safeNext(raw: string | null) {
+  if (!raw || !/^\/(?!\/)[\w\-./?=&%]*$/.test(raw) || raw.startsWith("/login") || raw.startsWith("/register")) return null;
+  return raw;
+}
+
 export default function LoginPage() {
   const router = useRouter();
+  const [next, setNext] = useState<string | null>(null);
+  useEffect(() => {
+    // Dibaca setelah hidrasi agar halaman tetap statis tanpa Suspense.
+    const timer = window.setTimeout(() => setNext(safeNext(new URLSearchParams(window.location.search).get("next"))), 0);
+    return () => window.clearTimeout(timer);
+  }, []);
   const { login, resetPassword, refreshUser, user, isLoading, error: sessionError } = useAuth();
   const google = useGoogleAccount();
   const [username, setUsername] = useState("");
@@ -21,8 +33,8 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (user && !sessionError && !recoveryCode && !loading) router.replace("/profil");
-  }, [user, sessionError, recoveryCode, loading, router]);
+    if (user && !sessionError && !recoveryCode && !loading) router.replace(next ?? "/profil");
+  }, [user, sessionError, recoveryCode, loading, router, next]);
 
   if (user && !sessionError && !recoveryCode && !loading) return null;
 
@@ -89,6 +101,11 @@ export default function LoginPage() {
                     ? "Gunakan username dan kode pemulihan akunmu."
                     : "Gunakan username dan kata sandi akunmu."}
                 </p>
+                {next && !resetting && (
+                  <p role="status" className="mt-3 rounded-md bg-primary/10 px-3 py-2 text-sm">
+                    Masuk dulu untuk melanjutkan. Kamu akan kembali ke halaman tadi setelah berhasil.
+                  </p>
+                )}
               </div>
               <form key={resetting ? "reset" : "login"} method="post" onSubmit={handleSubmit}>
                 <fieldset className="space-y-4" disabled={loading}>
@@ -162,7 +179,7 @@ export default function LoginPage() {
               <div className="mt-4 text-center">
                 <button
                   type="button"
-                  className="text-sm font-medium text-primary hover:underline disabled:opacity-50"
+                  className="inline-flex min-h-11 items-center px-3 text-sm font-medium text-primary hover:underline disabled:opacity-50"
                   onClick={() => showReset(!resetting)}
                   disabled={loading}
                 >

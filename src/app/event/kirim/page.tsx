@@ -29,7 +29,7 @@ export default function KirimEventPage() {
   const router = useRouter();
 
   useEffect(() => {
-    if (!isLoading && !user) router.replace("/login");
+    if (!isLoading && !user) router.replace(`/login?next=${encodeURIComponent("/event/kirim")}`);
   }, [user, isLoading, router]);
 
   if (isLoading || !user) {
