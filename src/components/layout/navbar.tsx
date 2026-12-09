@@ -5,11 +5,13 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu as AccountMenu } from "@base-ui/react/menu";
-import { Menu, Search, User, LogOut, Shield, PenLine, BookOpen, GraduationCap, HeartHandshake } from "lucide-react";
+import { Menu, ChevronDown, Search, User, LogOut, Shield, PenLine, BookOpen, GraduationCap, HeartHandshake } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useAuth } from "@/lib/auth-context";
+import { categories } from "@/lib/data";
+import { topicHref, topicTone } from "@/lib/topics";
 import { cn, getInitials } from "@/lib/utils";
 import { ThemeToggle } from "./theme-toggle";
 import { NotificationBell } from "./notification-bell";
@@ -57,6 +59,29 @@ function NavLinks({ pathname, onNavigate }: { pathname: string; onNavigate?: () 
       </Link>
     );
   });
+}
+
+function TopicMenu() {
+  return (
+    <AccountMenu.Root modal={false}>
+      <AccountMenu.Trigger className="flex min-h-11 items-center gap-1 rounded-lg px-3 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted hover:text-foreground data-popup-open:bg-muted data-popup-open:text-foreground">
+        Topik
+        <ChevronDown aria-hidden="true" className="size-3.5" />
+      </AccountMenu.Trigger>
+      <AccountMenu.Portal>
+        <AccountMenu.Positioner align="start" sideOffset={8} className="z-60">
+          <AccountMenu.Popup aria-label="Topik bacaan" className="w-64 overflow-hidden rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-lg">
+            {categories.map(({ id, name, slug }) => (
+              <AccountMenu.LinkItem key={id} closeOnClick href={topicHref(slug)} className={accountItem}>
+                <span aria-hidden="true" className={cn("size-2.5 shrink-0 rounded-full", topicTone(slug).badge)} />
+                {name}
+              </AccountMenu.LinkItem>
+            ))}
+          </AccountMenu.Popup>
+        </AccountMenu.Positioner>
+      </AccountMenu.Portal>
+    </AccountMenu.Root>
+  );
 }
 
 function AccountHeading({ children, username }: { children: ReactNode; username: string }) {
@@ -128,6 +153,7 @@ export function Navbar() {
 
         <nav aria-label="Navigasi utama" className="hidden items-center lg:flex">
           <NavLinks pathname={pathname} />
+          <TopicMenu />
         </nav>
 
         <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
@@ -213,6 +239,15 @@ export function Navbar() {
                 <nav aria-label="Navigasi seluler" className="space-y-1">
                   <NavLinks pathname={pathname} onNavigate={() => setMobileOpen(false)} />
                 </nav>
+                <div className="mt-3 border-t pt-3">
+                  <p className="px-3 pb-1 text-xs font-bold tracking-wide text-muted-foreground uppercase">Topik bacaan</p>
+                  {categories.map(({ id, name, slug }) => (
+                    <a key={id} href={topicHref(slug)} className={cn(accountItem, "min-h-11")}>
+                      <span aria-hidden="true" className={cn("size-2.5 shrink-0 rounded-full", topicTone(slug).badge)} />
+                      {name}
+                    </a>
+                  ))}
+                </div>
                 {user ? (
                   <div className="mt-3 space-y-1 border-t pt-3">
                     <AccountHeading username={user.username}>{user.name}</AccountHeading>

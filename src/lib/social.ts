@@ -18,7 +18,11 @@ export const SOCIAL_PLATFORMS: readonly { id: SocialId; label: string; icon: Ico
  * Akun yang kosong atau tidak valid tidak ditampilkan di mana pun (footer, sidebar, data terstruktur).
  * Contoh: instagram: "https://www.instagram.com/akun_resmi"
  */
-export const SOCIAL_ACCOUNTS: Partial<Record<SocialId, string>> = {};
+export const SOCIAL_ACCOUNTS: Partial<Record<SocialId, string>> = {
+  instagram: "https://www.instagram.com/pramukanetmedia/",
+  whatsapp: "https://whatsapp.com/channel/0029Vb9TFL2It5s0RBOYCC3C",
+  threads: "https://www.threads.com/@pramukanetmedia",
+};
 
 export interface SocialLink {
   id: SocialId;
