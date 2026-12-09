@@ -6,13 +6,6 @@ import { Search, SlidersHorizontal } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { ArticleCard } from "@/components/article/article-card";
 import { bacaanHref, isBacaanKind } from "@/lib/article-kind";
 import { getMateri, categories } from "@/lib/data";
@@ -22,14 +15,8 @@ import { usePublicArticles } from "@/lib/article-store";
 
 const PAGE_SIZE = 6;
 
-const SORT_OPTIONS = [
-  { value: "terbaru", label: "Terbaru" },
-  { value: "terpopuler", label: "Terpopuler" },
-] as const;
-
 const seedMateri = getMateri();
 
-type SortKey = (typeof SORT_OPTIONS)[number]["value"];
 
 function CatalogUrlSync({ sync }: { sync: () => void }) {
   const searchParams = useSearchParams();
@@ -82,7 +69,6 @@ export default function ArtikelPage() {
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [activeGolongan, setActiveGolongan] = useState<Golongan | null>(null);
-  const [sort, setSort] = useState<SortKey>("terbaru");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
@@ -100,7 +86,6 @@ export default function ArtikelPage() {
     setQuery(params.get("q") ?? "");
     setActiveCategory(categories.find((cat) => cat.slug === params.get("kategori"))?.slug ?? null);
     setActiveGolongan(golongan?.name ?? null);
-    setSort(params.get("urut") === "terpopuler" ? "terpopuler" : "terbaru");
     setVisibleCount(PAGE_SIZE);
   }, []);
 
@@ -151,11 +136,9 @@ export default function ArtikelPage() {
       if (matchesCategory && matchesGolongan) matches.push(entry);
     }
 
-    matches.sort((a, b) =>
-      sort === "terpopuler" ? b.article.views - a.article.views : b.publishedAt - a.publishedAt
-    );
+    matches.sort((a, b) => b.publishedAt - a.publishedAt);
     return { filtered: matches, categoryCounts, golonganCounts };
-  }, [query, activeCategory, activeGolongan, searchIndex, sort]);
+  }, [query, activeCategory, activeGolongan, searchIndex]);
 
   const visible = filtered.slice(0, visibleCount);
   const hasMore = visibleCount < filtered.length;
@@ -164,7 +147,6 @@ export default function ArtikelPage() {
     setQuery("");
     setActiveCategory(null);
     setActiveGolongan(null);
-    setSort("terbaru");
     setVisibleCount(PAGE_SIZE);
     updateParams({ q: null, kategori: null, golongan: null, jenis: null, urut: null });
     searchInput.current?.focus();
@@ -182,12 +164,6 @@ export default function ArtikelPage() {
     updateParams({ golongan: g });
   }
 
-  function pickSort(s: SortKey) {
-    setSort(s);
-    setVisibleCount(PAGE_SIZE);
-    updateParams({ urut: s === "terbaru" ? null : s });
-  }
-
   function handleSearch(value: string) {
     setQuery(value);
     setVisibleCount(PAGE_SIZE);
@@ -200,7 +176,7 @@ export default function ArtikelPage() {
   ].filter(Boolean);
 
   const canReset =
-    !!query || !!activeCategory || !!activeGolongan || sort !== "terbaru";
+    !!query || !!activeCategory || !!activeGolongan;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
@@ -235,7 +211,7 @@ export default function ArtikelPage() {
       )}
 
       <section aria-label="Cari dan filter konten" className="space-y-4 rounded-2xl border bg-card p-3 sm:p-4">
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-[minmax(0,1fr)_11rem_auto] sm:gap-3">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-3">
           <div className="relative col-span-2 min-w-0 sm:col-span-1">
             <label htmlFor="cari" className="sr-only">Cari konten</label>
             <Search aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-3 my-auto size-4 text-muted-foreground" />
@@ -248,33 +224,6 @@ export default function ArtikelPage() {
               onChange={(e) => handleSearch(e.target.value)}
               className="h-11 bg-background pl-10"
             />
-          </div>
-          <div className="min-w-0">
-            <label id="catalog-sort-label" htmlFor="sort" className="sr-only">
-              Urutkan
-            </label>
-            <Select<SortKey>
-              items={SORT_OPTIONS}
-              value={sort}
-              onValueChange={(value) => {
-                if (value) pickSort(value);
-              }}
-            >
-              <SelectTrigger
-                id="sort"
-                aria-labelledby="catalog-sort-label"
-                className="w-full bg-background px-3 data-[size=default]:h-11"
-              >
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent alignItemWithTrigger={false}>
-                {SORT_OPTIONS.map(({ value, label }) => (
-                  <SelectItem key={value} value={value} className="min-h-11 pl-3">
-                    {label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
           </div>
           <Button
             ref={filterButton}

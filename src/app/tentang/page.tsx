@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { socialImage } from "@/lib/social-image";
+import Link from "next/link";
 import { Users, BookOpen, Award } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { categories, getMateri } from "@/lib/data";
@@ -117,9 +118,11 @@ export default function TentangPage() {
           </h2>
           <p>
             Kami menjalankan platform ini dengan berpegang pada Tri Satya dan
-            Dasa Darma Pramuka. Setiap konten yang terbit telah melalui proses
-            moderasi untuk memastikan kesesuaian dengan nilai-nilai luhur
-            kepanduan Indonesia.
+            Dasa Darma Pramuka. Sebagian artikel disusun dengan bantuan AI dari
+            sumber resmi atau tepercaya yang disebut di artikelnya. Artikel
+            kiriman anggota ditinjau moderator sebelum terbit. Jika Anda
+            menemukan data yang keliru atau sudah tidak berlaku, kabari kami
+            lewat halaman <Link href="/hubungi" className="font-medium text-primary underline underline-offset-2">Hubungi</Link>.
           </p>
         </section>
       </div>

@@ -168,7 +168,7 @@ export const articles: Article[] = [
     },
     status: "diterima",
     isEditorPick: true,
-    views: 1240,
+    views: 0,
     golongan: ["Penggalang", "Penegak"],
 
     createdAt: "2024-12-10",
@@ -248,7 +248,7 @@ export const articles: Article[] = [
     },
     status: "diterima",
     isEditorPick: true,
-    views: 2150,
+    views: 0,
     golongan: ["Siaga", "Penggalang", "Penegak", "Pandega"],
 
     createdAt: "2024-12-05",
@@ -334,7 +334,7 @@ export const articles: Article[] = [
     },
     status: "diterima",
     isEditorPick: false,
-    views: 890,
+    views: 0,
     golongan: ["Penggalang"],
 
     createdAt: "2024-12-01",
@@ -389,7 +389,7 @@ export const articles: Article[] = [
     },
     status: "diterima",
     isEditorPick: false,
-    views: 650,
+    views: 0,
     golongan: ["Penegak", "Pandega"],
 
     createdAt: "2024-11-28",
@@ -478,7 +478,7 @@ export const articles: Article[] = [
     },
     status: "diterima",
     isEditorPick: true,
-    views: 1780,
+    views: 0,
     golongan: ["Penggalang", "Penegak", "Pandega"],
 
     createdAt: "2024-12-08",
@@ -563,7 +563,7 @@ export const articles: Article[] = [
     },
     status: "diterima",
     isEditorPick: false,
-    views: 920,
+    views: 0,
     golongan: ["Penggalang", "Penegak"],
 
     createdAt: "2024-12-12",

@@ -8,8 +8,6 @@ const staticPages = [
   "/artikel",
   "/bacaan",
   "/event",
-  "/leaderboard",
-  "/badge",
   "/faq",
   "/panduan",
   "/kebijakan",

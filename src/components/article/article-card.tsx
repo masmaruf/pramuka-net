@@ -113,7 +113,9 @@ export function ArticleCard({ article, featured = false, compactMeta = false }: 
               </div>
               <div className="flex items-center gap-3 text-xs text-muted-foreground">
                 <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{readTime} mnt</span>
-                <span className="flex items-center gap-1"><Eye className="h-3 w-3" />{article.views.toLocaleString("id-ID")}</span>
+                {article.views > 0 && (
+                  <span className="flex items-center gap-1"><Eye className="h-3 w-3" />{article.views.toLocaleString("id-ID")}</span>
+                )}
                 <span className="flex items-center gap-1">
                   <Calendar aria-hidden="true" className="h-3 w-3" />
                   <time dateTime={publishedAt}>{publishedDate}</time>

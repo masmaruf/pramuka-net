@@ -206,11 +206,10 @@ const steps = [
 
 export default function HomePage() {
   const materi = getMateri();
-  const byViews = [...materi].sort((a, b) => b.views - a.views);
   const byDate = [...materi].sort(
     (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
   );
-  const featured = byViews.find((a) => a.thumbnailUrl) ?? byViews[0];
+  const featured = materi.find((a) => a.thumbnailUrl) ?? materi[0];
   const latest = byDate[0];
   const latestList = byDate.slice(1, 5);
   // Kartu hanya butuh judul/ringkasan/sampul + wordCount untuk waktu baca;
@@ -569,8 +568,7 @@ export default function HomePage() {
                         {a.title}
                       </h3>
                       <p className="mt-0.5 text-xs text-muted-foreground wrap-anywhere">
-                        {a.author.name} ·{" "}
-                        {a.views.toLocaleString("id-ID")} dibaca · Gratis
+                        {a.author.name} · Gratis
                       </p>
                     </div>
                   </Link>

@@ -30,7 +30,6 @@ export const metadata: Metadata = {
   description,
   alternates: {
     canonical: url,
-    types: { "application/rss+xml": [{ url: rssUrl, title: "RSS Bacaan Pramuka" }] },
   },
   openGraph: {
     type: "website",
