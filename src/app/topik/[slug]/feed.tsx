@@ -76,6 +76,9 @@ export function TopicFeed({ slug, name, description }: { slug: string; name: str
           <div aria-hidden={status !== "ready"}>
             {lead ? (
               <PostOverlay post={lead} preload className="h-full" />
+            ) : status === "loading" ? (
+              // Ruang untuk artikel unggulan sambil memuat, supaya isi di bawahnya tidak melompat.
+              <div className="min-h-64 animate-pulse rounded-2xl bg-muted" />
             ) : (
               <div className={cn("hidden min-h-48 rounded-2xl bg-gradient-to-br lg:block", tone.tile)} />
             )}
@@ -84,7 +87,7 @@ export function TopicFeed({ slug, name, description }: { slug: string; name: str
       </header>
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12 lg:px-8">
-        <div className="min-w-0">
+        <div className="min-h-[85svh] min-w-0">
           {status === "loading" && <div aria-busy="true" role="status" className="h-96 animate-pulse rounded-2xl bg-muted"><span className="sr-only">Memuat tulisan…</span></div>}
           {status === "error" && articles.length === 0 && (
             <div role="alert" className="rounded-xl border p-5">

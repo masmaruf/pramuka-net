@@ -614,3 +614,22 @@ test("cardCover requests small variants for cards and leaves full-size and forei
   assert.equal(cardCover("data:image/png;base64,AAAA"), "data:image/png;base64,AAAA");
   assert.equal(cardCover("/api/articles/x/cover?u=kartu"), "/api/articles/x/cover?u=kartu");
 });
+
+test("exported pages never ship content hidden until JavaScript runs", async () => {
+  for (const path of ["/", "/artikel", "/bacaan", "/event", "/faq", "/topik/umum"]) {
+    const page = await html(path);
+    assert.doesNotMatch(page, /style="opacity:\s*0/, `${path} hides content in its server HTML`);
+  }
+});
+
+test("editorial article bodies stay out of client JavaScript", async () => {
+  const chunks = new URL("_next/static/chunks/", output);
+  let scanned = 0;
+  for (const name of await readdir(chunks)) {
+    if (!name.endsWith(".js")) continue;
+    const code = await readFile(new URL(name, chunks), "utf8");
+    scanned++;
+    assert.ok(!code.includes("Penggalang Garuda menurut Keputusan Kwarnas"), `${name} bundles the Bacaan seed (src/lib/bacaan-seed.ts is server-only)`);
+  }
+  assert.ok(scanned > 3, "expected exported client chunks");
+});
