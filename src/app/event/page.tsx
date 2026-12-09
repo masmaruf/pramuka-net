@@ -43,6 +43,8 @@ export default function EventPage() {
           </Link>
         </div>
       </header>
+      {/* Tinggi minimum: daftar event dimuat dari API; tanpa ini footer yang terlihat melompat turun. */}
+      <div className="min-h-[85svh]">
       <Suspense
         fallback={
           <p role="status" className="text-muted-foreground">
@@ -53,6 +55,7 @@ export default function EventPage() {
       >
         <EventFeed />
       </Suspense>
+      </div>
     </div>
   );
 }

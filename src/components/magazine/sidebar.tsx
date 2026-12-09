@@ -6,9 +6,11 @@ import { useFeed } from "@/lib/bacaan-feed";
 import { GOLONGAN_LIST } from "@/lib/constants";
 import { categories } from "@/lib/data";
 import { eventHref, formatEventDate, isUpcoming, usePublicEvents } from "@/lib/event-store";
+import { socialLinks } from "@/lib/social";
 import { topicHref } from "@/lib/topics";
 import { cn } from "@/lib/utils";
 import { PostMini } from "./post-card";
+import { SocialLinks } from "./social-links";
 import { SectionHeader } from "./section-header";
 
 function Skeleton({ rows }: { rows: number }) {
@@ -152,6 +154,18 @@ export function WidgetKirim() {
   );
 }
 
+/** Ikon akun resmi; tidak tampil bila belum ada akun di `src/lib/social.ts`. */
+export function WidgetIkuti() {
+  const links = socialLinks();
+  if (links.length === 0) return null;
+  return (
+    <section aria-label="Ikuti kami">
+      <SectionHeader title="Ikuti Kami" className="mb-3" />
+      <SocialLinks />
+    </section>
+  );
+}
+
 /** Susunan standar sidebar Bacaan: Pilihan Redaksi, Terbaru, Topik, Agenda, ajakan. */
 export function BacaanSidebar({ exclude, activeTopic, className }: { exclude?: string; activeTopic?: string; className?: string }) {
   return (
@@ -159,6 +173,7 @@ export function BacaanSidebar({ exclude, activeTopic, className }: { exclude?: s
       <WidgetPilihan exclude={exclude} />
       <WidgetTerbaru exclude={exclude} />
       <WidgetKirim />
+      <WidgetIkuti />
       <WidgetTopik active={activeTopic} />
       <WidgetAgenda />
     </div>

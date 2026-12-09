@@ -1,53 +1,65 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
-
-// Kurva yang sama di semua animasi masuk: cepat di awal, melambat halus.
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+import { useEffect, useRef, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 type FadeInProps = {
   children: ReactNode;
-  /** Jeda sebelum animasi mulai (detik) — untuk stagger berurutan. */
+  /** Jeda sebelum animasi mulai (detik), untuk stagger berurutan. */
   delay?: number;
   /** Jarak naik awal (px). Hanya transform + opacity, tanpa layout ulang. */
   y?: number;
   className?: string;
-  /** true = animasi saat elemen masuk viewport (sekali saja); false = saat mount. */
+  /** true = muncul saat elemen masuk viewport (sekali saja); false = animasi saat dimuat. */
   inView?: boolean;
 };
 
+const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+
 /**
- * Fade + naik halus. Hormati prefers-reduced-motion: bila aktif, render
- * div biasa tanpa animasi (konten langsung terlihat, tanpa kedip).
+ * Fade + naik halus yang TIDAK menyembunyikan konten di HTML server.
+ * - Animasi saat dimuat (`inView` false): keyframes CSS murni (`.fade-up`), jalan sejak
+ *   paint pertama tanpa menunggu JavaScript, sehingga LCP tidak tertahan hidrasi.
+ * - `inView`: elemen yang sudah terlihat saat dimuat dibiarkan; hanya elemen di bawah
+ *   lipatan yang disembunyikan setelah hidrasi lalu ditampilkan ketika masuk layar.
+ * prefers-reduced-motion mematikan semuanya (konten langsung terlihat).
  */
 export function FadeIn({ children, delay = 0, y = 16, className, inView = false }: FadeInProps) {
-  const reduceMotion = useReducedMotion();
-  if (reduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-  const transition = { duration: 0.55, delay, ease: EASE };
-  if (inView) {
-    return (
-      <motion.div
-        className={className}
-        initial={{ opacity: 0, y }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={transition}
-      >
-        {children}
-      </motion.div>
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!inView || !element) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (element.getBoundingClientRect().top < window.innerHeight) return;
+
+    element.style.opacity = "0";
+    element.style.transform = `translateY(${y}px)`;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        element.style.transition = `opacity 0.55s ${EASE} ${delay}s, transform 0.55s ${EASE} ${delay}s`;
+        element.style.opacity = "";
+        element.style.transform = "";
+      },
+      { rootMargin: "0px 0px -60px 0px" },
     );
-  }
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      element.style.opacity = "";
+      element.style.transform = "";
+    };
+  }, [inView, delay, y]);
+
+  if (inView) return <div ref={ref} className={className}>{children}</div>;
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={transition}
+    <div
+      className={cn("fade-up", className)}
+      style={{ animationDelay: `${delay}s`, ["--fade-y" as string]: `${y}px` }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

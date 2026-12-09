@@ -7,11 +7,12 @@ import { Badge } from "@/components/ui/badge";
 import { ArticleCard } from "@/components/article/article-card";
 import { programs, getProgramBySlug, getMateri } from "@/lib/data";
 
-const programColors: Record<string, { bg: string; fg: string }> = {
-  sku: { bg: "#007C74", fg: "#ffffff" },
-  skk: { bg: "#005A55", fg: "#ffffff" },
-  "kursus-pembina": { bg: "#FFEB4E", fg: "#181B1E" },
-  "jambore-kemah": { bg: "#DAF7F4", fg: "#181B1E" },
+// Warna kartu program memakai token merek (globals.css); tidak ada hex di markup.
+const programColors: Record<string, string> = {
+  sku: "bg-brand-teal text-white",
+  skk: "bg-brand-deep text-white",
+  "kursus-pembina": "bg-brand-sun text-brand-ink",
+  "jambore-kemah": "bg-brand-tint text-brand-ink",
 };
 
 export function generateStaticParams() {
@@ -51,7 +52,7 @@ export default async function ProgramPage({
   const program = getProgramBySlug(slug);
   if (!program) notFound();
 
-  const colors = programColors[program.slug] ?? { bg: "#007C74", fg: "#ffffff" };
+  const colors = programColors[program.slug] ?? "bg-brand-teal text-white";
 
   const related = getMateri().filter((a) => {
     if (program.categorySlugs.length > 0) {
@@ -84,10 +85,7 @@ export default async function ProgramPage({
       </nav>
 
       {/* Hero program */}
-      <section
-        className="relative overflow-hidden rounded-3xl p-8 sm:p-12"
-        style={{ backgroundColor: colors.bg, color: colors.fg }}
-      >
+      <section className={`relative overflow-hidden rounded-3xl p-8 sm:p-12 ${colors}`}>
         <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-white/10" />
         <div className="absolute -bottom-16 -left-10 h-40 w-40 rounded-full bg-white/10" />
         <div className="relative max-w-2xl">

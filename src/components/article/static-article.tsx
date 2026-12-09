@@ -10,6 +10,8 @@ import type { Article } from "@/lib/types";
 import { getInitials } from "@/lib/utils";
 import { extractPlainHeadings, isPlainHeading, plainHeadingId } from "@/lib/plain-headings";
 import { articleDetails, siteLogo, siteUrl } from "@/lib/article-meta";
+import { TopicBadge } from "@/components/magazine/topic-badge";
+import { staticCoverSet } from "@/lib/cover-src";
 import { WidgetKirim, WidgetPilihan } from "@/components/magazine/sidebar";
 import { RelatedArticles } from "./related-articles";
 import type { ReactNode } from "react";
@@ -91,6 +93,7 @@ export function StaticArticle({ article }: { article: Article }) {
   const hasToc = sections.length >= 2;
   const { url, image, publishedAt } = articleDetails(article);
   const { thumbnailUrl, thumbnailAlt, thumbnailWidth, thumbnailHeight } = article;
+  const coverSet = thumbnailUrl ? staticCoverSet(thumbnailUrl) : null;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -150,9 +153,7 @@ export function StaticArticle({ article }: { article: Article }) {
         <header className="mb-8 max-w-4xl border-t-2 border-primary pt-6 sm:pt-8">
           <div className="mb-4 flex flex-wrap items-center gap-2">
             {kind && <Badge>{ARTICLE_KIND_LABELS[kind]}</Badge>}
-            <Link href={topicHref} className="rounded-full hover:underline">
-              <Badge variant="secondary">{article.category.name}</Badge>
-            </Link>
+            <TopicBadge slug={article.category.slug} name={article.category.name} href={topicHref} />
             {article.isEditorPick && <Badge className="bg-accent text-accent-foreground">Editor Pick</Badge>}
           </div>
           <h1 className="max-w-[24ch] text-3xl leading-tight font-extrabold break-words text-balance sm:text-5xl">
@@ -182,13 +183,28 @@ export function StaticArticle({ article }: { article: Article }) {
             </div>
             <MarkCompleteButton slug={article.slug} />
           </div>
+          <ArticleShare url={url} title={article.title} className="mt-4 lg:hidden" />
         </header>
 
         <div className="flex flex-col gap-x-12 gap-y-8 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr]">
           <div className="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">
             {thumbnailUrl && (
               <div className="mb-8">
-                {thumbnailWidth && thumbnailHeight ? (
+                {coverSet ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- export statis tanpa optimizer; srcset disiapkan sendiri
+                  <img
+                    src={coverSet.src}
+                    srcSet={coverSet.srcSet}
+                    sizes="(min-width: 1024px) 640px, 100vw"
+                    alt={thumbnailAlt ?? ""}
+                    width={thumbnailWidth}
+                    height={thumbnailHeight}
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
+                    className="h-auto w-full rounded-xl"
+                  />
+                ) : thumbnailWidth && thumbnailHeight ? (
                   <Image
                     src={thumbnailUrl}
                     alt={thumbnailAlt ?? ""}
@@ -214,7 +230,13 @@ export function StaticArticle({ article }: { article: Article }) {
                 )}
               </div>
             )}
-            <div className="max-w-[68ch] text-[1.0625rem]">
+            <div className="lg:grid lg:grid-cols-[3.5rem_minmax(0,68ch)] lg:gap-6">
+              <div className="hidden lg:block">
+                <div className="sticky top-[calc(var(--site-header-height)+1.5rem)]">
+                  <ArticleShare rail url={url} title={article.title} />
+                </div>
+              </div>
+            <div className="min-w-0 text-[1.0625rem]">
               {isPlainText ? (
                 <div className="article-body">
                   <PlainTextBody content={article.content} />
@@ -229,6 +251,7 @@ export function StaticArticle({ article }: { article: Article }) {
                 <ArticleShare url={url} title={article.title} />
               </div>
               <ArticleInteractions slug={article.slug} />
+            </div>
             </div>
           </div>
           {hasToc && (

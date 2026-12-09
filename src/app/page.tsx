@@ -21,7 +21,10 @@ import { ArticleCard } from "@/components/article/article-card";
 import { FadeIn } from "@/components/motion/motion-primitives";
 import { ArticleThumbnail } from "@/components/article/article-thumbnail";
 import { HomeBacaan } from "@/components/magazine/home-bacaan";
-import { bacaanAwal, getMateri } from "@/lib/data";
+import { TopicBadge } from "@/components/magazine/topic-badge";
+import { bacaanAwal } from "@/lib/bacaan-seed";
+import { socialLinks } from "@/lib/social";
+import { getMateri } from "@/lib/data";
 import { estimateReadTime } from "@/lib/reading";
 import { cn, getInitials } from "@/lib/utils";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -243,6 +246,7 @@ export default function HomePage() {
     description:
       "Platform pembelajaran dan berita Gerakan Pramuka Indonesia: materi SKU, SKK, jalur belajar Siaga sampai Pandega, serta kabar Pramuka.",
     logo: "https://www.pramuka.net/icons/icon-512.png",
+    ...(socialLinks().length > 0 ? { sameAs: socialLinks().map(({ href }) => href) } : {}),
   };
 
   return (
@@ -342,16 +346,14 @@ export default function HomePage() {
               className={cn("group block min-w-0 rounded-3xl", linkFocus)}
             >
               <Card className="gap-0 rounded-3xl py-0 transition-shadow group-hover:shadow-lg">
-                <ArticleThumbnail src={featured.thumbnailUrl} preload>
+                <ArticleThumbnail src={featured.thumbnailUrl} preload sizes="(min-width: 1024px) 584px, calc(100vw - 2rem)">
                   <span className="absolute left-4 top-4 rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">
                     Unggulan
                   </span>
                 </ArticleThumbnail>
                 <CardContent className="p-4 sm:p-6">
                   <div className="mb-2 flex flex-wrap items-center gap-2">
-                    <Badge variant="secondary" className="rounded-full">
-                      {featured.category.name}
-                    </Badge>
+                    <TopicBadge slug={featured.category.slug} name={featured.category.name} href={null} />
                   </div>
                   <h2 className="text-xl font-bold leading-snug group-hover:text-primary">
                     {featured.title}
@@ -515,16 +517,14 @@ export default function HomePage() {
                 className={cn("group block min-w-0 rounded-3xl", linkFocus)}
               >
                 <Card className="gap-0 rounded-3xl py-0 transition-shadow group-hover:shadow-lg">
-                  <ArticleThumbnail src={latest.thumbnailUrl}>
+                  <ArticleThumbnail src={latest.thumbnailUrl} sizes="(min-width: 1024px) 640px, calc(100vw - 2rem)">
                     <span className="absolute left-4 top-4 rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">
                       Terbaru
                     </span>
                   </ArticleThumbnail>
                   <CardContent className="p-4 sm:p-6">
                     <div className="mb-2 flex flex-wrap items-center gap-2">
-                      <Badge variant="secondary" className="rounded-full">
-                        {latest.category.name}
-                      </Badge>
+                      <TopicBadge slug={latest.category.slug} name={latest.category.name} href={null} />
                     </div>
                     <h3 className="text-xl font-bold leading-snug group-hover:text-primary">
                       {latest.title}
@@ -560,9 +560,7 @@ export default function HomePage() {
                     <ArticleThumbnail src={a.thumbnailUrl} compact />
                     <div className="min-w-0 flex-1">
                       <div className="mb-1 flex flex-wrap items-center gap-2">
-                        <Badge variant="secondary" className="h-auto max-w-full rounded-full whitespace-normal wrap-anywhere">
-                          {a.category.name}
-                        </Badge>
+                        <TopicBadge slug={a.category.slug} name={a.category.name} href={null} className="h-auto max-w-full whitespace-normal wrap-anywhere" />
                       </div>
                       <h3 className="font-bold wrap-anywhere group-hover:text-primary">
                         {a.title}

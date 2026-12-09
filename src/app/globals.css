@@ -28,6 +28,24 @@
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
+  --color-topic-sejarah-budaya: var(--topic-sejarah-budaya);
+  --color-topic-pengetahuan-dasar: var(--topic-pengetahuan-dasar);
+  --color-topic-kemping-petualangan: var(--topic-kemping-petualangan);
+  --color-topic-lingkungan-hidup: var(--topic-lingkungan-hidup);
+  --color-topic-teknologi-pramuka: var(--topic-teknologi-pramuka);
+  --color-topic-pertolongan-pertama: var(--topic-pertolongan-pertama);
+  --color-topic-umum: var(--topic-umum);
+  --color-topic-internasional: var(--topic-internasional);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-rank-gold: var(--rank-gold);
+  --color-rank-silver: var(--rank-silver);
+  --color-rank-bronze: var(--rank-bronze);
+  --color-band: var(--band);
+  --color-band-foreground: var(--band-foreground);
+  --color-brand-sun: var(--brand-sun);
+  --color-brand-ink: var(--brand-ink);
   --color-brand-teal: var(--brand-teal);
   --color-brand-deep: var(--brand-deep);
   --color-brand-tint: var(--brand-tint);
@@ -72,6 +90,28 @@
   --brand-teal: #007C74;
   --brand-deep: #005A55;
   --brand-tint: #DAF7F4;
+  /* Palet topik: kecerahan (0,47) dan kroma (0,12) seragam agar terasa satu keluarga; hanya rona yang
+     berbeda. Teks putih di atasnya >= 6,4:1 (WCAG AA 4,5:1). Dipakai lewat kelas bg-topic-<slug>. */
+  --topic-sejarah-budaya: oklch(0.47 0.12 55);
+  --topic-pengetahuan-dasar: oklch(0.47 0.12 262);
+  --topic-kemping-petualangan: oklch(0.47 0.12 145);
+  --topic-lingkungan-hidup: oklch(0.47 0.12 108);
+  --topic-teknologi-pramuka: oklch(0.47 0.12 300);
+  --topic-pertolongan-pertama: oklch(0.47 0.12 27);
+  --topic-umum: oklch(0.47 0.03 250);
+  --topic-internasional: oklch(0.47 0.12 218);
+  /* Status dan peringkat: satu sumber untuk ikon dan teks status di seluruh situs. */
+  --success: oklch(0.5 0.13 150);
+  --warning: oklch(0.52 0.12 70);
+  --info: oklch(0.5 0.13 250);
+  --rank-gold: oklch(0.74 0.15 90);
+  --rank-silver: oklch(0.68 0.02 250);
+  --rank-bronze: oklch(0.6 0.11 55);
+  /* Pita gelap (Pilihan Redaksi): sama di tema terang dan gelap. */
+  --band: oklch(0.17 0.01 50);
+  --band-foreground: oklch(0.98 0 0);
+  --brand-sun: #FFEB4E;
+  --brand-ink: #181B1E;
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.90 0.01 85);
   --input: oklch(0.90 0.01 85);
@@ -108,6 +148,9 @@
   --accent: oklch(0.85 0.15 100);
   --accent-foreground: oklch(0.20 0.02 90);
   --destructive: oklch(0.65 0.2 25);
+  --success: oklch(0.74 0.14 150);
+  --warning: oklch(0.8 0.14 85);
+  --info: oklch(0.74 0.12 250);
   --border: oklch(0.30 0.015 145);
   --input: oklch(0.28 0.015 145);
   --ring: oklch(0.62 0.12 172);
@@ -144,6 +187,24 @@
   :where(a, button, input, select, textarea, [tabindex]):focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 3px;
+  }
+}
+
+/* Animasi masuk untuk konten layar pertama: berjalan dari paint pertama tanpa JavaScript. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--fade-y, 16px));
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up {
+    animation: none;
   }
 }
 
