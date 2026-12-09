@@ -20,7 +20,7 @@ import { Badge } from "@/components/ui/badge";
 import { ArticleCard } from "@/components/article/article-card";
 import { FadeIn } from "@/components/motion/motion-primitives";
 import { ArticleThumbnail } from "@/components/article/article-thumbnail";
-import { LatestBacaan } from "@/components/article/latest-bacaan";
+import { HomeBacaan } from "@/components/magazine/home-bacaan";
 import { bacaanAwal, getMateri } from "@/lib/data";
 import { estimateReadTime } from "@/lib/reading";
 import { cn, getInitials } from "@/lib/utils";
@@ -629,21 +629,7 @@ export default function HomePage() {
       </section>
 
 
-      <section className="border-y bg-muted/60 py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeIn inView>
-            <SectionTitle
-              first="Bacaan &"
-              second="Berita"
-              desc="Berita kegiatan, artikel, dan bacaan ringan seputar Pramuka."
-              more={{ href: "/bacaan", label: "Semua Bacaan & Berita" }}
-            />
-          </FadeIn>
-          <FadeIn inView>
-            <LatestBacaan />
-          </FadeIn>
-        </div>
-      </section>
+      <HomeBacaan />
 
       <section className="bg-primary/5 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

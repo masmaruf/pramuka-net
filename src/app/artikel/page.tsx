@@ -7,6 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ArticleCard } from "@/components/article/article-card";
+import { WidgetGolongan, WidgetKirim, WidgetPilihan } from "@/components/magazine/sidebar";
 import { bacaanHref, isBacaanKind } from "@/lib/article-kind";
 import { getMateri, categories } from "@/lib/data";
 import { GOLONGAN_LIST } from "@/lib/constants";
@@ -289,8 +290,9 @@ export default function ArtikelPage() {
       </div>
 
       {filtered.length > 0 ? (
-        <>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
+          <div className="min-w-0">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {visible.map(({ article }) => (
               <ArticleCard key={article.id} article={article} />
             ))}
@@ -307,7 +309,13 @@ export default function ArtikelPage() {
               </Button>
             </div>
           )}
-        </>
+          </div>
+          <aside aria-label="Sidebar" className="mt-12 space-y-8 lg:mt-0">
+            <WidgetGolongan />
+            <WidgetPilihan rows={3} />
+            <WidgetKirim />
+          </aside>
+        </div>
       ) : !communityLoading && !communityError ? (
         <div className="rounded-2xl border border-dashed bg-card px-4 py-12 text-center sm:py-16">
           <h2 className="text-lg font-semibold">Konten tidak ditemukan</h2>

@@ -159,14 +159,15 @@ test("published covers revalidate by ETag and never read the image for a 304", a
   const blobQueries = [];
   const make = (meta) => ({
     prepare(sql) {
-      assert.match(sql, /c\.status = 'diterima'|status/);
+      assert.match(sql, /status/);
       return {
         bind() {
           return {
             first: async () => {
-              if (/SELECT c\.cover_data/.test(sql)) {
-                blobQueries.push(sql);
-                return meta && { cover_data: "data:image/jpeg;base64,/9j/4AAQ" };
+              const column = /SELECT c\.(cover_data|thumb_data) AS data/.exec(sql)?.[1];
+              if (column) {
+                blobQueries.push(column);
+                return meta && { data: "data:image/jpeg;base64,/9j/4AAQ" };
               }
               return meta;
             },
@@ -175,8 +176,8 @@ test("published covers revalidate by ETag and never read the image for a 304", a
       };
     },
   });
-  const ask = (meta, headers = {}) => articlesEndpoint({
-    request: new Request("https://www.pramuka.net/api/articles/artikel-satu/cover", { headers }),
+  const ask = (meta, headers = {}, query = "") => articlesEndpoint({
+    request: new Request(`https://www.pramuka.net/api/articles/artikel-satu/cover${query}`, { headers }),
     env: { DB: make(meta) },
     params: { route: ["artikel-satu", "cover"] },
   });
@@ -186,7 +187,7 @@ test("published covers revalidate by ETag and never read the image for a 304", a
   assert.equal(fresh.headers.get("ETag"), '"kontribusi-1.3"');
   assert.equal(fresh.headers.get("Cache-Control"), "public, no-cache");
   assert.equal(fresh.headers.get("Content-Type"), "image/jpeg");
-  assert.equal(blobQueries.length, 1);
+  assert.deepEqual(blobQueries, ["cover_data"]);
 
   blobQueries.length = 0;
   const same = await ask({ id: "kontribusi-1", version: 3 }, { "If-None-Match": '"kontribusi-1.3"' });
@@ -200,6 +201,50 @@ test("published covers revalidate by ETag and never read the image for a 304", a
   const withdrawn = await ask(null, { "If-None-Match": '"kontribusi-1.3"' });
   assert.equal(withdrawn.status, 404);
   assert.match(withdrawn.headers.get("Cache-Control"), /no-store/);
+});
+
+test("card covers use the 640 px thumbnail when it exists and fall back to the full cover", async () => {
+  const columns = [];
+  const make = (meta) => ({
+    prepare(sql) {
+      return {
+        bind: () => ({
+          first: async () => {
+            const column = /SELECT c\.(cover_data|thumb_data) AS data/.exec(sql)?.[1];
+            if (!column) return meta;
+            columns.push(column);
+            return { data: "data:image/jpeg;base64,/9j/4AAQ" };
+          },
+        }),
+      };
+    },
+  });
+  const ask = (meta, headers = {}) => articlesEndpoint({
+    request: new Request("https://www.pramuka.net/api/articles/artikel-satu/cover?u=kartu", { headers }),
+    env: { DB: make(meta) },
+    params: { route: ["artikel-satu", "cover"] },
+  });
+
+  const withThumb = await ask({ id: "kontribusi-1", version: 2, has_thumb: 1 });
+  assert.equal(withThumb.headers.get("ETag"), '"kontribusi-1.2.k"');
+  assert.deepEqual(columns, ["thumb_data"]);
+
+  columns.length = 0;
+  const without = await ask({ id: "kontribusi-1", version: 2, has_thumb: 0 });
+  assert.equal(without.headers.get("ETag"), '"kontribusi-1.2.f"');
+  assert.deepEqual(columns, ["cover_data"]);
+
+  columns.length = 0;
+  const cached = await ask({ id: "kontribusi-1", version: 2, has_thumb: 1 }, { "If-None-Match": '"kontribusi-1.2.k"' });
+  assert.equal(cached.status, 304);
+  assert.equal(columns.length, 0);
+});
+
+test("every statement that rewrites cover_data also clears thumb_data", async () => {
+  const source = await readFile(new URL("../functions/api/articles/[[route]].js", import.meta.url), "utf8");
+  const assignments = [...source.matchAll(/\bcover_data = (?:\?|NULL)(,\s*thumb_data = NULL)?/g)];
+  assert.ok(assignments.length >= 3, "expected the edit, resubmit and withdraw statements");
+  for (const [match, cleared] of assignments) assert.ok(cleared, `thumb_data not cleared after: ${match}`);
 });
 
 test("public Bacaan endpoint returns bounded cursor pages", async () => {
@@ -497,4 +542,75 @@ test("Google verification tag ships, and analytics load only after consent", asy
   assert.match(privacy, /id="analitik"/);
   assert.match(privacy, /Google Analytics 4/);
   assert.doesNotMatch(privacy, /belum memasang Google Analytics/);
+});
+
+test("each Bacaan topic has an indexable landing page with its own canonical, H1 and breadcrumb", async () => {
+  const { categories } = await import("../functions/_shared/published.js");
+  const { pages } = await sitemap();
+  const sitemapPaths = new Set(pages.map((url) => url.pathname));
+  for (const [, [name, slug]] of categories) {
+    const page = await html(`/topik/${slug}`);
+    assert.ok(sitemapPaths.has(`/topik/${slug}`), `${slug} missing from sitemap`);
+    assert.match(page, new RegExp(`<link rel="canonical" href="${origin}/topik/${slug}"`));
+    assert.doesNotMatch(page, /noindex/);
+    assert.equal((page.match(/<h1\b/g) ?? []).length, 1, `${slug} needs exactly one h1`);
+    assert.ok(page.includes(name), `${slug} page lacks its topic name`);
+    assert.match(page, /"@type":"BreadcrumbList"/);
+  }
+});
+
+test("every topic in the category map has its own tone, description and link", async () => {
+  const { categories } = await import("../functions/_shared/published.js");
+  const { topicTone, topicHref } = await import("../src/lib/topics.ts");
+  const fallback = topicTone("tidak-ada-topik-ini");
+  const seen = new Set();
+  for (const [, [, slug]] of categories) {
+    const tone = topicTone(slug);
+    assert.ok(tone.description.length > 40, `${slug} lacks a description`);
+    assert.match(tone.badge, /^bg-[a-z]+-[78]00$/, `${slug} badge must stay dark enough for white text`);
+    if (slug !== "umum") assert.notEqual(tone, fallback, `${slug} fell back to the default tone`);
+    seen.add(tone.badge);
+    assert.equal(topicHref(slug), `/topik/${slug}`);
+  }
+  assert.ok(seen.size >= categories.size - 1, "topic badges should be visually distinct");
+});
+
+test("Pilihan Redaksi filter limits the public list to editor picks", async () => {
+  let sql = "";
+  const db = {
+    prepare(statement) {
+      sql = statement;
+      return { bind: () => ({ all: async () => ({ results: [] }) }) };
+    },
+  };
+  const ask = async (query) => {
+    sql = "";
+    const response = await articlesEndpoint({
+      request: new Request(`https://www.pramuka.net/api/articles?kanal=bacaan&limit=3${query}`),
+      env: { DB: db },
+      params: { route: [] },
+    });
+    assert.equal(response.status, 200);
+    return sql;
+  };
+  assert.match(await ask("&pilihan=1"), /c\.editor_pick = 1/);
+  assert.doesNotMatch(await ask(""), /editor_pick = 1/);
+  assert.doesNotMatch(await ask("&pilihan=0"), /editor_pick = 1/);
+});
+
+test("article pages pair the contents card and widgets with the reading column", async () => {
+  const material = await html("/artikel/mendirikan-tenda-dome-10-menit");
+  assert.match(material, /lg:grid-cols-\[minmax\(0,1fr\)_20rem\]/);
+  assert.match(material, /class="article-toc /);
+});
+
+test("cardCover requests small variants for cards and leaves full-size and foreign sources alone", async () => {
+  const { cardCover } = await import("../src/lib/cover-src.ts");
+  assert.equal(cardCover("/api/articles/kml-pramuka-panduan/cover"), "/api/articles/kml-pramuka-panduan/cover?u=kartu");
+  assert.equal(cardCover("/api/articles/kml-pramuka-panduan/cover", true), "/api/articles/kml-pramuka-panduan/cover");
+  assert.equal(cardCover("/images/covers/cover-api-unggun.jpg"), "/images/covers/cover-api-unggun-640.jpg");
+  assert.equal(cardCover("/images/covers/cover-api-unggun.jpg", true), "/images/covers/cover-api-unggun.jpg");
+  assert.equal(cardCover("/images/bacaan/peran-regu-ai.jpg"), "/images/bacaan/peran-regu-ai.jpg");
+  assert.equal(cardCover("data:image/png;base64,AAAA"), "data:image/png;base64,AAAA");
+  assert.equal(cardCover("/api/articles/x/cover?u=kartu"), "/api/articles/x/cover?u=kartu");
 });

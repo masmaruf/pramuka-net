@@ -4,6 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArticleCard } from "@/components/article/article-card";
+import { PostOverlay, PostStack } from "@/components/magazine/post-card";
+import { SectionHeader } from "@/components/magazine/section-header";
+import { BacaanSidebar } from "@/components/magazine/sidebar";
+import { TopicTiles } from "@/components/magazine/topic-tiles";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -249,48 +253,67 @@ function BacaanResults({ articles, showFeatured, isLoading, isLoadingMore, hasMo
   searching?: boolean;
   filterKey?: string;
 }) {
-  const featured = showFeatured ? articles.find((article) => article.isEditorPick) : undefined;
-  const latest = featured ? articles.filter((article) => article !== featured) : articles;
+  // Tanpa filter: lima tulisan pertama menjadi mosaik sorotan; sisanya masuk grid "Terbaru".
+  const spotlight = showFeatured ? articles.slice(0, 5) : [];
+  const latest = showFeatured ? articles.slice(5) : articles;
 
   return (
     <>
-      {featured && (
-        <section aria-labelledby="bacaan-pilihan" className="mb-8">
-          <h2 id="bacaan-pilihan" className="mb-3 text-2xl font-bold sm:text-3xl">Pilihan Redaksi</h2>
-          <ArticleCard article={featured} featured compactMeta />
-        </section>
+      {showFeatured && (
+        <>
+          {isLoading && <div aria-hidden="true" className="mb-10 h-96 animate-pulse rounded-2xl bg-muted" />}
+          {spotlight.length > 0 && (
+            <section aria-label="Sorotan" className="mb-10 grid gap-4 lg:grid-cols-[3fr_2fr]">
+              <PostOverlay post={spotlight[0]} size="lg" preload className="lg:h-full" />
+              {spotlight.length > 1 && (
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {spotlight.slice(1).map((post) => <PostStack key={post.id} post={post} />)}
+                </div>
+              )}
+            </section>
+          )}
+          <section aria-labelledby="bacaan-topik" className="mb-10">
+            <SectionHeader id="bacaan-topik" title="Jelajahi Topik" />
+            <TopicTiles />
+          </section>
+        </>
       )}
-      <section aria-labelledby="bacaan-terbaru">
-        <h2 id="bacaan-terbaru" className="mb-3 text-2xl font-bold sm:text-3xl">{searching ? "Hasil pencarian" : "Terbaru"}</h2>
-        {searching !== undefined && (
-          <p role="status" className={searching ? "mb-4 text-sm text-muted-foreground" : "sr-only"}>
-            {searching ? `${articles.length} bacaan ditemukan${isLoading || hasError || hasMore ? " sejauh ini" : ""}.` : ""}
-          </p>
-        )}
-        {isLoading && <p role="status" className="mb-4 text-sm text-muted-foreground">Memuat bacaan komunitas…</p>}
-        {latest.length > 0 ? <BacaanGrid key={filterKey} articles={latest} /> : !isLoading && (!hasError || searching) && (
-          <p className="rounded-2xl border border-dashed bg-card px-4 py-10 text-center text-muted-foreground">
-            {searching
-              ? (hasError ? "Bacaan tidak dapat diperiksa saat ini." : "Tidak ada bacaan yang cocok dengan pencarian ini.")
-              : hasMore ? "Tidak ada bacaan yang cocok pada halaman yang dimuat." : "Belum ada bacaan terbaru untuk pilihan ini."}
-          </p>
-        )}
-        {isLoadingMore && <p role="status" className="mt-4 text-sm text-muted-foreground">Memuat halaman berikutnya…</p>}
-        {hasMore && (
-          <div className="mt-8 text-center">
-            <Button type="button" variant="outline" className="min-h-11" onClick={onLoadMore} disabled={isLoadingMore}>
-              {isLoadingMore ? "Memuat bacaan…" : `Muat ${pageSize} bacaan lagi`}
-            </Button>
-          </div>
-        )}
-      </section>
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
+        <section aria-labelledby="bacaan-terbaru" className="min-w-0">
+          <SectionHeader id="bacaan-terbaru" title={searching ? "Hasil pencarian" : "Terbaru"} />
+          {searching !== undefined && (
+            <p role="status" className={searching ? "mb-4 text-sm text-muted-foreground" : "sr-only"}>
+              {searching ? `${articles.length} bacaan ditemukan${isLoading || hasError || hasMore ? " sejauh ini" : ""}.` : ""}
+            </p>
+          )}
+          {isLoading && <p role="status" className="mb-4 text-sm text-muted-foreground">Memuat bacaan komunitas…</p>}
+          {latest.length > 0 ? <BacaanGrid key={filterKey} articles={latest} /> : !isLoading && (!hasError || searching) && (
+            <p className="rounded-2xl border border-dashed bg-card px-4 py-10 text-center text-muted-foreground">
+              {searching
+                ? (hasError ? "Bacaan tidak dapat diperiksa saat ini." : "Tidak ada bacaan yang cocok dengan pencarian ini.")
+                : hasMore ? "Tidak ada bacaan yang cocok pada halaman yang dimuat." : "Belum ada bacaan terbaru untuk pilihan ini."}
+            </p>
+          )}
+          {isLoadingMore && <p role="status" className="mt-4 text-sm text-muted-foreground">Memuat halaman berikutnya…</p>}
+          {hasMore && (
+            <div className="mt-8 text-center">
+              <Button type="button" variant="outline" className="min-h-11" onClick={onLoadMore} disabled={isLoadingMore}>
+                {isLoadingMore ? "Memuat bacaan…" : `Muat ${pageSize} bacaan lagi`}
+              </Button>
+            </div>
+          )}
+        </section>
+        <aside aria-label="Sidebar" className="mt-12 lg:mt-0">
+          <BacaanSidebar />
+        </aside>
+      </div>
     </>
   );
 }
 
 function BacaanGrid({ articles }: { articles: Article[] }) {
   return (
-    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-5 md:grid-cols-2">
       {articles.map((article) => <ArticleCard key={article.id} article={article} compactMeta />)}
     </div>
   );
