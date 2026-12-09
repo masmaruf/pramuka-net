@@ -158,20 +158,35 @@ function validCover(value) {
   return value;
 }
 
-async function getCover(db, slug) {
-  const row = await db.prepare(`SELECT cover_data FROM contributions c
-    WHERE (c.slug = ? OR c.permalink_slug = ?) AND ${publicWhere} AND c.cover_data IS NOT NULL`).bind(slug, slug).first();
+// Sampul hanya dilayani untuk artikel terbit. `no-cache` membuat browser selalu memvalidasi
+// ke server: artikel yang ditarik langsung 404, sedangkan sampul yang tidak berubah dijawab
+// 304 tanpa membaca atau mengirim ulang gambar. ETag memakai `version`, yang naik pada setiap edit.
+const coverHeaders = {
+  "Cache-Control": "public, no-cache",
+  "Content-Security-Policy": "default-src 'none'; sandbox",
+  "X-Content-Type-Options": "nosniff",
+};
+
+function coverMatches(request, etag) {
+  return (request.headers.get("If-None-Match") ?? "").split(",").some((tag) => {
+    const value = tag.trim().replace(/^W\//, "");
+    return value === "*" || value === etag;
+  });
+}
+
+async function getCover(db, request, slug) {
+  const where = `(c.slug = ? OR c.permalink_slug = ?) AND ${publicWhere} AND c.cover_data IS NOT NULL`;
+  const meta = await db.prepare(`SELECT c.id, c.version FROM contributions c WHERE ${where}`).bind(slug, slug).first();
+  if (!meta) fail(404, "Gambar tidak ditemukan.");
+  const etag = `"${meta.id}.${meta.version}"`;
+  if (coverMatches(request, etag)) return new Response(null, { status: 304, headers: { ...coverHeaders, ETag: etag } });
+  const row = await db.prepare(`SELECT c.cover_data FROM contributions c WHERE ${where}`).bind(slug, slug).first();
   if (!row) fail(404, "Gambar tidak ditemukan.");
   const match = coverPattern.exec(row.cover_data);
   if (!match) fail(404, "Gambar tidak ditemukan.");
   const [, type, encoded] = match;
   return new Response(Uint8Array.from(atob(encoded), (char) => char.charCodeAt(0)), {
-    headers: {
-      "Content-Type": type,
-      "Cache-Control": "no-store",
-      "Content-Security-Policy": "default-src 'none'; sandbox",
-      "X-Content-Type-Options": "nosniff",
-    },
+    headers: { ...coverHeaders, "Content-Type": type, ETag: etag },
   });
 }
 
@@ -344,7 +359,7 @@ export const onRequest = endpoint(async ({ env, request, params }) => {
     if (!isGet) fail(405, "Metode tidak diizinkan.");
     return parts.length === 1
       ? publicDetail(db, path, new URL(request.url).searchParams.get("ringkas") === "1")
-      : getCover(db, path);
+      : getCover(db, request, path);
   }
 
   fail(404, "Artikel tidak ditemukan.");

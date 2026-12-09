@@ -155,6 +155,53 @@ test("D1 article links retain canonical, legacy Bacaan and Materi URL contracts"
   assert.equal(publishedHref({ slug: "teknik-membuat-api-unggun", permalink_slug: null, kind: "materi" }), "/artikel/teknik-membuat-api-unggun");
 });
 
+test("published covers revalidate by ETag and never read the image for a 304", async () => {
+  const blobQueries = [];
+  const make = (meta) => ({
+    prepare(sql) {
+      assert.match(sql, /c\.status = 'diterima'|status/);
+      return {
+        bind() {
+          return {
+            first: async () => {
+              if (/SELECT c\.cover_data/.test(sql)) {
+                blobQueries.push(sql);
+                return meta && { cover_data: "data:image/jpeg;base64,/9j/4AAQ" };
+              }
+              return meta;
+            },
+          };
+        },
+      };
+    },
+  });
+  const ask = (meta, headers = {}) => articlesEndpoint({
+    request: new Request("https://www.pramuka.net/api/articles/artikel-satu/cover", { headers }),
+    env: { DB: make(meta) },
+    params: { route: ["artikel-satu", "cover"] },
+  });
+
+  const fresh = await ask({ id: "kontribusi-1", version: 3 });
+  assert.equal(fresh.status, 200);
+  assert.equal(fresh.headers.get("ETag"), '"kontribusi-1.3"');
+  assert.equal(fresh.headers.get("Cache-Control"), "public, no-cache");
+  assert.equal(fresh.headers.get("Content-Type"), "image/jpeg");
+  assert.equal(blobQueries.length, 1);
+
+  blobQueries.length = 0;
+  const same = await ask({ id: "kontribusi-1", version: 3 }, { "If-None-Match": '"kontribusi-1.3"' });
+  assert.equal(same.status, 304);
+  assert.equal(blobQueries.length, 0);
+
+  const edited = await ask({ id: "kontribusi-1", version: 4 }, { "If-None-Match": '"kontribusi-1.3"' });
+  assert.equal(edited.status, 200);
+  assert.equal(edited.headers.get("ETag"), '"kontribusi-1.4"');
+
+  const withdrawn = await ask(null, { "If-None-Match": '"kontribusi-1.3"' });
+  assert.equal(withdrawn.status, 404);
+  assert.match(withdrawn.headers.get("Cache-Control"), /no-store/);
+});
+
 test("public Bacaan endpoint returns bounded cursor pages", async () => {
   const rows = Array.from({ length: 10 }, (_, index) => ({
     id: `kontribusi-00000000-0000-4000-8000-${String(index + 1).padStart(12, "0")}`,
