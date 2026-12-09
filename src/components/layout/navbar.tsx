@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandIcon } from "@/components/ui/brand-icon";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -121,7 +122,7 @@ export function Navbar() {
     <header className="sticky top-0 z-30 border-b bg-background/95 shadow-sm backdrop-blur supports-backdrop-filter:bg-background/85">
       <div className="mx-auto flex h-(--site-header-height) max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-2 rounded-lg font-heading text-lg font-extrabold tracking-tight text-foreground sm:gap-2.5 sm:text-xl">
-          <span aria-hidden="true" className="grid size-8 place-items-center rounded-lg bg-primary text-xl leading-none text-primary-foreground sm:size-9">⚜</span>
+          <span aria-hidden="true" className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground sm:size-9"><BrandIcon id="logo" className="size-5 sm:size-6" /></span>
           <span className="sr-only min-[375px]:not-sr-only">Pramuka.net</span>
         </Link>
 

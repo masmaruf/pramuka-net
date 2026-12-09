@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { AnalyticsSettingsButton } from "@/components/layout/analytics-consent";
+import { BrandIcon } from "@/components/ui/brand-icon";
+import { SocialLinks } from "@/components/magazine/social-links";
 import { categories } from "@/lib/data";
 import { topicHref } from "@/lib/topics";
 
@@ -35,11 +37,12 @@ export function Footer() {
               href="/"
               className="inline-flex min-h-11 items-center gap-2 rounded-sm text-lg font-bold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
-              <span aria-hidden="true">⚜️</span> Pramuka.net
+              <BrandIcon id="logo" className="size-6" /> Pramuka.net
             </Link>
             <p className="mt-2 max-w-xs text-sm text-muted-foreground">
               Belajar Pramuka gratis: materi, bacaan, dan agenda untuk pelajar, pembina, dan orang tua.
             </p>
+            <SocialLinks className="mt-3" />
           </div>
 
           <nav aria-label="Topik bacaan">

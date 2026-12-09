@@ -6,7 +6,7 @@ import { categories } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { PostMini, PostOverlay, PostStack } from "./post-card";
 import { SectionHeader } from "./section-header";
-import { WidgetAgenda, WidgetKirim, WidgetTopik } from "./sidebar";
+import { WidgetAgenda, WidgetIkuti, WidgetKirim, WidgetTopik } from "./sidebar";
 import { TopicTiles } from "./topic-tiles";
 
 function GridSkeleton({ count }: { count: number }) {
@@ -38,7 +38,7 @@ export function PilihanBand() {
   const { status, articles } = useFeed({ limit: 3, pilihan: true });
   if (status !== "ready" || articles.length < 3) return null;
   return (
-    <section aria-labelledby="beranda-pilihan" className="bg-neutral-950 py-12 text-white sm:py-14">
+    <section aria-labelledby="beranda-pilihan" className="bg-band py-12 text-band-foreground sm:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader id="beranda-pilihan" title="Pilihan Redaksi" href="/bacaan" hrefLabel="Semua bacaan" inverted />
         <div className="grid gap-4 md:grid-cols-3">
@@ -73,6 +73,7 @@ export function HomeBacaan() {
             </section>
             <aside aria-label="Sidebar beranda" className="mt-12 space-y-8 lg:mt-0">
               <WidgetKirim />
+              <WidgetIkuti />
               <WidgetTopik />
               <WidgetAgenda />
             </aside>
