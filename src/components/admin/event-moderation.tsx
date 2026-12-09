@@ -18,9 +18,9 @@ import {
 } from "@/lib/event-store";
 
 const statusGroups = [
-  { value: "menunggu", label: "Menunggu Review", icon: Clock, color: "text-yellow-600" },
-  { value: "diterima", label: "Diterima", icon: CheckCircle, color: "text-green-600" },
-  { value: "ditolak", label: "Ditolak", icon: XCircle, color: "text-red-500" },
+  { value: "menunggu", label: "Menunggu Review", icon: Clock, color: "text-warning" },
+  { value: "diterima", label: "Diterima", icon: CheckCircle, color: "text-success" },
+  { value: "ditolak", label: "Ditolak", icon: XCircle, color: "text-destructive" },
 ] as const;
 const pageSize = 20;
 

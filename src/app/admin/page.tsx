@@ -19,9 +19,9 @@ import { useAuth } from "@/lib/auth-context";
 import type { ArticleKind, ArticleStatus } from "@/lib/types";
 
 const statusGroups = [
-  { value: "menunggu", label: "Menunggu Review", icon: Clock, color: "text-yellow-600" },
-  { value: "diterima", label: "Diterima", icon: CheckCircle, color: "text-green-600" },
-  { value: "ditolak", label: "Ditolak", icon: XCircle, color: "text-red-500" },
+  { value: "menunggu", label: "Menunggu Review", icon: Clock, color: "text-warning" },
+  { value: "diterima", label: "Diterima", icon: CheckCircle, color: "text-success" },
+  { value: "ditolak", label: "Ditolak", icon: XCircle, color: "text-destructive" },
 ] as const;
 const pageSize = 20;
 const inputClass = "w-full rounded-md border bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";

@@ -563,11 +563,14 @@ test("every topic in the category map has its own tone, description and link", a
   const { categories } = await import("../functions/_shared/published.js");
   const { topicTone, topicHref } = await import("../src/lib/topics.ts");
   const fallback = topicTone("tidak-ada-topik-ini");
+  const css = await readFile(new URL("../src/app/globals.css", import.meta.url), "utf8");
   const seen = new Set();
   for (const [, [, slug]] of categories) {
     const tone = topicTone(slug);
-    assert.ok(tone.description.length > 40, `${slug} lacks a description`);
-    assert.match(tone.badge, /^bg-[a-z]+-[78]00$/, `${slug} badge must stay dark enough for white text`);
+    assert.ok(tone.description.length >= 120 && tone.description.length <= 160, `${slug} description must be 120-160 chars for search snippets (is ${tone.description.length})`);
+    assert.equal(tone.badge, `bg-topic-${slug}`, `${slug} badge must use its design token`);
+    assert.match(css, new RegExp(`--topic-${slug}: oklch\\(0\\.47 `), `${slug} token missing or not at the shared lightness`);
+    assert.match(css, new RegExp(`--color-topic-${slug}: var\\(--topic-${slug}\\)`), `${slug} not registered in the Tailwind theme`);
     if (slug !== "umum") assert.notEqual(tone, fallback, `${slug} fell back to the default tone`);
     seen.add(tone.badge);
     assert.equal(topicHref(slug), `/topik/${slug}`);
@@ -605,11 +608,15 @@ test("article pages pair the contents card and widgets with the reading column",
 });
 
 test("cardCover requests small variants for cards and leaves full-size and foreign sources alone", async () => {
-  const { cardCover } = await import("../src/lib/cover-src.ts");
+  const { cardCover, staticCoverSet } = await import("../src/lib/cover-src.ts");
   assert.equal(cardCover("/api/articles/kml-pramuka-panduan/cover"), "/api/articles/kml-pramuka-panduan/cover?u=kartu");
   assert.equal(cardCover("/api/articles/kml-pramuka-panduan/cover", true), "/api/articles/kml-pramuka-panduan/cover");
-  assert.equal(cardCover("/images/covers/cover-api-unggun.jpg"), "/images/covers/cover-api-unggun-640.jpg");
-  assert.equal(cardCover("/images/covers/cover-api-unggun.jpg", true), "/images/covers/cover-api-unggun.jpg");
+  assert.equal(cardCover("/images/covers/cover-api-unggun.jpg"), "/images/covers/cover-api-unggun.jpg");
+  const set = staticCoverSet("/images/covers/cover-api-unggun.jpg");
+  assert.equal(set.src, "/images/covers/cover-api-unggun-960.webp");
+  assert.equal(set.srcSet, "/images/covers/cover-api-unggun-480.webp 480w, /images/covers/cover-api-unggun-640.webp 640w, /images/covers/cover-api-unggun-960.webp 960w, /images/covers/cover-api-unggun-1280.webp 1280w");
+  assert.equal(staticCoverSet("/images/bacaan/peran-regu-ai.jpg"), null);
+  assert.equal(staticCoverSet("/images/covers/../x.jpg"), null);
   assert.equal(cardCover("/images/bacaan/peran-regu-ai.jpg"), "/images/bacaan/peran-regu-ai.jpg");
   assert.equal(cardCover("data:image/png;base64,AAAA"), "data:image/png;base64,AAAA");
   assert.equal(cardCover("/api/articles/x/cover?u=kartu"), "/api/articles/x/cover?u=kartu");
@@ -632,4 +639,79 @@ test("editorial article bodies stay out of client JavaScript", async () => {
     assert.ok(!code.includes("Penggalang Garuda menurut Keputusan Kwarnas"), `${name} bundles the Bacaan seed (src/lib/bacaan-seed.ts is server-only)`);
   }
   assert.ok(scanned > 3, "expected exported client chunks");
+});
+
+test("every responsive Materi cover variant exists and the srcset only lists real files", async () => {
+  const { staticCoverSet } = await import("../src/lib/cover-src.ts");
+  const covers = (await readdir(new URL("../public/images/covers/", import.meta.url))).filter((name) => /^cover-[a-z-]+\.jpg$/.test(name));
+  assert.ok(covers.length >= 4, "expected the four bundled Materi covers");
+  for (const name of covers) {
+    const set = staticCoverSet(`/images/covers/${name}`);
+    for (const url of set.srcSet.split(", ").map((entry) => entry.split(" ")[0])) {
+      await access(new URL(`..${"/public"}${url}`, import.meta.url));
+    }
+  }
+});
+
+test("hashed Next assets are cached immutably and mutable files are not", async () => {
+  const rules = await readFile(new URL("_headers", output), "utf8");
+  const block = (path) => rules.split(/\n(?=\S)/).find((entry) => entry.startsWith(`${path}\n`)) ?? "";
+  assert.match(block("/_next/static/*"), /Cache-Control: public, max-age=31536000, immutable/);
+  assert.match(block("/images/*"), /max-age=604800/);
+  assert.doesNotMatch(block("/images/*") + block("/icons/*"), /immutable/);
+  assert.doesNotMatch(block("/*"), /Cache-Control/, "the catch-all rule must not set a cache policy for HTML");
+});
+
+test("share buttons are identical everywhere and in a fixed order", async () => {
+  const { shareTargets } = await import("../src/lib/share.ts");
+  const { ICONS } = await import("../src/lib/brand-icons.ts");
+  const targets = shareTargets("https://www.pramuka.net/bacaan/x", "Judul & uji");
+  assert.deepEqual(targets.map((target) => target.id), ["copy", "facebook", "whatsapp", "x", "threads"]);
+  for (const target of targets) assert.ok(ICONS[target.icon], `${target.id} has no icon`);
+  const hrefs = targets.filter((target) => target.href).map((target) => new URL(target.href));
+  assert.deepEqual(hrefs.map((url) => url.hostname), ["www.facebook.com", "wa.me", "x.com", "www.threads.net"]);
+  for (const url of hrefs) assert.ok(decodeURIComponent(url.search).includes("https://www.pramuka.net/bacaan/x"), `${url.hostname} drops the article URL`);
+  assert.equal(targets[0].href, undefined, "copy is a button, not a link");
+});
+
+test("social links accept only https addresses on the platform's own domain", async () => {
+  const { socialLinks, SOCIAL_ACCOUNTS, SOCIAL_PLATFORMS } = await import("../src/lib/social.ts");
+  const links = socialLinks({
+    instagram: "https://www.instagram.com/pramuka_net",
+    youtube: "http://youtube.com/@x",
+    facebook: "https://evil.example/facebook.com",
+    tiktok: "javascript:alert(1)",
+    x: "https://twitter.com/akun",
+    threads: "  ",
+    telegram: "bukan url",
+  });
+  assert.deepEqual(links.map((link) => link.id), ["instagram", "x"]);
+  assert.ok(SOCIAL_PLATFORMS.length >= 8);
+  assert.ok(socialLinks(SOCIAL_ACCOUNTS).every((link) => link.href.startsWith("https://")), "configured accounts must be valid");
+});
+
+test("the brand mark is vector SVG, not a system-font glyph", async () => {
+  for (const file of ["src/components/layout/navbar.tsx", "src/components/layout/footer.tsx", "public/icons/icon.svg"]) {
+    const text = await readFile(new URL(`../${file}`, import.meta.url), "utf8");
+    assert.ok(!text.includes("⚜"), `${file} still renders the fleur-de-lis as a text glyph`);
+  }
+  const page = await html("/");
+  assert.match(page, /<svg viewBox="0 0 24 24"[^>]*>\s*<path d="M12 1\.8c2\.3/);
+});
+
+test("no hard-coded hex colors or raw palette classes outside the design tokens", async () => {
+  const roots = ["src/app", "src/components"];
+  const offenders = [];
+  async function walk(dir) {
+    for (const entry of await readdir(new URL(`../${dir}/`, import.meta.url), { withFileTypes: true })) {
+      const path = `${dir}/${entry.name}`;
+      if (entry.isDirectory()) { await walk(path); continue; }
+      if (!/\.(tsx|css)$/.test(entry.name) || path.endsWith("globals.css")) continue;
+      const text = await readFile(new URL(`../${path}`, import.meta.url), "utf8");
+      if (/#[0-9a-fA-F]{6}\b/.test(text) && !/google-sign-in-button|analytics-charts|layout\.tsx$/.test(path)) offenders.push(`${path}: hex`);
+      if (/\b(?:bg|text|border|ring|from|to)-(?:red|green|yellow|amber|emerald|lime|violet|sky|slate|orange|rose|pink|purple|teal|cyan|indigo|neutral|zinc|stone|gray)-\d{2,3}\b/.test(text)) offenders.push(`${path}: palette class`);
+    }
+  }
+  for (const root of roots) await walk(root);
+  assert.deepEqual(offenders, [], "use tokens from globals.css (success, warning, topic-*, rank-*, band, brand-*)");
 });

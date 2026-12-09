@@ -11,9 +11,9 @@ import { badges as allBadges, type LeaderboardEntry } from "@/lib/data";
 import { getInitials } from "@/lib/utils";
 
 function getRankIcon(rank: number) {
-  if (rank === 1) return <Trophy className="h-6 w-6 text-yellow-500" />;
-  if (rank === 2) return <Medal className="h-6 w-6 text-gray-400" />;
-  if (rank === 3) return <Medal className="h-6 w-6 text-amber-600" />;
+  if (rank === 1) return <Trophy className="h-6 w-6 text-rank-gold" />;
+  if (rank === 2) return <Medal className="h-6 w-6 text-rank-silver" />;
+  if (rank === 3) return <Medal className="h-6 w-6 text-rank-bronze" />;
   return <span className="flex h-6 w-6 items-center justify-center text-sm font-bold text-muted-foreground">#{rank}</span>;
 }
 
@@ -53,7 +53,7 @@ export default function LeaderboardPage() {
         {merged?.slice(0, 3).map((entry) => {
           const isMe = user?.username === entry.username;
           return (
-            <Card key={entry.rank} className={`min-w-0 text-center ${entry.rank === 1 ? "ring-2 ring-yellow-400" : ""} ${isMe ? "bg-primary/5" : ""}`}>
+            <Card key={entry.rank} className={`min-w-0 text-center ${entry.rank === 1 ? "ring-2 ring-rank-gold" : ""} ${isMe ? "bg-primary/5" : ""}`}>
               <CardContent className="p-3 sm:p-5">
                 <div className="mb-3 flex justify-center">
                   {getRankIcon(entry.rank)}

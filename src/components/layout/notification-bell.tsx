@@ -27,11 +27,11 @@ const typeIcons: Record<NotificationType, typeof FileText> = {
 };
 
 const typeColors: Record<NotificationType, string> = {
-  article_accepted: "text-green-600",
-  article_rejected: "text-red-500",
-  event_accepted: "text-green-600",
-  event_rejected: "text-red-500",
-  badge_earned: "text-yellow-500",
+  article_accepted: "text-success",
+  article_rejected: "text-destructive",
+  event_accepted: "text-success",
+  event_rejected: "text-destructive",
+  badge_earned: "text-warning",
   points_earned: "text-primary",
 };
 
