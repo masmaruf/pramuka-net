@@ -1,4 +1,3 @@
-import { getBacaanAwal } from "./bacaan-awal";
 import { isBacaanKind } from "./article-kind";
 import type { Article, Badge, Category, Golongan } from "./types";
 
@@ -12,8 +11,6 @@ export const categories: Category[] = [
   { id: "c7", name: "Umum", slug: "umum" },
   { id: "c8", name: "Internasional", slug: "internasional" },
 ];
-
-export const bacaanAwal = getBacaanAwal(categories);
 
 export const badges: Badge[] = [
   {

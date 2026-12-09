@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { articles, bacaanAwal, categories, mergeArticles, programs } from "@/lib/data";
+import { bacaanAwal } from "@/lib/bacaan-seed";
+import { articles, categories, mergeArticles, programs } from "@/lib/data";
 import { articleHref } from "@/lib/article-url";
 import { siteUrl } from "@/lib/article-meta";
 
