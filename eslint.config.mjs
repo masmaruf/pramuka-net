@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Bundel sementara hasil `wrangler pages dev`; bukan kode proyek.
+    ".wrangler/**",
   ]),
 ]);
 

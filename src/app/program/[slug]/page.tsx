@@ -1,26 +1,11 @@
 import { notFound } from "next/navigation";
 import { socialImage } from "@/lib/social-image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BookOpen,
-  Compass,
-  GraduationCap,
-  Medal,
-  Tent,
-  Users,
-} from "lucide-react";
+import { ArrowRight, BookOpen, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArticleCard } from "@/components/article/article-card";
 import { programs, getProgramBySlug, getMateri } from "@/lib/data";
-
-const programIcons: Record<string, typeof Compass> = {
-  sku: Compass,
-  skk: Medal,
-  "kursus-pembina": GraduationCap,
-  "jambore-kemah": Tent,
-};
 
 const programColors: Record<string, { bg: string; fg: string }> = {
   sku: { bg: "#007C74", fg: "#ffffff" },
@@ -66,7 +51,6 @@ export default async function ProgramPage({
   const program = getProgramBySlug(slug);
   if (!program) notFound();
 
-  const Icon = programIcons[program.slug] ?? Compass;
   const colors = programColors[program.slug] ?? { bg: "#007C74", fg: "#ffffff" };
 
   const related = getMateri().filter((a) => {

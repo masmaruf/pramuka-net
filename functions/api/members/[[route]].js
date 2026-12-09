@@ -37,7 +37,7 @@ function requireAdmin(user) {
   if (user.role !== "admin") fail(403, "Hanya admin yang dapat mengubah member.");
 }
 
-async function listMembers(db, request, staff) {
+async function listMembers(db, request) {
   const url = new URL(request.url);
   const query = (url.searchParams.get("q") ?? "").trim().slice(0, 80);
   const role = url.searchParams.get("role") ?? "";
@@ -142,7 +142,7 @@ export const onRequest = endpoint(async ({ request, env, params }) => {
   const segments = typeof params.route === "string" ? [params.route] : (params.route ?? []);
   if (segments.length === 0) {
     if (request.method !== "GET") fail(405, "Metode tidak diizinkan.");
-    return listMembers(db, request, staff);
+    return listMembers(db, request);
   }
   if (segments.length !== 1) fail(404, "Rute member tidak ditemukan.");
   const [id] = segments;
