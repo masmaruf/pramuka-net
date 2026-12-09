@@ -182,7 +182,7 @@ export function BacaanFeed() {
         </p>
       </form>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b pb-3">
-        <nav aria-label="Jenis bacaan" className="flex flex-wrap gap-1">
+        <nav aria-label="Jenis bacaan" className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden">
           {tabs.map((tab) => {
             const href = bacaanHref(tab.kind, topic, query);
             return (
@@ -195,7 +195,7 @@ export function BacaanFeed() {
                   changeFilters(href);
                 }}
                 aria-current={kind === tab.kind ? "page" : undefined}
-                className={cn("inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                className={cn("inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                   kind === tab.kind ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground")}
               >
                 {tab.label}
@@ -203,12 +203,12 @@ export function BacaanFeed() {
             );
           })}
         </nav>
-        <label className="flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+        <label className="flex w-full max-w-full items-center gap-x-2 text-sm text-muted-foreground sm:w-auto">
           Topik
           <select
             value={topic ?? ""}
             onChange={(event) => changeFilters(bacaanHref(kind, event.target.value || undefined, query))}
-            className="min-h-11 max-w-full rounded-lg border bg-background px-3 text-foreground focus-visible:outline-ring"
+            className="min-h-11 min-w-0 max-w-full flex-1 rounded-lg sm:flex-none border bg-background px-3 text-foreground focus-visible:outline-ring"
           >
             <option value="">Semua topik</option>
             {categories

@@ -215,7 +215,7 @@ export function StaticArticle({ article }: { article: Article }) {
         <div className={hasToc ? "article-layout article-layout-with-toc" : "article-layout"}>
           {hasToc && (
             <details className="article-toc rounded-xl border bg-card p-4 text-sm text-card-foreground">
-              <summary className="font-heading font-bold">
+              <summary className="min-h-11 py-2.5 font-heading font-bold">
                 <span>Daftar isi artikel</span>
                 <span className="ms-2 text-xs font-normal text-muted-foreground">{sections.length} bagian</span>
               </summary>
@@ -224,9 +224,9 @@ export function StaticArticle({ article }: { article: Article }) {
                   {sections.map(({ id, title }) => (
                     <li key={id}>
                       {isPlainText ? (
-                        <a href={`#${id}`} className="block rounded-sm py-1.5 leading-snug text-muted-foreground underline decoration-border underline-offset-4 hover:text-primary">{title}</a>
+                        <a href={`#${id}`} className="block rounded-sm py-2.5 leading-snug text-muted-foreground underline decoration-border underline-offset-4 hover:text-primary">{title}</a>
                       ) : (
-                        <a href={`#${id}`} className="block rounded-sm py-1.5 leading-snug text-muted-foreground underline decoration-border underline-offset-4 hover:text-primary" dangerouslySetInnerHTML={{ __html: title }} />
+                        <a href={`#${id}`} className="block rounded-sm py-2.5 leading-snug text-muted-foreground underline decoration-border underline-offset-4 hover:text-primary" dangerouslySetInnerHTML={{ __html: title }} />
                       )}
                     </li>
                   ))}

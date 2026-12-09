@@ -98,7 +98,7 @@ export default function RegisterPage() {
                       name="ageConfirmed"
                       type="checkbox"
                       value="yes"
-                      className="mt-0.5 size-4 shrink-0 accent-primary"
+                      className="size-5 shrink-0 accent-primary"
                       required
                     />
                     Saya menyatakan bahwa saya berusia 18 tahun atau lebih.

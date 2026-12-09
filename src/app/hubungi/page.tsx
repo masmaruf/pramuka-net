@@ -62,7 +62,7 @@ export default function HubungiPage() {
                 </div>
                 <div>
                   <h2 className="font-semibold">
-                    <a href={`mailto:${contactEmail}?subject=${encodeURIComponent(subject)}`} className="text-primary underline">
+                    <a href={`mailto:${contactEmail}?subject=${encodeURIComponent(subject)}`} className="inline-flex min-h-11 items-center text-primary underline">
                       {subject}
                     </a>
                   </h2>

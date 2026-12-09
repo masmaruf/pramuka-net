@@ -49,29 +49,29 @@ export default function LeaderboardPage() {
       {merged?.length === 0 && <p className="text-center text-muted-foreground">Belum ada aktivitas untuk ditampilkan.</p>}
 
       {/* Top 3 Podium */}
-      <div className="mb-10 grid grid-cols-3 gap-4">
+      <div className="mb-10 grid grid-cols-3 gap-2 sm:gap-4">
         {merged?.slice(0, 3).map((entry) => {
           const isMe = user?.username === entry.username;
           return (
-            <Card key={entry.rank} className={`text-center ${entry.rank === 1 ? "ring-2 ring-yellow-400" : ""} ${isMe ? "bg-primary/5" : ""}`}>
-              <CardContent className="p-5">
+            <Card key={entry.rank} className={`min-w-0 text-center ${entry.rank === 1 ? "ring-2 ring-yellow-400" : ""} ${isMe ? "bg-primary/5" : ""}`}>
+              <CardContent className="p-3 sm:p-5">
                 <div className="mb-3 flex justify-center">
                   {getRankIcon(entry.rank)}
                 </div>
-                <Avatar className="mx-auto mb-2 h-14 w-14">
+                <Avatar className="mx-auto mb-2 h-12 w-12 sm:h-14 sm:w-14">
                   <AvatarFallback className="text-lg">
                     {getInitials(entry.name)}
                   </AvatarFallback>
                 </Avatar>
-                <h3 className="font-semibold">{entry.name}</h3>
-                <p className="text-xs text-muted-foreground">@{entry.username}</p>
-                <p className="mt-2 text-2xl font-bold text-primary">{entry.points}</p>
+                <h3 className="truncate text-sm font-semibold sm:text-base" title={entry.name}>{entry.name}</h3>
+                <p className="truncate text-xs text-muted-foreground">@{entry.username}</p>
+                <p className="mt-2 text-xl font-bold text-primary sm:text-2xl">{entry.points}</p>
                 <p className="text-xs text-muted-foreground">poin</p>
-                <div className="mt-2 flex justify-center gap-1">
+                <div className="mt-2 flex flex-wrap justify-center gap-1">
                   {entry.badges.map((bId) => {
                     const badge = allBadges.find((b) => b.id === bId);
                     return badge ? (
-                      <Badge key={bId} variant="secondary" className="text-[10px] px-1.5">
+                      <Badge key={bId} variant="secondary" className="px-1.5 text-xs">
                         {badge.name}
                       </Badge>
                     ) : null;
@@ -92,7 +92,7 @@ export default function LeaderboardPage() {
               return (
                 <div
                   key={entry.rank}
-                  className={`flex items-center gap-4 px-5 py-4 ${isMe ? "bg-primary/5" : ""}`}
+                  className={`flex items-center gap-3 px-3 py-4 sm:gap-4 sm:px-5 ${isMe ? "bg-primary/5" : ""}`}
                 >
                   <div className="w-8 shrink-0 text-center">
                     {getRankIcon(entry.rank)}
@@ -111,18 +111,18 @@ export default function LeaderboardPage() {
                     </div>
                     <p className="text-xs text-muted-foreground">@{entry.username}</p>
                   </div>
-                  <div className="flex items-center gap-6 text-sm shrink-0">
+                  <div className="flex shrink-0 items-center gap-3 text-sm sm:gap-6">
                     <div className="text-center">
                       <p className="font-bold text-primary">{entry.points}</p>
-                      <p className="text-[10px] text-muted-foreground">poin</p>
+                      <p className="text-xs text-muted-foreground">poin</p>
                     </div>
                     <div className="text-center">
                       <p className="font-bold">{entry.articles}</p>
-                      <p className="text-[10px] text-muted-foreground">artikel</p>
+                      <p className="text-xs text-muted-foreground">artikel</p>
                     </div>
                     <div className="text-center">
                       <p className="font-bold">{entry.badges.length}</p>
-                      <p className="text-[10px] text-muted-foreground">badge</p>
+                      <p className="text-xs text-muted-foreground">badge</p>
                     </div>
                   </div>
                 </div>

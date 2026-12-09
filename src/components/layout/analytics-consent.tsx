@@ -41,21 +41,27 @@ export function AnalyticsConsent() {
   return (
     <section
       aria-labelledby="analitik-judul"
-      className="fixed inset-x-0 bottom-0 z-70 border-t bg-card p-4 text-card-foreground shadow-lg sm:p-5"
+      className="fixed inset-x-0 bottom-0 z-70 border-t bg-card px-4 py-3 text-card-foreground shadow-lg sm:p-5"
     >
-      <div className="mx-auto flex max-w-4xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto flex max-w-4xl flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
         <div className="text-sm">
           <h2 id="analitik-judul" className="font-bold">Izinkan analitik?</h2>
-          <p className="mt-1 text-muted-foreground">
-            Kami ingin memakai Google Analytics untuk mengetahui halaman yang dibaca. Data bersifat agregat, tidak dipakai untuk iklan,
-            dan tidak dikaitkan dengan akunmu. Analitik hanya berjalan jika kamu mengizinkan; pengunjung di bawah 18 tahun sebaiknya
-            meminta izin orang tua atau wali.{" "}
-            <Link href="/privasi#analitik" className="font-medium text-primary underline underline-offset-4">Selengkapnya</Link>
+          <p className="mt-0.5 text-muted-foreground sm:mt-1">
+            <span className="sm:hidden">
+              Google Analytics agregat, bukan untuk iklan, dan hanya berjalan jika kamu mengizinkan. Di bawah 18 tahun,
+              minta izin orang tua atau wali.{" "}
+            </span>
+            <span className="hidden sm:inline">
+              Kami ingin memakai Google Analytics untuk mengetahui halaman yang dibaca. Data bersifat agregat, tidak dipakai untuk iklan,
+              dan tidak dikaitkan dengan akunmu. Analitik hanya berjalan jika kamu mengizinkan; pengunjung di bawah 18 tahun sebaiknya
+              meminta izin orang tua atau wali.{" "}
+            </span>
+            <Link href="/privasi#analitik" className="py-3 font-medium text-primary underline underline-offset-4">Selengkapnya</Link>
           </p>
         </div>
         <div className="flex shrink-0 gap-2">
-          <Button type="button" variant="outline" className="min-h-11 px-4" onClick={() => choose("denied")}>Tolak</Button>
-          <Button type="button" className="min-h-11 px-4" onClick={() => choose("granted")}>Izinkan</Button>
+          <Button type="button" variant="outline" className="min-h-11 flex-1 px-4 sm:flex-none" onClick={() => choose("denied")}>Tolak</Button>
+          <Button type="button" className="min-h-11 flex-1 px-4 sm:flex-none" onClick={() => choose("granted")}>Izinkan</Button>
         </div>
       </div>
     </section>

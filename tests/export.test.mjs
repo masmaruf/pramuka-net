@@ -55,7 +55,7 @@ test("static sitemap URLs and images serve exported files; Bacaan details are no
 test("static article includes a collapsed table of contents and complete article schema", async () => {
   const page = await html("/artikel/teknik-membuat-api-unggun");
   assert.match(page, /<details class="article-toc rounded-xl border bg-card p-4 text-sm text-card-foreground">/);
-  assert.match(page, /<summary class="font-heading font-bold">[\s\S]*?Daftar isi artikel/);
+  assert.match(page, /<summary class="min-h-11 py-2.5 font-heading font-bold">[\s\S]*?Daftar isi artikel/);
   assert.match(page, /href="#pendahuluan"/);
   assert.match(page, /"isAccessibleForFree":true/);
   assert.match(page, /"keywords":\[/);
