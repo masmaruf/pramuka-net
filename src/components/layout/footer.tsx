@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AnalyticsSettingsButton } from "@/components/layout/analytics-consent";
 import { BrandIcon } from "@/components/ui/brand-icon";
+import { FooterTerbaru } from "@/components/layout/footer-terbaru";
 import { SocialLinks } from "@/components/magazine/social-links";
 import { categories } from "@/lib/data";
 import { topicHref } from "@/lib/topics";
@@ -31,7 +32,7 @@ export function Footer() {
   return (
     <footer className="border-t bg-muted/40">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr_1fr]">
           <div>
             <Link
               href="/"
@@ -53,6 +54,8 @@ export function Footer() {
               ))}
             </ul>
           </nav>
+
+          <FooterTerbaru />
 
           <nav aria-label="Jelajahi">
             <h2 className="mb-1 font-heading text-xs font-bold tracking-widest uppercase">Jelajahi</h2>

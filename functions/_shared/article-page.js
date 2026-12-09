@@ -88,7 +88,26 @@ function initials(name) {
   return String(name).split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0].toUpperCase()).join("");
 }
 
-function articleHtml(row, cover, path) {
+function authorBox(row, count) {
+  const editorial = row.username === "redaksi";
+  const bio = editorial
+    ? "Tim redaksi Pramuka.net menyusun dan menyunting bacaan, berita, serta materi untuk pelajar, pembina, dan orang tua."
+    : "Kontributor Pramuka.net. Tulisan ini disunting dan disetujui moderator sebelum terbit.";
+  const total = Number(count) > 0 ? `<span class="text-xs text-muted-foreground">${Number(count)} tulisan di Pramuka.net</span>` : "";
+  return `<aside aria-label="Tentang penulis" class="mt-10 flex gap-4 rounded-xl border bg-card p-4 sm:p-5"><span aria-hidden="true" class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">${escapeHtml(initials(row.author_name))}</span><div class="min-w-0 space-y-1"><p class="text-xs font-bold tracking-widest text-muted-foreground uppercase">${editorial ? "Redaksi" : "Penulis"}</p><p class="font-heading text-lg font-bold">${escapeHtml(row.author_name)}</p><p class="text-sm leading-relaxed text-muted-foreground">${bio}</p>${total}<p class="pt-1 text-sm"><a href="/kirim-artikel" class="font-medium text-primary underline underline-offset-4">Ingin menulis juga? Kirim tulisan</a></p></div></aside>`;
+}
+
+function neighborCard(row, label, align) {
+  if (!row) return "";
+  return `<a href="${escapeHtml(publishedHref(row))}" class="group flex min-h-11 flex-col gap-1 rounded-xl border bg-card p-4 transition-colors hover:bg-muted ${align === "end" ? "sm:items-end sm:text-end" : ""}"><span class="text-xs font-bold tracking-widest uppercase text-primary">${label}</span><span class="font-heading font-bold leading-snug group-hover:text-primary group-hover:underline">${escapeHtml(row.title)}</span></a>`;
+}
+
+function neighborNav(prev, next) {
+  if (!prev && !next) return "";
+  return `<nav aria-label="Artikel lainnya" class="mt-8 grid gap-3 sm:grid-cols-2">${prev ? neighborCard(prev, "← Sebelumnya", "start") : "<span></span>"}${next ? neighborCard(next, "Berikutnya →", "end") : ""}</nav>`;
+}
+
+function articleHtml(row, cover, path, extra = {}) {
   const title = escapeHtml(row.title);
   const content = publicContentHtml(row.content, row.username === "redaksi");
   const headings = Array.from(content.matchAll(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi))
@@ -122,12 +141,30 @@ function articleHtml(row, cover, path) {
 ${cover ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(`Ilustrasi ${row.title}`)}" class="mb-8 aspect-[40/21] w-full rounded-xl object-cover" width="1200" height="630" fetchpriority="high">` : ""}
 <div class="lg:grid lg:grid-cols-[3.5rem_minmax(0,68ch)] lg:gap-6"><div class="hidden lg:block"><div class="sticky top-[calc(var(--site-header-height)+1.5rem)] flex flex-col items-center gap-2"><span class="text-xs text-muted-foreground">Bagikan</span>${shareLinks(row.title, url)}</div></div>
 <div class="min-w-0"><div class="article-body">${content}</div>
+${authorBox(row, extra.authorCount)}${neighborNav(extra.prev, extra.next)}
 <p class="mt-6 text-sm"><a href="/hubungi#lapor-konten" class="text-primary underline">Laporkan konten atau usulkan koreksi</a></p></div></div></div>
 ${toc ? `<div class="order-first lg:order-none lg:col-start-2 lg:row-start-1">${toc}</div>` : ""}
 <div id="article-aside-extra" class="order-last space-y-8 lg:order-none lg:col-start-2 lg:row-start-2"></div>
 </div>${copyScript}</article>`;
 }
 
+
+/** Tulisan terbit sebelum/sesudah pada kanal yang sama + jumlah tulisan penulis. Gagal = kotak tetap tampil tanpa tetangga. */
+async function neighbors(env, row) {
+  try {
+    const materi = row.kind === "materi";
+    const kindClause = materi ? "c.kind = 'materi'" : "c.kind != 'materi'";
+    const cols = "c.slug, c.permalink_slug, c.category_id, c.title, c.kind";
+    const [prev, next, count] = await Promise.all([
+      env.DB.prepare(`SELECT ${cols} FROM contributions c WHERE ${published} AND ${kindClause} AND c.published_at < ? ORDER BY c.published_at DESC LIMIT 1`).bind(row.published_at).first(),
+      env.DB.prepare(`SELECT ${cols} FROM contributions c WHERE ${published} AND ${kindClause} AND c.published_at > ? ORDER BY c.published_at ASC LIMIT 1`).bind(row.published_at).first(),
+      env.DB.prepare(`SELECT COUNT(*) AS n FROM contributions c JOIN users u ON u.id = c.author_id WHERE ${published} AND u.username = ?`).bind(row.username).first(),
+    ]);
+    return { prev, next, authorCount: count?.n };
+  } catch {
+    return {};
+  }
+}
 
 export async function serveArticle(context, key, channel) {
   const { request, env } = context;
@@ -155,11 +192,12 @@ export async function serveArticle(context, key, channel) {
     const shell = await env.ASSETS.fetch(new URL("/baca", requestUrl));
     if (!shell.ok) return unavailable("Artikel belum bisa dimuat", 503, head);
     const cover = coverHref(row);
+    const extra = await neighbors(env, row);
     const result = new HTMLRewriter()
       .on("head > title", { element(element) { element.setInnerContent(`${row.title} | Pramuka.net`); } })
       .on('link[rel="canonical"], meta[name="description"], meta[name="robots"], meta[name^="twitter:"], meta[property^="og:"]', { element(element) { element.remove(); } })
       .on("head", { element(element) { element.append(metadata(row, target, cover), { html: true }); } })
-      .on("#article-preview", { element(element) { element.setInnerContent(articleHtml(row, cover, target), { html: true }); } })
+      .on("#article-preview", { element(element) { element.setInnerContent(articleHtml(row, cover, target, extra), { html: true }); } })
       .transform(shell);
     return new Response(result.body, { headers: htmlHeaders });
   } catch (error) {

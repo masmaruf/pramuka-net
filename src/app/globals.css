@@ -342,6 +342,38 @@
   border-inline-start: 0.2rem solid var(--primary);
 }
 
+/* Gaya redaksional: kutipan sorot besar dan huruf awal paragraf pembuka. */
+.article-body blockquote {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--foreground);
+}
+
+.article-body blockquote cite,
+.article-body blockquote footer {
+  display: block;
+  margin-block-start: 0.6em;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+@media (min-width: 40rem) {
+  .article-body > p:first-child::first-letter {
+    float: left;
+    margin: 0.1em 0.12em 0 0;
+    font-family: var(--font-heading);
+    font-size: 3.4em;
+    font-weight: 800;
+    line-height: 0.8;
+    color: var(--primary);
+  }
+}
+
 .article-body :where(blockquote, .article-note) > :first-child {
   margin-block-start: 0;
 }
