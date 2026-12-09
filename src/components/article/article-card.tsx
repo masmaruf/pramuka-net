@@ -1,7 +1,6 @@
 "use client";
 
 import { Eye, Calendar, Star, Clock, CheckCircle2, Users } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -11,12 +10,12 @@ import { cn, getInitials } from "@/lib/utils";
 import { estimateReadTime } from "@/lib/reading";
 import { useAuth } from "@/lib/auth-context";
 import { useActivity } from "@/lib/activity-context";
+import { TopicBadge } from "@/components/magazine/topic-badge";
 import { ArticleThumbnail } from "./article-thumbnail";
 
 export function ArticleCard({ article, featured = false, compactMeta = false }: { article: Article & { wordCount?: number }; featured?: boolean; compactMeta?: boolean }) {
   const { user } = useAuth();
   const { completed } = useActivity();
-  const reduceMotion = useReducedMotion();
   const done = !!user && completed.includes(article.slug);
   const hasEditorialCover = article.thumbnailWidth === 1200 && article.thumbnailHeight === 630;
   // Level: golongan bila ada (mis. Penggalang, Penegak); bila tidak ada,
@@ -37,13 +36,11 @@ export function ArticleCard({ article, featured = false, compactMeta = false }: 
     timeZone: "Asia/Jakarta",
   });
   return (
-    // Hover: naik sedikit (transform saja, tanpa layout ulang). Mati bila
-    // pengguna mengatur prefers-reduced-motion.
-    <motion.a
+    // Hover: naik sedikit (transform saja, tanpa layout ulang). Mati bila pengguna mengatur
+    // prefers-reduced-motion (varian motion-safe).
+    <a
       href={articleHref(article)}
-      className="group block h-full min-w-0 rounded-xl"
-      whileHover={reduceMotion ? undefined : { y: -4 }}
-      transition={{ duration: 0.2, ease: "easeOut" }}
+      className="group block h-full min-w-0 rounded-xl motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:hover:-translate-y-1"
     >
       <Card className={cn("h-full gap-0 py-0 transition-shadow group-hover:shadow-md", featured && "md:grid md:grid-cols-[2fr_3fr]")}>
         <ArticleThumbnail
@@ -58,7 +55,7 @@ export function ArticleCard({ article, featured = false, compactMeta = false }: 
         <CardContent className="flex flex-1 flex-col p-4 sm:p-5">
           {compactMeta ? (
             <div className="mb-3 flex flex-wrap items-center gap-2">
-              <Badge variant="secondary" className="text-xs">{article.category.name}</Badge>
+              <TopicBadge slug={article.category.slug} name={article.category.name} href={null} />
               {done && (
                 <Badge className="gap-1 bg-primary text-primary-foreground text-xs">
                   <CheckCircle2 className="h-3 w-3" />
@@ -68,7 +65,7 @@ export function ArticleCard({ article, featured = false, compactMeta = false }: 
             </div>
           ) : (
             <div className="mb-3 flex flex-wrap items-center gap-2">
-              <Badge variant="secondary" className="text-xs">{article.category.name}</Badge>
+              <TopicBadge slug={article.category.slug} name={article.category.name} href={null} />
               {levelLabel && (
                 <Badge variant="outline" className="gap-1 text-xs">
                   <Users className="h-3 w-3" />
@@ -125,6 +122,6 @@ export function ArticleCard({ article, featured = false, compactMeta = false }: 
           )}
         </CardContent>
       </Card>
-    </motion.a>
+    </a>
   );
 }
