@@ -1,4 +1,16 @@
 
+// Fixed category IDs shared with the static catalog (src/lib/data.ts).
+export const categories = new Map([
+  ["c1", ["Sejarah & Budaya", "sejarah-budaya"]],
+  ["c2", ["Pengetahuan Dasar", "pengetahuan-dasar"]],
+  ["c3", ["Kemping & Petualangan", "kemping-petualangan"]],
+  ["c4", ["Lingkungan Hidup", "lingkungan-hidup"]],
+  ["c5", ["Teknologi Pramuka", "teknologi-pramuka"]],
+  ["c6", ["Pertolongan Pertama", "pertolongan-pertama"]],
+  ["c7", ["Umum", "umum"]],
+  ["c8", ["Internasional", "internasional"]],
+]);
+
 export const siteOrigin = "https://www.pramuka.net";
 export const published = "c.status = 'diterima' AND c.deleted_at IS NULL";
 export const privateHeaders = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };

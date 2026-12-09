@@ -1,18 +1,7 @@
 import { body, endpoint, fail, json, requiredString } from "../../_shared/http.js";
 import { requireSession } from "../../_shared/session.js";
-import { published, validPublicSlug } from "../../_shared/published.js";
+import { categories, published, validPublicSlug } from "../../_shared/published.js";
 
-// Fixed category IDs shared with the static catalog (src/lib/data.ts).
-const categories = new Map([
-  ["c1", ["Sejarah & Budaya", "sejarah-budaya"]],
-  ["c2", ["Pengetahuan Dasar", "pengetahuan-dasar"]],
-  ["c3", ["Kemping & Petualangan", "kemping-petualangan"]],
-  ["c4", ["Lingkungan Hidup", "lingkungan-hidup"]],
-  ["c5", ["Teknologi Pramuka", "teknologi-pramuka"]],
-  ["c6", ["Pertolongan Pertama", "pertolongan-pertama"]],
-  ["c7", ["Umum", "umum"]],
-  ["c8", ["Internasional", "internasional"]],
-]);
 const prefix = "kontribusi-";
 const uuidPattern = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
 const idPattern = new RegExp(`^${prefix}${uuidPattern}$`);
@@ -89,6 +78,8 @@ async function list(db, request, where, values, viewerId = null) {
     where += " AND c.category_id = ?";
     values.push(categoryId);
   }
+  // Pilihan Redaksi: hanya tulisan terbit yang ditandai moderator (editor_pick dibatasi CHECK tabel).
+  if (search.get("pilihan") === "1") where += " AND c.editor_pick = 1";
   const rawQuery = search.get("q");
   if (rawQuery !== null) {
     const query = rawQuery.slice(0, 100).trim().replace(/\s+/g, " ");
@@ -174,15 +165,19 @@ function coverMatches(request, etag) {
   });
 }
 
+// `?u=kartu` meminta thumbnail 640 px untuk kartu; bila belum ada dipakai gambar penuh.
 async function getCover(db, request, slug) {
+  const card = new URL(request.url).searchParams.get("u") === "kartu";
   const where = `(c.slug = ? OR c.permalink_slug = ?) AND ${publicWhere} AND c.cover_data IS NOT NULL`;
-  const meta = await db.prepare(`SELECT c.id, c.version FROM contributions c WHERE ${where}`).bind(slug, slug).first();
+  const meta = await db.prepare(`SELECT c.id, c.version, c.thumb_data IS NOT NULL AS has_thumb FROM contributions c WHERE ${where}`).bind(slug, slug).first();
   if (!meta) fail(404, "Gambar tidak ditemukan.");
-  const etag = `"${meta.id}.${meta.version}"`;
+  const thumb = card && Boolean(meta.has_thumb);
+  const etag = `"${meta.id}.${meta.version}${card ? (thumb ? ".k" : ".f") : ""}"`;
   if (coverMatches(request, etag)) return new Response(null, { status: 304, headers: { ...coverHeaders, ETag: etag } });
-  const row = await db.prepare(`SELECT c.cover_data FROM contributions c WHERE ${where}`).bind(slug, slug).first();
+  const column = thumb ? "thumb_data" : "cover_data";
+  const row = await db.prepare(`SELECT c.${column} AS data FROM contributions c WHERE ${where}`).bind(slug, slug).first();
   if (!row) fail(404, "Gambar tidak ditemukan.");
-  const match = coverPattern.exec(row.cover_data);
+  const match = coverPattern.exec(row.data ?? "");
   if (!match) fail(404, "Gambar tidak ditemukan.");
   const [, type, encoded] = match;
   return new Response(Uint8Array.from(atob(encoded), (char) => char.charCodeAt(0)), {
@@ -251,7 +246,7 @@ async function edit(db, request, user, id) {
   const input = await body(request, MAX_ARTICLE_BODY);
   const version = versionOf(input);
   const result = await db.prepare(`UPDATE contributions SET title = ?, category_id = ?, excerpt = ?, content = ?,
-    word_count = ?, cover_data = ?, tags = ?, kind = ?, status = 'menunggu', decision_reason = NULL, version = version + 1
+    word_count = ?, cover_data = ?, thumb_data = NULL, tags = ?, kind = ?, status = 'menunggu', decision_reason = NULL, version = version + 1
     WHERE id = ? AND author_id = ? AND version = ? AND deleted_at IS NULL AND status != 'diterima'`)
     .bind(...articleInput(input), id, user.id, version).run();
   await requireOwnChange(db, result, id, user.id);
@@ -267,7 +262,7 @@ async function remove(db, request, id, user) {
   // sudah terbit gagal dengan 500 (CHECK constraint failed).
   const guard = user ? "AND author_id = ? AND status != 'diterima'" : "";
   const result = await db.prepare(`UPDATE contributions SET status = 'ditolak', version = version + 1,
-    editor_pick = 0, deleted_at = ?, published_at = NULL, title = '', excerpt = '', content = '', tags = '[]', cover_data = NULL, decision_reason = NULL
+    editor_pick = 0, deleted_at = ?, published_at = NULL, title = '', excerpt = '', content = '', tags = '[]', cover_data = NULL, thumb_data = NULL, decision_reason = NULL
     WHERE id = ? AND version = ? AND deleted_at IS NULL ${guard}`)
     .bind(new Date().toISOString(), id, version, ...(user ? [user.id] : [])).run();
   if (user) await requireOwnChange(db, result, id, user.id);
@@ -286,7 +281,7 @@ async function moderate(db, request, id) {
       fail(400, "Satu permintaan hanya untuk satu tindakan.");
     }
     requireChange(await db.prepare(`UPDATE contributions SET title = ?, category_id = ?, excerpt = ?,
-      content = ?, word_count = ?, cover_data = ?, tags = ?, kind = ?, version = version + 1
+      content = ?, word_count = ?, cover_data = ?, thumb_data = NULL, tags = ?, kind = ?, version = version + 1
       WHERE id = ? AND version = ? AND deleted_at IS NULL`)
       .bind(...articleInput(input), id, version).run());
   } else if (typeof input.isEditorPick === "boolean" && input.status === undefined) {

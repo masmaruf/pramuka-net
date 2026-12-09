@@ -15,6 +15,12 @@
  *   Tanpa --execute, skrip hanya menulis scripts/import-bacaan-redaksi.sql
  *   (ditinjau dulu, lalu dijalankan manual dengan wrangler d1 execute).
  *
+ * Thumbnail kartu 640 px (scripts/data/bacaan-thumbs, dibuat oleh scripts/generate-bacaan-thumbs.ps1)
+ * ikut diisi ke kolom thumb_data. Untuk baris yang sudah ada di D1 (impor tidak menimpa),
+ * jalankan hanya pengisian thumbnail:  node scripts/import-bacaan-redaksi.mjs --thumbs-only --execute --local
+ * UPDATE-nya hanya cocok bila thumb_data masih kosong dan cover_data belum diubah moderator.
+ * --list-covers mencetak daftar berkas sampul (JSON) lalu keluar.
+ *
  * Idempotent: tiap baris memakai `INSERT ... WHERE NOT EXISTS` dengan
  * kunci permalink_slug (artikel) / id 'redaksi' (akun). Menjalankan ulang
  * tidak membuat duplikat dan TIDAK menimpa edit admin yang sudah ada.
@@ -29,14 +35,15 @@
  */
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sqlPath = join(root, "scripts", "import-bacaan-redaksi.sql");
 const accountCreatedAt = "2026-12-01T00:00:00.000Z";
+const thumbDir = join(root, "scripts", "data", "bacaan-thumbs");
 
 // Sama persis dengan src/lib/data.ts (urutan menentukan categories[N]).
 const categories = [
@@ -95,9 +102,9 @@ function loadBacaanAwal() {
   return articles.filter((article) => article.author.username === "redaksi" && article.thumbnailUrl?.startsWith("/images/bacaan/"));
 }
 
-function buildStatements(articles) {
+function buildStatements(articles, thumbsOnly = false) {
   const statements = [];
-  statements.push(
+  if (!thumbsOnly) statements.push(
     `-- Akun sistem redaksi (penulis 9 artikel). Tidak pernah login kata sandi.\n` +
       `INSERT INTO users (id, username, name, role, golongan, gudep, bio, password_salt, password_hash, recovery_code_hash, created_at, google_sub, email, status)\n` +
       `SELECT 'redaksi', 'redaksi', 'Redaksi Pramuka.net', 'contributor', NULL, NULL, NULL, ` +
@@ -156,13 +163,27 @@ function buildStatements(articles) {
     if (statementBytes > 95000) {
       throw new Error(`Pernyataan SQL terlalu besar (${statementBytes} byte; batas aman 95 KB, D1 menolak di atas 100 KB): ${article.permalinkSlug}`);
     }
-    statements.push(statement);
-    for (let offset = firstLength; offset < coverData.length; offset += 80000) {
+    if (!thumbsOnly) statements.push(statement);
+    for (let offset = firstLength; !thumbsOnly && offset < coverData.length; offset += 80000) {
       const chunk = coverData.slice(offset, offset + 80000);
       statements.push(
         `UPDATE contributions SET cover_data = cover_data || ${sqlString(chunk)}\n` +
         `WHERE permalink_slug = ${sqlString(article.permalinkSlug)} AND length(cover_data) = ${offset};`,
       );
+    }
+    const thumbPath = join(thumbDir, basename(article.thumbnailUrl));
+    if (existsSync(thumbPath)) {
+      const thumbBytes = readFileSync(thumbPath);
+      if (thumbBytes.length > 60 * 1024) throw new Error(`Thumbnail lebih dari 60 KB: ${article.permalinkSlug}`);
+      const thumbData = `data:image/jpeg;base64,${thumbBytes.toString("base64")}`;
+      // Hanya bila sampul masih persis sama dengan yang diimpor; sampul yang diganti moderator
+      // sudah mengosongkan thumb_data dan tidak boleh diberi thumbnail lama.
+      statements.push(
+        `UPDATE contributions SET thumb_data = ${sqlString(thumbData)}\n` +
+        `WHERE permalink_slug = ${sqlString(article.permalinkSlug)} AND thumb_data IS NULL AND length(cover_data) = ${coverData.length};`,
+      );
+    } else if (thumbsOnly) {
+      throw new Error(`Thumbnail belum ada: ${basename(article.thumbnailUrl)} (jalankan scripts/generate-bacaan-thumbs.ps1)`);
     }
   }
   return statements;
@@ -192,7 +213,11 @@ if (onlySlugs.length && articles.length !== new Set(onlySlugs).size) {
 if (!onlySlugs.length && args.has("--uu-articles") && new Set(articles.map((article) => article.permalinkSlug)).size !== uuArticleSlugs.size) {
   throw new Error("Impor --uu-articles harus menemukan tepat tiga artikel UU yang diminta.");
 }
-const statements = buildStatements(articles);
+if (args.has("--list-covers")) {
+  console.log(JSON.stringify([...new Set(articles.map((article) => basename(article.thumbnailUrl)))]));
+  process.exit(0);
+}
+const statements = buildStatements(articles, args.has("--thumbs-only"));
 const sql =
   `-- Impor ${articles.length} artikel Bacaan redaksi dari src/lib/bacaan-awal.ts ke contributions.\n` +
   `-- Dibangkitkan oleh scripts/import-bacaan-redaksi.mjs — jangan edit manual.\n` +
