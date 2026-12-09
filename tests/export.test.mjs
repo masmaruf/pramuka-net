@@ -654,7 +654,7 @@ test("every responsive Materi cover variant exists and the srcset only lists rea
 });
 
 test("hashed Next assets are cached immutably and mutable files are not", async () => {
-  const rules = await readFile(new URL("_headers", output), "utf8");
+  const rules = (await readFile(new URL("_headers", output), "utf8")).replace(/\r\n/g, "\n");
   const block = (path) => rules.split(/\n(?=\S)/).find((entry) => entry.startsWith(`${path}\n`)) ?? "";
   assert.match(block("/_next/static/*"), /Cache-Control: public, max-age=31536000, immutable/);
   assert.match(block("/images/*"), /max-age=604800/);
