@@ -144,7 +144,7 @@ ${cover ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(`Ilustrasi ${row.ti
 ${authorBox(row, extra.authorCount)}${neighborNav(extra.prev, extra.next)}
 <p class="mt-6 text-sm"><a href="/hubungi#lapor-konten" class="text-primary underline">Laporkan konten atau usulkan koreksi</a></p></div></div></div>
 ${toc ? `<div class="order-first lg:order-none lg:col-start-2 lg:row-start-1">${toc}</div>` : ""}
-<div id="article-aside-extra" class="order-last space-y-8 lg:order-none lg:col-start-2 lg:row-start-2"></div>
+<div id="article-aside-extra" class="order-last space-y-8 lg:sticky lg:top-[calc(var(--site-header-height)+1.5rem)] lg:order-none lg:col-start-2 lg:row-start-2 lg:max-h-[calc(100svh-var(--site-header-height)-3rem)] lg:self-start lg:overflow-y-auto"></div>
 </div>${copyScript}</article>`;
 }
 

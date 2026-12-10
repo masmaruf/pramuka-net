@@ -277,7 +277,7 @@ export function StaticArticle({ article }: { article: Article }) {
               </details>
             </div>
           )}
-          <div className="order-last space-y-8 lg:order-none lg:col-start-2 lg:row-start-2">
+          <div className="order-last space-y-8 lg:sticky lg:top-[calc(var(--site-header-height)+1.5rem)] lg:order-none lg:col-start-2 lg:row-start-2 lg:max-h-[calc(100svh-var(--site-header-height)-3rem)] lg:self-start lg:overflow-y-auto">
             <WidgetPilihan rows={3} />
             <WidgetKirim />
           </div>
