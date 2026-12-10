@@ -7,7 +7,8 @@
     "/baca",
     "/bacaan",
     "/bacaan/*",
-    "/event/*"
+    "/event/*",
+    "/penulis/*"
   ],
   "exclude": []
 }
