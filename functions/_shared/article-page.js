@@ -88,13 +88,15 @@ function initials(name) {
   return String(name).split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0].toUpperCase()).join("");
 }
 
+const authorPath = (row) => `/penulis/${encodeURIComponent(String(row.username).toLowerCase())}`;
+
 function authorBox(row, count) {
   const editorial = row.username === "redaksi";
   const bio = editorial
     ? "Tim redaksi Pramuka.net menyusun dan menyunting bacaan, berita, serta materi untuk pelajar, pembina, dan orang tua."
     : "Kontributor Pramuka.net. Tulisan ini disunting dan disetujui moderator sebelum terbit.";
   const total = Number(count) > 0 ? `<span class="text-xs text-muted-foreground">${Number(count)} tulisan di Pramuka.net</span>` : "";
-  return `<aside aria-label="Tentang penulis" class="mt-10 flex gap-4 rounded-xl border bg-card p-4 sm:p-5"><span aria-hidden="true" class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">${escapeHtml(initials(row.author_name))}</span><div class="min-w-0 space-y-1"><p class="text-xs font-bold tracking-widest text-muted-foreground uppercase">${editorial ? "Redaksi" : "Penulis"}</p><p class="font-heading text-lg font-bold">${escapeHtml(row.author_name)}</p><p class="text-sm leading-relaxed text-muted-foreground">${bio}</p>${total}<p class="pt-1 text-sm"><a href="/kirim-artikel" class="font-medium text-primary underline underline-offset-4">Ingin menulis juga? Kirim tulisan</a></p></div></aside>`;
+  return `<aside aria-label="Tentang penulis" class="mt-10 flex gap-4 rounded-xl border bg-card p-4 sm:p-5"><span aria-hidden="true" class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">${escapeHtml(initials(row.author_name))}</span><div class="min-w-0 space-y-1"><p class="text-xs font-bold tracking-widest text-muted-foreground uppercase">${editorial ? "Redaksi" : "Penulis"}</p><p class="font-heading text-lg font-bold"><a href="${escapeHtml(authorPath(row))}" class="hover:text-primary hover:underline">${escapeHtml(row.author_name)}</a></p><p class="text-sm leading-relaxed text-muted-foreground">${bio}</p>${total}<p class="pt-1 text-sm"><a href="${escapeHtml(authorPath(row))}" class="mr-3 font-medium text-primary underline underline-offset-4">Semua tulisan</a><a href="/kirim-artikel" class="font-medium text-primary underline underline-offset-4">Ingin menulis juga? Kirim tulisan</a></p></div></aside>`;
 }
 
 function neighborCard(row, label, align) {
@@ -134,7 +136,7 @@ function articleHtml(row, cover, path, extra = {}) {
 <nav aria-label="Jejak navigasi" class="mb-5 text-sm text-muted-foreground"><ol class="flex flex-wrap items-center gap-x-2 gap-y-1"><li><a href="/" class="hover:text-primary">Beranda</a></li><li aria-hidden="true">/</li><li><a href="${channel}" class="hover:text-primary">${escapeHtml(channelLabel)}</a></li>${crumbTopic}<li aria-hidden="true">/</li><li aria-current="page" class="min-w-0 max-w-full truncate font-medium text-foreground">${title}</li></ol></nav>
 <header class="mb-8 max-w-4xl space-y-4">${badge ? `<p>${badge}</p>` : ""}<h1 class="break-words text-balance text-3xl leading-tight font-extrabold sm:text-5xl">${title}</h1>
 <p class="max-w-[60ch] text-lg leading-relaxed text-muted-foreground sm:text-xl">${escapeHtml(row.excerpt)}</p>
-<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t pt-4"><p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground"><span class="flex items-center gap-2 font-medium text-foreground"><span aria-hidden="true" class="inline-flex size-8 items-center justify-center rounded-full bg-muted text-xs">${escapeHtml(initials(row.author_name))}</span>${escapeHtml(row.author_name)}</span><time datetime="${escapeHtml(row.published_at)}">${escapeHtml(date)}</time><span>${readTime} menit baca</span></p>
+<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t pt-4"><p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground"><span class="flex items-center gap-2 font-medium text-foreground"><span aria-hidden="true" class="inline-flex size-8 items-center justify-center rounded-full bg-muted text-xs">${escapeHtml(initials(row.author_name))}</span><a href="${escapeHtml(authorPath(row))}" class="hover:text-primary hover:underline">${escapeHtml(row.author_name)}</a></span><time datetime="${escapeHtml(row.published_at)}">${escapeHtml(date)}</time><span>${readTime} menit baca</span></p>
 <p class="flex flex-wrap items-center gap-2 lg:hidden"><span class="text-sm text-muted-foreground">Bagikan</span>${shareLinks(row.title, url)}</p></div></header>
 <div class="flex flex-col gap-x-12 gap-y-8 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr]">
 <div class="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">

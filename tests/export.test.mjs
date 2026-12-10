@@ -715,3 +715,14 @@ test("no hard-coded hex colors or raw palette classes outside the design tokens"
   for (const root of roots) await walk(root);
   assert.deepEqual(offenders, [], "use tokens from globals.css (success, warning, topic-*, rank-*, band, brand-*)");
 });
+
+test("author pages: shell is exported, route is included, usernames are validated", async () => {
+  const { validUsername } = await import("../functions/_shared/author-page.js");
+  assert.ok(validUsername("redaksi") && validUsername("Budi.Santoso-1"));
+  for (const bad of ["", "-x", "a b", "../x", "x".repeat(41), "<script>"]) assert.ok(!validUsername(bad), bad);
+  const shell = await readFile(new URL("penulis.html", output), "utf8");
+  assert.match(shell, /id="penulis-preview"/);
+  assert.match(shell, /name="robots" content="noindex/);
+  const routes = JSON.parse(await readFile(new URL("_routes.json", output), "utf8"));
+  assert.ok(routes.include.includes("/penulis/*"));
+});

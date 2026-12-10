@@ -21,7 +21,8 @@ export async function onRequest({ request, env }) {
       return `  <url><loc>${escapeXml(siteOrigin + publishedHref(row))}</loc><lastmod>${escapeXml(row.published_at.slice(0, 10))}</lastmod>${cover ? `<image:image><image:loc>${escapeXml(siteOrigin + cover)}</image:loc></image:image>` : ""}</url>`;
     });
     const eventItems = events.map((row) => `  <url><loc>${escapeXml(siteOrigin + eventPath(row.slug))}</loc><lastmod>${escapeXml(row.published_at.slice(0, 10))}</lastmod></url>`);
-    return new Response(xml.replace("</urlset>", `${[...items, ...eventItems].join("\n")}\n</urlset>`), { headers });
+    const authorItem = `  <url><loc>${escapeXml(siteOrigin)}/penulis/redaksi</loc></url>`;
+    return new Response(xml.replace("</urlset>", `${[...items, ...eventItems, authorItem].join("\n")}\n</urlset>`), { headers });
   } catch (error) {
     console.error("Pages sitemap failure", error?.name);
     return new Response(null, { status: 503, headers: privateHeaders });
