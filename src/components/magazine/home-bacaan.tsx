@@ -66,7 +66,7 @@ export function HomeBacaan() {
                 <p className="text-muted-foreground">Bacaan terbaru belum bisa dimuat. <a href="/bacaan" className="underline">Buka katalog Bacaan</a>.</p>
               )}
               {status === "ready" && (
-                <div className="grid gap-5 sm:grid-cols-2">
+                <div className="grid gap-5 max-sm:[&>*:nth-child(n+5)]:hidden sm:grid-cols-2">
                   {articles.map((post) => <PostStack key={post.id} post={post} />)}
                 </div>
               )}
@@ -74,7 +74,7 @@ export function HomeBacaan() {
             <aside aria-label="Sidebar beranda" className="mt-12 space-y-8 lg:mt-0">
               <WidgetKirim />
               <WidgetIkuti />
-              <WidgetTopik />
+              <div className="hidden lg:block"><WidgetTopik /></div>
               <WidgetAgenda />
             </aside>
           </div>

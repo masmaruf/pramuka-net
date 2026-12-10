@@ -41,11 +41,11 @@ export function AnalyticsConsent() {
   return (
     <section
       aria-labelledby="analitik-judul"
-      className="fixed inset-x-0 bottom-0 z-70 border-t bg-card px-4 py-3 text-card-foreground shadow-lg sm:p-5"
+      className="fixed inset-x-0 bottom-0 z-70 border-t bg-card px-4 py-2.5 text-card-foreground shadow-lg sm:p-5"
     >
       <div className="mx-auto flex max-w-4xl flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-        <div className="text-sm">
-          <h2 id="analitik-judul" className="font-bold">Izinkan analitik?</h2>
+        <div className="text-xs leading-snug sm:text-sm">
+          <h2 id="analitik-judul" className="text-sm font-bold">Izinkan analitik?</h2>
           <p className="mt-0.5 text-muted-foreground sm:mt-1">
             <span className="sm:hidden">
               Google Analytics agregat, bukan untuk iklan, dan hanya berjalan jika kamu mengizinkan. Di bawah 18 tahun,
@@ -56,7 +56,7 @@ export function AnalyticsConsent() {
               dan tidak dikaitkan dengan akunmu. Analitik hanya berjalan jika kamu mengizinkan; pengunjung di bawah 18 tahun sebaiknya
               meminta izin orang tua atau wali.{" "}
             </span>
-            <Link href="/privasi#analitik" className="py-3 font-medium text-primary underline underline-offset-4">Selengkapnya</Link>
+            <Link href="/privasi#analitik" className="py-2 font-medium text-primary underline underline-offset-4">Selengkapnya</Link>
           </p>
         </div>
         <div className="flex shrink-0 gap-2">
