@@ -16,6 +16,7 @@ const staticPages = [
   "/hubungi",
   "/syarat",
   "/privasi",
+  "/rekomendasi",
 ];
 
 export const dynamic = "force-static";

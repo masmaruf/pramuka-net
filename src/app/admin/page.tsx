@@ -6,6 +6,7 @@ import { BarChart3, CheckCircle, Clock, Pencil, Shield, Star, Trash2, XCircle } 
 import { AnalyticsCharts } from "@/components/admin/analytics-charts";
 import { ModerationEventQueue } from "@/components/admin/event-moderation";
 import { MembersAdmin } from "@/components/admin/members-admin";
+import { AffiliateAdmin } from "@/components/admin/affiliate-admin";
 import { ArticleThumbnail } from "@/components/article/article-thumbnail";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -31,7 +32,7 @@ type Decision = { status: "diterima" | "ditolak" | "menunggu" } | { isEditorPick
 export default function AdminPage() {
   const { user, isLoading } = useAuth();
   const router = useRouter();
-  const [tab, setTab] = useState<"moderasi" | "event" | "member">("moderasi");
+  const [tab, setTab] = useState<"moderasi" | "event" | "member" | "afiliasi">("moderasi");
   const allowed = user?.role === "admin" || user?.role === "moderator";
 
   useEffect(() => {
@@ -50,7 +51,9 @@ export default function AdminPage() {
               ? "Tinjau dan kelola kiriman komunitas sebelum dipublikasikan."
               : tab === "event"
                 ? "Tinjau dan kelola kiriman event sebelum ditampilkan di halaman Event."
-                : "Lihat dan kelola member serta keanggotaannya."}
+                : tab === "member"
+                  ? "Lihat dan kelola member serta keanggotaannya."
+                  : "Kelola produk afiliasi Shopee yang tampil di bawah artikel dan halaman rekomendasi."}
           </p>
         </div>
       </div>
@@ -82,13 +85,26 @@ export default function AdminPage() {
         >
           Member
         </Button>
+        {user.role === "admin" && (
+          <Button
+            type="button"
+            role="tab"
+            aria-selected={tab === "afiliasi"}
+            variant={tab === "afiliasi" ? "default" : "outline"}
+            onClick={() => setTab("afiliasi")}
+          >
+            Produk Afiliasi
+          </Button>
+        )}
       </div>
       {tab === "moderasi" ? (
         <ModerationQueue key={user.id} moderatorId={user.id} />
       ) : tab === "event" ? (
         <ModerationEventQueue key={user.id} moderatorId={user.id} />
-      ) : (
+      ) : tab === "member" ? (
         <MembersAdmin key={user.id} currentUserId={user.id} />
+      ) : (
+        <AffiliateAdmin key={user.id} />
       )}
     </div>
   );

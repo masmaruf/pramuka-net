@@ -1,4 +1,5 @@
 import { escapeHtml, publicContentHtml } from "./public-content.js";
+import { activeAffiliateProducts, affiliateSectionHtml } from "./affiliate.js";
 import { categories, coverHref, privateHeaders, published, publishedHref, siteOrigin, validPublicSlug } from "./published.js";
 import { topicTone } from "../../src/lib/topics.ts";
 import { iconMarkup } from "../../src/lib/brand-icons.ts";
@@ -109,7 +110,7 @@ function neighborNav(prev, next) {
   return `<nav aria-label="Artikel lainnya" class="mt-8 grid gap-3 sm:grid-cols-2">${prev ? neighborCard(prev, "← Sebelumnya", "start") : "<span></span>"}${next ? neighborCard(next, "Berikutnya →", "end") : ""}</nav>`;
 }
 
-function articleHtml(row, cover, path, extra = {}) {
+function articleHtml(row, cover, path, extra = {}, affiliateHtml = "") {
   const title = escapeHtml(row.title);
   const content = publicContentHtml(row.content, row.username === "redaksi");
   const headings = Array.from(content.matchAll(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi))
@@ -144,7 +145,7 @@ ${cover ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(`Ilustrasi ${row.ti
 <div class="lg:grid lg:grid-cols-[3.5rem_minmax(0,68ch)] lg:gap-6"><div class="hidden lg:block"><div class="sticky top-[calc(var(--site-header-height)+1.5rem)] flex flex-col items-center gap-2"><span class="text-xs text-muted-foreground">Bagikan</span>${shareLinks(row.title, url)}</div></div>
 <div class="min-w-0"><div class="article-body">${content}</div>
 ${authorBox(row, extra.authorCount)}${neighborNav(extra.prev, extra.next)}
-<p class="mt-6 text-sm"><a href="/hubungi#lapor-konten" class="text-primary underline">Laporkan konten atau usulkan koreksi</a></p></div></div></div>
+<p class="mt-6 text-sm"><a href="/hubungi#lapor-konten" class="text-primary underline">Laporkan konten atau usulkan koreksi</a></p>${affiliateHtml}</div></div></div>
 ${toc ? `<div class="order-first lg:order-none lg:col-start-2 lg:row-start-1">${toc}</div>` : ""}
 <div id="article-aside-extra" class="order-last space-y-8 lg:sticky lg:top-[calc(var(--site-header-height)+1.5rem)] lg:order-none lg:col-start-2 lg:row-start-2 lg:max-h-[calc(100svh-var(--site-header-height)-3rem)] lg:self-start lg:overflow-y-auto"></div>
 </div>${copyScript}</article>`;
@@ -195,11 +196,12 @@ export async function serveArticle(context, key, channel) {
     if (!shell.ok) return unavailable("Artikel belum bisa dimuat", 503, head);
     const cover = coverHref(row);
     const extra = await neighbors(env, row);
+    const affiliateHtml = affiliateSectionHtml(await activeAffiliateProducts(env.DB, row.category_id));
     const result = new HTMLRewriter()
       .on("head > title", { element(element) { element.setInnerContent(`${row.title} | Pramuka.net`); } })
       .on('link[rel="canonical"], meta[name="description"], meta[name="robots"], meta[name^="twitter:"], meta[property^="og:"]', { element(element) { element.remove(); } })
       .on("head", { element(element) { element.append(metadata(row, target, cover), { html: true }); } })
-      .on("#article-preview", { element(element) { element.setInnerContent(articleHtml(row, cover, target, extra), { html: true }); } })
+      .on("#article-preview", { element(element) { element.setInnerContent(articleHtml(row, cover, target, extra, affiliateHtml), { html: true }); } })
       .transform(shell);
     return new Response(result.body, { headers: htmlHeaders });
   } catch (error) {
