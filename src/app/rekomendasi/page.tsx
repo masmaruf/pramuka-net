@@ -55,7 +55,7 @@ export default function RekomendasiPage() {
                       href={product.affiliateUrl}
                       rel="sponsored nofollow noopener"
                       target="_blank"
-                      className="flex flex-col overflow-hidden rounded-xl border border-[#cfe8e5] bg-card text-card-foreground no-underline"
+                      className="group flex flex-col overflow-hidden rounded-xl border border-[#cfe8e5] bg-card text-card-foreground no-underline"
                     >
                       {product.imageUrl && (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -78,7 +78,13 @@ export default function RekomendasiPage() {
                             Harga dicek {new Date(`${product.priceCheckedAt}T00:00:00+07:00`).toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "long", year: "numeric" })}
                           </span>
                         )}
-                        <span className="mt-auto inline-block rounded-md bg-[#007C74] px-3 py-2 text-center text-sm font-semibold text-white">
+                        <span className="mt-auto flex min-h-11 items-center justify-center gap-1.5 rounded-md bg-[#EE4D2D] px-3 py-2 text-center text-sm font-semibold text-white group-hover:bg-[#D73211]">
+                          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M6 7h15l-1.5 9h-12z" />
+                            <path d="M6 7L5 3H2" />
+                            <circle cx="9" cy="20" r="1.6" />
+                            <circle cx="18" cy="20" r="1.6" />
+                          </svg>
                           Cek harga di Shopee
                         </span>
                       </span>

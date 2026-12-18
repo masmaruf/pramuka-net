@@ -42,8 +42,9 @@ const affiliateStyle = `<style>
 .aff-name{font-size:.875rem;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .aff-price{font-size:1rem;font-weight:700;color:#005A55}
 .aff-checked{font-size:.75rem;color:#5b6b6a}
-.aff-cta{margin-top:auto;display:inline-block;text-align:center;background:#007C74;color:#fff;font-size:.8125rem;font-weight:600;border-radius:.5rem;padding:.5rem .75rem}
-.aff-card:hover .aff-cta{background:#005A55}
+.aff-cta{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:.375rem;min-height:2.75rem;box-sizing:border-box;text-align:center;background:#EE4D2D;color:#fff;font-size:.8125rem;font-weight:600;border-radius:.5rem;padding:.5rem .75rem}
+.aff-cta svg{width:1rem;height:1rem;flex:none}
+.aff-card:hover .aff-cta{background:#D73211}
 @media (max-width:480px){.aff-grid{grid-template-columns:repeat(2,1fr);gap:.75rem}}
 </style>`;
 
@@ -60,7 +61,7 @@ ${image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(row.name)}" loading
 <span class="aff-body"><span class="aff-name">${escapeHtml(row.name)}</span>
 ${price ? `<span class="aff-price">${escapeHtml(price)}</span>` : ""}
 ${checked}
-<span class="aff-cta">Cek harga di Shopee</span></span></a>`;
+<span class="aff-cta"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>Cek harga di Shopee</span></span></a>`;
   }).join("\n");
   return `<section class="aff-section" aria-label="Rekomendasi perlengkapan">
 ${affiliateStyle}
