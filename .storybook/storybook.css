@@ -1,0 +1,16 @@
+/*
+ * Di situs, --font-inter dan --font-jakarta diisi next/font (Inter +
+ * Plus Jakarta Sans) di src/app/layout.tsx. Storybook tidak menjalankan
+ * layout itu, jadi variabelnya diberi nilai cadangan di sini supaya
+ * tampilan cerita mendekati situs.
+ */
+:root {
+  --font-inter: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-jakarta: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-inter);
+  background: var(--background);
+  color: var(--foreground);
+}
