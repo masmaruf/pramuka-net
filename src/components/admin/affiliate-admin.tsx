@@ -19,6 +19,7 @@ interface AffiliateProduct {
   affiliateUrl: string;
   categoryId: string;
   isActive: boolean;
+  showOnAllArticles: boolean;
   sortOrder: number;
 }
 
@@ -60,6 +61,7 @@ export function AffiliateAdmin() {
   const [categoryId, setCategoryId] = useState("c3");
   const [sortOrder, setSortOrder] = useState("0");
   const [isActive, setIsActive] = useState(true);
+  const [showOnAllArticles, setShowOnAllArticles] = useState(false);
   const [imageUrl, setImageUrl] = useState("");
   const [imageData, setImageData] = useState<string | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
@@ -92,6 +94,7 @@ export function AffiliateAdmin() {
     setCategoryId("c3");
     setSortOrder("0");
     setIsActive(true);
+    setShowOnAllArticles(false);
     setImageUrl("");
     setImageData(null);
     setPreview(null);
@@ -107,6 +110,7 @@ export function AffiliateAdmin() {
     setCategoryId(product.categoryId);
     setSortOrder(String(product.sortOrder));
     setIsActive(product.isActive);
+    setShowOnAllArticles(product.showOnAllArticles);
     setImageUrl(product.externalImageUrl ?? "");
     setImageData(null);
     setPreview(product.imageUrl);
@@ -140,6 +144,7 @@ export function AffiliateAdmin() {
       categoryId,
       sortOrder: Number(sortOrder) || 0,
       isActive,
+      showOnAllArticles,
       imageUrl: imageUrl.trim() === "" ? null : imageUrl.trim(),
     };
     if (imageData) payload.imageData = imageData;
@@ -220,7 +225,7 @@ export function AffiliateAdmin() {
                   <option key={category.id} value={category.id}>{category.name}</option>
                 ))}
               </select>
-              <span className="block text-xs font-normal text-muted-foreground">Produk tampil di bawah artikel kategori ini, maks 4.</span>
+              <span className="block text-xs font-normal text-muted-foreground">Produk tampil di bawah artikel kategori ini, maks 4 kartu. Di halaman Rekomendasi produk tetap tampil di kategori ini.</span>
             </label>
             <label className={labelClass}>
               Urutan tampil
@@ -242,10 +247,17 @@ export function AffiliateAdmin() {
               URL gambar (cadangan, boleh kosong)
               <input className={inputClass} value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} inputMode="url" placeholder="https://..." />
             </label>
-            <label className="flex items-center gap-2 text-sm font-medium">
-              <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} className="h-4 w-4" />
-              Aktif (tampil ke pembaca)
-            </label>
+            <div className="space-y-2">
+              <label className="flex items-center gap-2 text-sm font-medium">
+                <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} className="h-4 w-4" />
+                Aktif (tampil ke pembaca)
+              </label>
+              <label className="flex items-center gap-2 text-sm font-medium">
+                <input type="checkbox" checked={showOnAllArticles} onChange={(e) => setShowOnAllArticles(e.target.checked)} className="h-4 w-4" />
+                Muncul di semua artikel
+              </label>
+              <span className="block text-xs font-normal text-muted-foreground">Bila dicentang, produk tampil di bawah artikel kategori apa pun, bukan hanya kategori di atas.</span>
+            </div>
             <div className="flex flex-wrap gap-2 sm:justify-end">
               {editingId && (
                 <Button type="button" variant="outline" onClick={resetForm}>Batal Ubah</Button>
@@ -280,6 +292,7 @@ export function AffiliateAdmin() {
                 <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                   <Badge variant="secondary">{categories.find((c) => c.id === product.categoryId)?.name ?? product.categoryId}</Badge>
                   <Badge variant={product.isActive ? "default" : "outline"}>{product.isActive ? "Aktif" : "Nonaktif"}</Badge>
+                  {product.showOnAllArticles && <Badge variant="secondary">Semua artikel</Badge>}
                   {product.priceIdr !== null && <span>Rp{product.priceIdr.toLocaleString("id-ID")}</span>}
                   {product.priceCheckedAt && <span>dicek {product.priceCheckedAt}</span>}
                 </p>

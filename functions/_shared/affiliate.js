@@ -19,14 +19,19 @@ export function affiliateImageHref(row) {
   return row.image_url || null;
 }
 
+// Produk kategori artikel digabung produk "semua artikel" (show_on_all_articles).
+// Produk semua-artikel tampil lebih dulu agar benar-benar muncul di artikel mana pun,
+// lalu produk kategori artikel; masing-masing menurut sort_order. Satu baris per
+// produk sehingga tidak pernah dobel, dan batas kartu tetap `limit`.
 export async function activeAffiliateProducts(db, categoryId, limit = 4) {
   try {
     const { results } = await db.prepare(`
       SELECT id, name, image_url, image_data IS NOT NULL AS has_image,
-        price_idr, price_checked_at, affiliate_url, category_id, updated_at
+        price_idr, price_checked_at, affiliate_url, category_id,
+        show_on_all_articles, updated_at
       FROM affiliate_products
-      WHERE is_active = 1 AND category_id = ?
-      ORDER BY sort_order ASC, created_at DESC
+      WHERE is_active = 1 AND (category_id = ? OR show_on_all_articles = 1)
+      ORDER BY show_on_all_articles DESC, sort_order ASC, created_at DESC
       LIMIT ?
     `).bind(categoryId, limit).all();
     return results;

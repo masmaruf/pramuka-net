@@ -19,7 +19,7 @@ const MAX_IMAGE_BYTES = 512 * 1024;
 const MAX_BODY = 850 * 1024;
 const columns = `id, name, image_url, image_data IS NOT NULL AS has_image,
   price_idr, price_checked_at, affiliate_url, category_id,
-  is_active, sort_order, created_at, updated_at`;
+  is_active, show_on_all_articles, sort_order, created_at, updated_at`;
 
 async function requireAdmin(request, env) {
   const user = await requireSession(request, env);
@@ -39,6 +39,7 @@ function serialize(row) {
     affiliateUrl: row.affiliate_url,
     categoryId: row.category_id,
     isActive: Boolean(row.is_active),
+    showOnAllArticles: Boolean(row.show_on_all_articles),
     sortOrder: row.sort_order,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -119,6 +120,10 @@ function productFields(input, { partial }) {
   if (has("isActive")) {
     if (typeof input.isActive !== "boolean") fail(400, "Status aktif tidak valid.");
     fields.push(["is_active", input.isActive ? 1 : 0]);
+  }
+  if (has("showOnAllArticles")) {
+    if (typeof input.showOnAllArticles !== "boolean") fail(400, "Pengaturan semua artikel tidak valid.");
+    fields.push(["show_on_all_articles", input.showOnAllArticles ? 1 : 0]);
   }
   if (has("sortOrder")) {
     if (!Number.isSafeInteger(input.sortOrder) || Math.abs(input.sortOrder) > 100000) {

@@ -11,7 +11,7 @@ import { onRequest as securityHeaders } from "../functions/_middleware.js";
 import { onRequest as sitemapEndpoint } from "../functions/sitemap.xml.js";
 import { onRequest as eventRoute } from "../functions/event/[slug].js";
 import { onRequest as affiliateEndpoint } from "../functions/api/affiliate/[[route]].js";
-import { affiliateSectionHtml } from "../functions/_shared/affiliate.js";
+import { activeAffiliateProducts, affiliateSectionHtml } from "../functions/_shared/affiliate.js";
 import { eventHtml, eventMetadata, eventPath, validEventSlug } from "../functions/_shared/event-page.js";
 
 const output = new URL("../out/", import.meta.url);
@@ -847,4 +847,36 @@ test("affiliate cards under articles stay readable in dark mode and refresh repl
   assert.ok(html.includes('src="/api/affiliate/p1/image?v=2026-12-20T01%3A02%3A03.000Z"'));
   assert.ok(html.includes("Tenda &lt;Regu&gt;"));
   assert.equal(affiliateSectionHtml([]), "");
+});
+
+test("affiliate products flagged for all articles appear under any category without duplicates", async () => {
+  const sqlite = new DatabaseSync(":memory:");
+  sqlite.exec(`CREATE TABLE affiliate_products (
+    id TEXT PRIMARY KEY, name TEXT, image_data TEXT, image_url TEXT,
+    price_idr INTEGER, price_checked_at TEXT, affiliate_url TEXT,
+    category_id TEXT, is_active INTEGER, show_on_all_articles INTEGER,
+    sort_order INTEGER, created_at TEXT, updated_at TEXT)`);
+  const insert = sqlite.prepare("INSERT INTO affiliate_products VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)");
+  const row = (id, category, active, all, sort) => insert.run(id, id, null, null, 1000, "2026-12-24",
+    `https://s.shopee.co.id/${id}`, category, active, all, sort, "2026-12-24", "2026-12-24");
+  row("semua-1", "c3", 1, 1, 1);
+  row("semua-2", "c3", 1, 1, 2);
+  row("semua-nonaktif", "c3", 0, 1, 0);
+  row("kemah-1", "c3", 1, 0, 1);
+  row("kemah-2", "c3", 1, 0, 2);
+  row("kemah-3", "c3", 1, 0, 3);
+  row("sejarah-1", "c1", 1, 0, 1);
+  const db = {
+    prepare: (sql) => ({
+      bind: (...args) => ({ all: async () => ({ results: sqlite.prepare(sql).all(...args) }) }),
+    }),
+  };
+  const ids = async (category) => (await activeAffiliateProducts(db, category)).map((p) => p.id);
+  // Kategori lain tanpa produk sendiri tetap menampilkan produk semua-artikel.
+  assert.deepEqual(await ids("c8"), ["semua-1", "semua-2"]);
+  // Kategori sendiri: tidak dobel, nonaktif tidak tampil, batas 4 kartu terjaga,
+  // produk semua-artikel lebih dulu lalu produk kategori menurut urutan.
+  assert.deepEqual(await ids("c3"), ["semua-1", "semua-2", "kemah-1", "kemah-2"]);
+  assert.deepEqual(await ids("c1"), ["semua-1", "semua-2", "sejarah-1"]);
+  sqlite.close();
 });
