@@ -100,7 +100,7 @@
   --brand-line: #CFE8E5;
   --brand-shopee: #EE4D2D;
   --brand-shopee-strong: #D73211;
-  --brand-ink: #111827;
+  /* Teks tombol memakai --brand-ink yang sudah ada di bawah (#181B1E). */
   /* Palet topik: kecerahan (0,47) dan kroma (0,12) seragam agar terasa satu keluarga; hanya rona yang
      berbeda. Teks putih di atasnya >= 6,4:1 (WCAG AA 4,5:1). Dipakai lewat kelas bg-topic-<slug>. */
   --topic-sejarah-budaya: oklch(0.47 0.12 55);
