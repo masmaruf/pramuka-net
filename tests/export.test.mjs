@@ -504,6 +504,59 @@ test("published events are listed in the dynamic sitemap under their indexable /
   assert.ok(sqls.some((sql) => /FROM events e\s+WHERE e\.status = 'diterima' AND e\.deleted_at IS NULL/.test(sql)));
 });
 
+test("dynamic sitemap is stored in the edge cache and served from it afterwards", async () => {
+  let queries = 0;
+  const db = {
+    prepare() {
+      queries += 1;
+      return { all: async () => ({ results: [] }) };
+    },
+  };
+  const env = {
+    DB: db,
+    ASSETS: { fetch: async () => new Response('<?xml version="1.0"?>\n<urlset>\n</urlset>') },
+  };
+  const store = new Map();
+  const previousCaches = globalThis.caches;
+  globalThis.caches = {
+    default: {
+      match: async (key) => store.get(key.url)?.clone(),
+      put: async (key, response) => { store.set(key.url, response); },
+    },
+  };
+  try {
+    const first = await sitemapEndpoint({ request: new Request(`${origin}/sitemap.xml?penyegar=1`), env });
+    assert.equal(first.status, 200);
+    assert.equal(first.headers.get("Cache-Control"), "public, max-age=300, s-maxage=3600");
+    const firstXml = await first.text();
+    assert.ok(firstXml.includes(`<loc>${origin}/penulis/redaksi</loc>`), firstXml);
+    assert.equal(queries, 2, "first request builds from D1");
+    assert.deepEqual([...store.keys()], [`${origin}/sitemap.xml`], "cache key drops the query string");
+
+    const second = await sitemapEndpoint({ request: new Request(`${origin}/sitemap.xml`), env });
+    assert.equal(second.status, 200);
+    assert.equal(await second.text(), firstXml);
+    assert.equal(queries, 2, "second request must not query D1 again");
+
+    const head = await sitemapEndpoint({ request: new Request(`${origin}/sitemap.xml`, { method: "HEAD" }), env });
+    assert.equal(head.status, 200);
+    assert.equal(await head.text(), "");
+    assert.equal(queries, 2, "HEAD is answered from the cached headers");
+
+    // Galat tidak boleh masuk cache: kegagalan D1 tetap 503 no-store dan
+    // tidak menimpa salinan bagus yang sudah tersimpan.
+    const failing = { DB: { prepare() { throw new Error("D1 down"); } }, ASSETS: env.ASSETS };
+    store.clear();
+    const error = await sitemapEndpoint({ request: new Request(`${origin}/sitemap.xml`), env: failing });
+    assert.equal(error.status, 503);
+    assert.match(error.headers.get("Cache-Control"), /no-store/);
+    assert.equal(store.size, 0, "error responses are never cached");
+  } finally {
+    if (previousCaches === undefined) delete globalThis.caches;
+    else globalThis.caches = previousCaches;
+  }
+});
+
 test("event pages are indexable, carry Event schema, and escape stored text", () => {
   assert.equal(eventPath(eventRow.slug), `/event/${eventRow.slug}`);
   const head = eventMetadata(eventRow);
