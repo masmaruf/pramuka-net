@@ -192,11 +192,17 @@ export async function serveArticle(context, key, channel) {
     if (head) return new Response(null, { headers: htmlHeaders });
 
     // /baca is the same exported application shell for both permalink styles.
-    const shell = await env.ASSETS.fetch(new URL("/baca", requestUrl));
+    // Shell, tetangga, dan produk afiliasi tidak saling bergantung: ambil bersamaan agar
+    // TTFB tidak menunggu tiga perjalanan berurutan. neighbors() dan activeAffiliateProducts()
+    // menangkap galatnya sendiri, jadi hanya kegagalan shell yang menghasilkan 503.
+    const [shell, extra, products] = await Promise.all([
+      env.ASSETS.fetch(new URL("/baca", requestUrl)),
+      neighbors(env, row),
+      activeAffiliateProducts(env.DB, row.category_id),
+    ]);
     if (!shell.ok) return unavailable("Artikel belum bisa dimuat", 503, head);
     const cover = coverHref(row);
-    const extra = await neighbors(env, row);
-    const affiliateHtml = affiliateSectionHtml(await activeAffiliateProducts(env.DB, row.category_id));
+    const affiliateHtml = affiliateSectionHtml(products);
     const result = new HTMLRewriter()
       .on("head > title", { element(element) { element.setInnerContent(`${row.title} | Pramuka.net`); } })
       .on('link[rel="canonical"], meta[name="description"], meta[name="robots"], meta[name^="twitter:"], meta[property^="og:"]', { element(element) { element.remove(); } })

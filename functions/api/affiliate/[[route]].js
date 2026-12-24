@@ -11,6 +11,9 @@ import { affiliateImageHref } from "../../_shared/affiliate.js";
 // GET  /api/affiliate/<id>/image gambar tersimpan (publik bila aktif)
 
 const categories = new Set(["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"]);
+// Domain Shopee per negara, termasuk subdomain seperti s.shopee.co.id. Pola sebelumnya
+// (/(^|\.)shopee\.[a-z]+(\.[a-z]+)?$/) juga menerima domain pihak lain seperti shopee.contoh.com.
+const shopeeHost = /^(?:[a-z0-9-]+\.)*shopee\.(?:co\.id|com|sg|com\.my|ph|vn|co\.th|tw|com\.br|cl|com\.co|com\.mx)$/;
 const imagePattern = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$/;
 const MAX_IMAGE_BYTES = 512 * 1024;
 const MAX_BODY = 850 * 1024;
@@ -74,7 +77,7 @@ function validHttpsUrl(value, label, shopeeOnly = false) {
     fail(400, `${label} tidak valid.`);
   }
   if (url.protocol !== "https:") fail(400, `${label} harus memakai https.`);
-  if (shopeeOnly && !/(^|\.)shopee\.[a-z]+(\.[a-z]+)?$/.test(url.hostname) && url.hostname !== "shope.ee") {
+  if (shopeeOnly && !shopeeHost.test(url.hostname) && url.hostname !== "shope.ee") {
     fail(400, "Tautan afiliasi harus tautan Shopee.");
   }
   return url.href;
@@ -193,7 +196,8 @@ async function getImage(db, request, env, id) {
   return new Response(Uint8Array.from(atob(encoded), (char) => char.charCodeAt(0)), {
     headers: {
       "Content-Type": type,
-      "Cache-Control": "public, max-age=86400",
+      // Produk nonaktif hanya terlihat oleh admin: jangan simpan sebagai cache publik.
+      "Cache-Control": row.is_active ? "public, max-age=86400" : "private, no-store",
       "Content-Security-Policy": "default-src 'none'; sandbox",
       "X-Content-Type-Options": "nosniff",
     },

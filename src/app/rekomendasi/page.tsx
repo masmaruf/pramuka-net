@@ -41,7 +41,7 @@ export default function RekomendasiPage() {
             if (!items.length) return null;
             return (
               <section key={category.id} aria-label={category.name}>
-                <h2 className="mb-4 text-xl font-bold text-[#005A55]">{category.name}</h2>
+                <h2 className="mb-4 text-xl font-bold text-brand-deep dark:text-primary">{category.name}</h2>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
                   {items.map((product) => (
                     <AffiliateProductCard key={product.id} product={product} />

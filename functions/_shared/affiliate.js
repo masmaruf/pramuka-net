@@ -9,8 +9,13 @@ export function formatRupiah(value) {
   return `Rp${Number(value).toLocaleString("id-ID")}`;
 }
 
+// Gambar tersimpan di-cache browser 24 jam (lihat getImage di functions/api/affiliate).
+// `?v=` mengikuti updated_at agar gambar yang diganti admin langsung tampil, bukan versi lama.
 export function affiliateImageHref(row) {
-  if (row.has_image) return `/api/affiliate/${encodeURIComponent(row.id)}/image`;
+  if (row.has_image) {
+    const version = row.updated_at ? `?v=${encodeURIComponent(row.updated_at)}` : "";
+    return `/api/affiliate/${encodeURIComponent(row.id)}/image${version}`;
+  }
   return row.image_url || null;
 }
 
@@ -18,7 +23,7 @@ export async function activeAffiliateProducts(db, categoryId, limit = 4) {
   try {
     const { results } = await db.prepare(`
       SELECT id, name, image_url, image_data IS NOT NULL AS has_image,
-        price_idr, price_checked_at, affiliate_url, category_id
+        price_idr, price_checked_at, affiliate_url, category_id, updated_at
       FROM affiliate_products
       WHERE is_active = 1 AND category_id = ?
       ORDER BY sort_order ASC, created_at DESC
@@ -31,6 +36,9 @@ export async function activeAffiliateProducts(db, categoryId, limit = 4) {
   }
 }
 
+// Warna terang sengaja tetap (oranye Shopee, teal merek). Situs mengikuti tema sistem, jadi
+// tema gelap memakai token situs: tanpa aturan .dark, nama produk mewarisi teks terang di
+// atas kartu putih dan judul teal gelap jatuh di latar gelap (tidak terbaca).
 const affiliateStyle = `<style>
 .aff-section{margin-top:2.5rem;border-top:2px solid #007C74;padding-top:1.5rem}
 .aff-title{font-size:1.25rem;font-weight:700;color:#005A55;margin:0 0 .25rem}
@@ -42,10 +50,13 @@ const affiliateStyle = `<style>
 .aff-name{font-size:.875rem;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .aff-price{font-size:1rem;font-weight:700;color:#005A55}
 .aff-checked{font-size:.75rem;color:#5b6b6a}
-.aff-cta{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:.375rem;min-height:2.75rem;box-sizing:border-box;text-align:center;background:#EE4D2D;color:#fff;font-size:.8125rem;font-weight:600;border-radius:.5rem;padding:.5rem .75rem}
+.aff-cta{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:.375rem;min-height:2.75rem;box-sizing:border-box;text-align:center;background:#EE4D2D;color:var(--brand-ink);font-size:.8125rem;font-weight:600;border-radius:.5rem;padding:.5rem .75rem}
 .aff-cta svg{width:1rem;height:1rem;flex:none}
-.aff-card:hover .aff-cta{background:#D73211}
+.aff-card:hover .aff-cta{background:#D73211;color:#fff}
 @media (max-width:480px){.aff-grid{grid-template-columns:repeat(2,1fr);gap:.75rem}}
+.dark .aff-card{background:var(--card);border-color:var(--border);color:var(--card-foreground)}
+.dark .aff-title,.dark .aff-price{color:var(--primary)}
+.dark .aff-note,.dark .aff-checked{color:var(--muted-foreground)}
 </style>`;
 
 export function affiliateSectionHtml(products) {

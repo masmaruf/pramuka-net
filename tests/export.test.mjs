@@ -10,6 +10,8 @@ import { onRequest as articlesEndpoint } from "../functions/api/articles/[[route
 import { onRequest as securityHeaders } from "../functions/_middleware.js";
 import { onRequest as sitemapEndpoint } from "../functions/sitemap.xml.js";
 import { onRequest as eventRoute } from "../functions/event/[slug].js";
+import { onRequest as affiliateEndpoint } from "../functions/api/affiliate/[[route]].js";
+import { affiliateSectionHtml } from "../functions/_shared/affiliate.js";
 import { eventHtml, eventMetadata, eventPath, validEventSlug } from "../functions/_shared/event-page.js";
 
 const output = new URL("../out/", import.meta.url);
@@ -86,7 +88,7 @@ test("legacy Bacaan redirects are permanent and do not shadow static canonical U
 });
 
 test("support pages have self-canonicals while account and workflow pages opt out of indexing", async () => {
-  for (const pathname of ["/artikel", "/faq", "/panduan", "/hubungi", "/tentang", "/kebijakan", "/privasi", "/syarat", "/event"]) {
+  for (const pathname of ["/artikel", "/faq", "/panduan", "/hubungi", "/tentang", "/kebijakan", "/privasi", "/syarat", "/event", "/rekomendasi"]) {
     assert.ok((await html(pathname)).includes(`rel="canonical" href="${origin}${pathname}"`), pathname);
   }
   for (const pathname of ["/login", "/register", "/profil", "/admin", "/kirim-artikel", "/event/kirim", "/event/detail"]) {
@@ -354,6 +356,15 @@ test("static assets and Pages Functions send the same security headers", async (
   for (const name of ["Strict-Transport-Security", "X-Frame-Options", "Content-Security-Policy", "Permissions-Policy"]) {
     assert.ok(rules.includes(`${name}: ${response.headers.get(name)}`), name);
   }
+  // Pages mengirim dua header ini untuk aset statis secara bawaan; Functions harus mengirimnya sendiri.
+  assert.equal(response.headers.get("Referrer-Policy"), "strict-origin-when-cross-origin");
+  assert.equal(response.headers.get("X-Content-Type-Options"), "nosniff");
+  // CSP ketat milik rute (gambar unggahan) dipertahankan; direktif dasar hanya ditambahkan.
+  const image = await securityHeaders({ next: async () => new Response("img", { headers: { "Content-Security-Policy": "default-src 'none'; sandbox" } }) });
+  const policy = image.headers.get("Content-Security-Policy");
+  assert.match(policy, /^default-src 'none'; sandbox; /);
+  assert.match(policy, /frame-ancestors 'none'/);
+  assert.equal(policy.split("frame-ancestors").length, 2, "frame-ancestors appears once");
 });
 
 test("migrations build an empty database and the editorial import fits into it", async () => {
@@ -725,4 +736,62 @@ test("author pages: shell is exported, route is included, usernames are validate
   assert.match(shell, /name="robots" content="noindex/);
   const routes = JSON.parse(await readFile(new URL("_routes.json", output), "utf8"));
   assert.ok(routes.include.includes("/penulis/*"));
+});
+
+test("affiliate links must point to a real Shopee domain; uploaded images of hidden products are not cached publicly", async () => {
+  const admin = { id: "admin-1", role: "admin", username: "admin_uji", name: "Admin Uji" };
+  const db = (image) => ({
+    prepare(sql) {
+      return {
+        bind(...args) {
+          return {
+            first: async () => {
+              if (sql.includes("FROM sessions")) return admin;
+              if (sql.includes("SELECT image_data")) return image;
+              if (sql.startsWith("INSERT INTO affiliate_products")) {
+                return { id: args[0], name: "Tenda", image_url: null, has_image: 0, price_idr: null, price_checked_at: null,
+                  affiliate_url: args[2], category_id: "c3", is_active: 1, sort_order: 0, created_at: "2026-12-24", updated_at: "2026-12-24" };
+              }
+              return null;
+            },
+          };
+        },
+      };
+    },
+  });
+  const cookie = `__Host-pramuka_session=${"b".repeat(64)}`;
+  const create = (affiliateUrl) => affiliateEndpoint({
+    request: new Request(`${origin}/api/affiliate`, {
+      method: "POST",
+      headers: { Origin: origin, "Content-Type": "application/json", Cookie: cookie },
+      body: JSON.stringify({ name: "Tenda", affiliateUrl, categoryId: "c3" }),
+    }),
+    env: { DB: db(null) },
+    params: { route: [] },
+  });
+  for (const good of ["https://s.shopee.co.id/abc", "https://shopee.co.id/produk", "https://shope.ee/xyz", "https://shopee.com.my/a"]) {
+    assert.equal((await create(good)).status, 201, good);
+  }
+  for (const bad of ["https://shopee.contoh.com/a", "https://shopee.co.id.contoh.com/a", "https://xshopee.co.id/a", "http://s.shopee.co.id/a"]) {
+    assert.equal((await create(bad)).status, 400, bad);
+  }
+
+  const image = (row) => affiliateEndpoint({
+    request: new Request(`${origin}/api/affiliate/p1/image`, { headers: { Cookie: cookie } }),
+    env: { DB: db(row) },
+    params: { route: ["p1", "image"] },
+  });
+  const jpeg = "data:image/jpeg;base64,/9j/4AAQ";
+  assert.equal((await image({ image_data: jpeg, is_active: 1 })).headers.get("Cache-Control"), "public, max-age=86400");
+  assert.equal((await image({ image_data: jpeg, is_active: 0 })).headers.get("Cache-Control"), "private, no-store");
+});
+
+test("affiliate cards under articles stay readable in dark mode and refresh replaced images", () => {
+  const html = affiliateSectionHtml([{ id: "p1", name: "Tenda <Regu>", has_image: 1, image_url: null, price_idr: 250000,
+    price_checked_at: "2026-12-17", affiliate_url: "https://s.shopee.co.id/abc", category_id: "c3", updated_at: "2026-12-20T01:02:03.000Z" }]);
+  assert.match(html, /\.dark \.aff-card\{[^}]*background:var\(--card\)/);
+  assert.match(html, /\.dark \.aff-title,\.dark \.aff-price\{color:var\(--primary\)\}/);
+  assert.ok(html.includes('src="/api/affiliate/p1/image?v=2026-12-20T01%3A02%3A03.000Z"'));
+  assert.ok(html.includes("Tenda &lt;Regu&gt;"));
+  assert.equal(affiliateSectionHtml([]), "");
 });

@@ -233,7 +233,8 @@ export default function HomePage() {
       "@type": "SearchAction",
       target: {
         "@type": "EntryPoint",
-        urlTemplate: "https://www.pramuka.net/artikel?q={search_term_string}",
+        // Pencarian situs ada di Bacaan (/bacaan?q=); /artikel tidak membaca parameter q.
+        urlTemplate: "https://www.pramuka.net/bacaan?q={search_term_string}",
       },
       "query-input": "required name=search_term_string",
     },
@@ -253,11 +254,11 @@ export default function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd).replace(/</g, "\\u003c") }}
       />
       {/* Hero — dua kolom ala NU Institute */}
       <section className="bg-linear-to-b from-primary/5 to-transparent">

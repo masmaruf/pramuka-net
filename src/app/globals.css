@@ -49,6 +49,10 @@
   --color-brand-teal: var(--brand-teal);
   --color-brand-deep: var(--brand-deep);
   --color-brand-tint: var(--brand-tint);
+  --color-brand-line: var(--brand-line);
+  --color-brand-shopee: var(--brand-shopee);
+  --color-brand-shopee-strong: var(--brand-shopee-strong);
+  --color-brand-ink: var(--brand-ink);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -90,6 +94,13 @@
   --brand-teal: #007C74;
   --brand-deep: #005A55;
   --brand-tint: #DAF7F4;
+  /* Kartu produk afiliasi Shopee (/rekomendasi): garis kartu dan oranye tombol
+     "Cek harga di Shopee" beserta warna hover-nya. Nilainya sama dengan templat
+     server di functions/_shared/affiliate.js; ubah keduanya bersamaan. */
+  --brand-line: #CFE8E5;
+  --brand-shopee: #EE4D2D;
+  --brand-shopee-strong: #D73211;
+  --brand-ink: #111827;
   /* Palet topik: kecerahan (0,47) dan kroma (0,12) seragam agar terasa satu keluarga; hanya rona yang
      berbeda. Teks putih di atasnya >= 6,4:1 (WCAG AA 4,5:1). Dipakai lewat kelas bg-topic-<slug>. */
   --topic-sejarah-budaya: oklch(0.47 0.12 55);

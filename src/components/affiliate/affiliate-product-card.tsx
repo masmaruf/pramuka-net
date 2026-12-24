@@ -22,7 +22,7 @@ export function AffiliateProductCard({ product }: { product: AffiliateProduct })
       href={product.affiliateUrl}
       rel="sponsored nofollow noopener"
       target="_blank"
-      className="group flex flex-col overflow-hidden rounded-xl border border-[#cfe8e5] bg-card text-card-foreground no-underline"
+      className="group flex flex-col overflow-hidden rounded-xl border border-brand-line bg-card text-card-foreground no-underline dark:border-border"
     >
       {product.imageUrl && (
         // eslint-disable-next-line @next/next/no-img-element
@@ -32,20 +32,20 @@ export function AffiliateProductCard({ product }: { product: AffiliateProduct })
           loading="lazy"
           width={400}
           height={400}
-          className="aspect-square w-full bg-[#DAF7F4] object-cover"
+          className="aspect-square w-full bg-brand-tint object-cover"
         />
       )}
       <span className="flex flex-1 flex-col gap-1.5 p-3">
         <span className="line-clamp-2 text-sm leading-snug font-semibold">{product.name}</span>
         {product.priceIdr !== null && (
-          <span className="font-bold text-[#005A55]">Rp{product.priceIdr.toLocaleString("id-ID")}</span>
+          <span className="font-bold text-brand-deep dark:text-primary">Rp{product.priceIdr.toLocaleString("id-ID")}</span>
         )}
         {product.priceCheckedAt && (
           <span className="text-xs text-muted-foreground">
             Harga dicek {new Date(`${product.priceCheckedAt}T00:00:00+07:00`).toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "long", year: "numeric" })}
           </span>
         )}
-        <span className="mt-auto flex min-h-11 items-center justify-center gap-1.5 rounded-md bg-[#EE4D2D] px-3 py-2 text-center text-sm font-semibold text-white group-hover:bg-[#D73211]">
+        <span className="mt-auto flex min-h-11 items-center justify-center gap-1.5 rounded-md bg-brand-shopee px-3 py-2 text-center text-sm font-semibold text-brand-ink group-hover:bg-brand-shopee-strong group-hover:text-white">
           <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M6 7h15l-1.5 9h-12z" />
             <path d="M6 7L5 3H2" />
