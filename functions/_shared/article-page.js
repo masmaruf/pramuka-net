@@ -152,18 +152,46 @@ ${toc ? `<div class="order-first lg:order-none lg:col-start-2 lg:row-start-1">${
 }
 
 
+/**
+ * Jumlah tulisan terbit seorang penulis. COUNT membaca semua tulisannya (rata-rata ±1.000 baris)
+ * dan dibutuhkan di setiap tampilan artikel, jadi disimpan 1 jam di cache tepi (per pusat data)
+ * agar tidak menghabiskan kuota baca D1. Angka di kotak penulis terlambat paling lama 1 jam.
+ */
+async function authorArticleCount(context, username) {
+  const { request, env } = context;
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const cacheKey = new Request(new URL(`/_cache/author-count/${encodeURIComponent(username)}`, request.url));
+  if (cache) {
+    try {
+      const hit = await cache.match(cacheKey);
+      if (hit) return await hit.json();
+    } catch {
+      // Cache tidak tersedia: hitung dari D1.
+    }
+  }
+  const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM contributions c JOIN users u ON u.id = c.author_id WHERE ${published} AND u.username = ?`).bind(username).first();
+  const count = Number(row?.n) || 0;
+  if (cache) {
+    const stored = cache.put(cacheKey, Response.json(count, { headers: { "Cache-Control": "public, max-age=3600" } })).catch(() => {});
+    if (context.waitUntil) context.waitUntil(stored);
+    else await stored;
+  }
+  return count;
+}
+
 /** Tulisan terbit sebelum/sesudah pada kanal yang sama + jumlah tulisan penulis. Gagal = kotak tetap tampil tanpa tetangga. */
-async function neighbors(env, row) {
+async function neighbors(context, row) {
+  const { env } = context;
   try {
     const materi = row.kind === "materi";
     const kindClause = materi ? "c.kind = 'materi'" : "c.kind != 'materi'";
     const cols = "c.slug, c.permalink_slug, c.category_id, c.title, c.kind";
-    const [prev, next, count] = await Promise.all([
+    const [prev, next, authorCount] = await Promise.all([
       env.DB.prepare(`SELECT ${cols} FROM contributions c WHERE ${published} AND ${kindClause} AND c.published_at < ? ORDER BY c.published_at DESC LIMIT 1`).bind(row.published_at).first(),
       env.DB.prepare(`SELECT ${cols} FROM contributions c WHERE ${published} AND ${kindClause} AND c.published_at > ? ORDER BY c.published_at ASC LIMIT 1`).bind(row.published_at).first(),
-      env.DB.prepare(`SELECT COUNT(*) AS n FROM contributions c JOIN users u ON u.id = c.author_id WHERE ${published} AND u.username = ?`).bind(row.username).first(),
+      authorArticleCount(context, row.username),
     ]);
-    return { prev, next, authorCount: count?.n };
+    return { prev, next, authorCount };
   } catch {
     return {};
   }
@@ -197,7 +225,7 @@ export async function serveArticle(context, key, channel) {
     // menangkap galatnya sendiri, jadi hanya kegagalan shell yang menghasilkan 503.
     const [shell, extra, products] = await Promise.all([
       env.ASSETS.fetch(new URL("/baca", requestUrl)),
-      neighbors(env, row),
+      neighbors(context, row),
       activeAffiliateProducts(env.DB, row.category_id),
     ]);
     if (!shell.ok) return unavailable("Artikel belum bisa dimuat", 503, head);
