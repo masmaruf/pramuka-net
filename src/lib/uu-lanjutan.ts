@@ -167,5 +167,69 @@ export function getUUArticles(categories: Category[]): UUArticle[] {
       ],
       isEditorPick: false,
     },
+    {
+      ...editorial,
+      createdAt: "2026-12-27",
+      publishedAt: "2026-12-27",
+      id: "redaksi-uu-evaluasi-akreditasi-sertifikasi",
+      slug: "evaluasi-akreditasi-sertifikasi-pendidikan-kepramukaan",
+      permalinkSlug: "evaluasi-akreditasi-sertifikasi-pendidikan-kepramukaan",
+      title: "Evaluasi, Akreditasi, dan Sertifikasi Pendidikan Kepramukaan Menurut UU Pramuka",
+      excerpt: "Pahami perbedaan evaluasi, akreditasi, dan sertifikasi pendidikan kepramukaan menurut Pasal 17–19 UU No. 12 Tahun 2010.",
+      seoKeywords: ["evaluasi pendidikan kepramukaan", "akreditasi pendidikan Pramuka", "sertifikat kompetensi tenaga pendidik Pramuka", "Pasal 17–19 UU Gerakan Pramuka"],
+      content: `<p>Bagaimana mutu pendidikan kepramukaan dijaga? Apakah evaluasi, akreditasi, dan sertifikasi merupakan hal yang sama? UU Nomor 12 Tahun 2010 tentang Gerakan Pramuka membahas ketiganya dalam Pasal 17–19. Masing-masing punya tujuan berbeda: evaluasi mengendalikan mutu dan menjadi bentuk akuntabilitas; akreditasi menentukan kelayakan kegiatan serta satuan pendidikan; sedangkan sertifikasi memberi pengakuan atas kecakapan peserta didik atau kompetensi tenaga pendidik.</p>
+<p>Memahami perbedaan itu penting bagi peserta didik, pembina, orang tua, dan pengelola gugus depan. Tanpa membaca batas tiap istilah, orang bisa mengira semua kegiatan harus melalui proses yang sama, atau menyamakan tanda kecakapan dengan sertifikat kompetensi tenaga pendidik. Padahal UU memisahkan objek, tujuan, dan pihak yang berperan dalam setiap mekanisme.</p>
+<p>Artikel ini merangkum Pasal 17–19 dengan bahasa praktis. Contoh penerapan dibedakan dari bunyi norma agar pembaca tidak menganggap ilustrasi sebagai prosedur resmi.</p>
+<h2 id="mengapa-uu-mengatur-tiga-mekanisme">Mengapa UU mengatur tiga mekanisme?</h2>
+<p>Pasal 16 menyebut satuan pendidikan kepramukaan terdiri atas gugus depan dan pusat pendidikan dan pelatihan. Di dalam sistem tersebut, UU mengatur evaluasi, akreditasi, dan sertifikasi sebagai bagian yang saling berhubungan, tetapi tidak dapat dipertukarkan.</p>
+<p>Evaluasi melihat hasil dan penyelenggaraan pendidikan untuk pengendalian mutu serta pertanggungjawaban. Akreditasi menilai kelayakan kegiatan dan satuan pendidikan berdasarkan kriteria terbuka. Sertifikasi berbentuk tanda kecakapan bagi peserta didik atau sertifikat kompetensi bagi tenaga pendidik.</p>
+<p>Gambaran singkatnya:</p>
+<div class="article-table" role="region" aria-labelledby="tabel-mekanisme" tabindex="0">
+<table><caption id="tabel-mekanisme">Perbandingan evaluasi, akreditasi, dan sertifikasi</caption><thead><tr><th scope="col">Mekanisme</th><th scope="col">Fokus menurut UU</th><th scope="col">Hasil atau tujuan</th></tr></thead><tbody><tr><th scope="row">Evaluasi</th><td>Peserta didik, tenaga pendidik, dan kurikulum</td><td>Pengendalian mutu dan akuntabilitas</td></tr><tr><th scope="row">Akreditasi</th><td>Kelayakan kegiatan dan satuan pendidikan kepramukaan</td><td>Penilaian kelayakan berdasarkan kriteria terbuka</td></tr><tr><th scope="row">Sertifikasi</th><td>Kecakapan peserta didik dan kompetensi tenaga pendidik</td><td>Tanda kecakapan atau sertifikat kompetensi</td></tr></tbody></table></div>
+<p>Tabel ini membantu membedakan istilah, tetapi tidak menjelaskan seluruh aturan teknis. Prosedur, jadwal, instrumen, dan persyaratan lebih lanjut perlu diperiksa pada ketentuan yang berlaku.</p>
+<h2 id="evaluasi-pendidikan-kepramukaan-menurut-pasal-17">Evaluasi pendidikan kepramukaan menurut Pasal 17</h2>
+<p>Pasal 17 menempatkan evaluasi sebagai cara mengendalikan mutu pendidikan kepramukaan dan sebagai bentuk akuntabilitas penyelenggaraan kepada pihak yang berkepentingan. Artinya, evaluasi bukan hanya kegiatan memberi nilai kepada peserta. UU menyebut tiga objek evaluasi: peserta didik, tenaga pendidik, dan kurikulum.</p>
+<p>Evaluasi dilaksanakan pada setiap jenjang dan satuan pendidikan kepramukaan. Jenjang pendidikan yang disebut UU meliputi Siaga, Penggalang, Penegak, dan Pandega. Cakupan ini menunjukkan bahwa mutu perlu diperhatikan pada berbagai tahap pendidikan, bukan hanya pada satu golongan atau satu kegiatan.</p>
+<h3 id="evaluasi-peserta-didik">Evaluasi peserta didik</h3>
+<p>Menurut Pasal 17 ayat (3), evaluasi terhadap peserta didik dilakukan oleh pembina. Ketentuan ini perlu dibaca bersama Pasal 19 ayat (2), yang menjelaskan bahwa tanda kecakapan diberikan sebagai pengakuan atas kompetensi peserta didik melalui penilaian perilaku dalam pengamalan nilai dan uji kecakapan umum serta khusus sesuai jenjang.</p>
+<p>Dengan demikian, tanda kecakapan bukan sekadar tanda kehadiran. Pasal 19 mengaitkannya dengan perilaku, pengamalan nilai, dan uji kecakapan. Namun, Pasal 17–19 tidak menetapkan satu daftar ujian atau rubrik yang berlaku sama untuk setiap kegiatan. Rincian teknis harus dicari pada aturan yang memang mengaturnya.</p>
+<h3 id="evaluasi-tenaga-pendidik-dan-kurikulum">Evaluasi tenaga pendidik dan kurikulum</h3>
+<p>Pasal 17 ayat (4) dan ayat (5) menyebut evaluasi terhadap tenaga pendidik dan kurikulum dilakukan oleh pusat pendidikan dan pelatihan nasional yang dibentuk oleh Kwartir Nasional. Ini berbeda dari evaluasi peserta didik yang dilakukan pembina.</p>
+<p>Pemisahan tersebut memberi gambaran bahwa evaluasi tidak berhenti pada perkembangan anggota muda. Kompetensi tenaga pendidik dan kurikulum juga menjadi bagian dari pengendalian mutu pendidikan. Jika pembaca ingin mengetahui instrumen, frekuensi, atau tahapan evaluasi, Pasal 17 sendiri belum memberikan rincian tersebut.</p>
+<h3 id="evaluasi-sebagai-akuntabilitas">Evaluasi sebagai akuntabilitas</h3>
+<p>Kata “akuntabilitas” dalam Pasal 17 menekankan adanya tanggung jawab penyelenggaraan kepada pihak yang berkepentingan. Dalam praktik, evaluasi dapat menjadi bahan untuk melihat apakah kegiatan berjalan sesuai tujuan pendidikan dan apa yang perlu diperbaiki. Akan tetapi, contoh itu tidak berarti UU menetapkan format laporan tertentu untuk semua gugus depan.</p>
+<p>Jadi, saat membahas evaluasi, penting untuk membedakan prinsip yang tertulis dalam UU dari cara teknis pelaksanaannya. Pasal 17 menyebut tujuan, objek, dan pihak tertentu yang melakukan evaluasi; rincian pelaksanaan tidak boleh ditambahkan tanpa dasar resmi.</p>
+<h2 id="akreditasi-menilai-kelayakan-kegiatan-dan-satuan-pendidikan">Akreditasi: menilai kelayakan kegiatan dan satuan pendidikan</h2>
+<p>Pasal 18 menyatakan akreditasi dilakukan untuk menentukan kelayakan kegiatan dan satuan pendidikan kepramukaan pada setiap jenjang. Akreditasi tidak sama dengan evaluasi harian terhadap peserta. Fokusnya adalah kelayakan kegiatan dan satuan pendidikan.</p>
+<p>UU menetapkan dua prinsip penting. Pertama, akreditasi dilakukan pada setiap jenjang pendidikan kepramukaan. Kedua, penilaian menggunakan kriteria yang bersifat terbuka dan dilakukan oleh lembaga akreditasi sesuai peraturan perundang-undangan.</p>
+<p>Kriteria terbuka memberi dasar agar proses penilaian memiliki acuan yang dapat diketahui, bukan hanya keputusan tanpa tolok ukur. Namun, UU No. 12 Tahun 2010 tidak mencantumkan nama lembaga, jadwal akreditasi, masa berlaku hasil, atau daftar indikator teknis. Karena itu, jangan menyatakan bahwa semua gugus depan wajib menjalani akreditasi pada tenggat tertentu hanya berdasarkan Pasal 18.</p>
+<p>Akreditasi juga tidak boleh langsung disamakan dengan sertifikasi peserta didik atau tenaga pendidik. Akreditasi berfokus pada kelayakan kegiatan dan satuan pendidikan; sertifikasi berhubungan dengan pengakuan kecakapan atau kompetensi seseorang.</p>
+<h2 id="sertifikasi-tanda-kecakapan-dan-kompetensi-tenaga-pendidik">Sertifikasi: tanda kecakapan dan kompetensi tenaga pendidik</h2>
+<p>Pasal 19 menyebut dua bentuk sertifikat: tanda kecakapan dan sertifikat kompetensi. Meskipun sama-sama menjadi bentuk pengakuan, keduanya ditujukan kepada pihak yang berbeda.</p>
+<h3 id="tanda-kecakapan-untuk-peserta-didik">Tanda kecakapan untuk peserta didik</h3>
+<p>Tanda kecakapan diberikan kepada peserta didik sebagai pengakuan terhadap kompetensinya. Dasar pengakuan yang disebut Pasal 19 ayat (2) mencakup penilaian perilaku dalam pengamalan nilai serta uji kecakapan umum dan uji kecakapan khusus sesuai jenjang pendidikan kepramukaan.</p>
+<p>Ketentuan ini menegaskan bahwa tanda kecakapan terkait proses pendidikan dan pencapaian kompetensi. Mengikuti satu kegiatan saja tidak otomatis berarti peserta memperoleh tanda tertentu. Sebaliknya, Pasal 19 juga tidak memerinci jenis tanda, standar ujian, atau alur pengajuan untuk setiap kecakapan. Pembaca perlu merujuk aturan resmi yang mengatur rincian tersebut.</p>
+<h3 id="sertifikat-kompetensi-bagi-tenaga-pendidik">Sertifikat kompetensi bagi tenaga pendidik</h3>
+<p>Sertifikat kompetensi bagi tenaga pendidik diberikan oleh pusat pendidikan dan pelatihan kepramukaan tingkat nasional, sebagaimana Pasal 19 ayat (3). Ini berbeda dari tanda kecakapan peserta didik yang berkaitan dengan kompetensi anggota muda.</p>
+<p>Pasal 19 menyebut pemberi sertifikat kompetensi, tetapi tidak menguraikan jenis pelatihan, durasi, biaya, syarat kelulusan, ataupun masa berlaku sertifikat. Informasi semacam itu harus diperiksa melalui peraturan atau ketentuan resmi yang relevan; jangan menganggapnya sama untuk semua program tanpa memeriksa sumbernya.</p>
+<h2 id="cara-membaca-ketiganya-tanpa-tertukar">Cara membaca ketiganya tanpa tertukar</h2>
+<p>Untuk memahami satu informasi tentang mutu pendidikan kepramukaan, mulailah dengan bertanya: siapa yang dinilai, apa yang menjadi objek penilaian, dan apa tujuan prosesnya?</p>
+<p>Jika yang dibahas adalah perkembangan peserta didik, tenaga pendidik, atau kurikulum, rujuk Pasal 17 tentang evaluasi. Jika pertanyaannya menyangkut kelayakan kegiatan atau satuan pendidikan, lihat Pasal 18 tentang akreditasi. Jika pembahasannya mengenai pengakuan kecakapan peserta didik atau sertifikat kompetensi tenaga pendidik, rujuk Pasal 19 tentang sertifikasi.</p>
+<p>Pembedaan sederhana ini membantu mencegah beberapa klaim yang tidak tepat. Evaluasi tidak otomatis sama dengan akreditasi. Akreditasi bukan tanda kecakapan peserta. Sertifikat kompetensi tenaga pendidik juga tidak sama dengan tanda kecakapan anggota muda. Setiap istilah punya konteks dan objek sendiri dalam UU.</p>
+<p>Bila ada pertanyaan tentang prosedur praktis, cari aturan teknis yang berlaku dan tanyakan kepada penyelenggara atau lembaga terkait. Jangan menganggap ilustrasi dalam artikel ini sebagai tata cara resmi.</p>
+<h2 id="kesimpulan">Kesimpulan</h2>
+<p>Pasal 17–19 UU No. 12 Tahun 2010 memberi kerangka tentang pengendalian mutu pendidikan kepramukaan. Evaluasi mencakup peserta didik, tenaga pendidik, dan kurikulum. Akreditasi menilai kelayakan kegiatan serta satuan pendidikan dengan kriteria terbuka. Sertifikasi mencakup tanda kecakapan peserta didik dan sertifikat kompetensi tenaga pendidik.</p>
+<p>Ketiganya saling melengkapi, tetapi tidak saling menggantikan. Memahami perbedaan tersebut membantu pembina, peserta, orang tua, dan pengelola membaca informasi pendidikan Pramuka secara lebih cermat serta mencari aturan teknis dari sumber yang tepat.</p>
+<p><strong>Sumber primer:</strong> <a href="https://peraturan.bpk.go.id/Details/38554/uu-no-12-tahun-2010">UU No. 12 Tahun 2010 tentang Gerakan Pramuka, JDIH BPK RI</a>, khususnya Pasal 16–19. JDIH BPK menampilkan status peraturan ini sebagai berlaku. Artikel ini merupakan pengantar edukatif, bukan kutipan lengkap atau nasihat hukum.</p>`,
+      category: hukum,
+      tags: [
+        { id: "evaluasi-pendidikan-kepramukaan", name: "evaluasi pendidikan kepramukaan" },
+        { id: "akreditasi-pendidikan-pramuka", name: "akreditasi pendidikan Pramuka" },
+        { id: "sertifikat-kompetensi-tenaga-pendidik-pramuka", name: "sertifikat kompetensi tenaga pendidik Pramuka" },
+        { id: "pasal-17-19-uu-gerakan-pramuka", name: "Pasal 17–19 UU Gerakan Pramuka" },
+      ],
+      thumbnailUrl: "/images/bacaan/uu-pendidikan-kepramukaan.jpg",
+      isEditorPick: false,
+    },
   ];
 }
